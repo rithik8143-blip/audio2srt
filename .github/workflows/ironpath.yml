@@ -1,0 +1,69 @@
+name: IRONPATH build
+
+on:
+  push:
+    branches: [ ironpath ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Domain unit tests (programs, progression, duration, substitution, nutrition, level assessment)
+        run: ./gradlew :core-domain:test --stacktrace
+
+      - name: App tests (Room persistence, session restore, migration schema, export/restore, Compose UI via Robolectric)
+        run: ./gradlew :app:testDebugUnitTest --stacktrace
+
+      - name: Build debug + signed release APK
+        run: ./gradlew :app:assembleDebug :app:assembleRelease --stacktrace
+
+      - name: Collect APKs
+        if: always()
+        run: |
+          mkdir -p out
+          cp app/build/outputs/apk/debug/app-debug.apk out/IRONPATH-debug.apk || true
+          cp app/build/outputs/apk/release/app-release.apk out/IRONPATH-release.apk || true
+          ls -la out
+
+      - name: Upload test reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-reports
+          path: |
+            core-domain/build/reports/tests/
+            app/build/reports/tests/
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ironpath-apks
+          path: out/*.apk
+
+      - name: Publish release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ironpath-v1.0.${{ github.run_number }}
+          name: IRONPATH v1.0.${{ github.run_number }}
+          target_commitish: ${{ github.sha }}
+          make_latest: false
+          prerelease: true
+          files: |
+            out/IRONPATH-release.apk
+            out/IRONPATH-debug.apk
+          body: |
+            **IRONPATH-release.apk** – signed release build (install this one)
+            **IRONPATH-debug.apk** – debug build (installs side by side as "IRONPATH debug")

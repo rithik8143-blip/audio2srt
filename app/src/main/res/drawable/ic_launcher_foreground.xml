@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <!-- Original IRONPATH mark: a barbell over an ascending path -->
+    <path android:fillColor="#FFD4FF3A"
+        android:pathData="M30,50 h48 v6 h-48 z" />
+    <path android:fillColor="#FFD4FF3A"
+        android:pathData="M33,41 h6 v24 h-6 z M69,41 h6 v24 h-6 z" />
+    <path android:fillColor="#FFF2F4F5"
+        android:pathData="M27,45 h4 v16 h-4 z M77,45 h4 v16 h-4 z" />
+    <path android:fillColor="#00000000" android:strokeColor="#FFF2F4F5"
+        android:strokeWidth="3" android:strokeLineCap="round" android:strokeLineJoin="round"
+        android:pathData="M36,78 L48,70 L58,73 L72,62" />
+</vector>
