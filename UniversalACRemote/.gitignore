@@ -1,0 +1,13 @@
+.gradle/
+build/
+app/build/
+local.properties
+.idea/
+*.iml
+captures/
+# keystore/ is committed here only so the provided release APK can be rebuilt; remove before publishing.
+
+# Secrets: never commit the release signing key
+keystore/release.jks
+keystore/release.properties
+*.jks

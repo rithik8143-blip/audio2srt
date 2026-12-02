@@ -1,0 +1,50 @@
+samsung_ac           proto=SAMSUNG_AC      freq=38000 uniq=2520 bits=0 pairs=6 pack=107948B decodeOK=2520/2520 empty=0
+[swingOff=middle] lg_akb75215403       proto=LG2             freq=38000 uniq=301 bits=0 pairs=12 pack=13027B decodeOK=301/301 empty=0
+lg_akb74955603       proto=LG2             freq=38000 uniq=903 bits=f pairs=14 pack=169083B decodeOK=903/903 empty=0
+[swingOff=middle] lg_akb73757604       proto=LG2             freq=38000 uniq=604 bits=f pairs=13 pack=182076B decodeOK=604/604 empty=0
+lg_6711a20083v       proto=LG              freq=38000 uniq=601 bits=2 pairs=13 pack=28635B decodeOK=601/601 empty=0
+daikin               proto=DAIKIN          freq=38000 uniq=2400 bits=0 pairs=4 pack=148852B decodeOK=2400/2400 empty=0
+daikin2              proto=DAIKIN2         freq=36700 uniq=4672 bits=0 pairs=5 pack=252604B decodeOK=4672/4672 empty=0
+daikin152            proto=DAIKIN152       freq=38000 uniq=2144 bits=0 pairs=4 pack=78260B decodeOK=2144/2144 empty=0
+[swingOff=middle] daikin160            proto=DAIKIN160       freq=38000 uniq=1200 bits=0 pairs=4 pack=48052B decodeOK=1200/1200 empty=0
+[swingOff=middle] daikin176            proto=DAIKIN176       freq=38000 uniq=188 bits=0 pairs=4 pack=16044B decodeOK=188/188 empty=0
+daikin216            proto=DAIKIN216       freq=38000 uniq=2400 bits=0 pairs=4 pack=103252B decodeOK=2400/2400 empty=0
+daikin128            proto=DAIKIN128       freq=38000 uniq=2160 bits=1 pairs=6 pack=81908B decodeOK=2160/2160 empty=0
+daikin64             proto=DAIKIN64        freq=38000 uniq=2400 bits=1 pairs=6 pack=62468B decodeOK=2400/2400 empty=0
+daikin312            proto=DAIKIN312       freq=36700 uniq=4672 bits=0 pairs=5 pack=275964B decodeOK=4672/4672 empty=0
+voltas_122lzf        proto=VOLTAS          freq=38000 uniq=1620 bits=0 pairs=3 pack=35564B decodeOK=1620/1620 empty=0
+hitachi_ac           proto=HITACHI_AC      freq=38000 uniq=1020 bits=0 pairs=4 pack=45352B decodeOK=1020/1020 empty=0
+hitachi_ac1_a        proto=HITACHI_AC1     freq=38000 uniq=2672 bits=3 pairs=4 pack=91892B decodeOK=2672/2672 empty=0
+hitachi_ac1_b        proto=HITACHI_AC1     freq=38000 uniq=2672 bits=3 pairs=4 pack=91892B decodeOK=2672/2672 empty=0
+[swingOff=middle] hitachi_ac264        proto=HITACHI_AC264   freq=38000 uniq=480 bits=0 pairs=4 pack=28852B decodeOK=480/480 empty=0
+[swingOff=middle] hitachi_ac296        proto=HITACHI_AC296   freq=38000 uniq=368 bits=0 pairs=4 pack=25844B decodeOK=368/368 empty=0
+hitachi_ac344        proto=HITACHI_AC344   freq=38000 uniq=840 bits=2 pairs=4 pack=61252B decodeOK=840/840 empty=0
+hitachi_ac424        proto=HITACHI_AC424   freq=38000 uniq=840 bits=2 pairs=5 pack=70500B decodeOK=840/840 empty=0
+[swingOff=middle] panasonic_lke        proto=PANASONIC_AC    freq=36700 uniq=2400 bits=0 pairs=5 pack=103260B decodeOK=2400/2400 empty=0
+[swingOff=middle] panasonic_nke        proto=PANASONIC_AC    freq=36700 uniq=2400 bits=0 pairs=5 pack=103260B decodeOK=2400/2400 empty=0
+[swingOff=middle] panasonic_dke        proto=PANASONIC_AC    freq=36700 uniq=2400 bits=0 pairs=5 pack=103260B decodeOK=2400/2400 empty=0
+[swingOff=middle] panasonic_jke        proto=PANASONIC_AC    freq=36700 uniq=2400 bits=0 pairs=5 pack=103260B decodeOK=2400/2400 empty=0
+[swingOff=middle] panasonic_ckp        proto=PANASONIC_AC    freq=36700 uniq=2400 bits=1 pairs=5 pack=112860B decodeOK=2400/2400 empty=0
+[swingOff=middle] panasonic_rkr        proto=PANASONIC_AC    freq=36700 uniq=2400 bits=0 pairs=5 pack=103260B decodeOK=2400/2400 empty=0
+[swingOff=middle] panasonic_ac32       proto=PANASONIC_AC32  freq=36700 uniq=1200 bits=1 pairs=4 pack=64852B decodeOK=1200/1200 empty=0
+whirlpool_dg11j13a   proto=WHIRLPOOL_AC    freq=38000 uniq=1308 bits=1 pairs=5 pack=66348B decodeOK=1308/1308 empty=0
+whirlpool_dg11j191   proto=WHIRLPOOL_AC    freq=38000 uniq=1500 bits=1 pairs=5 pack=73260B decodeOK=1500/1500 empty=0
+carrier_ac64         proto=CARRIER_AC64    freq=38000 uniq=1440 bits=0 pairs=4 pack=31252B decodeOK=1440/1440 empty=0
+toshiba_ac           proto=TOSHIBA_AC      freq=38000 uniq=1232 bits=0 pairs=4 pack=77300B decodeOK=1232/1232 empty=0
+haier_ac             proto=HAIER_AC        freq=38000 uniq=2400 bits=0 pairs=5 pack=50460B decodeOK=2400/2400 empty=0
+haier_yrw02          proto=HAIER_AC_YRW02  freq=38000 uniq=3360 bits=0 pairs=5 pack=83580B decodeOK=3360/3360 empty=0
+haier_ac160          proto=HAIER_AC160     freq=38000 uniq=3360 bits=0 pairs=5 pack=103740B decodeOK=3360/3360 empty=0
+haier_ac176_a        proto=HAIER_AC176     freq=38000 uniq=3360 bits=0 pairs=5 pack=110460B decodeOK=3360/3360 empty=0
+haier_ac176_b        proto=HAIER_AC176     freq=38000 uniq=3360 bits=0 pairs=5 pack=110460B decodeOK=3360/3360 empty=0
+mitsubishi_ac        proto=MITSUBISHI_AC   freq=38000 uniq=1200 bits=0 pairs=4 pack=67252B decodeOK=1200/1200 empty=0
+[swingOff=middle] mitsubishi112        proto=MITSUBISHI112   freq=38000 uniq=720 bits=0 pairs=4 pack=24772B decodeOK=720/720 empty=0
+[swingOff=middle] mitsubishi136        proto=MITSUBISHI136   freq=38000 uniq=840 bits=0 pairs=4 pack=29812B decodeOK=840/840 empty=0
+gree_yaw1f           proto=GREE            freq=38000 uniq=2448 bits=0 pairs=4 pack=58612B decodeOK=2448/2448 empty=0
+gree_ybofb           proto=GREE            freq=38000 uniq=2448 bits=0 pairs=4 pack=58612B decodeOK=2448/2448 empty=0
+gree_yx1fsf          proto=GREE            freq=38000 uniq=2448 bits=0 pairs=4 pack=58612B decodeOK=2448/2448 empty=0
+coolix               proto=COOLIX          freq=38000 uniq=1825 bits=e pairs=5 pack=180852B decodeOK=1825/1825 empty=0
+midea                proto=MIDEA           freq=38000 uniq=4480 bits=6 pairs=5 pack=244540B decodeOK=4480/4480 empty=0
+tcl112_tac09chsd     proto=TCL112AC        freq=38000 uniq=1350 bits=0 pairs=4 pack=38002B decodeOK=1350/1350 empty=0
+tcl112_gz055be1      proto=TCL112AC        freq=38000 uniq=1350 bits=0 pairs=4 pack=38002B decodeOK=1350/1350 empty=0
+kelon                proto=KELON           freq=38000 uniq=520 bits=3 pairs=4 pack=45212B decodeOK=520/520 empty=0
+kelvinator           proto=KELVINATOR      freq=38000 uniq=2400 bits=0 pairs=5 pack=100860B decodeOK=2400/2400 empty=0
