@@ -1,4 +1,4 @@
-name: Build APK
+name: Build APKs
 
 on:
   push:
@@ -17,32 +17,65 @@ jobs:
       - name: Get whisper.cpp
         run: git clone --depth 1 --branch v1.7.6 https://github.com/ggml-org/whisper.cpp whisper.cpp
 
+      - name: Get DeepFilterNet
+        run: |
+          git init DeepFilterNet
+          cd DeepFilterNet
+          git remote add origin https://github.com/Rikorose/DeepFilterNet
+          git fetch --depth 1 origin 7b14b895fe7fc42cab72b4a4c1e49c982bd6404b
+          git checkout FETCH_HEAD
+
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: 17
 
+      - name: Rust for Android
+        run: |
+          rustup target add aarch64-linux-android
+          cargo install cargo-ndk --locked
+
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            dfjni/target
+          key: dfjni-${{ hashFiles('dfjni/Cargo.lock', 'dfjni/src/**') }}
+          restore-keys: dfjni-
+
+      - name: Build enhance engine (Rust)
+        run: |
+          export ANDROID_NDK_HOME=$ANDROID_NDK_LATEST_HOME
+          cd dfjni
+          cargo ndk -t arm64-v8a --platform 26 -o ../enhance/src/main/jniLibs build --release
+          ls -la ../enhance/src/main/jniLibs/arm64-v8a
+
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: "8.7"
 
-      - name: Build release APK
+      - name: Build release APKs
         run: gradle assembleRelease --stacktrace
 
-      - name: Rename APK
-        run: cp app/build/outputs/apk/release/app-release.apk Audio2SRT.apk
+      - name: Collect APKs
+        run: |
+          cp app/build/outputs/apk/release/app-release.apk Audio2SRT.apk
+          cp enhance/build/outputs/apk/release/enhance-release.apk VoiceEnhance.apk
 
       - uses: actions/upload-artifact@v4
         with:
-          name: Audio2SRT
-          path: Audio2SRT.apk
+          name: apks
+          path: "*.apk"
 
       - name: Publish release
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v1.0.${{ github.run_number }}
-          name: Audio2SRT v1.0.${{ github.run_number }}
+          name: Apps v1.0.${{ github.run_number }}
           make_latest: true
-          files: Audio2SRT.apk
+          files: |
+            Audio2SRT.apk
+            VoiceEnhance.apk
           body: |
-            Tap **Audio2SRT.apk** below to download and install.
+            **Audio2SRT.apk** – offline audio/video → .srt subtitles (Whisper)
+            **VoiceEnhance.apk** – offline noise & echo removal + studio polish (DeepFilterNet3)

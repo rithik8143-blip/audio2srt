@@ -4,3 +4,6 @@ local.properties
 whisper.cpp/
 *.iml
 .idea/
+DeepFilterNet
+dfjni/target/
+enhance/src/main/jniLibs/
