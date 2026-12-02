@@ -83,7 +83,13 @@ class TorrentEngine(private val stateDir: File) {
     @Volatile var isRunning = false; private set
     private val finishedHandled = ConcurrentHashMap.newKeySet<String>()
 
-    init { stateDir.mkdirs() }
+    init {
+        stateDir.mkdirs()
+        session.addListener(object : AlertListener {
+            override fun types(): IntArray? = null
+            override fun alert(alert: Alert<*>) = handleAlert(alert)
+        })
+    }
 
     fun addListener(l: EngineListener) { listeners += l }
     fun removeListener(l: EngineListener) { listeners -= l }
@@ -92,10 +98,6 @@ class TorrentEngine(private val stateDir: File) {
     fun start(settings: EngineSettings = EngineSettings()) {
         if (isRunning) return
         this.settings = settings
-        session.addListener(object : AlertListener {
-            override fun types(): IntArray? = null
-            override fun alert(alert: Alert<*>) = handleAlert(alert)
-        })
         val sp = buildSettings(settings)
         session.start(SessionParams(sp))
         isRunning = true
@@ -155,7 +157,7 @@ class TorrentEngine(private val stateDir: File) {
 
     // ------------------------------------------------------------ control
 
-    private fun handle(hash: String): TorrentHandle? = session.find(Sha1Hash.parseHex(hash))?.takeIf { it.isValid }
+    private fun handle(hash: String): TorrentHandle? = if (!isRunning) null else session.find(Sha1Hash.parseHex(hash))?.takeIf { it.isValid }
 
     fun pause(hash: String) {
         val h = handle(hash) ?: return
@@ -193,19 +195,29 @@ class TorrentEngine(private val stateDir: File) {
         requestResume(h)
     }
 
+    /** Pause/resume all network activity (e.g. "Wi-Fi only" while on mobile data). */
+    fun setNetworkAllowed(allowed: Boolean) {
+        if (!isRunning) return
+        if (allowed) { if (session.isPaused) session.resume() } else if (!session.isPaused) session.pause()
+    }
+
     fun has(hash: String): Boolean = handle(hash) != null
+
+    /** All valid torrent handles in the session. (The SWIG vector is exposed as a java.util.List.) */
+    private fun allHandles(): List<TorrentHandle> {
+        val v = session.swig().get_torrents()
+        val out = ArrayList<TorrentHandle>()
+        for (th in v) { val h = TorrentHandle(th); if (h.isValid) out += h }
+        return out
+    }
 
     // ------------------------------------------------------------ status
 
     fun snapshots(): List<TorrentSnapshot> {
         if (!isRunning) return emptyList()
-        val v = session.swig().get_torrents()
-        val out = ArrayList<TorrentSnapshot>(v.size())
-        for (i in 0 until v.size()) {
-            val h = TorrentHandle(v.get(i))
-            if (h.isValid) runCatching { out += snapshot(h) }
-        }
-        return out.sortedBy { it.queuePosition.let { q -> if (q < 0) Int.MAX_VALUE else q } }
+        val out = ArrayList<TorrentSnapshot>()
+        for (h in allHandles()) runCatching { out += snapshot(h) }
+        return out.sortedBy { s -> if (s.queuePosition < 0) Int.MAX_VALUE else s.queuePosition }
     }
 
     fun snapshot(hash: String): TorrentSnapshot? = handle(hash)?.let { snapshot(it) }
@@ -345,11 +357,7 @@ class TorrentEngine(private val stateDir: File) {
     /** Persist progress of all torrents (call periodically and before stopping). */
     fun saveAll() {
         if (!isRunning) return
-        val v = session.swig().get_torrents()
-        for (i in 0 until v.size()) {
-            val h = TorrentHandle(v.get(i))
-            if (h.isValid && h.needSaveResumeData()) requestResume(h)
-        }
+        for (h in allHandles()) if (h.needSaveResumeData()) requestResume(h)
     }
 
     private fun restore() {
@@ -376,11 +384,7 @@ class TorrentEngine(private val stateDir: File) {
     fun stop() {
         if (!isRunning) return
         session.pause()
-        val v = session.swig().get_torrents()
-        for (i in 0 until v.size()) {
-            val h = TorrentHandle(v.get(i))
-            if (h.isValid) requestResume(h)
-        }
+        for (h in allHandles()) requestResume(h)
         val deadline = System.currentTimeMillis() + 5000
         while (pendingResume.get() > 0 && System.currentTimeMillis() < deadline) Thread.sleep(50)
         session.stop()

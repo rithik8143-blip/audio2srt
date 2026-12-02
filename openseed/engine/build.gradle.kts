@@ -20,17 +20,22 @@ dependencies {
 }
 
 // Extract the Linux x86_64 native library so JVM tests can run a real libtorrent session.
+// The jar can contain several builds (x86_64, arm64...); keep their paths and pick x86_64 at test time.
 val extractNative by tasks.registering(Copy::class) {
     from(nativeLinux.map { zipTree(it) }) { include("**/*.so") }
     into(layout.buildDirectory.dir("native"))
-    eachFile { relativePath = RelativePath(true, name) }
     includeEmptyDirs = false
 }
 
 tasks.test {
     dependsOn(extractNative)
-    val lib = layout.buildDirectory.file("native/libtorrent4j.so")
-    doFirst { systemProperty("libtorrent4j.jni.path", lib.get().asFile.absolutePath) }
+    val nativeDir = layout.buildDirectory.dir("native")
+    doFirst {
+        val libs = nativeDir.get().asFile.walkTopDown().filter { it.isFile && it.name.endsWith(".so") }.toList()
+        println("libtorrent4j native libs: " + libs.joinToString { it.relativeTo(nativeDir.get().asFile).path })
+        val lib = libs.sortedByDescending { f -> val p = f.path.lowercase(); ("x86_64" in p || "amd64" in p || "x86-64" in p).compareTo(false) }.first()
+        systemProperty("libtorrent4j.jni.path", lib.absolutePath)
+    }
     environment("LIVE_TESTS", System.getenv("LIVE_TESTS") ?: "0")
     testLogging {
         events("passed", "failed", "skipped", "standardOut", "standardError")
