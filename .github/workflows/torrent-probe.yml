@@ -6,31 +6,43 @@ jobs:
   probe:
     runs-on: ubuntu-latest
     steps:
-      - name: Maven versions
+      - name: IA
+        continue-on-error: true
+        shell: bash
         run: |
-          for p in org/libtorrent4j/libtorrent4j org/libtorrent4j/libtorrent4j-android-arm64 org/libtorrent4j/libtorrent4j-linux \
-                   com/squareup/okhttp3/okhttp org/jetbrains/kotlinx/kotlinx-serialization-json org/jetbrains/kotlinx/kotlinx-coroutines-core \
-                   com/google/devtools/ksp/com.google.devtools.ksp.gradle.plugin; do
-            echo "== $p"; curl -s https://repo1.maven.org/maven2/$p/maven-metadata.xml | grep -E '<(latest|release)>|<version>' | tail -8
-          done
-          for p in androidx/compose/compose-bom androidx/room/room-runtime androidx/navigation/navigation-compose androidx/lifecycle/lifecycle-runtime-compose androidx/activity/activity-compose com/android/tools/build/gradle androidx/core/core-ktx androidx/documentfile/documentfile androidx/datastore/datastore-preferences androidx/compose/material/material-icons-extended; do
-            echo "== $p"; curl -s https://dl.google.com/android/maven2/$p/maven-metadata.xml | grep -oE '<version>[^<]+' | tail -12 | tr '\n' ' '; echo
-          done
-      - name: Internet Archive
-        run: |
-          curl -s 'https://archive.org/advancedsearch.php?q=title%3A%28atomic+habits%29&fl%5B%5D=identifier&fl%5B%5D=title&fl%5B%5D=creator&fl%5B%5D=mediatype&fl%5B%5D=year&fl%5B%5D=language&fl%5B%5D=format&fl%5B%5D=item_size&fl%5B%5D=downloads&fl%5B%5D=btih&fl%5B%5D=collection&fl%5B%5D=licenseurl&rows=3&output=json' | head -c 3000; echo
-          curl -s 'https://archive.org/advancedsearch.php?q=night+of+the+living+dead+AND+mediatype%3Amovies&fl%5B%5D=identifier&fl%5B%5D=title&fl%5B%5D=btih&fl%5B%5D=item_size&fl%5B%5D=downloads&fl%5B%5D=format&fl%5B%5D=collection&fl%5B%5D=licenseurl&fl%5B%5D=rights&sort%5B%5D=downloads+desc&rows=3&output=json' | head -c 3000; echo
-          echo == fuzzy; curl -s 'https://archive.org/advancedsearch.php?q=title%3A%28pride~1+prejudise~1%29+AND+mediatype%3Aaudio&fl%5B%5D=identifier&fl%5B%5D=title&rows=3&output=json' | head -c 1500; echo
-          echo == scrape; curl -s 'https://archive.org/services/search/v1/scrape?q=collection%3Alibrivoxaudio+AND+pride&fields=identifier,title,btih,item_size&count=100' | head -c 1500; echo
-          echo == metadata; curl -s 'https://archive.org/metadata/night_of_the_living_dead' | python3 -c "import json,sys; d=json.load(sys.stdin); print({k:v for k,v in d.items() if k!='files'}.keys()); print(json.dumps(d['metadata'])[:1500]); print(json.dumps(d['files'][:6])[:2500])"
-          echo == torrentfile; curl -sIL 'https://archive.org/download/night_of_the_living_dead/night_of_the_living_dead_archive.torrent' | grep -iE 'HTTP/|content-type|content-length|location'
-          curl -sL 'https://archive.org/download/night_of_the_living_dead/night_of_the_living_dead_archive.torrent' | head -c 600 | strings | head -20
+          set +e
+          S='https://archive.org/advancedsearch.php'
+          q() { echo "== $1"; curl -s -G "$S" --data-urlencode "q=$1" -d 'fl[]=identifier' -d 'fl[]=title' -d 'fl[]=licenseurl' -d 'fl[]=year' -d 'fl[]=mediatype' -d 'fl[]=creator' -d 'fl[]=language' -d 'rows=4' -d 'output=json' -d 'sort[]=downloads desc' | python3 -c "import json,sys; d=json.load(sys.stdin)['response']; print(d['numFound']); [print(x) for x in d['docs']]"; }
+          q 'atomic habits'
+          q 'identifier:atomic-habits-by-james-clear.pdf'
+          q '(atomic habits) AND collection:(librivoxaudio OR gutenberg OR prelinger OR feature_films OR etree OR netlabels OR publicdomainmovies OR classic_tv OR moviesandfilms)'
+          q '(pride prejudice) AND collection:(librivoxaudio OR gutenberg)'
+          q '(metropolis) AND collection:(feature_films OR prelinger)'
+          q 'licenseurl:*creativecommons* AND (atomic habits)'
+          q 'collection:feature_films'
+          q 'collection:classic_tv'
+          q 'collection:documentaries'
+          q 'collection:gutenberg AND (sherlock)'
+          q 'collection:etree AND (grateful dead)'
+          q 'collection:netlabels'
+          q 'collection:opensource_movies AND licenseurl:*creativecommons*'
+          echo == metadata; curl -s 'https://archive.org/metadata/antigone_1009_librivox' | python3 -c "import json,sys; d=json.load(sys.stdin); print(list(d.keys())); print(json.dumps(d['metadata'])[:1500]); [print(f) for f in d['files'][:8]]"
+          echo == torrentfile; curl -sIL 'https://archive.org/download/antigone_1009_librivox/antigone_1009_librivox_archive.torrent' | grep -iE 'HTTP/|content-type|content-length|location'
+          curl -sL 'https://archive.org/download/antigone_1009_librivox/antigone_1009_librivox_archive.torrent' -o t.torrent; ls -la t.torrent; python3 - <<'PY'
+          d=open('t.torrent','rb').read(); print(d[:300]); i=d.find(b'url-list'); print('url-list at', i, d[i:i+200] if i>=0 else '')
+          PY
+          echo == scrape; curl -s -m 20 'http://bt1.archive.org:6969/scrape?info_hash=%81%fd%31%20%da%75%f4%4f%6f%dd%f2%ef%31%e1%3c%68%6f%dc%5b%e4' | head -c 300 | xxd | head
+          echo == suggest; curl -s -m 20 'https://archive.org/services/search/beta/page_production/?service_backend=metadata&user_query=pride%20and%20prej&hits_per_page=3' | head -c 600; echo
       - name: LibriVox
+        continue-on-error: true
         run: |
-          curl -s 'https://librivox.org/api/feed/audiobooks/?title=%5Epride&format=json&limit=2&extended=1' | head -c 2500; echo
+          curl -s -m 30 'https://librivox.org/api/feed/audiobooks/?title=%5Epride&format=json&limit=2&extended=1' | head -c 2500; echo
+          curl -s -m 30 'https://librivox.org/api/feed/audiobooks/?author=austen&format=json&limit=2' | head -c 1200; echo
       - name: Academic Torrents
+        continue-on-error: true
         run: |
-          for u in 'https://academictorrents.com/apiv2/entries' 'https://academictorrents.com/database.xml' 'https://academictorrents.com/browse.php?search=mnist' 'https://academictorrents.com/terms.php' 'https://academictorrents.com/robots.txt' 'https://academictorrents.com/collection/datasets.xml'; do echo "== $u"; curl -s -m 30 -w '\nHTTP %{http_code} %{content_type}\n' "$u" | head -c 1500; echo; done
-      - name: Distro / FOSS feeds
+          for u in 'https://academictorrents.com/apiv2/entries' 'https://academictorrents.com/database.xml' 'https://academictorrents.com/browse.php?search=mnist' 'https://academictorrents.com/robots.txt' 'https://academictorrents.com/collection/datasets.xml' 'https://academictorrents.com/about.php'; do echo "== $u"; curl -s -m 30 -w '\nHTTP %{http_code} %{content_type}\n' "$u" | head -c 1500; echo; done
+      - name: Feeds
+        continue-on-error: true
         run: |
-          for u in 'https://distrowatch.com/news/torrents.xml' 'https://fosstorrents.com/feed/torrents.xml' 'https://fosstorrents.com/api/torrents.json' 'https://www.publicdomaintorrents.info/robots.txt' 'https://en.wikipedia.org/w/api.php?action=opensearch&search=atomic%20hab&limit=5&format=json' 'https://gutendex.com/books/?search=pride'; do echo "== $u"; curl -s -m 30 -A 'TorrentFinderProbe/1.0' -w '\nHTTP %{http_code} %{content_type}\n' "$u" | head -c 2000; echo; done
+          for u in 'https://distrowatch.com/news/torrents.xml' 'https://fosstorrents.com/feed/torrents.xml' 'https://fosstorrents.com/feed/' 'https://fosstorrents.com/api/torrents.json' 'https://en.wikipedia.org/w/api.php?action=opensearch&search=atomic%20hab&limit=5&format=json' 'https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=matrix%20film&format=json&srlimit=3'; do echo "== $u"; curl -s -m 30 -A 'TorrentFinderProbe/1.0 (github.com/rithik8143-blip)' -w '\nHTTP %{http_code} %{content_type}\n' "$u" | head -c 2500; echo; done
