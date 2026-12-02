@@ -38,3 +38,36 @@ jobs:
         with:
           name: test-reports
           path: openseed/**/build/reports/tests/
+
+  apk:
+    name: Build OpenSeed APK
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Assemble release APK
+        run: ./gradlew :app:assembleRelease --stacktrace --no-daemon
+      - name: Collect APK
+        run: |
+          cp app/build/outputs/apk/release/app-release.apk ../OpenSeed.apk
+          ls -la ../OpenSeed.apk
+          unzip -l ../OpenSeed.apk | grep -E "lib/.*\.so" || true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: OpenSeed-apk
+          path: OpenSeed.apk
+      - name: Publish release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: openseed-v1.0.${{ github.run_number }}
+          name: OpenSeed v1.0.${{ github.run_number }}
+          target_commitish: ${{ github.sha }}
+          make_latest: false
+          files: OpenSeed.apk
+          body: |
+            **OpenSeed.apk** – search & download free, legal torrents (Internet Archive, LibriVox, Academic Torrents, FOSS Torrents, Linux distros).
+            Android 9+ · arm64 / armv7 / x86_64.

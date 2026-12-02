@@ -65,12 +65,13 @@ class TorrentEngineLiveTest {
         val torrentBytes = runBlocking { http.get("https://archive.org/download/$item/${item}_archive.torrent") }
         val meta = TorrentMeta.parse(torrentBytes)
         val ia = iaFiles().associateBy { it.name }
-        // pick the smallest original file listed in both the torrent and archive.org metadata
-        val candidates = meta.files.withIndex().filter { (_, f) -> ia.containsKey(f.path.removePrefix("$item/")) && f.size in 10_000..3_000_000 }
+        // Pick the smallest audio file listed in both the torrent and archive.org metadata. (archive.org's own
+        // housekeeping files like *_meta.sqlite / *_files.xml are regenerated after the torrent is made.)
+        val candidates = meta.files.withIndex().filter { (_, f) -> ia.containsKey(f.path.removePrefix("$item/")) && f.path.endsWith(".mp3") }
         val (index, file) = candidates.minByOrNull { it.value.size }!!
         println("downloading ${file.path} (${file.size} bytes) from ${meta.files.size} files")
 
-        val engine = TorrentEngine(File(work, "state"))
+        val engine = TorrentEngine(File(work, "state"), { println(it) })
         var finished = false
         engine.addListener(object : EngineListener {
             override fun onFinished(infoHash: String, name: String) { finished = true }
@@ -79,7 +80,7 @@ class TorrentEngineLiveTest {
         val save = File(work, "downloads")
         val hash = engine.addTorrent(torrentBytes, save, setOf(index))
         assertEquals(meta.infoHash, hash)
-        waitFor(240, "download to finish") {
+        waitFor(300, "download to finish") {
             val s = engine.snapshot(hash)
             if (s != null) println("  ${s.state} ${"%.1f".format(s.progress * 100)}% ${s.downloadRate / 1024} KiB/s peers=${s.peers}")
             s != null && s.state == DownloadState.FINISHED
@@ -100,7 +101,7 @@ class TorrentEngineLiveTest {
         val big = meta.files.withIndex().filter { it.value.path.endsWith(".mp3") }.maxByOrNull { it.value.size }!!
         val state = File(work, "state")
         val save = File(work, "dl")
-        val engine = TorrentEngine(state)
+        val engine = TorrentEngine(state, { println(it) })
         engine.start(EngineSettings())
         val hash = engine.addTorrent(torrentBytes, save, setOf(big.index))
         waitFor(120, "some progress") { (engine.snapshot(hash)?.totalWantedDone ?: 0) > 256 * 1024 }

@@ -75,7 +75,7 @@ interface EngineListener {
  * pause/resume, an auto-managed download queue, per-file selection, speed limits and crash-safe
  * resume data (one `<infohash>.resume` file per torrent in [stateDir]).
  */
-class TorrentEngine(private val stateDir: File) {
+class TorrentEngine(private val stateDir: File, private val debugLog: ((String) -> Unit)? = null) {
     private val session = SessionManager(false)
     private val listeners = java.util.concurrent.CopyOnWriteArrayList<EngineListener>()
     private val pendingResume = AtomicInteger(0)
@@ -286,7 +286,12 @@ class TorrentEngine(private val stateDir: File) {
 
     // ------------------------------------------------------------ alerts & persistence
 
+    private fun isQuiet(t: AlertType): Boolean = t.name.let { n ->
+        "LOG" in n || "STATS" in n || n.startsWith("BLOCK") || n.startsWith("DHT") || n == "PIECE_FINISHED" || n == "STATE_UPDATE" || n == "INCOMING_REQUEST"
+    }
+
     private fun handleAlert(alert: Alert<*>) {
+        debugLog?.let { log -> if (!isQuiet(alert.type())) runCatching { log("[${alert.type()}] ${alert.message()}") } }
         try {
             when (alert.type()) {
                 AlertType.ADD_TORRENT -> {
