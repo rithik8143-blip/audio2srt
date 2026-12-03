@@ -51,7 +51,7 @@ object Ranker {
         if (r.availability == Availability.WEB_SEED) s += 0.03
         val completeness = listOf(r.year, r.language, r.sizeBytes, r.creator).count { it != null } / 4.0
         s += 0.02 * completeness
-        return Scored(r.copy(relevance = s.coerceIn(0.0, 1.0)), text)
+        return Scored(r.copy(relevance = s.coerceAtLeast(0.0)), text)
     }
 
     /** Merge the same torrent/item coming from several sources. Returns merged list and number of duplicates removed. */

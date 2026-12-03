@@ -94,6 +94,7 @@ class LiveSourceTests {
 
     @Test fun categoryWordWins() = runBlocking {
         val r = engine.search("pride and prejudice librivox")
+        dump(r)
         assertEquals(com.rithik.openseed.core.model.Category.AUDIOBOOKS, r.results.first().category)
     }
 
