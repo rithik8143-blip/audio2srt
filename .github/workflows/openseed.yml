@@ -86,6 +86,10 @@ jobs:
       - name: Build debug + test APKs
         working-directory: openseed
         run: ./gradlew :app:assembleDebug :app:assembleDebugAndroidTest --no-daemon
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/.ghcup /usr/local/lib/android/sdk/ndk /opt/hostedtoolcache/CodeQL /usr/share/swift /usr/local/share/boost || true
+          df -h /
       - name: Enable KVM
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
@@ -98,6 +102,7 @@ jobs:
           arch: x86_64
           target: google_apis
           disable-animations: true
+          disk-size: 4096M
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -memory 4096
           working-directory: openseed
           script: |
@@ -112,7 +117,10 @@ jobs:
       - name: Publish screenshots to openseed-e2e branch
         if: always()
         run: |
-          cd e2e && (tar xf shots.tar || true) && cp ../e2e-out.txt . || true
+          mkdir -p e2e && cd e2e
+          tar xf shots.tar 2>/dev/null || true
+          cp ../e2e-out.txt . 2>/dev/null || echo "emulator did not run" > e2e-out.txt
+          touch logcat.txt
           grep -E "E2E|OpenSeedEngine|AndroidRuntime|FATAL|openseed" logcat.txt | tail -3000 > logcat-app.txt || true
           rm -f shots.tar logcat.txt
           git init -q . && git checkout -q -b openseed-e2e
