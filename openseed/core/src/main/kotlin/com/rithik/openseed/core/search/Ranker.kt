@@ -43,8 +43,8 @@ object Ranker {
         val qTokens = TextMatch.contentTokens(q.text)
         val tTokens = TextMatch.tokens(r.title)
         if (qTokens.isNotEmpty() && tTokens.isNotEmpty() && text >= 0.55) {
-            s += 0.08 * qTokens.size.toDouble() / maxOf(qTokens.size, tTokens.size)
-            if (tTokens.first() == qTokens.first()) s += 0.05
+            s += 0.12 * qTokens.size.toDouble() / maxOf(qTokens.size, tTokens.size)
+            if (tTokens.first() == qTokens.first()) s += 0.10
         }
         r.popularity?.let { s += 0.07 * min(1.0, log10(it + 1.0) / 6.0) }
         r.seeders?.let { s += 0.05 * min(1.0, log10(it + 1.0) / 3.0) }
