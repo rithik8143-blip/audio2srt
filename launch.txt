@@ -1,0 +1,6 @@
+Starting: Intent { cmp=com.rithik.openseed/.ui.MainActivity }
+Status: ok
+LaunchState: UNKNOWN (0)
+Activity: com.rithik.openseed/.ui.MainActivity
+WaitTime: 5299
+Complete
