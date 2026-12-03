@@ -49,17 +49,19 @@ object PlacementEngine {
     private val ADVANCED = listOf("nevertheless", "consequently", "whereas", "albeit", "notwithstanding", "arguably", "to some extent", "it could be argued", "on the contrary", "in contrast", "furthermore", "moreover", "thereby", "insofar", "inevitably", "underlying", "implication", "assumption", "nuance")
 
     /**
-     * Highest CEFR level at which the learner answered at least 60 % correctly, scanning upward and
-     * stopping at the first level that was clearly failed.
+     * Highest CEFR level passed when scanning upward: at least half right at that level and 60 % overall
+     * up to it. Scanning stops at the first level that is clearly failed.
      */
     fun estimateLevel(results: List<Pair<CefrLevel, Double>>): CefrLevel {
         if (results.isEmpty()) return CefrLevel.A1
         val byLevel = results.groupBy({ it.first }, { it.second })
         var level = CefrLevel.A1
+        val cumulative = ArrayList<Double>()
         for (l in CefrLevel.entries) {
             val scores = byLevel[l] ?: continue
-            val acc = scores.average()
-            if (acc >= 0.6) level = l else break
+            cumulative += scores
+            // Pass a level with at least half right there and 60 % overall up to that level.
+            if (scores.average() >= 0.5 && cumulative.average() >= 0.6) level = l else break
         }
         return level
     }

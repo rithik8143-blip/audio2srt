@@ -136,7 +136,7 @@ object CorrectionEngine {
 
     private fun checkChoice(ex: Exercise, a: String): Correction {
         val right = ex.answers.first()
-        if (a == right) return correct(ex, a)
+        if (a == TextTools.clean(right)) return correct(ex, right)
         val known = knownError(ex, a)
         val why = known?.why ?: ex.explanation ?: "The correct answer is: $right"
         val f = Finding(known?.category ?: ex.category, Severity.ERROR, known?.ruleId ?: ex.ruleIds.firstOrNull(),
@@ -229,7 +229,28 @@ object CorrectionEngine {
             ex.reference, ex.explanation, score, "$goodPairs of ${right.size - 1} links between ideas are in a logical order.", false)
     }
 
+    /** A correction exercise whose fix is only punctuation or capital letters. */
+    private fun isMechanicsExercise(ex: Exercise) = ex.type == ExerciseType.CORRECT_SENTENCE &&
+        ex.answers.any { TextTools.normalize(it) == TextTools.normalize(ex.prompt) }
+
+    private fun strict(s: String) = TextTools.clean(s).replace(Regex("\\s+([,;:.!?])"), "$1")
+
+    private fun checkMechanics(ex: Exercise, a: String): Correction {
+        if (ex.answers.any { strict(it) == strict(a) }) return correct(ex, a)
+        val best = ex.answers.firstOrNull { TextTools.normalize(it) == TextTools.normalize(a) } ?: bestAccepted(ex, a)
+        if (best != null && TextTools.normalize(best) == TextTools.normalize(a)) {
+            val f = Finding(ex.category, Severity.ERROR, ex.ruleIds.firstOrNull() ?: "capitalization", a, best,
+                ex.explanation ?: "The words are right, but check the punctuation and capital letters.",
+                signature(ex.ruleIds.firstOrNull(), ex.category, ex.id))
+            return Correction(ex.id, a, best, Verdict.INCORRECT, listOf(f), emptyList(), ex.reference, ex.explanation, 0.3,
+                "The words are right — the punctuation or capital letters need fixing.", false)
+        }
+        return Correction(ex.id, a, null, Verdict.CANNOT_ASSESS, emptyList(), emptyList(), ex.answers.first(), ex.explanation, 0.5,
+            "Your answer uses different words from the expected answers. This exercise is about punctuation and capital letters — compare with the model answer.", true)
+    }
+
     private fun checkClosed(ex: Exercise, a: String): Correction {
+        if (isMechanicsExercise(ex)) return checkMechanics(ex, a)
         if (matchesAccepted(ex, a)) return correct(ex, a, mechanicsNotes(a))
         val best = bestAccepted(ex, a)
 
