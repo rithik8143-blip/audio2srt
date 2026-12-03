@@ -68,6 +68,10 @@ Privacy: no account, no analytics. History and settings stay on the device.
 CI (`.github/workflows/openseed.yml`) runs on every push to `torrent-app`:
 - `:core:test` — offline unit tests + live tests against the real source APIs
 - `:engine:test` — real BitTorrent downloads (file selection + SHA-1 check, pause/resume/restart persistence, magnet metadata from the swarm)
-- `:app:assembleRelease` — signed APK, published as a GitHub release
+- `:app:assembleRelease` — signed APK
+- Emulator end-to-end test (Android 14): drives the real app with UiAutomator against the live sources — search,
+  typo tolerance, audiobooks, filters, commercial-author catalog, software, detail page, review dialog, a real
+  download with verified data, pause/resume — and pushes screenshots to the `openseed-e2e` branch
+- A GitHub release (`openseed-v1.0.N`) is published only when all of the above pass
 
 Locally: open `openseed/` in Android Studio (JDK 17) and run the `app` configuration, or `./gradlew :app:assembleDebug`.

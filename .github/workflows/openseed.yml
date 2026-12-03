@@ -60,17 +60,6 @@ jobs:
         with:
           name: OpenSeed-apk
           path: OpenSeed.apk
-      - name: Publish release
-        uses: softprops/action-gh-release@v2
-        with:
-          tag_name: openseed-v1.0.${{ github.run_number }}
-          name: OpenSeed v1.0.${{ github.run_number }}
-          target_commitish: ${{ github.sha }}
-          make_latest: false
-          files: OpenSeed.apk
-          body: |
-            **OpenSeed.apk** – search & download free, legal torrents (Internet Archive, LibriVox, Academic Torrents, FOSS Torrents, Linux distros).
-            Android 9+ · arm64 / armv7 / x86_64.
 
   e2e:
     name: Emulator end-to-end test
@@ -135,3 +124,25 @@ jobs:
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" openseed-e2e
       - name: Check result
         run: grep -q "^OK (" /tmp/e2e/e2e-out.txt
+
+  release:
+    name: Publish release (all checks green)
+    needs: [test, apk, e2e]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: OpenSeed-apk
+      - name: Publish release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: openseed-v1.0.${{ github.run_number }}
+          name: OpenSeed v1.0.${{ github.run_number }}
+          target_commitish: ${{ github.sha }}
+          make_latest: false
+          files: OpenSeed.apk
+          body: |
+            **OpenSeed.apk** – search & download free, legal torrents (Internet Archive, LibriVox, Academic Torrents, FOSS Torrents, Linux distros), plus a book catalog with legal read/borrow/buy links. Passed unit, live-source, BitTorrent engine and emulator end-to-end tests.
+            Android 9+ · arm64 / armv7 / x86_64.
