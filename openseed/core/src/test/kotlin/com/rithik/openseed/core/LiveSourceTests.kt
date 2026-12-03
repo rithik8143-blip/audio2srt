@@ -92,6 +92,11 @@ class LiveSourceTests {
             r.results.first().title.trim().lowercase().startsWith("ubuntu"))
     }
 
+    @Test fun categoryWordWins() = runBlocking {
+        val r = engine.search("pride and prejudice librivox")
+        assertEquals(com.rithik.openseed.core.model.Category.AUDIOBOOKS, r.results.first().category)
+    }
+
     @Test fun typoTolerant() = runBlocking {
         val r = engine.search("pride and prejudise")
         dump(r)

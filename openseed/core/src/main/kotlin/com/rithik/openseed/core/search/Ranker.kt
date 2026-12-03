@@ -35,7 +35,7 @@ object Ranker {
     fun score(q: ParsedQuery, r: TorrentResult): Scored {
         val text = textScore(q, r)
         var s = text * 0.8
-        if (q.category != null && r.category == q.category) s += 0.08
+        if (q.category != null && r.category == q.category) s += 0.15
         if (q.language != null && r.language.equals(q.language, true)) s += 0.05
         if (q.year != null && r.year == q.year) s += 0.05
         if (q.resolution != null && r.resolution == q.resolution) s += 0.03

@@ -105,7 +105,7 @@ class EndToEndTest {
 
     @Test fun b_detailAndRealDownload() {
         need(By.textContains("Search titles"), 5_000).click()
-        search("pride and prejudice librivox")
+        search("pride and prejudice audiobook")
         need(By.res("result"), what = "results").click()
         need(By.text("Source & license"), what = "detail page")
         gone(By.textContains("Finding related titles"), 60_000)
@@ -123,6 +123,10 @@ class EndToEndTest {
         Log.i("E2E", "download ${d.name}: ${d.live}")
         if ((d.live?.totalWantedDone ?: 0) <= 0) { shot("FAIL-no-progress"); throw AssertionError("no verified data downloaded: ${d.live}") }
         shot("12-downloading")
+        if (downloads.items.value.first().isComplete) {
+            Log.i("E2E", "download already complete, skipping pause/resume")
+            return
+        }
 
         need(By.desc("Pause"), 10_000, "pause button").click()
         val pausedBy = System.currentTimeMillis() + 30_000
