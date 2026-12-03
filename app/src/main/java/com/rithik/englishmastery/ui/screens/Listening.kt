@@ -31,6 +31,7 @@ import com.rithik.englishmastery.data.AudioImportEntity
 import com.rithik.englishmastery.data.ListeningQuestionEntity
 import com.rithik.englishmastery.ui.TrackStudyTime
 import com.rithik.englishmastery.ui.appContainer
+import com.rithik.englishmastery.ui.onMain
 import com.rithik.englishmastery.ui.components.*
 import com.rithik.englishmastery.ui.theme.Palette
 import kotlinx.coroutines.Dispatchers
@@ -62,7 +63,7 @@ fun ListeningScreen(nav: (String) -> Unit, onBack: () -> Unit) {
                     n to d
                 }
                 val id = repo.addAudio(AudioImportEntity(uri = uri.toString(), displayName = name, durationMs = duration, notes = "", transcript = "", summary = "", createdAt = System.currentTimeMillis()))
-                nav("listening/$id")
+                onMain { nav("listening/$id") }
             } catch (e: Exception) { error = "Could not import this file: ${e.message}" }
         }
     }

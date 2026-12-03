@@ -10,7 +10,12 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.rithik.englishmastery.AppContainer
 import com.rithik.englishmastery.container
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+
+/** Navigation and other UI calls must happen on the main thread, even after background work. */
+suspend fun onMain(block: () -> Unit) = withContext(Dispatchers.Main) { block() }
 
 /** Create a ViewModel with access to the app container. */
 @Composable

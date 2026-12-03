@@ -81,7 +81,7 @@ fun AppNav() {
         NavHost(nav, startDestination = start, modifier = Modifier.padding(pad)) {
             composable("onboarding") {
                 OnboardingScreen(go) {
-                    scope.launch { c.repository.startAsBeginner(); nav.navigate("home") { popUpTo("onboarding") { inclusive = true } } }
+                    scope.launch { c.repository.startAsBeginner(); onMain { nav.navigate("home") { popUpTo("onboarding") { inclusive = true } } } }
                 }
             }
             composable("placement") {

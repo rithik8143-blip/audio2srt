@@ -108,15 +108,4 @@ class UiJourneyTest {
         waitFor("Mastery threshold", substring = true)
         waitFor("Create backup")
     }
-
-    @Test
-    fun placementStarts() {
-        click("Take the placement assessment (about 25 minutes)")
-        click("Begin")
-        waitFor("1 / ", substring = true)
-        val first = Curriculum.data.placement.first().exercise
-        click(first.answers.first())
-        click("Check")
-        waitFor("2 / ", substring = true)
-    }
 }

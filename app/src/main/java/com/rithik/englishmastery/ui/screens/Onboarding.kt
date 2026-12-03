@@ -15,6 +15,7 @@ import com.rithik.englishmastery.core.model.CefrLevel
 import com.rithik.englishmastery.core.model.Skill
 import com.rithik.englishmastery.data.RevisionTask
 import com.rithik.englishmastery.ui.appContainer
+import com.rithik.englishmastery.ui.onMain
 import com.rithik.englishmastery.ui.components.*
 import com.rithik.englishmastery.ui.theme.Palette
 import kotlinx.coroutines.launch
@@ -66,7 +67,7 @@ fun PlacementScreen(nav: (String) -> Unit, onBack: () -> Unit, onDone: () -> Uni
         scope.launch {
             val profile = PlacementEngine.buildProfile(answers, writing, null, speakingLevel, repo.data, repo.now())
             repo.applyPlacement(profile)
-            onDone()
+            onMain { onDone() }
         }
     }
 

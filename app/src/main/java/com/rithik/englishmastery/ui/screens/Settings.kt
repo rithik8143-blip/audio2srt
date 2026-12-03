@@ -17,6 +17,7 @@ import com.rithik.englishmastery.core.engine.MasteryPolicy
 import com.rithik.englishmastery.data.AppSettings
 import com.rithik.englishmastery.data.BackupPreview
 import com.rithik.englishmastery.ui.appContainer
+import com.rithik.englishmastery.ui.onMain
 import com.rithik.englishmastery.ui.components.*
 import com.rithik.englishmastery.ui.theme.Palette
 import com.rithik.englishmastery.work.Reminders
@@ -217,7 +218,7 @@ fun SettingsScreen(nav: (String) -> Unit, onBack: () -> Unit, onReset: () -> Uni
         confirmButton = {
             TextButton(enabled = resetText.trim() == "RESET", onClick = {
                 confirmReset = false; resetText = ""
-                scope.launch { Reminders.cancel(ctx); repo.resetAll(); onReset() }
+                scope.launch { Reminders.cancel(ctx); repo.resetAll(); onMain { onReset() } }
             }) { Text("Delete everything") }
         },
         dismissButton = { TextButton(onClick = { confirmReset = false; resetText = "" }) { Text("Cancel") } },

@@ -17,6 +17,7 @@ import com.rithik.englishmastery.core.model.Skill
 import com.rithik.englishmastery.core.model.VocabDomain
 import com.rithik.englishmastery.ui.TrackStudyTime
 import com.rithik.englishmastery.ui.appContainer
+import com.rithik.englishmastery.ui.onMain
 import com.rithik.englishmastery.ui.components.*
 import com.rithik.englishmastery.ui.theme.Palette
 import kotlinx.coroutines.flow.first
@@ -171,7 +172,7 @@ fun MistakeDetailScreen(id: Long, nav: (String) -> Unit, onBack: () -> Unit) {
             KeyValue("Revision status", when (mm.status) { "RESOLVED" -> "Resolved"; "REVISING" -> "Revising"; else -> "New" })
         }
         if (rule != null) PrimaryButton("Additional practice: ${rule.title}") { nav("practice/rule/${rule.id}") }
-        SecondaryButton("Delete this mistake") { scope.launch { repo.deleteMistake(mm.id); onBack() } }
+        SecondaryButton("Delete this mistake") { scope.launch { repo.deleteMistake(mm.id); onMain { onBack() } } }
     }
 }
 
