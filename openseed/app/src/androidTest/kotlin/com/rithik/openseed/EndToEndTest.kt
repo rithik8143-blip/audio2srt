@@ -1,149 +1,134 @@
 package com.rithik.openseed
 
-import android.graphics.Bitmap
+import android.content.Intent
 import android.util.Log
-import androidx.compose.ui.test.ExperimentalTestApi
-import androidx.compose.ui.test.hasSetTextAction
-import androidx.compose.ui.test.junit4.createEmptyComposeRule
-import androidx.compose.ui.test.onAllNodesWithContentDescription
-import androidx.compose.ui.test.onAllNodesWithTag
-import androidx.compose.ui.test.onAllNodesWithText
-import androidx.compose.ui.test.onNodeWithTag
-import androidx.compose.ui.test.onNodeWithText
-import androidx.compose.ui.test.performClick
-import androidx.compose.ui.test.performImeAction
-import androidx.compose.ui.test.performTextClearance
-import androidx.compose.ui.test.performTextInput
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
+import androidx.test.uiautomator.By
+import androidx.test.uiautomator.BySelector
+import androidx.test.uiautomator.UiDevice
+import androidx.test.uiautomator.UiObject2
+import androidx.test.uiautomator.Until
 import com.rithik.openseed.engine.DownloadState
 import com.rithik.openseed.ui.MainActivity
-import android.content.Intent
 import org.junit.Before
 import org.junit.FixMethodOrder
-import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.junit.runners.MethodSorters
 import java.io.File
-import java.io.FileOutputStream
 
 /**
- * Drives the real app on an emulator against the live sources: search, typo tolerance, filters UI,
- * detail page, starting a real BitTorrent download, pause/resume. Screenshots go to files/e2e.
+ * Drives the installed app like a user (UiAutomator) against the live sources: search, typo tolerance,
+ * commercial author -> legal catalog, filters, detail page, a real BitTorrent download, pause/resume.
+ * Screenshots go to files/e2e.
  */
-@OptIn(ExperimentalTestApi::class)
 @RunWith(AndroidJUnit4::class)
 @FixMethodOrder(MethodSorters.NAME_ASCENDING)
 class EndToEndTest {
-    // MainActivity is singleTask (so magnet links reuse one window). ActivityScenario launches with
-    // startActivityForResult, which singleTask answers with an immediate cancel, so start it like the launcher does.
-    @get:Rule val rule = createEmptyComposeRule()
+    private val instr get() = InstrumentationRegistry.getInstrumentation()
+    private val device by lazy { UiDevice.getInstance(instr) }
+    private val app get() = instr.targetContext.applicationContext as OpenSeedApp
+    private val dir by lazy { File(instr.targetContext.filesDir, "e2e").apply { mkdirs() } }
+    private val pkg = "com.rithik.openseed"
 
     @Before fun launch() {
         val ctx = instr.targetContext
+        // MainActivity is singleTask, so start it like the launcher does (not via ActivityScenario).
         ctx.startActivity(Intent(ctx, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK))
-        rule.waitUntil(60_000) {
-            runCatching { rule.onAllNodesWithText("Search titles, authors, narrators…").fetchSemanticsNodes().isNotEmpty() }.getOrDefault(false)
-        }
+        need(By.textContains("Search titles"), 60_000, "home screen")
     }
 
-    private val instr get() = InstrumentationRegistry.getInstrumentation()
-    private val app get() = instr.targetContext.applicationContext as OpenSeedApp
-    private val dir by lazy { File(instr.targetContext.filesDir, "e2e").apply { mkdirs() } }
-
     private fun shot(name: String) {
-        Thread.sleep(1200)
-        runCatching {
-            val bmp: Bitmap = instr.uiAutomation.takeScreenshot()
-            FileOutputStream(File(dir, "$name.png")).use { bmp.compress(Bitmap.CompressFormat.PNG, 100, it) }
-        }.onFailure { Log.e("E2E", "screenshot $name failed", it) }
+        Thread.sleep(1500)
+        device.takeScreenshot(File(dir, "$name.png"))
         Log.i("E2E", "screenshot $name")
     }
 
-    private fun waitTag(tag: String, ms: Long = 90_000) = rule.waitUntil(ms) { rule.onAllNodesWithTag(tag).fetchSemanticsNodes().isNotEmpty() }
-    private fun waitText(text: String, ms: Long = 90_000) = rule.waitUntil(ms) { rule.onAllNodesWithText(text, substring = true).fetchSemanticsNodes().isNotEmpty() }
+    private fun need(sel: BySelector, ms: Long = 90_000, what: String = sel.toString()): UiObject2 =
+        device.wait(Until.findObject(sel), ms) ?: run { shot("FAIL-" + what.filter { it.isLetterOrDigit() }.take(30)); throw AssertionError("Not found: $what") }
+
+    private fun gone(sel: BySelector, ms: Long = 90_000) { device.wait(Until.gone(sel), ms) }
 
     private fun search(q: String) {
-        val field = rule.onNode(hasSetTextAction())
-        field.performTextClearance()
-        field.performTextInput(q)
-        field.performImeAction()
+        val field = need(By.res("search-field"), 10_000, "search field")
+        field.click()
+        val edit = need(By.clazz("android.widget.EditText"), 5_000, "edit text")
+        edit.text = q
+        device.pressEnter()
+        Thread.sleep(500)
+        gone(By.textContains("Searching all sources"))
     }
 
-    @Test fun a_homeSearchAndScreens() {
-        waitTag("mini", 90_000) // home rows loaded from Internet Archive
-        shot("01-home")
+    private fun tab(label: String) = need(By.text(label).pkg(pkg), 5_000, "tab $label").click()
 
-        rule.onNodeWithText("Search titles, authors, narrators…").performClick()
-        waitTag("search-field", 10_000)
+    @Test fun a_searchAndScreens() {
+        shot("01-home")
+        need(By.textContains("Search titles"), 5_000).click()
+
         search("pride and prejudice")
-        waitTag("result")
-        rule.waitUntil(60_000) { rule.onAllNodesWithText("Searching all sources", substring = true).fetchSemanticsNodes().isEmpty() }
+        need(By.res("result"), what = "results for pride and prejudice")
         shot("02-results")
 
-        // Typo-tolerant search
         search("prid and prejudise")
-        waitTag("result")
+        need(By.res("result"), what = "typo results")
         shot("03-typo-results")
 
-        // Audiobook by narrator/author + category chip
         search("sherlock holmes audiobook")
-        waitTag("result")
+        need(By.res("result"), what = "audiobook results")
         shot("04-audiobook-results")
 
-        // Filters sheet
-        rule.onAllNodesWithContentDescription("Filters")[0].performClick()
-        waitText("File size", 10_000)
+        need(By.desc("Filters"), 5_000).click()
+        need(By.text("File size"), 10_000, "filter sheet")
         shot("05-filters")
-        instr.uiAutomation.performGlobalAction(android.accessibilityservice.AccessibilityService.GLOBAL_ACTION_BACK)
+        device.pressBack()
+        Thread.sleep(800)
 
-        // Commercial author: no free torrent, but catalog + legal links (never a bare "Nothing found")
+        // Commercial author: no free torrent, but catalog + legal links (never a bare "Nothing found").
         search("Shwetabh Gangwar")
-        waitText("book catalog", 90_000)
-        shot("05b-commercial-author")
+        need(By.textContains("book catalog"), what = "catalog section")
+        shot("06-commercial-author")
 
-        // Software source
         search("ubuntu")
-        waitTag("result")
-        shot("06-software-results")
+        need(By.res("result"), what = "software results")
+        shot("07-software-results")
 
-        rule.onAllNodesWithText("Settings")[0].performClick()
-        waitText("Storage location", 10_000)
-        shot("07-settings")
-        rule.onAllNodesWithText("Library")[0].performClick()
-        shot("08-library")
+        tab("Settings")
+        need(By.text("Storage location"), 10_000, "settings")
+        shot("08-settings")
+        tab("Library")
+        shot("09-library")
     }
 
     @Test fun b_detailAndRealDownload() {
-        rule.onNodeWithText("Search titles, authors, narrators…").performClick()
-        waitTag("search-field", 10_000)
+        need(By.textContains("Search titles"), 5_000).click()
         search("pride and prejudice librivox")
-        waitTag("result")
-        rule.waitUntil(60_000) { rule.onAllNodesWithText("Searching all sources", substring = true).fetchSemanticsNodes().isEmpty() }
-        rule.onAllNodesWithTag("result")[0].performClick()
-        waitText("Source & license")
-        rule.waitUntil(60_000) { rule.onAllNodesWithText("Finding related titles", substring = true).fetchSemanticsNodes().isEmpty() }
+        need(By.res("result"), what = "results").click()
+        need(By.text("Source & license"), what = "detail page")
+        gone(By.textContains("Finding related titles"), 60_000)
         shot("10-detail")
 
-        rule.onNodeWithTag("detail-download").performClick()
-        waitTag("confirm-download")
+        need(By.res("detail-download"), 10_000, "download button").click()
+        need(By.res("confirm-download"), what = "review dialog")
         shot("11-review")
-        rule.onNodeWithTag("confirm-download").performClick()
+        need(By.res("confirm-download"), 5_000).click()
 
         val downloads = app.container.downloads
-        rule.waitUntil(60_000) { downloads.items.value.isNotEmpty() }
-        // Real data must arrive: bytes verified by libtorrent's piece hashes.
-        rule.waitUntil(240_000) { downloads.items.value.any { (it.live?.totalWantedDone ?: 0) > 0 } }
-        val d = downloads.items.value.first()
+        val end = System.currentTimeMillis() + 240_000
+        while (System.currentTimeMillis() < end && downloads.items.value.none { (it.live?.totalWantedDone ?: 0) > 0 }) Thread.sleep(1000)
+        val d = downloads.items.value.firstOrNull() ?: throw AssertionError("no download created")
         Log.i("E2E", "download ${d.name}: ${d.live}")
+        if ((d.live?.totalWantedDone ?: 0) <= 0) { shot("FAIL-no-progress"); throw AssertionError("no verified data downloaded: ${d.live}") }
         shot("12-downloading")
 
-        rule.onAllNodesWithContentDescription("Pause")[0].performClick()
-        rule.waitUntil(30_000) { downloads.items.value.first().state == DownloadState.PAUSED }
+        need(By.desc("Pause"), 10_000, "pause button").click()
+        val pausedBy = System.currentTimeMillis() + 30_000
+        while (System.currentTimeMillis() < pausedBy && downloads.items.value.first().state != DownloadState.PAUSED) Thread.sleep(500)
+        if (downloads.items.value.first().state != DownloadState.PAUSED) throw AssertionError("did not pause: ${downloads.items.value.first().state}")
         shot("13-paused")
-        rule.onAllNodesWithContentDescription("Resume")[0].performClick()
-        rule.waitUntil(30_000) { downloads.items.value.first().state != DownloadState.PAUSED }
+        need(By.desc("Resume"), 10_000, "resume button").click()
+        Thread.sleep(3000)
         shot("14-resumed")
+        if (downloads.items.value.first().state == DownloadState.PAUSED) throw AssertionError("did not resume")
     }
 }

@@ -38,7 +38,10 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavGraph.Companion.findStartDestination
@@ -125,6 +128,7 @@ object Routes {
     fun detail(id: String) = "detail/${Uri.encode(id)}"
 }
 
+@OptIn(ExperimentalComposeUiApi::class)
 @Composable
 private fun AppRoot(startTab: String?) {
     val nav = rememberNavController()
@@ -175,7 +179,7 @@ private fun AppRoot(startTab: String?) {
         },
     ) { pad ->
         NavHost(
-            nav, startDestination = "home", modifier = Modifier.padding(bottom = pad.calculateBottomPadding()),
+            nav, startDestination = "home", modifier = Modifier.padding(bottom = pad.calculateBottomPadding()).semantics { testTagsAsResourceId = true },
             enterTransition = { fadeIn() }, exitTransition = { fadeOut() },
         ) {
             composable("home") {

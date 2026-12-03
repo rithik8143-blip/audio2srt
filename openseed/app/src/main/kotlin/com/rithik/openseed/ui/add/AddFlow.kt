@@ -35,6 +35,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.ViewModel
@@ -130,6 +132,7 @@ fun AddFlowHost(vm: AddViewModel, snackbar: SnackbarHostState, onStarted: () -> 
     }
 }
 
+@OptIn(androidx.compose.ui.ExperimentalComposeUiApi::class)
 @Composable
 private fun ReviewDialog(p: PreparedAdd, onCancel: () -> Unit, onStart: (Set<Int>?) -> Unit) {
     // Files flagged DANGER start unchecked; everything else is selected.
@@ -180,7 +183,7 @@ private fun ReviewDialog(p: PreparedAdd, onCancel: () -> Unit, onStart: (Set<Int
         confirmButton = {
             TextButton(
                 enabled = acknowledged && (p.files.isEmpty() || selected.isNotEmpty()),
-                modifier = Modifier.testTag("confirm-download"),
+                modifier = Modifier.semantics { testTagsAsResourceId = true }.testTag("confirm-download"),
                 onClick = { onStart(if (p.files.isEmpty() || selected.size == p.files.size) null else selected) },
             ) { Text("Download") }
         },
