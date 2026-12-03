@@ -1,5 +1,7 @@
 package com.rithik.openseed.download
 
+import com.rithik.openseed.core.source.ArchiveWebSeeds
+
 import android.content.Context
 import android.os.Build
 import android.os.Environment
@@ -256,7 +258,10 @@ class DownloadController(
         engine.start(s.engine())
         startPolling()
         val dir = saveDir()
-        val hash = if (p.torrentBytes != null) engine.addTorrent(p.torrentBytes, dir, selected) else engine.addMagnet(p.magnet!!, dir)
+        val hash = if (p.torrentBytes != null) {
+            val mirrors = runCatching { ArchiveWebSeeds.current(http, TorrentMeta.parse(p.torrentBytes)) }.getOrDefault(emptyList())
+            engine.addTorrent(p.torrentBytes, dir, selected, mirrors)
+        } else engine.addMagnet(p.magnet!!, dir)
         val size = if (selected != null) p.files.filterIndexed { i, _ -> i in selected }.sumOf { it.size } else p.totalSize ?: 0
         val worst = p.safety.worst?.takeIf { p.files.isNotEmpty() }
         dao.upsert(

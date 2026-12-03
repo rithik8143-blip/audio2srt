@@ -81,13 +81,14 @@ class TorrentEngine(private val stateDir: File, private val debugLog: ((String) 
     private val pendingResume = AtomicInteger(0)
     @Volatile private var settings = EngineSettings()
     @Volatile var isRunning = false; private set
+    @Volatile private var stopping = false
     private val finishedHandled = ConcurrentHashMap.newKeySet<String>()
 
     init {
         stateDir.mkdirs()
         session.addListener(object : AlertListener {
             override fun types(): IntArray? = null
-            override fun alert(alert: Alert<*>) = handleAlert(alert)
+            override fun alert(alert: Alert<*>) { if (isRunning && !stopping) handleAlert(alert) }
         })
     }
 
@@ -144,7 +145,7 @@ class TorrentEngine(private val stateDir: File, private val debugLog: ((String) 
     // ------------------------------------------------------------ adding
 
     /** Adds a .torrent. [selectedFiles] = indices to download (null = all). Returns the info-hash. */
-    fun addTorrent(bytes: ByteArray, saveDir: File, selectedFiles: Set<Int>? = null): String {
+    fun addTorrent(bytes: ByteArray, saveDir: File, selectedFiles: Set<Int>? = null, extraWebSeeds: List<String> = emptyList()): String {
         check(isRunning) { "Engine not started" }
         val ti = TorrentInfo(bytes)
         require(ti.isValid) { "Invalid torrent" }
@@ -157,7 +158,7 @@ class TorrentEngine(private val stateDir: File, private val debugLog: ((String) 
         // libtorrent4j download(TorrentInfo) helper drops them. Read them from the .torrent and attach them,
         // otherwise web-seeded torrents (e.g. archive.org) never find a source.
         val meta = runCatching { com.rithik.openseed.core.torrent.TorrentMeta.parse(bytes) }.getOrNull()
-        if (meta != null) pendingSources[hash] = meta.trackers to meta.webSeeds
+        if (meta != null || extraWebSeeds.isNotEmpty()) pendingSources[hash] = (meta?.trackers.orEmpty()) to (extraWebSeeds + meta?.webSeeds.orEmpty()).distinct()
         session.download(ti, saveDir, null, priorities, null, torrent_flags_t())
         handle(hash)?.let { attachSources(it) }
         return hash
@@ -253,7 +254,7 @@ class TorrentEngine(private val stateDir: File, private val debugLog: ((String) 
         return out.sortedBy { s -> if (s.queuePosition < 0) Int.MAX_VALUE else s.queuePosition }
     }
 
-    fun snapshot(hash: String): TorrentSnapshot? = handle(hash)?.let { snapshot(it) }
+    fun snapshot(hash: String): TorrentSnapshot? = if (!isRunning) null else handle(hash)?.let { snapshot(it) }
 
     private fun snapshot(h: TorrentHandle): TorrentSnapshot {
         val st = h.status()
@@ -273,7 +274,8 @@ class TorrentEngine(private val stateDir: File, private val debugLog: ((String) 
             else -> DownloadState.DOWNLOADING
         }
         val remaining = st.totalWanted() - st.totalWantedDone()
-        val rate = st.downloadPayloadRate()
+        val idle = state == DownloadState.PAUSED || state == DownloadState.QUEUED || state == DownloadState.FINISHED
+        val rate = if (idle) 0 else st.downloadPayloadRate()
         val eta = if (state == DownloadState.DOWNLOADING && rate > 0 && remaining > 0) remaining / rate else null
         return TorrentSnapshot(
             infoHash = h.infoHash().toHex(),
@@ -281,7 +283,7 @@ class TorrentEngine(private val stateDir: File, private val debugLog: ((String) 
             state = state,
             progress = if (complete) 1f else st.progress(),
             downloadRate = rate,
-            uploadRate = st.uploadPayloadRate(),
+            uploadRate = if (state == DownloadState.PAUSED || state == DownloadState.QUEUED) 0 else st.uploadPayloadRate(),
             totalWanted = st.totalWanted(),
             totalWantedDone = st.totalWantedDone(),
             totalUploaded = st.allTimeUpload(),
@@ -433,13 +435,17 @@ class TorrentEngine(private val stateDir: File, private val debugLog: ((String) 
 
     @Synchronized
     fun stop() {
-        if (!isRunning) return
+        if (!isRunning || stopping) return
         session.pause()
         for (h in allHandles()) requestResume(h)
         val deadline = System.currentTimeMillis() + 5000
         while (pendingResume.get() > 0 && System.currentTimeMillis() < deadline) Thread.sleep(50)
-        session.stop()
+        // Stop handling alerts / answering snapshot calls before the native session is torn down.
+        stopping = true
         isRunning = false
+        Thread.sleep(200)
+        session.stop()
+        stopping = false
     }
 
     val totalDownloadRate: Long get() = if (isRunning) session.downloadRate() else 0

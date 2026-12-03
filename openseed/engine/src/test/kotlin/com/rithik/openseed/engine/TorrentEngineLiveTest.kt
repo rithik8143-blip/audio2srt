@@ -46,6 +46,10 @@ class TorrentEngineLiveTest {
 
     private var dump: (() -> String)? = null
 
+    private fun mirrors(torrentBytes: ByteArray): List<String> = kotlinx.coroutines.runBlocking {
+        com.rithik.openseed.core.source.ArchiveWebSeeds.current(http, com.rithik.openseed.core.torrent.TorrentMeta.parse(torrentBytes))
+    }.also { println("current archive.org web seeds: $it") }
+
     private fun waitFor(timeoutSec: Int, what: String, cond: () -> Boolean) {
         val end = System.currentTimeMillis() + timeoutSec * 1000L
         var nextDump = System.currentTimeMillis() + 20_000
@@ -92,7 +96,7 @@ class TorrentEngineLiveTest {
         })
         engine.start(EngineSettings())
         val save = File(work, "downloads")
-        val hash = engine.addTorrent(torrentBytes, save, setOf(index))
+        val hash = engine.addTorrent(torrentBytes, save, setOf(index), mirrors(torrentBytes))
         dump = { engine.debugInfo(hash) }
         assertEquals(meta.infoHash, hash)
         waitFor(300, "download to finish") {
@@ -118,7 +122,7 @@ class TorrentEngineLiveTest {
         val save = File(work, "dl")
         val engine = newEngine(state)
         engine.start(EngineSettings())
-        val hash = engine.addTorrent(torrentBytes, save, setOf(big.index))
+        val hash = engine.addTorrent(torrentBytes, save, setOf(big.index), mirrors(torrentBytes))
         dump = { engine.debugInfo(hash) }
         waitFor(120, "some progress") { (engine.snapshot(hash)?.totalWantedDone ?: 0) > 256 * 1024 }
         engine.pause(hash)
