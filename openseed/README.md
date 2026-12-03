@@ -25,8 +25,12 @@ Only sources that distribute their content legally are searched. Pirate indexes 
 | FOSS Torrents | Open-source software | GPL/MIT/etc. | Official RSS feed |
 | DistroWatch | Linux / BSD release images | Official free OS images | Official torrent RSS feed |
 | Wikipedia (helper only) | Title identification for incomplete/misspelled titles | – | Public OpenSearch API; nothing is downloaded from it |
+| Open Library catalog (no torrents) | Books by any author, incl. commercial ones | Catalog data only | Official search API; shows legal read / borrow / buy / audiobook links |
 
-Commercial titles (e.g. a current bestseller's audiobook) will not show up — there is no legal torrent for them. The app says so instead of showing junk.
+Commercial titles (e.g. Shwetabh Gangwar's *The Rudest Book Ever*) have no legal torrent, so no torrent is offered. Instead the
+search shows the book from the catalog with official links (Open Library borrow, Google Play Books, Kindle, Audible), plus
+"find it legally" links (JustWatch for films/series, Spotify for music). "Nothing found" only appears after every
+provider has answered, and the provider row above the results shows what each source returned or why it failed.
 
 ### Adding a source
 
@@ -37,7 +41,8 @@ Implement `core/source/TorrentSource` against the publisher's official API or fe
 ```
 openseed/
 ├─ core/    pure Kotlin/JVM (unit + live-tested on CI)
-│   ├─ source/   TorrentSource implementations (IA, LibriVox, Academic, FOSS, DistroWatch) + WikipediaTitles
+│   ├─ source/   TorrentSource implementations (IA, LibriVox, Academic, FOSS, DistroWatch), WikipediaTitles,
+│   │            BookCatalog (Open Library), ArchiveWebSeeds (current archive.org servers as web seeds)
 │   ├─ search/   QueryParser → SearchEngine (parallel sources, typo-tolerant pass) → Ranker (scoring,
 │   │            de-dup by info-hash/canonical key, edition grouping, facets, filters, sort) → recommendations
 │   ├─ torrent/  Bencode/.torrent parser, MagnetLink validation, UDP/HTTP TrackerScraper (live seeders/leechers),
