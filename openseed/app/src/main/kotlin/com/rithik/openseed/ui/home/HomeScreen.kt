@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -35,7 +36,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
@@ -150,33 +150,28 @@ fun HomeScreen(onSearch: (String?, String?) -> Unit, onOpen: (String) -> Unit) {
     }
 }
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun CategoryGrid(onClick: (Category) -> Unit) {
     val cats = Category.entries.filter { it != Category.OTHER }
-    FlowRow(
-        horizontalArrangement = Arrangement.spacedBy(10.dp),
-        verticalArrangement = Arrangement.spacedBy(10.dp),
-        maxItemsInEachRow = 2,
-        modifier = Modifier.fillMaxWidth(),
-    ) {
-        cats.forEach { cat ->
-            val (c1, c2) = categoryColors(cat)
-            Box(
-                Modifier
-                    .weight(1f)
-                    .height(78.dp)
-                    .clip(RoundedCornerShape(20.dp))
-                    .background(Brush.linearGradient(listOf(c1, c2)))
-                    .let { m -> m },
-            ) {
-                Surface(onClick = { onClick(cat) }, color = Color.Transparent, modifier = Modifier.fillMaxWidth().height(78.dp)) {
-                    Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
-                        Icon(categoryIcon(cat), null, tint = Color.White, modifier = Modifier.size(28.dp))
-                        Spacer(Modifier.width(12.dp))
-                        Text(cat.label, color = Color.White, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
-                    }
-                }
+    Column(verticalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth()) {
+        cats.chunked(2).forEach { row ->
+            Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth()) {
+                row.forEach { cat -> CategoryTile(cat, Modifier.weight(1f)) { onClick(cat) } }
+                if (row.size == 1) Spacer(Modifier.weight(1f))
+            }
+        }
+    }
+}
+
+@Composable
+private fun CategoryTile(cat: Category, modifier: Modifier, onClick: () -> Unit) {
+    val (c1, c2) = categoryColors(cat)
+    Surface(onClick = onClick, shape = RoundedCornerShape(20.dp), color = Color.Transparent, modifier = modifier.height(72.dp)) {
+        Box(Modifier.fillMaxSize().background(Brush.linearGradient(listOf(c1, c2)))) {
+            Row(Modifier.fillMaxSize().padding(horizontal = 14.dp), verticalAlignment = Alignment.CenterVertically) {
+                Icon(categoryIcon(cat), null, tint = Color.White, modifier = Modifier.size(24.dp))
+                Spacer(Modifier.width(10.dp))
+                Text(cat.label, color = Color.White, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold, maxLines = 1)
             }
         }
     }

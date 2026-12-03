@@ -167,7 +167,7 @@ private fun AppRoot(startTab: String?) {
                                     BadgedBox(badge = { Badge { Text("$activeCount") } }) { Icon(tab.icon, null) }
                                 } else Icon(tab.icon, null)
                             },
-                            label = { Text(tab.label) },
+                            label = { Text(tab.label, maxLines = 1, softWrap = false, style = androidx.compose.material3.MaterialTheme.typography.labelSmall) },
                         )
                     }
                 }

@@ -4,7 +4,7 @@ import android.graphics.Bitmap
 import android.util.Log
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.hasSetTextAction
-import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.junit4.createEmptyComposeRule
 import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onAllNodesWithText
@@ -18,6 +18,8 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import com.rithik.openseed.engine.DownloadState
 import com.rithik.openseed.ui.MainActivity
+import android.content.Intent
+import org.junit.Before
 import org.junit.FixMethodOrder
 import org.junit.Rule
 import org.junit.Test
@@ -34,7 +36,17 @@ import java.io.FileOutputStream
 @RunWith(AndroidJUnit4::class)
 @FixMethodOrder(MethodSorters.NAME_ASCENDING)
 class EndToEndTest {
-    @get:Rule val rule = createAndroidComposeRule<MainActivity>()
+    // MainActivity is singleTask (so magnet links reuse one window). ActivityScenario launches with
+    // startActivityForResult, which singleTask answers with an immediate cancel, so start it like the launcher does.
+    @get:Rule val rule = createEmptyComposeRule()
+
+    @Before fun launch() {
+        val ctx = instr.targetContext
+        ctx.startActivity(Intent(ctx, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK))
+        rule.waitUntil(60_000) {
+            runCatching { rule.onAllNodesWithText("Search titles, authors, narrators…").fetchSemanticsNodes().isNotEmpty() }.getOrDefault(false)
+        }
+    }
 
     private val instr get() = InstrumentationRegistry.getInstrumentation()
     private val app get() = instr.targetContext.applicationContext as OpenSeedApp
