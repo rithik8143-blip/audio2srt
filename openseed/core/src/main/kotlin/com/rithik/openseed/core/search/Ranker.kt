@@ -39,6 +39,13 @@ object Ranker {
         if (q.language != null && r.language.equals(q.language, true)) s += 0.05
         if (q.year != null && r.year == q.year) s += 0.05
         if (q.resolution != null && r.resolution == q.resolution) s += 0.03
+        // Title focus: "Ubuntu 24.04 Desktop" beats a long album title that merely mentions Ubuntu.
+        val qTokens = TextMatch.contentTokens(q.text)
+        val tTokens = TextMatch.tokens(r.title)
+        if (qTokens.isNotEmpty() && tTokens.isNotEmpty() && text >= 0.55) {
+            s += 0.08 * qTokens.size.toDouble() / maxOf(qTokens.size, tTokens.size)
+            if (tTokens.first() == qTokens.first()) s += 0.05
+        }
         r.popularity?.let { s += 0.07 * min(1.0, log10(it + 1.0) / 6.0) }
         r.seeders?.let { s += 0.05 * min(1.0, log10(it + 1.0) / 3.0) }
         if (r.availability == Availability.WEB_SEED) s += 0.03

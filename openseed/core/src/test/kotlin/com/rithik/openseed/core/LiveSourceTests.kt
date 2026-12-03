@@ -85,6 +85,13 @@ class LiveSourceTests {
         assertTrue(r.catalog.any { it.access == com.rithik.openseed.core.source.CatalogEntry.Access.PUBLIC || it.access == com.rithik.openseed.core.source.CatalogEntry.Access.BORROWABLE })
     }
 
+    @Test fun singleWordPrefersFocusedTitles() = runBlocking {
+        val r = engine.search("ubuntu")
+        dump(r)
+        assertTrue("top result should be Ubuntu itself: ${r.results.firstOrNull()?.title}",
+            r.results.first().title.trim().lowercase().startsWith("ubuntu"))
+    }
+
     @Test fun typoTolerant() = runBlocking {
         val r = engine.search("pride and prejudise")
         dump(r)
