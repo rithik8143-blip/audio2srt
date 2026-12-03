@@ -141,6 +141,8 @@ class TorrentEngineLiveTest {
         val engine2 = newEngine(state)
         engine2.start(EngineSettings())
         waitFor(30, "restored torrent") { engine2.snapshot(hash) != null && engine2.snapshot(hash)!!.state != DownloadState.CHECKING }
+        // Resume data is applied asynchronously after the add; give it a moment to report the pieces.
+        waitFor(30, "restored progress") { (engine2.snapshot(hash)?.totalWantedDone ?: 0) >= done1 }
         val restored = engine2.snapshot(hash)!!
         println("restored: $restored")
         assertEquals(DownloadState.PAUSED, restored.state)
