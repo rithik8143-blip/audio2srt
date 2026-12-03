@@ -14,6 +14,19 @@ object Curriculum {
             frameworks = OrganizingLessons.frameworks,
             placement = PlacementContent.all,
             placementPassages = PlacementContent.passages,
+            extraPrompts = listOf(placementPrompt),
+        )
+    }
+
+    const val PLACEMENT_PROMPT_ID = "sp-placement"
+
+    /** The optional speaking task of the placement assessment. */
+    val placementPrompt: com.rithik.englishmastery.core.model.SpeakingPrompt by lazy {
+        com.rithik.englishmastery.core.model.SpeakingPrompt(
+            PLACEMENT_PROMPT_ID, com.rithik.englishmastery.core.model.CefrLevel.B1, com.rithik.englishmastery.core.model.TopicCategory.EVERYDAY,
+            "Placement speaking task", PlacementContent.speakingPrompt,
+            listOf("Who you are", "One goal", "Why it matters", "How you will achieve it"), 60, PlacementContent.speakingModel,
+            listOf("one goal I have is", "because", "to achieve it", "I'm planning to"),
         )
     }
 

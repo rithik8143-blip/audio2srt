@@ -36,6 +36,8 @@ class CurriculumData(
     val frameworks: List<Framework>,
     val placement: List<PlacementItem>,
     val placementPassages: List<ReadingPassage>,
+    /** Prompts used outside the speaking library (e.g. the placement speaking task). */
+    val extraPrompts: List<SpeakingPrompt> = emptyList(),
 ) {
     private val lessonById = lessons.associateBy { it.id }
     private val ruleById = rules.associateBy { it.id }
@@ -62,7 +64,7 @@ class CurriculumData(
     fun passageFor(exerciseId: String): ReadingPassage? = passageByQuestion[exerciseId]
     fun lessonFor(exerciseId: String): Lesson? = lessonByExercise[exerciseId]
     fun reading(id: String): ReadingPassage? = readings.firstOrNull { it.id == id } ?: placementPassages.firstOrNull { it.id == id }
-    fun speakingPrompt(id: String): SpeakingPrompt? = speaking.firstOrNull { it.id == id }
+    fun speakingPrompt(id: String): SpeakingPrompt? = speaking.firstOrNull { it.id == id } ?: extraPrompts.firstOrNull { it.id == id }
     fun word(w: String): VocabWord? = vocabulary.firstOrNull { it.word.equals(w, ignoreCase = true) }
 
     fun lessons(module: Module): List<Lesson> = lessons.filter { it.module == module }.sortedWith(compareBy({ it.level }, { it.order }))
