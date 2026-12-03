@@ -1,5 +1,8 @@
 package com.rithik.openseed.data
 
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+
 import com.rithik.openseed.core.model.Category
 import com.rithik.openseed.core.model.RecommendationSection
 import com.rithik.openseed.core.model.SearchFilters
@@ -38,7 +41,8 @@ class SearchRepository(
     }
 
     suspend fun search(query: String, filters: SearchFilters, sort: SortOrder): SearchResponse {
-        val r = engine.search(query, filters, sort, options())
+        val opts = options()
+        val r = withContext(Dispatchers.Default) { engine.search(query, filters, sort, opts) }
         remember(r.results)
         recordHistory(query)
         return r
@@ -46,7 +50,7 @@ class SearchRepository(
 
     suspend fun browse(category: Category): List<TorrentResult> {
         browseCache[category]?.let { (t, l) -> if (System.currentTimeMillis() - t < 30 * 60_000) return l }
-        val l = engine.browse(category, 30)
+        val l = withContext(Dispatchers.Default) { engine.browse(category, 30) }
         remember(l)
         browseCache[category] = System.currentTimeMillis() to l
         return l
@@ -54,20 +58,20 @@ class SearchRepository(
 
     suspend fun trending(): List<TorrentResult> {
         trendingCache?.let { (t, l) -> if (System.currentTimeMillis() - t < 30 * 60_000) return l }
-        val l = engine.trending(20)
+        val l = withContext(Dispatchers.Default) { engine.trending(20) }
         remember(l)
         trendingCache = System.currentTimeMillis() to l
         return l
     }
 
-    suspend fun details(r: TorrentResult): TorrentResult = engine.details(r).also { cache[it.id] = it }
+    suspend fun details(r: TorrentResult): TorrentResult = withContext(Dispatchers.Default) { engine.details(r) }.also { cache[it.id] = it }
 
     suspend fun recommendations(r: TorrentResult): List<RecommendationSection> =
-        engine.recommendations(r).also { secs -> secs.forEach { remember(it.items) } }
+        withContext(Dispatchers.Default) { engine.recommendations(r) }.also { secs -> secs.forEach { remember(it.items) } }
 
     suspend fun suggest(prefix: String): List<Suggestion> {
         val hist = recentSearches.first()
-        return engine.suggest(prefix, hist)
+        return withContext(Dispatchers.Default) { engine.suggest(prefix, hist) }
     }
 
     private suspend fun recordHistory(q: String) {

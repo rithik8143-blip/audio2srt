@@ -39,10 +39,11 @@ class Http(
         .apply { if (cacheDir != null) cache(Cache(File(cacheDir, "http"), 30L * 1024 * 1024)) }
         .build()
 
-    suspend fun get(url: String, maxBytes: Long = 64L * 1024 * 1024): ByteArray {
+    /** Network + body reading always on the IO dispatcher, whatever thread the caller is on. */
+    suspend fun get(url: String, maxBytes: Long = 64L * 1024 * 1024): ByteArray = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
         require(url.startsWith("https://")) { "Only HTTPS sources are allowed: $url" }
         val req = Request.Builder().url(url).header("User-Agent", userAgent).build()
-        return client.newCall(req).await().use { resp ->
+        client.newCall(req).await().use { resp ->
             if (!resp.isSuccessful) throw HttpException(resp.code, "HTTP ${resp.code} for $url")
             val body = resp.body ?: throw IOException("Empty body for $url")
             val len = body.contentLength()
@@ -65,7 +66,10 @@ class Http(
 
     suspend fun getText(url: String, maxBytes: Long = 64L * 1024 * 1024): String = String(get(url, maxBytes), Charsets.UTF_8)
 
-    suspend fun getJson(url: String): JsonElement = json.parseToJsonElement(getText(url, 16L * 1024 * 1024))
+    suspend fun getJson(url: String): JsonElement {
+        val text = getText(url, 16L * 1024 * 1024)
+        return kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) { json.parseToJsonElement(text) }
+    }
 
     companion object {
         const val DEFAULT_UA = "OpenSeed/1.0 (Android; open-content torrent client; https://github.com/rithik8143-blip/audio2srt)"
