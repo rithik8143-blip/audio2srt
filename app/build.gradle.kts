@@ -65,6 +65,8 @@ android {
                     exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL
                 }
                 it.maxHeapSize = "2g"
+                // DataStore keeps a process-wide instance; a fresh JVM per test keeps tests independent.
+                it.forkEvery = 1
             }
         }
     }

@@ -16,7 +16,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import com.rithik.ironpath.data.prefs.Settings
 import com.rithik.ironpath.ui.navigation.IronPathNavHost
 import com.rithik.ironpath.ui.theme.Ip
 import com.rithik.ironpath.ui.theme.IronPathTheme
@@ -34,10 +33,15 @@ class MainActivity : ComponentActivity() {
                 Box(Modifier.fillMaxSize().background(Ip.colors.background)) {
                     if (s != null) {
                         KeepScreenOn(s.keepScreenOn && open != null)
-                        // The initial open session is read once so the app can resume an interrupted workout.
-                        var initialOpen by remember { mutableStateOf<Long?>(-1L) }
-                        LaunchedEffect(Unit) { initialOpen = container.workouts.openSessionNow()?.id }
-                        if (initialOpen != -1L) IronPathNavHost(onboardingComplete = s.onboardingComplete, openSessionId = initialOpen)
+                        // Read once at launch: does a profile exist, and is there an interrupted workout to resume?
+                        // Settings alone are not trusted – without a stored profile the user goes back to onboarding.
+                        var startup by remember { mutableStateOf<Startup?>(null) }
+                        LaunchedEffect(Unit) {
+                            startup = Startup(container.profiles.get() != null, container.workouts.openSessionNow()?.id)
+                        }
+                        startup?.let { st ->
+                            IronPathNavHost(onboardingComplete = s.onboardingComplete && st.hasProfile, openSessionId = st.openSessionId)
+                        }
                     }
                 }
             }
@@ -53,5 +57,4 @@ class MainActivity : ComponentActivity() {
     }
 }
 
-@Suppress("unused")
-private fun Settings.describe() = "onboarding=$onboardingComplete theme=$themeMode"
+private data class Startup(val hasProfile: Boolean, val openSessionId: Long?)

@@ -31,7 +31,7 @@ import org.robolectric.annotation.Config
 
 /** End-to-end UI flow through the real app: onboarding → workout → rest timer → finish → summary → library. */
 @RunWith(AndroidJUnit4::class)
-@Config(sdk = [34])
+@Config(sdk = [34], qualifiers = "w411dp-h891dp-xxhdpi")
 class UiFlowTest {
     @get:Rule
     val rule = createAndroidComposeRule<MainActivity>()
