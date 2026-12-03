@@ -19,6 +19,8 @@ import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTextClearance
 import androidx.compose.ui.test.performTextInput
+import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.test.printToLog
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import androidx.test.uiautomator.UiDevice
@@ -58,11 +60,20 @@ class UiFlowTest {
         Log.i("E2E", "screenshot $name")
     }
 
+    /** Waits; on timeout saves a screenshot and the semantics tree so CI failures can be diagnosed. */
+    private fun waitFor(what: String, ms: Long, cond: () -> Boolean) {
+        try { rule.waitUntil(ms, cond) } catch (e: Throwable) {
+            runCatching { rule.onRoot(useUnmergedTree = true).printToLog("E2E-TREE") }
+            runCatching { UiDevice.getInstance(instr).takeScreenshot(File(shots, "FAIL-" + what.filter { it.isLetterOrDigit() }.take(30) + ".png")) }
+            throw AssertionError("Timed out waiting for $what", e)
+        }
+    }
+
     private fun waitTag(tag: String, ms: Long = 8_000) =
-        rule.waitUntil(ms) { rule.onAllNodesWithTag(tag, useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty() }
+        waitFor("tag $tag", ms) { rule.onAllNodesWithTag(tag, useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty() }
 
     private fun waitText(text: String, ms: Long = 8_000) =
-        rule.waitUntil(ms) { rule.onAllNodes(hasText(text, substring = true), useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty() }
+        waitFor("text $text", ms) { rule.onAllNodes(hasText(text, substring = true), useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty() }
 
     private fun tag(t: String): SemanticsNodeInteraction = rule.onNodeWithTag(t)
 
