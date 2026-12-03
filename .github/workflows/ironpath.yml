@@ -71,3 +71,16 @@ jobs:
           body: |
             **IRONPATH-release.apk** – signed release build (install this one)
             **IRONPATH-debug.apk** – debug build (installs side by side as "IRONPATH debug")
+
+      - name: Publish Room schemas to the ironpath-schemas branch
+        if: success()
+        run: |
+          cp -r app/schemas /tmp/schemas
+          git config user.name "ironpath-ci"
+          git config user.email "ironpath-ci@users.noreply.github.com"
+          git checkout --orphan ironpath-schemas
+          git rm -rfq --cached .
+          mkdir -p ci && cp -r /tmp/schemas ci/schemas
+          git add ci/schemas
+          git commit -qm "Room schemas from run ${{ github.run_number }}"
+          git push -f origin ironpath-schemas

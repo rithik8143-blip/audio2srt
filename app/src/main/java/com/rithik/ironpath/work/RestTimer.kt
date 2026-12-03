@@ -34,11 +34,15 @@ class RestTimerScheduler(private val context: Context) {
             .setInputData(workDataOf(KEY_LABEL to nextLabel))
             .addTag(WORK_NAME)
             .build()
-        WorkManager.getInstance(context).enqueueUniqueWork(WORK_NAME, ExistingWorkPolicy.REPLACE, req)
+        try {
+            WorkManager.getInstance(context).enqueueUniqueWork(WORK_NAME, ExistingWorkPolicy.REPLACE, req)
+        } catch (_: IllegalStateException) {
+            // WorkManager not initialised (e.g. some test environments) – the in-app timer still works.
+        }
     }
 
     fun cancel() {
-        WorkManager.getInstance(context).cancelUniqueWork(WORK_NAME)
+        try { WorkManager.getInstance(context).cancelUniqueWork(WORK_NAME) } catch (_: IllegalStateException) { }
         NotificationManagerCompat.from(context).cancel(NOTIFICATION_ID)
     }
 

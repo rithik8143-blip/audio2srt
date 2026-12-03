@@ -26,6 +26,7 @@ class AppContainer(
     val body = BodyRepository(db, profiles, time)
     val backup = BackupRepository(db, settings, time)
     val restTimer = RestTimerScheduler(context)
+    val coordinator = TrainingCoordinator(profiles, programs, workouts, recovery, settings, time)
 
     suspend fun seed() {
         exercises.seedIfNeeded()
