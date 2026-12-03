@@ -36,11 +36,25 @@ class TorrentEngineLiveTest {
         println("libtorrent ${TorrentEngine.version()}")
     }
 
-    @After fun tearDown() { if (::work.isInitialized) work.deleteRecursively() }
+    private val engines = mutableListOf<TorrentEngine>()
+    private fun newEngine(dir: File) = TorrentEngine(dir) { println(it) }.also { engines += it }
+
+    @After fun tearDown() {
+        engines.forEach { runCatching { it.stop() } }
+        if (::work.isInitialized) work.deleteRecursively()
+    }
+
+    private var dump: (() -> String)? = null
 
     private fun waitFor(timeoutSec: Int, what: String, cond: () -> Boolean) {
         val end = System.currentTimeMillis() + timeoutSec * 1000L
-        while (System.currentTimeMillis() < end) { if (cond()) return; Thread.sleep(500) }
+        var nextDump = System.currentTimeMillis() + 20_000
+        while (System.currentTimeMillis() < end) {
+            if (cond()) return
+            if (System.currentTimeMillis() > nextDump) { dump?.let { println("DIAG " + it()) }; nextDump += 30_000 }
+            Thread.sleep(500)
+        }
+        dump?.let { println("DIAG(final) " + it()) }
         throw AssertionError("Timed out waiting for: $what")
     }
 
@@ -71,7 +85,7 @@ class TorrentEngineLiveTest {
         val (index, file) = candidates.minByOrNull { it.value.size }!!
         println("downloading ${file.path} (${file.size} bytes) from ${meta.files.size} files")
 
-        val engine = TorrentEngine(File(work, "state"), { println(it) })
+        val engine = newEngine(File(work, "state"))
         var finished = false
         engine.addListener(object : EngineListener {
             override fun onFinished(infoHash: String, name: String) { finished = true }
@@ -79,6 +93,7 @@ class TorrentEngineLiveTest {
         engine.start(EngineSettings())
         val save = File(work, "downloads")
         val hash = engine.addTorrent(torrentBytes, save, setOf(index))
+        dump = { engine.debugInfo(hash) }
         assertEquals(meta.infoHash, hash)
         waitFor(300, "download to finish") {
             val s = engine.snapshot(hash)
@@ -101,9 +116,10 @@ class TorrentEngineLiveTest {
         val big = meta.files.withIndex().filter { it.value.path.endsWith(".mp3") }.maxByOrNull { it.value.size }!!
         val state = File(work, "state")
         val save = File(work, "dl")
-        val engine = TorrentEngine(state, { println(it) })
+        val engine = newEngine(state)
         engine.start(EngineSettings())
         val hash = engine.addTorrent(torrentBytes, save, setOf(big.index))
+        dump = { engine.debugInfo(hash) }
         waitFor(120, "some progress") { (engine.snapshot(hash)?.totalWantedDone ?: 0) > 256 * 1024 }
         engine.pause(hash)
         waitFor(15, "paused state") { engine.snapshot(hash)?.state == DownloadState.PAUSED }
@@ -118,7 +134,7 @@ class TorrentEngineLiveTest {
         assertTrue("resume data written", File(state, "$hash.resume").exists())
 
         // restart: torrent comes back, still paused, with progress kept
-        val engine2 = TorrentEngine(state)
+        val engine2 = newEngine(state)
         engine2.start(EngineSettings())
         waitFor(30, "restored torrent") { engine2.snapshot(hash) != null && engine2.snapshot(hash)!!.state != DownloadState.CHECKING }
         val restored = engine2.snapshot(hash)!!
@@ -149,7 +165,7 @@ class TorrentEngineLiveTest {
         println("magnet target: ${target.title} seeders=$seeders")
         val validated = MagnetLink.validate(target.magnet!!)
         assertTrue(validated is com.rithik.openseed.core.torrent.MagnetCheck.Valid)
-        val engine = TorrentEngine(File(work, "state"))
+        val engine = newEngine(File(work, "state"))
         var gotMeta = false
         engine.addListener(object : EngineListener {
             override fun onMetadata(infoHash: String, name: String, files: List<Pair<String, Long>>) { gotMeta = true; println("metadata: $name ${files.size} files") }

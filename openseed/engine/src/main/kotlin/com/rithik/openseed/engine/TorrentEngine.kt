@@ -100,6 +100,14 @@ class TorrentEngine(private val stateDir: File, private val debugLog: ((String) 
         this.settings = settings
         val sp = buildSettings(settings)
         session.start(SessionParams(sp))
+        // Start with an empty (allow-all) IP filter; otherwise .torrent adds that carry the apply_ip_filter
+        // flag could be cut off from trackers and HTTP web seeds.
+        runCatching {
+            val filter = Class.forName("org.libtorrent4j.swig.ip_filter").getDeclaredConstructor().newInstance()
+            val swigSession = session.swig()
+            swigSession.javaClass.methods.first { it.name == "set_ip_filter" && it.parameterCount == 1 }.invoke(swigSession, filter)
+            debugLog?.invoke("ip filter cleared")
+        }.onFailure { debugLog?.invoke("set_ip_filter failed: $it") }
         isRunning = true
         restore()
     }
@@ -117,6 +125,7 @@ class TorrentEngine(private val stateDir: File, private val debugLog: ((String) 
         sp.setEnableLsd(true)
         sp.setBoolean(settings_pack.bool_types.enable_upnp.swigValue(), true)
         sp.setBoolean(settings_pack.bool_types.enable_natpmp.swigValue(), true)
+        runCatching { sp.setBoolean(settings_pack.bool_types.valueOf("apply_ip_filter_to_trackers").swigValue(), false) }
         // Prefer encrypted peer connections when the other side supports it.
         sp.setInteger(settings_pack.int_types.out_enc_policy.swigValue(), 1)
         sp.setInteger(settings_pack.int_types.in_enc_policy.swigValue(), 1)
@@ -279,6 +288,19 @@ class TorrentEngine(private val stateDir: File, private val debugLog: ((String) 
                 selected = prios.getOrNull(i) != Priority.IGNORE,
             )
         }
+    }
+
+    /** Human-readable connection state for diagnostics (trackers, web seeds, peers). */
+    fun debugInfo(hash: String): String {
+        val h = handle(hash) ?: return "no handle"
+        val parts = mutableListOf<String>()
+        runCatching { val f = h.status().flags(); parts += "paused=${f.and_(TorrentFlags.PAUSED).non_zero()} auto=${f.and_(TorrentFlags.AUTO_MANAGED).non_zero()}" }
+        runCatching { parts += "trackers=" + h.trackers().joinToString { it.url() } }
+        runCatching { parts += "urlSeeds=" + h.urlSeeds().toString() }
+        runCatching { parts += "webSeedsInTorrent=" + (h.torrentFile()?.webSeeds()?.joinToString { it.url() } ?: "?") }
+        runCatching { parts += "peers=" + h.peerInfo().joinToString { "${it.ip()} ${it.client()} dl=${it.downSpeed()}" } }
+        runCatching { val st = h.status(); parts += "state=${st.state()} done=${st.totalWantedDone()}/${st.totalWanted()} err=${st.errorCode()?.message}" }
+        return parts.joinToString("\n  ")
     }
 
     /** Magnet with trackers and web seeds of an active torrent (for sharing). */
