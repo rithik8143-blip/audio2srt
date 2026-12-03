@@ -2,18 +2,42 @@ package com.rithik.ironpath.domain.catalog
 
 import com.rithik.ironpath.domain.model.*
 
-/** Templates with a drawn "incorrect technique" pose in the app illustration engine. */
-internal val TEMPLATES_WITH_FAULT_POSE: Set<PoseTemplate> = setOf(
-    PoseTemplate.SQUAT_BACK, PoseTemplate.SQUAT_FRONT, PoseTemplate.SQUAT_GOBLET, PoseTemplate.SQUAT_BODYWEIGHT,
-    PoseTemplate.SPLIT_SQUAT, PoseTemplate.REVERSE_LUNGE, PoseTemplate.LEG_PRESS,
-    PoseTemplate.DEADLIFT, PoseTemplate.ROMANIAN_DEADLIFT, PoseTemplate.GOOD_MORNING, PoseTemplate.KB_SWING,
-    PoseTemplate.HIP_THRUST, PoseTemplate.GLUTE_BRIDGE, PoseTemplate.BACK_EXTENSION,
-    PoseTemplate.BENCH_PRESS, PoseTemplate.INCLINE_PRESS, PoseTemplate.PUSH_UP, PoseTemplate.DIP,
-    PoseTemplate.OVERHEAD_PRESS_STANDING, PoseTemplate.OVERHEAD_PRESS_SEATED,
-    PoseTemplate.ROW_BENT_OVER, PoseTemplate.ROW_ONE_ARM, PoseTemplate.ROW_SEATED_CABLE, PoseTemplate.INVERTED_ROW,
-    PoseTemplate.PULL_UP, PoseTemplate.LAT_PULLDOWN, PoseTemplate.CURL_STANDING, PoseTemplate.TRICEP_PUSHDOWN,
-    PoseTemplate.PLANK, PoseTemplate.AB_WHEEL, PoseTemplate.CRUNCH, PoseTemplate.LATERAL_RAISE, PoseTemplate.SHRUG,
-    PoseTemplate.CARRY, PoseTemplate.SKULL_CRUSHER
+/** Templates with a drawn "incorrect technique" pose in the app illustration engine (kept in sync by an app test). */
+val TEMPLATES_WITH_FAULT_POSE: Set<PoseTemplate> = setOf(
+    PoseTemplate.AB_WHEEL,
+    PoseTemplate.BACK_EXTENSION,
+    PoseTemplate.BENCH_PRESS,
+    PoseTemplate.CARRY,
+    PoseTemplate.CRUNCH,
+    PoseTemplate.CURL_STANDING,
+    PoseTemplate.DEADLIFT,
+    PoseTemplate.DIP,
+    PoseTemplate.GLUTE_BRIDGE,
+    PoseTemplate.GOOD_MORNING,
+    PoseTemplate.HIP_THRUST,
+    PoseTemplate.INCLINE_PRESS,
+    PoseTemplate.INVERTED_ROW,
+    PoseTemplate.KB_SWING,
+    PoseTemplate.LATERAL_RAISE,
+    PoseTemplate.LAT_PULLDOWN,
+    PoseTemplate.LEG_PRESS,
+    PoseTemplate.OVERHEAD_PRESS_SEATED,
+    PoseTemplate.OVERHEAD_PRESS_STANDING,
+    PoseTemplate.PLANK,
+    PoseTemplate.PULL_UP,
+    PoseTemplate.PUSH_UP,
+    PoseTemplate.REVERSE_LUNGE,
+    PoseTemplate.ROMANIAN_DEADLIFT,
+    PoseTemplate.ROW_BENT_OVER,
+    PoseTemplate.ROW_ONE_ARM,
+    PoseTemplate.ROW_SEATED_CABLE,
+    PoseTemplate.SKULL_CRUSHER,
+    PoseTemplate.SPLIT_SQUAT,
+    PoseTemplate.SQUAT_BACK,
+    PoseTemplate.SQUAT_BODYWEIGHT,
+    PoseTemplate.SQUAT_FRONT,
+    PoseTemplate.SQUAT_GOBLET,
+    PoseTemplate.TRICEP_PUSHDOWN
 )
 
 internal class ExerciseBuilder(

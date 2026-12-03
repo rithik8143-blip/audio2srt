@@ -56,13 +56,15 @@ object ProgressionEngine {
         /** Most recent first. */
         val history: List<ExercisePerformance>,
         val readiness: ReadinessLevel? = null,
-        val startEstimate: StartEstimate? = null
+        val startEstimate: StartEstimate? = null,
+        /** User's own smallest load jump for this exercise (e.g. 1.25 kg plates); null = equipment default. */
+        val incrementOverrideKg: Double? = null
     )
 
     fun recommend(input: Input): Recommendation {
         val ex = input.exercise
         val last = input.history.firstOrNull()
-        val inc = Loads.increment(ex)
+        val inc = input.incrementOverrideKg?.takeIf { it > 0 } ?: Loads.increment(ex)
         val loaded = ex.loadType.isExternallyLoaded && ex.loadType != LoadType.WEIGHTED_BODYWEIGHT || (ex.loadType == LoadType.WEIGHTED_BODYWEIGHT && (last?.topWeight ?: 0.0) > 0.0)
         val unit = if (ex.timed) "seconds" else "reps"
 
@@ -104,7 +106,7 @@ object ProgressionEngine {
                         "You hit the top of the range on every set with about ${evaluation.avgRirText} in reserve. Add 1–2 $unit per set, or move to a harder variation (see the exercise's Harder variations)."
                     )
                 } else {
-                    val next = Loads.roundDown(ex, lastWeight + inc).coerceAtLeast(lastWeight + inc)
+                    val next = lastWeight + inc
                     Recommendation(
                         ProgressionAction.INCREASE_LOAD, next, input.reps, input.sets, input.targetRir,
                         "You completed all prescribed $unit with approximately ${evaluation.avgRirText} in reserve. Increase to ${fmt(next)} kg and aim for ${input.reps.first}+ $unit per set."
