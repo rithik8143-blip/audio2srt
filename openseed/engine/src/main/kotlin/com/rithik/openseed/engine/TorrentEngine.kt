@@ -125,7 +125,10 @@ class TorrentEngine(private val stateDir: File, private val debugLog: ((String) 
         sp.setEnableLsd(true)
         sp.setBoolean(settings_pack.bool_types.enable_upnp.swigValue(), true)
         sp.setBoolean(settings_pack.bool_types.enable_natpmp.swigValue(), true)
-        runCatching { sp.setBoolean(settings_pack.bool_types.valueOf("apply_ip_filter_to_trackers").swigValue(), false) }
+        runCatching {
+            val f = settings_pack.bool_types::class.java.getField("apply_ip_filter_to_trackers").get(null) as settings_pack.bool_types
+            sp.setBoolean(f.swigValue(), false)
+        }
         // Prefer encrypted peer connections when the other side supports it.
         sp.setInteger(settings_pack.int_types.out_enc_policy.swigValue(), 1)
         sp.setInteger(settings_pack.int_types.in_enc_policy.swigValue(), 1)
@@ -297,7 +300,6 @@ class TorrentEngine(private val stateDir: File, private val debugLog: ((String) 
         runCatching { val f = h.status().flags(); parts += "paused=${f.and_(TorrentFlags.PAUSED).non_zero()} auto=${f.and_(TorrentFlags.AUTO_MANAGED).non_zero()}" }
         runCatching { parts += "trackers=" + h.trackers().joinToString { it.url() } }
         runCatching { parts += "urlSeeds=" + h.urlSeeds().toString() }
-        runCatching { parts += "webSeedsInTorrent=" + (h.torrentFile()?.webSeeds()?.joinToString { it.url() } ?: "?") }
         runCatching { parts += "peers=" + h.peerInfo().joinToString { "${it.ip()} ${it.client()} dl=${it.downSpeed()}" } }
         runCatching { val st = h.status(); parts += "state=${st.state()} done=${st.totalWantedDone()}/${st.totalWanted()} err=${st.errorCode()?.message}" }
         return parts.joinToString("\n  ")

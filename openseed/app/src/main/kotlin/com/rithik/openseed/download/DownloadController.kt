@@ -74,7 +74,10 @@ class DownloadController(
     private val http: Http,
 ) {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
-    val engine = TorrentEngine(File(context.filesDir, "torrents"))
+    val engine = TorrentEngine(
+        File(context.filesDir, "torrents"),
+        debugLog = if (com.rithik.openseed.BuildConfig.DEBUG) { msg -> android.util.Log.d("OpenSeedEngine", msg) } else null,
+    )
     private val dao = db.downloads()
     private val snapshots = MutableStateFlow<Map<String, TorrentSnapshot>>(emptyMap())
     private val _networkBlocked = MutableStateFlow(false)

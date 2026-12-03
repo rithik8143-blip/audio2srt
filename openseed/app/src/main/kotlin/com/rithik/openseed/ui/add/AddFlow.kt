@@ -34,6 +34,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.ViewModel
@@ -179,6 +180,7 @@ private fun ReviewDialog(p: PreparedAdd, onCancel: () -> Unit, onStart: (Set<Int
         confirmButton = {
             TextButton(
                 enabled = acknowledged && (p.files.isEmpty() || selected.isNotEmpty()),
+                modifier = Modifier.testTag("confirm-download"),
                 onClick = { onStart(if (p.files.isEmpty() || selected.size == p.files.size) null else selected) },
             ) { Text("Download") }
         },

@@ -22,7 +22,7 @@ import androidx.compose.material.icons.rounded.Apps
 import androidx.compose.material.icons.rounded.CloudDone
 import androidx.compose.material.icons.rounded.CloudOff
 import androidx.compose.material.icons.rounded.Headphones
-import androidx.compose.material.icons.rounded.Help
+import androidx.compose.material.icons.automirrored.rounded.Help
 import androidx.compose.material.icons.rounded.LibraryMusic
 import androidx.compose.material.icons.rounded.Movie
 import androidx.compose.material.icons.rounded.Public
@@ -42,6 +42,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -96,7 +97,7 @@ fun categoryIcon(c: Category): ImageVector = when (c) {
     Category.DOCUMENTARIES -> Icons.Rounded.Videocam
     Category.EDUCATION -> Icons.Rounded.School
     Category.SOFTWARE -> Icons.Rounded.Apps
-    Category.OTHER -> Icons.Rounded.Help
+    Category.OTHER -> Icons.AutoMirrored.Rounded.Help
 }
 
 // ---------------------------------------------------------------- view models
@@ -167,7 +168,7 @@ fun ResultCard(r: TorrentResult, onClick: () -> Unit, modifier: Modifier = Modif
         onClick = onClick,
         shape = RoundedCornerShape(20.dp),
         color = MaterialTheme.colorScheme.surfaceContainerLow,
-        modifier = modifier.fillMaxWidth(),
+        modifier = modifier.fillMaxWidth().testTag("result"),
     ) {
         Row(Modifier.padding(12.dp)) {
             Thumb(r, 76.dp)
@@ -206,6 +207,7 @@ fun MiniCard(r: TorrentResult, onClick: () -> Unit) {
     Column(
         Modifier
             .width(132.dp)
+            .testTag("mini")
             .clip(RoundedCornerShape(16.dp))
             .clickable(onClick = onClick)
             .padding(4.dp),

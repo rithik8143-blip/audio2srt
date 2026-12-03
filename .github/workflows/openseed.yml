@@ -71,3 +71,52 @@ jobs:
           body: |
             **OpenSeed.apk** – search & download free, legal torrents (Internet Archive, LibriVox, Academic Torrents, FOSS Torrents, Linux distros).
             Android 9+ · arm64 / armv7 / x86_64.
+
+  e2e:
+    name: Emulator end-to-end test
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Build debug + test APKs
+        working-directory: openseed
+        run: ./gradlew :app:assembleDebug :app:assembleDebugAndroidTest --no-daemon
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Run on emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -memory 4096
+          working-directory: openseed
+          script: |
+            adb install -r -g app/build/outputs/apk/debug/app-debug.apk
+            adb install -r -g app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
+            adb logcat -c
+            adb shell am instrument -w -r com.rithik.openseed.test/androidx.test.runner.AndroidJUnitRunner > ../e2e-out.txt 2>&1 || true
+            cat ../e2e-out.txt | grep -vE "^INSTRUMENTATION_STATUS: (stream|class|current|id|numtests|test)=" | tail -80
+            mkdir -p ../e2e
+            adb exec-out run-as com.rithik.openseed tar c files/e2e > ../e2e/shots.tar || true
+            adb logcat -d -v time > ../e2e/logcat.txt || true
+      - name: Publish screenshots to openseed-e2e branch
+        if: always()
+        run: |
+          cd e2e && (tar xf shots.tar || true) && cp ../e2e-out.txt . || true
+          grep -E "E2E|OpenSeedEngine|AndroidRuntime|FATAL|openseed" logcat.txt | tail -3000 > logcat-app.txt || true
+          rm -f shots.tar logcat.txt
+          git init -q . && git checkout -q -b openseed-e2e
+          git -c user.name=ci -c user.email=ci@local add -A && git -c user.name=ci -c user.email=ci@local commit -qm "e2e ${{ github.sha }}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" openseed-e2e
+      - name: Check result
+        run: grep -q "^OK (" e2e-out.txt
