@@ -145,7 +145,9 @@ class TorrentEngineLiveTest {
         waitFor(30, "restored progress") { (engine2.snapshot(hash)?.totalWantedDone ?: 0) >= done1 }
         val restored = engine2.snapshot(hash)!!
         println("restored: $restored")
-        assertEquals(DownloadState.PAUSED, restored.state)
+        // With fast web seeds the file may already be complete by the time we stopped.
+        if (restored.totalWantedDone == restored.totalWanted) assertEquals(DownloadState.FINISHED, restored.state)
+        else assertEquals(DownloadState.PAUSED, restored.state)
         assertTrue("progress kept after restart", restored.totalWantedDone >= done1)
         engine2.remove(hash, deleteFiles = true)
         waitFor(15, "removed") { engine2.snapshot(hash) == null }
