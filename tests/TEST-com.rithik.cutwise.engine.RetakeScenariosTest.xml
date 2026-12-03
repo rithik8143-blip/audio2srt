@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.rithik.cutwise.engine.RetakeScenariosTest" tests="18" skipped="0" failures="0" errors="0" timestamp="2026-12-03T00:15:50" hostname="runnervm3lb7s" time="0.032">
+  <properties/>
+  <testcase name="longPauseIsShortenedNotRemoved" classname="com.rithik.cutwise.engine.RetakeScenariosTest" time="0.002"/>
+  <testcase name="stutterAfterHitchRemovedButFluentRepeatOnlyFlagged" classname="com.rithik.cutwise.engine.RetakeScenariosTest" time="0.003"/>
+  <testcase name="scenarioA_threeAttemptsKeepsBestCompleteTake" classname="com.rithik.cutwise.engine.RetakeScenariosTest" time="0.002"/>
+  <testcase name="noSpeechMeansNothingRemoved" classname="com.rithik.cutwise.engine.RetakeScenariosTest" time="0.0"/>
+  <testcase name="pauseModeOffKeepsAllPauses" classname="com.rithik.cutwise.engine.RetakeScenariosTest" time="0.003"/>
+  <testcase name="scenarioD_intentionalEmphasisIsPreserved" classname="com.rithik.cutwise.engine.RetakeScenariosTest" time="0.003"/>
+  <testcase name="parallelStructureIsNotTreatedAsRetake" classname="com.rithik.cutwise.engine.RetakeScenariosTest" time="0.001"/>
+  <testcase name="neverAssumesLastTakeIsBest" classname="com.rithik.cutwise.engine.RetakeScenariosTest" time="0.002"/>
+  <testcase name="restartInsideSentenceIsRemoved" classname="com.rithik.cutwise.engine.RetakeScenariosTest" time="0.001"/>
+  <testcase name="scenarioC_naturalPauseBetweenSentencesIsPreserved" classname="com.rithik.cutwise.engine.RetakeScenariosTest" time="0.0"/>
+  <testcase name="scenarioE_fillerRemovedOnlyWhenSafe" classname="com.rithik.cutwise.engine.RetakeScenariosTest" time="0.0"/>
+  <testcase name="abandonedMultiSentenceRunThroughIsRemoved" classname="com.rithik.cutwise.engine.RetakeScenariosTest" time="0.002"/>
+  <testcase name="neverDiscardsOnlyCompleteTakeForClearerFragment" classname="com.rithik.cutwise.engine.RetakeScenariosTest" time="0.001"/>
+  <testcase name="scenarioB_mistakeHalfwayAndRestartRemovesFailedAttempt" classname="com.rithik.cutwise.engine.RetakeScenariosTest" time="0.001"/>
+  <testcase name="repeatedIntroductionKeepsOneOpening" classname="com.rithik.cutwise.engine.RetakeScenariosTest" time="0.001"/>
+  <testcase name="selfCorrectionPhraseIsRemoved" classname="com.rithik.cutwise.engine.RetakeScenariosTest" time="0.002"/>
+  <testcase name="uncertainCasesAreFlaggedForReview" classname="com.rithik.cutwise.engine.RetakeScenariosTest" time="0.0"/>
+  <testcase name="cutsNeverSplitAWord" classname="com.rithik.cutwise.engine.RetakeScenariosTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

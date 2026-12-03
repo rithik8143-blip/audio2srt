@@ -1,0 +1,50 @@
+Starting a Gradle Daemon (subsequent builds will be faster)
+
+> Configure project :app
+Checking the license for package NDK (Side by side) 26.1.10909125 in /usr/local/lib/android/sdk/licenses
+License for package NDK (Side by side) 26.1.10909125 accepted.
+Preparing "Install NDK (Side by side) 26.1.10909125 v.26.1.10909125".
+"Install NDK (Side by side) 26.1.10909125 v.26.1.10909125" ready.
+Installing NDK (Side by side) 26.1.10909125 in /usr/local/lib/android/sdk/ndk/26.1.10909125
+"Install NDK (Side by side) 26.1.10909125 v.26.1.10909125" complete.
+"Install NDK (Side by side) 26.1.10909125 v.26.1.10909125" finished.
+
+> Task :cutwise:buildKotlinToolingMetadata
+> Task :cutwise:checkKotlinGradlePluginConfigurationErrors
+> Task :cutwise:preBuild UP-TO-DATE
+> Task :cutwise:preReleaseBuild UP-TO-DATE
+> Task :cutwise:generateReleaseResValues
+> Task :cutwise:checkReleaseAarMetadata
+> Task :cutwise:mapReleaseSourceSetPaths
+> Task :cutwise:generateReleaseResources
+> Task :cutwise:packageReleaseResources
+> Task :cutwise:mergeReleaseResources
+> Task :cutwise:createReleaseCompatibleScreenManifests
+> Task :cutwise:extractDeepLinksRelease
+> Task :cutwise:parseReleaseLocalResources
+
+> Task :cutwise:processReleaseMainManifest
+/home/runner/work/audio2srt/audio2srt/cutwise/src/main/AndroidManifest.xml:13:5-87 Warning:
+	uses-permission#android.permission.INTERNET was tagged at AndroidManifest.xml:13 to remove other declarations but no other declaration present
+
+> Task :cutwise:processReleaseManifest
+> Task :cutwise:processReleaseManifestForPackage
+> Task :cutwise:javaPreCompileRelease
+> Task :cutwise:preReleaseUnitTestBuild UP-TO-DATE
+> Task :cutwise:javaPreCompileReleaseUnitTest
+> Task :cutwise:processReleaseResources
+> Task :cutwise:kspReleaseKotlin
+> Task :cutwise:compileReleaseKotlin
+> Task :cutwise:compileReleaseJavaWithJavac
+> Task :cutwise:bundleReleaseClassesToRuntimeJar
+> Task :cutwise:bundleReleaseClassesToCompileJar
+> Task :cutwise:processReleaseJavaRes
+> Task :cutwise:kspReleaseUnitTestKotlin
+> Task :cutwise:compileReleaseUnitTestKotlin
+> Task :cutwise:compileReleaseUnitTestJavaWithJavac NO-SOURCE
+> Task :cutwise:processReleaseUnitTestJavaRes
+> Task :cutwise:testReleaseUnitTest
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1796256830812.json
+
+BUILD SUCCESSFUL in 2m 5s
+27 actionable tasks: 27 executed

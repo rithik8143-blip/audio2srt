@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.rithik.cutwise.engine.EngineUnitsTest" tests="11" skipped="0" failures="0" errors="0" timestamp="2026-12-03T00:15:50" hostname="runnervm3lb7s" time="0.486">
+  <properties/>
+  <testcase name="timelineConversion" classname="com.rithik.cutwise.engine.EngineUnitsTest" time="0.02"/>
+  <testcase name="segmentationUsesPunctuationAndPauses" classname="com.rithik.cutwise.engine.EngineUnitsTest" time="0.017"/>
+  <testcase name="chooseAlternativeTake" classname="com.rithik.cutwise.engine.EngineUnitsTest" time="0.037"/>
+  <testcase name="undoRedo" classname="com.rithik.cutwise.engine.EngineUnitsTest" time="0.003"/>
+  <testcase name="longSpeechRegionIsSplitWithOverlapAndMergedWithoutDuplicates" classname="com.rithik.cutwise.engine.EngineUnitsTest" time="0.007"/>
+  <testcase name="chunkPlanSplitsAtSilenceAndCoversEverything" classname="com.rithik.cutwise.engine.EngineUnitsTest" time="0.019"/>
+  <testcase name="similarityMeasures" classname="com.rithik.cutwise.engine.EngineUnitsTest" time="0.001"/>
+  <testcase name="vadHysteresis" classname="com.rithik.cutwise.engine.EngineUnitsTest" time="0.002"/>
+  <testcase name="normalisationKeepsAnyScript" classname="com.rithik.cutwise.engine.EngineUnitsTest" time="0.0"/>
+  <testcase name="scenarioF_fortyFiveMinutesWithRetakesStaysCoherent" classname="com.rithik.cutwise.engine.EngineUnitsTest" time="0.369"/>
+  <testcase name="edlOperationsKeepAValidPartition" classname="com.rithik.cutwise.engine.EngineUnitsTest" time="0.003"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

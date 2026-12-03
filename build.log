@@ -1,0 +1,69 @@
+> Task :cutwise:preBuild UP-TO-DATE
+> Task :cutwise:preReleaseBuild UP-TO-DATE
+
+> Task :cutwise:configureCMakeRelWithDebInfo[arm64-v8a]
+Checking the license for package CMake 3.22.1 in /usr/local/lib/android/sdk/licenses
+License for package CMake 3.22.1 accepted.
+Preparing "Install CMake 3.22.1 v.3.22.1".
+"Install CMake 3.22.1 v.3.22.1" ready.
+Installing CMake 3.22.1 in /usr/local/lib/android/sdk/cmake/3.22.1
+"Install CMake 3.22.1 v.3.22.1" complete.
+"Install CMake 3.22.1 v.3.22.1" finished.
+C/C++: CMake Warning at /home/runner/work/audio2srt/audio2srt/whisper.cpp/ggml/CMakeLists.txt:307 (message):
+C/C++:   GGML build version fixed at 1 likely due to a shallow clone.
+
+> Task :cutwise:buildCMakeRelWithDebInfo[arm64-v8a]
+> Task :cutwise:mergeReleaseJniLibFolders
+> Task :cutwise:checkReleaseDuplicateClasses
+> Task :cutwise:mergeReleaseNativeLibs
+> Task :cutwise:buildKotlinToolingMetadata UP-TO-DATE
+> Task :cutwise:checkKotlinGradlePluginConfigurationErrors
+> Task :cutwise:checkReleaseAarMetadata UP-TO-DATE
+> Task :cutwise:generateReleaseResValues UP-TO-DATE
+> Task :cutwise:mapReleaseSourceSetPaths UP-TO-DATE
+> Task :cutwise:generateReleaseResources UP-TO-DATE
+> Task :cutwise:mergeReleaseResources UP-TO-DATE
+> Task :cutwise:packageReleaseResources UP-TO-DATE
+> Task :cutwise:parseReleaseLocalResources UP-TO-DATE
+> Task :cutwise:createReleaseCompatibleScreenManifests UP-TO-DATE
+> Task :cutwise:extractDeepLinksRelease UP-TO-DATE
+> Task :cutwise:processReleaseMainManifest UP-TO-DATE
+> Task :cutwise:processReleaseManifest UP-TO-DATE
+> Task :cutwise:processReleaseManifestForPackage UP-TO-DATE
+> Task :cutwise:stripReleaseDebugSymbols
+> Task :cutwise:processReleaseResources UP-TO-DATE
+> Task :cutwise:kspReleaseKotlin UP-TO-DATE
+> Task :cutwise:extractReleaseNativeSymbolTables
+> Task :cutwise:compileReleaseKotlin UP-TO-DATE
+> Task :cutwise:javaPreCompileRelease UP-TO-DATE
+> Task :cutwise:compileReleaseJavaWithJavac UP-TO-DATE
+> Task :cutwise:mergeReleaseNativeDebugMetadata
+> Task :cutwise:dexBuilderRelease
+> Task :cutwise:desugarReleaseFileDependencies
+> Task :cutwise:mergeReleaseStartupProfile
+> Task :cutwise:mergeExtDexRelease
+> Task :cutwise:mergeReleaseArtProfile
+> Task :cutwise:mergeReleaseGlobalSynthetics
+> Task :cutwise:mergeReleaseShaders
+> Task :cutwise:mergeDexRelease
+> Task :cutwise:compileReleaseShaders NO-SOURCE
+> Task :cutwise:generateReleaseAssets UP-TO-DATE
+> Task :cutwise:mergeReleaseAssets
+> Task :cutwise:compressReleaseAssets
+> Task :cutwise:compileReleaseArtProfile
+> Task :cutwise:extractReleaseVersionControlInfo
+> Task :cutwise:processReleaseJavaRes UP-TO-DATE
+> Task :cutwise:optimizeReleaseResources
+> Task :cutwise:collectReleaseDependencies
+> Task :cutwise:sdkReleaseDependencyData
+> Task :cutwise:validateSigningRelease
+> Task :cutwise:writeReleaseAppMetadata
+> Task :cutwise:writeReleaseSigningConfigVersions
+> Task :cutwise:mergeReleaseJavaResource
+> Task :cutwise:packageRelease
+> Task :cutwise:createReleaseApkListingFileRedirect
+> Task :cutwise:assembleRelease
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_4-1796256952545.json
+
+BUILD SUCCESSFUL in 1m 40s
+49 actionable tasks: 30 executed, 19 up-to-date
