@@ -53,7 +53,10 @@ class RepositoryTest {
         assertEquals(2, repo.mistakes.first().first().count)
 
         // Revision tasks can be built (including "correct your own sentence")
-        val tasks = repo.revisionTasks(20)
+        // New mistakes are scheduled for later (hours to a day), so nothing is due yet...
+        assertTrue(repo.revisionTasks(20).isEmpty())
+        // ...but every scheduled item can be turned into an exercise.
+        val tasks = repo.revisionTasks(20, onlyKeys = repo.revisionStates.first().map { it.key })
         assertTrue("revision tasks expected", tasks.isNotEmpty())
         val mistakeTask = tasks.first { it.key?.startsWith("mistake:") == true }
         val fixed = CorrectionEngine.check(mistakeTask.exercise, mistakeTask.exercise.answers.first())

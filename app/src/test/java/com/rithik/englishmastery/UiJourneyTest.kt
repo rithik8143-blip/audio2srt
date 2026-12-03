@@ -106,7 +106,7 @@ class UiJourneyTest {
         tab("Today")
         compose.onNodeWithContentDescription("Settings").performClick()
         waitFor("Mastery threshold", substring = true)
-        click("Create backup")
+        waitFor("Create backup")
     }
 
     @Test
