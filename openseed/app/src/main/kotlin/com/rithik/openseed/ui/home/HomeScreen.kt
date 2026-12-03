@@ -40,6 +40,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
@@ -169,9 +170,9 @@ private fun CategoryTile(cat: Category, modifier: Modifier, onClick: () -> Unit)
     Surface(onClick = onClick, shape = RoundedCornerShape(20.dp), color = Color.Transparent, modifier = modifier.height(72.dp)) {
         Box(Modifier.fillMaxSize().background(Brush.linearGradient(listOf(c1, c2)))) {
             Row(Modifier.fillMaxSize().padding(horizontal = 14.dp), verticalAlignment = Alignment.CenterVertically) {
-                Icon(categoryIcon(cat), null, tint = Color.White, modifier = Modifier.size(24.dp))
-                Spacer(Modifier.width(10.dp))
-                Text(cat.label, color = Color.White, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold, maxLines = 1)
+                Icon(categoryIcon(cat), null, tint = Color.White, modifier = Modifier.size(22.dp))
+                Spacer(Modifier.width(8.dp))
+                Text(cat.label, color = Color.White, style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.SemiBold, maxLines = 2, lineHeight = 15.sp)
             }
         }
     }
