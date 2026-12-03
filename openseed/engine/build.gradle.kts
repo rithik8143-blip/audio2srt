@@ -12,7 +12,7 @@ val nativeLinux: Configuration by configurations.creating
 
 dependencies {
     api(libs.libtorrent4j)
-    testImplementation(project(":core"))
+    implementation(project(":core"))
     testImplementation(libs.junit)
     testImplementation(libs.coroutines.core)
     testImplementation(libs.serialization.json)

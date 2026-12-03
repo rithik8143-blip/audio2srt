@@ -153,8 +153,29 @@ class TorrentEngine(private val stateDir: File, private val debugLog: ((String) 
         val priorities = selectedFiles?.let { sel ->
             Array(ti.numFiles()) { i -> if (i in sel) Priority.DEFAULT else Priority.IGNORE }
         }
+        // libtorrent 2.1 keeps trackers and web seeds in add_torrent_params instead of torrent_info, and the
+        // libtorrent4j download(TorrentInfo) helper drops them. Read them from the .torrent and attach them,
+        // otherwise web-seeded torrents (e.g. archive.org) never find a source.
+        val meta = runCatching { com.rithik.openseed.core.torrent.TorrentMeta.parse(bytes) }.getOrNull()
+        if (meta != null) pendingSources[hash] = meta.trackers to meta.webSeeds
         session.download(ti, saveDir, null, priorities, null, torrent_flags_t())
+        handle(hash)?.let { attachSources(it) }
         return hash
+    }
+
+    private val pendingSources = ConcurrentHashMap<String, Pair<List<String>, List<String>>>()
+
+    private fun attachSources(h: TorrentHandle) {
+        val hash = h.infoHash().toHex()
+        val (trackers, seeds) = pendingSources.remove(hash) ?: return
+        val existingTrackers = runCatching { h.trackers().map { it.url() }.toSet() }.getOrDefault(emptySet())
+        trackers.filter { it !in existingTrackers }.forEach { url ->
+            runCatching { h.addTracker(org.libtorrent4j.AnnounceEntry(url)) }
+                .onFailure { debugLog?.invoke("addTracker $url failed: $it") }
+        }
+        seeds.forEach { url -> runCatching { h.addUrlSeed(url) }.onFailure { debugLog?.invoke("addUrlSeed $url failed: $it") } }
+        debugLog?.invoke("attached ${trackers.size} trackers, ${seeds.size} web seeds to $hash")
+        requestResume(h)
     }
 
     /** Adds a magnet link; metadata is fetched from peers/DHT/web seeds. Returns the info-hash. */
@@ -321,6 +342,7 @@ class TorrentEngine(private val stateDir: File, private val debugLog: ((String) 
                 AlertType.ADD_TORRENT -> {
                     val h = (alert as TorrentAlert<*>).handle()
                     if (h.isValid) {
+                        attachSources(h)
                         val hash = h.infoHash().toHex()
                         // Torrents are added auto-managed: start them now and let the queue enforce the limit.
                         if (h.status().flags().and_(TorrentFlags.AUTO_MANAGED).non_zero()) h.resume()
