@@ -123,7 +123,8 @@ class UiFlowTest {
         tag("amount-set").performClick()
         waitText("35 / 60 minutes")
         shot("06-numerical-card")
-        tag("task-Read").performClick()
+        // tap the title (the centre of the card is the clickable "35 / 60" value)
+        rule.onNodeWithText("Read", useUnmergedTree = true).performClick()
         waitTag("detail-percent")
         waitText("58.33%")
         waitText("Remaining: 25 minutes")
@@ -133,7 +134,7 @@ class UiFlowTest {
 
     @Test fun d_editRenamesCurrentTask() {
         addTask("Read philosophy")
-        tag("task-Read philosophy").performClick()
+        rule.onNodeWithText("Read philosophy", useUnmergedTree = true).performClick()
         waitTag("edit"); tag("edit").performClick()
         rule.waitUntil(8_000) {
             runCatching { tag("field-title").fetchSemanticsNode().config[SemanticsProperties.EditableText].text == "Read philosophy" }.getOrDefault(false)
