@@ -66,6 +66,7 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
@@ -102,7 +103,8 @@ fun SearchScreen(initialQuery: String, initialCategory: String, onOpen: (String)
     val focusRequester = remember { FocusRequester() }
     LaunchedEffect(Unit) { if (initialQuery.isBlank() && initialCategory.isBlank()) focusRequester.requestFocus() }
 
-    fun go(q: String) { vm.submit(q); focus.clearFocus() }
+    val keyboard = LocalSoftwareKeyboardController.current
+    fun go(q: String) { vm.submit(q); focus.clearFocus(); keyboard?.hide() }
 
     Column(Modifier.fillMaxSize().statusBarsPadding()) {
         // ---- search field

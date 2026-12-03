@@ -23,6 +23,8 @@ object ArchiveWebSeeds {
         if (parent.isEmpty() || !dir.endsWith("/${meta.name}")) return emptyList()
         return listOfNotNull(root.str("d1"), root.str("d2"), root.str("server"))
             .distinct()
-            .map { host -> "https://$host$parent/" }
+            // Plain HTTP on purpose: libtorrent's bundled TLS can't initialise on Android, and every piece is
+            // SHA-1 verified against the .torrent anyway, so integrity doesn't depend on the transport.
+            .map { host -> "http://$host$parent/" }
     }
 }

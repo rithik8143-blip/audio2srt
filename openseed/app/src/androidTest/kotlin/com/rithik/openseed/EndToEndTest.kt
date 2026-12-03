@@ -60,7 +60,10 @@ class EndToEndTest {
         gone(By.textContains("Searching all sources"))
     }
 
-    private fun tab(label: String) = need(By.text(label).pkg(pkg), 5_000, "tab $label").click()
+    private fun tab(label: String) {
+        if (device.findObject(By.text(label).pkg(pkg)) == null) { device.pressBack(); Thread.sleep(800) } // keyboard may cover the bar
+        need(By.text(label).pkg(pkg), 5_000, "tab $label").click()
+    }
 
     @Test fun a_searchAndScreens() {
         shot("01-home")

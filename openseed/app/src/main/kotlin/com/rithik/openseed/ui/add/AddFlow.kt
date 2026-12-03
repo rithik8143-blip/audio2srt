@@ -46,6 +46,7 @@ import com.rithik.openseed.AppContainer
 import com.rithik.openseed.Incoming
 import com.rithik.openseed.core.model.TorrentResult
 import com.rithik.openseed.core.torrent.SafetyIssue
+import com.rithik.openseed.core.torrent.SmartSelect
 import com.rithik.openseed.download.PreparedAdd
 import com.rithik.openseed.ui.components.formatBytes
 import kotlinx.coroutines.Dispatchers
@@ -137,7 +138,9 @@ fun AddFlowHost(vm: AddViewModel, snackbar: SnackbarHostState, onStarted: () -> 
 private fun ReviewDialog(p: PreparedAdd, onCancel: () -> Unit, onStart: (Set<Int>?) -> Unit) {
     // Files flagged DANGER start unchecked; everything else is selected.
     val dangerPaths = remember(p) { p.safety.issues.filter { it.level == SafetyIssue.Level.DANGER }.mapNotNull { it.path }.toSet() }
-    var selected by remember(p) { mutableStateOf(p.files.indices.filter { p.files[it].path !in dangerPaths }.toSet()) }
+    // Default: one sensible format (e.g. the MP3s of an audiobook, not every derivative + archive.org metadata).
+    val smart = remember(p) { SmartSelect.defaultSelection(p.files, p.category) ?: p.files.indices.toSet() }
+    var selected by remember(p) { mutableStateOf(smart.filter { p.files[it].path !in dangerPaths }.toSet()) }
     var acknowledged by remember(p) { mutableStateOf(!p.safety.isDangerous) }
     val selectedSize = p.files.filterIndexed { i, _ -> i in selected }.sumOf { it.size }
 
@@ -162,7 +165,8 @@ private fun ReviewDialog(p: PreparedAdd, onCancel: () -> Unit, onStart: (Set<Int
                 }
                 if (p.files.size > 1) {
                     Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                        TextButton(onClick = { selected = p.files.indices.toSet() }) { Text("Select all") }
+                        if (smart.size < p.files.size) TextButton(onClick = { selected = smart.filter { p.files[it].path !in dangerPaths }.toSet() }) { Text("Recommended") }
+                        TextButton(onClick = { selected = p.files.indices.toSet() }) { Text("All") }
                         TextButton(onClick = { selected = emptySet() }) { Text("None") }
                     }
                     LazyColumn(Modifier.heightIn(max = 260.dp)) {

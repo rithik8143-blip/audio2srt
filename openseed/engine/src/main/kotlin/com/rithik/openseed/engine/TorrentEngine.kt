@@ -100,7 +100,14 @@ class TorrentEngine(private val stateDir: File, private val debugLog: ((String) 
         if (isRunning) return
         this.settings = settings
         val sp = buildSettings(settings)
-        session.start(SessionParams(sp))
+        val params = SessionParams(sp)
+        // libtorrent 2's default memory-mapped disk I/O fails with "Permission denied" on Android's FUSE
+        // storage; the POSIX backend works everywhere.
+        runCatching {
+            params.javaClass.methods.first { it.name == "setPosixDiskIO" && it.parameterCount == 0 }.invoke(params)
+            debugLog?.invoke("using POSIX disk I/O")
+        }.onFailure { debugLog?.invoke("setPosixDiskIO unavailable: $it") }
+        session.start(params)
         // Start with an empty (allow-all) IP filter; otherwise .torrent adds that carry the apply_ip_filter
         // flag could be cut off from trackers and HTTP web seeds.
         runCatching {
