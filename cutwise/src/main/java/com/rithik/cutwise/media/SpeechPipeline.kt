@@ -1,7 +1,6 @@
 package com.rithik.cutwise.media
 
 import com.rithik.cutwise.data.ProcessingProfile
-import com.rithik.cutwise.data.ProjectStore
 import com.rithik.cutwise.engine.Chunk
 import com.rithik.cutwise.engine.ChunkPlanner
 import com.rithik.cutwise.engine.Envelope
@@ -19,7 +18,7 @@ object SpeechPipeline {
     private const val VAD_CHUNK_MS = 60_000L
 
     /** Silero VAD over the whole recording in 60 s pieces. Returns null if the VAD model is unavailable. */
-    fun detectSpeech(vadModel: File?, pcm: File, durationMs: Long, threads: Int, onProgress: (Float) -> Unit, isCancelled: () -> Boolean): List<SpeechSegment>? {
+    fun detectSpeech(vadModel: File?, pcm: File, threads: Int, onProgress: (Float) -> Unit, isCancelled: () -> Boolean): List<SpeechSegment>? {
         if (vadModel == null) return null
         val ctx = WhisperNative.vadInit(vadModel.path, threads)
         if (ctx == 0L) return null
@@ -104,7 +103,7 @@ object SpeechPipeline {
             (t.startsWith("*") && t.endsWith("*") && t.length > 1) || t.contains('♪') || t.contains('♫')
     }
 
-    fun planChunks(store: ProjectStore, speech: List<SpeechSegment>, env: Envelope, durationMs: Long): List<Chunk> =
+    fun planChunks(speech: List<SpeechSegment>, env: Envelope, durationMs: Long): List<Chunk> =
         if (speech.isEmpty()) emptyList() else ChunkPlanner.plan(speech, durationMs, env)
 
     /** Prompt that makes Whisper write out "um"/"uh" instead of silently dropping them (English only). */

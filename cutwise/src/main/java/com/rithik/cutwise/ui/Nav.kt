@@ -3,7 +3,7 @@ package com.rithik.cutwise.ui
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Home
-import androidx.compose.material.icons.filled.List
+import androidx.compose.material.icons.automirrored.filled.List
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.Icon
 import androidx.compose.material3.NavigationBar
@@ -28,7 +28,7 @@ private data class Tab(val route: String, val label: String, val icon: ImageVect
 
 private val tabs = listOf(
     Tab("home", "Home", Icons.Default.Home),
-    Tab("projects", "Projects", Icons.Default.List),
+    Tab("projects", "Projects", Icons.AutoMirrored.Filled.List),
     Tab("settings", "Settings", Icons.Default.Settings),
 )
 

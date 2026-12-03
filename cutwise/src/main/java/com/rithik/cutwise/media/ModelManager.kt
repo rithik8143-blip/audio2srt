@@ -90,5 +90,5 @@ object ModelManager {
         return ModelFile(name, target, false)
     }
 
-    fun delete(ctx: Context, m: ModelFile): Boolean = !m.bundled && m.file.delete()
+    fun delete(m: ModelFile): Boolean = !m.bundled && m.file.delete()
 }

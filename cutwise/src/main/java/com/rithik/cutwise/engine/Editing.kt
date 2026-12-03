@@ -61,7 +61,6 @@ object AutomaticEditingEngine {
         }
         val keep = BooleanArray(n) { reason[it] == null }
         val removals = ArrayList<Removal>()
-        val notes = ArrayList<String>()
 
         fun groupInfo(g: Int?): Pair<Int?, List<Int>> {
             if (g == null) return null to emptyList()

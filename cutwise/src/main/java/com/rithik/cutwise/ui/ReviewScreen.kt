@@ -24,10 +24,10 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ArrowBack
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Edit
-import androidx.compose.material.icons.filled.KeyboardArrowLeft
-import androidx.compose.material.icons.filled.KeyboardArrowRight
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Star
@@ -95,7 +95,7 @@ fun ReviewScreen(nav: NavHostController, vm: ReviewViewModel = viewModel()) {
     if (s.loading) { Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator(color = CW.accent) }; return }
     if (project == null || s.analysis == null) {
         Column(Modifier.fillMaxSize().padding(20.dp)) {
-            IconButton(onClick = { nav.popBackStack() }) { Icon(Icons.Default.ArrowBack, "Back") }
+            IconButton(onClick = { nav.popBackStack() }) { Icon(Icons.AutoMirrored.Filled.ArrowBack, "Back") }
             ErrorCard(s.error ?: "Nothing to review yet.")
         }
         return
@@ -157,7 +157,7 @@ fun ReviewScreen(nav: NavHostController, vm: ReviewViewModel = viewModel()) {
     Column(Modifier.fillMaxSize()) {
         // ---- top bar ----
         Row(Modifier.fillMaxWidth().padding(top = 4.dp, end = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-            IconButton(onClick = { nav.popBackStack() }) { Icon(Icons.Default.ArrowBack, "Back") }
+            IconButton(onClick = { nav.popBackStack() }) { Icon(Icons.AutoMirrored.Filled.ArrowBack, "Back") }
             Column(Modifier.weight(1f)) {
                 Text(project.name, maxLines = 1, overflow = TextOverflow.Ellipsis, style = MaterialTheme.typography.titleMedium)
                 Text("${fmtTime(project.durationMs)} → ${fmtTime(s.editedMs)}  (−${fmtTime(project.durationMs - s.editedMs)})", color = CW.muted, style = MaterialTheme.typography.bodySmall)
@@ -322,12 +322,12 @@ private fun DecisionPanel(
         Spacer(Modifier.height(8.dp))
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text("Start", color = CW.muted, fontSize = 12.sp, modifier = Modifier.width(40.dp))
-            IconButton(onClick = { vm.nudge(d.id, true, -40) }) { Icon(Icons.Default.KeyboardArrowLeft, "Start earlier") }
-            IconButton(onClick = { vm.nudge(d.id, true, 40) }) { Icon(Icons.Default.KeyboardArrowRight, "Start later") }
+            IconButton(onClick = { vm.nudge(d.id, true, -40) }) { Icon(Icons.AutoMirrored.Filled.KeyboardArrowLeft, "Start earlier") }
+            IconButton(onClick = { vm.nudge(d.id, true, 40) }) { Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, "Start later") }
             Spacer(Modifier.width(12.dp))
             Text("End", color = CW.muted, fontSize = 12.sp, modifier = Modifier.width(32.dp))
-            IconButton(onClick = { vm.nudge(d.id, false, -40) }) { Icon(Icons.Default.KeyboardArrowLeft, "End earlier") }
-            IconButton(onClick = { vm.nudge(d.id, false, 40) }) { Icon(Icons.Default.KeyboardArrowRight, "End later") }
+            IconButton(onClick = { vm.nudge(d.id, false, -40) }) { Icon(Icons.AutoMirrored.Filled.KeyboardArrowLeft, "End earlier") }
+            IconButton(onClick = { vm.nudge(d.id, false, 40) }) { Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, "End later") }
         }
         val g = groups.firstOrNull { it.id == d.groupId }
         if (g != null) {

@@ -30,12 +30,22 @@ import com.rithik.cutwise.nativebridge.WhisperNative
 import com.rithik.cutwise.repo
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.Job
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.isActive
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withContext
-import kotlin.coroutines.coroutineContext
+
+/** Only one project runs whisper.cpp at a time (it uses every fast core, and the abort flag is global). */
+object NativeLock {
+    val mutex = Mutex()
+    @Volatile var owner: String? = null
+}
 
 class InsufficientStorageException(needMb: Long, freeMb: Long) :
     Exception("Not enough free storage: analysis needs about $needMb MB but only $freeMb MB is free. Free up space and tap Resume.")
@@ -53,8 +63,14 @@ class AnalysisWorker(ctx: Context, params: WorkerParameters) : CoroutineWorker(c
     override suspend fun doWork(): Result {
         projectId = inputData.getString("id") ?: return Result.failure()
         val p = dao.get(projectId) ?: return Result.failure()
-        coroutineContext[Job]?.invokeOnCompletion { if (it is CancellationException) WhisperNative.cancel() }
-        WhisperNative.resetCancel()
+        // whisper.cpp runs as one blocking native call; when WorkManager stops this worker,
+        // raise the native abort flag — but only if it is *this* project that is in native code.
+        val watcher = CoroutineScope(Dispatchers.IO).launch {
+            while (isActive) {
+                if (isStopped && NativeLock.owner == projectId) { WhisperNative.cancel(); break }
+                delay(250)
+            }
+        }
         return try {
             withContext(Dispatchers.Default) { pipeline(Uri.parse(p.sourceUri), p.durationMs, p.name) }
             Result.success()
@@ -73,6 +89,8 @@ class AnalysisWorker(ctx: Context, params: WorkerParameters) : CoroutineWorker(c
             fail("The phone ran out of memory. Close other apps, choose the Battery Saver profile or a smaller speech model, then tap Resume.")
         } catch (e: Throwable) {
             fail(e.message ?: e.javaClass.simpleName)
+        } finally {
+            watcher.cancel()
         }
     }
 
@@ -125,7 +143,7 @@ class AnalysisWorker(ctx: Context, params: WorkerParameters) : CoroutineWorker(c
                 throw IllegalStateException("CUTWISE lost permission to read the video. Re-import it from the Import screen.")
             }
         }
-        coroutineContext.ensureActive()
+        currentCoroutineContext().ensureActive()
         val env = AudioExtractor.readEnvelope(store.envelope)
 
         // ---- 2. speech segments (Silero VAD) ----
@@ -133,7 +151,7 @@ class AnalysisWorker(ctx: Context, params: WorkerParameters) : CoroutineWorker(c
         if (speech == null) {
             stage(Stage.DETECTING_SPEECH)
             val vad = try { ModelManager.vadFile(ctx) } catch (e: Exception) { null }
-            speech = SpeechPipeline.detectSpeech(vad, store.pcm, durationMs, 2, { f -> runBlocking { progress(Stage.DETECTING_SPEECH, f) } }, { isStopped })
+            speech = SpeechPipeline.detectSpeech(vad, store.pcm, 2, { f -> runBlocking { progress(Stage.DETECTING_SPEECH, f) } }, { isStopped })
             if (speech == null) {
                 repo.log(projectId, "Silero VAD unavailable — used energy-based speech detection", "warn")
                 speech = VadSegmenter.fromEnvelope(env, durationMs)
@@ -141,7 +159,7 @@ class AnalysisWorker(ctx: Context, params: WorkerParameters) : CoroutineWorker(c
             store.saveSpeech(speech)
             repo.log(projectId, "Speech segments: ${speech.size}, ${speech.sumOf { it.endMs - it.startMs } / 1000}s of speech")
         }
-        coroutineContext.ensureActive()
+        currentCoroutineContext().ensureActive()
 
         // ---- 3 + 4. speech recognition ----
         var transcript = store.loadTranscript()
@@ -151,7 +169,7 @@ class AnalysisWorker(ctx: Context, params: WorkerParameters) : CoroutineWorker(c
                 ?: throw IllegalStateException("No speech model is installed. Import one in Settings → Speech model.")
             checkMemory(model.length())
             var chunks = store.loadChunks()
-            if (chunks == null) { chunks = SpeechPipeline.planChunks(store, speech, env, durationMs); store.saveChunks(chunks) }
+            if (chunks == null) { chunks = SpeechPipeline.planChunks(speech, env, durationMs); store.saveChunks(chunks) }
             repo.log(projectId, "Model ${model.name}, ${chunks.size} parts, profile ${settings.profile.label}")
             stage(Stage.TRANSCRIBING, 0f)
             val total = chunks.sumOf { it.endMs - it.startMs }.coerceAtLeast(1)
@@ -160,12 +178,14 @@ class AnalysisWorker(ctx: Context, params: WorkerParameters) : CoroutineWorker(c
             val langs = chunks.mapNotNull { store.loadChunk(it.index)?.second }.filter { it.isNotEmpty() && it != "auto" }
             var lang = if (settings.language != "auto") settings.language else langs.groupingBy { it }.eachCount().maxByOrNull { it.value }?.takeIf { langs.size >= 2 }?.key ?: "auto"
             val pending = chunks.filter { !store.hasChunk(it.index) }
-            if (pending.isNotEmpty()) {
-                SpeechPipeline.Transcriber(model, settings.profile).use { asr ->
+            if (pending.isNotEmpty()) NativeLock.mutex.withLock {
+                NativeLock.owner = projectId
+                WhisperNative.resetCancel()
+                try { SpeechPipeline.Transcriber(model, settings.profile).use { asr ->
                     PcmReader(store.pcm).use { pcm ->
                         val detected = ArrayList(langs)
                         for (c in pending) {
-                            coroutineContext.ensureActive()
+                            currentCoroutineContext().ensureActive()
                             coolDown()
                             val prompt = if (settings.transcribeFillers && lang == "en") SpeechPipeline.FILLER_PROMPT else ""
                             val (words, used) = asr.transcribe(pcm, c, lang, prompt) { f ->
@@ -180,7 +200,7 @@ class AnalysisWorker(ctx: Context, params: WorkerParameters) : CoroutineWorker(c
                             }
                         }
                     }
-                }
+                } } finally { NativeLock.owner = null }
             }
             val parts = chunks.mapNotNull { c -> store.loadChunk(c.index)?.let { c to it.first } }
             if (parts.size != chunks.size) throw IllegalStateException("Some transcript parts are missing. Tap Resume to redo them.")
@@ -193,7 +213,7 @@ class AnalysisWorker(ctx: Context, params: WorkerParameters) : CoroutineWorker(c
             // The 16 kHz copy is no longer needed; it can be regenerated if transcription is redone.
             store.dropAudioCache()
         }
-        coroutineContext.ensureActive()
+        currentCoroutineContext().ensureActive()
 
         // ---- 5..8. retakes, take comparison, audio quality, edit decisions ----
         val words: List<Word> = transcript.first

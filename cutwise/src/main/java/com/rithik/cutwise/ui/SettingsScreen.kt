@@ -104,7 +104,7 @@ fun SettingsScreen() {
                         repo.settings.update { it.copy(asrModel = m.name) }
                     }
                 }
-                if (!m.bundled) IconButton(onClick = { ModelManager.delete(ctx, m); if (st.asrModel == m.name) repo.settings.update { it.copy(asrModel = null) }; refresh++ }) {
+                if (!m.bundled) IconButton(onClick = { ModelManager.delete(m); if (st.asrModel == m.name) repo.settings.update { it.copy(asrModel = null) }; refresh++ }) {
                     Icon(Icons.Default.Delete, "Delete model", tint = CW.muted)
                 }
             }
