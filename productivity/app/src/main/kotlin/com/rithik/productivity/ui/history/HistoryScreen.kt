@@ -131,11 +131,11 @@ fun HistoryScreen(vm: HistoryViewModel, onBack: () -> Unit, onOpen: (TaskItem) -
             val open = s.tasks.filterNot { it.isCompleted }
             if (done.isNotEmpty()) {
                 item { SectionTitle("Completed (${done.size})") }
-                items(done, key = { "d" + it.recordId }) { t -> TaskCard(t, {}, {}, {}, { onOpen(t) }, dragHandle = null, readOnly = true) }
+                items(done, key = { "d" + it.recordId }) { t -> TaskCard(t, {}, {}, { onOpen(t) }, dragHandle = null, readOnly = true) }
             }
             if (open.isNotEmpty()) {
                 item { SectionTitle("Unfinished (${open.size})") }
-                items(open, key = { "o" + it.recordId }) { t -> TaskCard(t, {}, {}, {}, { onOpen(t) }, dragHandle = null, readOnly = true) }
+                items(open, key = { "o" + it.recordId }) { t -> TaskCard(t, {}, {}, { onOpen(t) }, dragHandle = null, readOnly = true) }
             }
 
             item { SectionTitle("Insights") }

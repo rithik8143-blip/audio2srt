@@ -93,7 +93,6 @@ fun PeriodScreen(
     contentPadding: PaddingValues,
 ) {
     val state by vm.state.collectAsStateWithLifecycle()
-    var amountFor by remember { mutableStateOf<TaskItem?>(null) }
 
     LaunchedEffect(vm) {
         vm.events.collect { e ->
@@ -162,17 +161,12 @@ fun PeriodScreen(
                     item = item,
                     onToggle = { vm.toggle(item) },
                     onStep = { vm.step(item, it) },
-                    onValueClick = { amountFor = item },
                     onOpen = { onOpen(item) },
                     dragHandle = Modifier.reorderHandle(reorder, item.recordId),
                     lifted = dragging,
                 )
             }
         }
-    }
-
-    amountFor?.let { item ->
-        ProgressAmountDialog(item, onDismiss = { amountFor = null }, onAdd = { vm.addAmount(item, it); amountFor = null }, onSet = { vm.setTotal(item, it); amountFor = null })
     }
 }
 
@@ -257,7 +251,6 @@ fun TaskCard(
     item: TaskItem,
     onToggle: () -> Unit,
     onStep: (Int) -> Unit,
-    onValueClick: () -> Unit,
     onOpen: () -> Unit,
     dragHandle: Modifier?,
     lifted: Boolean = false,
@@ -300,8 +293,9 @@ fun TaskCard(
                 if (meta.isNotEmpty() || item.reminderAt != null) {
                     Spacer(Modifier.height(2.dp))
                     Row(verticalAlignment = Alignment.CenterVertically) {
+                        // Not clickable on purpose: a small tap target here would steal taps meant for the card.
                         Text(meta.joinToString("  ·  "), style = MaterialTheme.typography.bodySmall, color = c.textSecondary,
-                            modifier = Modifier.clickable(enabled = item.trackingType == TrackingType.NUMERICAL && !readOnly, onClick = onValueClick).testTag("value-${item.title}"))
+                            modifier = Modifier.testTag("value-${item.title}"))
                         item.reminderAt?.let {
                             if (meta.isNotEmpty()) Spacer(Modifier.width(8.dp))
                             Icon(Icons.Rounded.NotificationsActive, "Reminder", Modifier.size(13.dp), tint = c.accent)
