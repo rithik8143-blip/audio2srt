@@ -1,6 +1,10 @@
 package com.rithik.englishmastery
 
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.SemanticsNodeInteraction
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
@@ -36,8 +40,10 @@ class UiJourneyTest {
         return compose.onAllNodesWithText(text, substring = substring).onFirst().performScrollTo().performClick()
     }
 
+    /** Click a bottom-navigation tab (not any other text that happens to match). */
     private fun tab(label: String) {
-        compose.onAllNodesWithText(label).onFirst().performClick()
+        val isTab = SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.Tab)
+        compose.onAllNodes(hasText(label) and isTab).onFirst().performClick()
         compose.waitForIdle()
     }
 
