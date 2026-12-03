@@ -141,7 +141,10 @@ object CorrectionEngine {
         val why = known?.why ?: ex.explanation ?: "The correct answer is: $right"
         val f = Finding(known?.category ?: ex.category, Severity.ERROR, known?.ruleId ?: ex.ruleIds.firstOrNull(),
             a, right, why, signature(ex.ruleIds.firstOrNull(), ex.category, "${ex.id}:$a"))
-        return Correction(ex.id, a, right, Verdict.INCORRECT, listOf(f), emptyList(), ex.reference, ex.explanation, 0.0,
+        // Show the choice inside its sentence when the question has a gap, so the Mistake Library entry is meaningful.
+        val original = if (ex.prompt.contains(BLANK)) fillSentence(ex.prompt, a) else a
+        val corrected = if (ex.prompt.contains(BLANK)) fillSentence(ex.prompt, right) else right
+        return Correction(ex.id, original, corrected, Verdict.INCORRECT, listOf(f), emptyList(), ex.reference, ex.explanation, 0.0,
             "The correct answer is \"$right\".", false)
     }
 

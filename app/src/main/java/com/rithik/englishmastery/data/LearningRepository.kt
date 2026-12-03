@@ -22,6 +22,7 @@ import com.rithik.englishmastery.core.engine.RevisionType
 import com.rithik.englishmastery.core.engine.Verdict
 import com.rithik.englishmastery.core.model.CefrLevel
 import com.rithik.englishmastery.core.model.Exercise
+import com.rithik.englishmastery.core.model.ExerciseType
 import com.rithik.englishmastery.core.model.Lesson
 import com.rithik.englishmastery.core.model.MistakeCategory
 import com.rithik.englishmastery.core.model.Module
@@ -144,7 +145,10 @@ class LearningRepository(private val context: Context, val db: AppDatabase, val 
             )
             val id = if (existing == null) dao.upsertMistake(m) else { dao.upsertMistake(m); existing.id }
             val mistakeId = if (existing == null && id > 0) id else existing?.id ?: dao.mistakeBySignature(f.signature)?.id ?: continue
-            if (!ex.id.startsWith("mistake-")) bumpMistake("mistake:$mistakeId", RevisionType.MISTAKE, mistakeId.toString(), ex.skill, ex.difficulty, t)
+            // Choice and ordering tasks are revised by asking the original question again (the "ex:" item below);
+            // written answers are revised as "correct your own sentence".
+            val rewritable = ex.type != ExerciseType.MULTIPLE_CHOICE && ex.type != ExerciseType.ORDER_IDEAS
+            if (!ex.id.startsWith("mistake-") && rewritable) bumpMistake("mistake:$mistakeId", RevisionType.MISTAKE, mistakeId.toString(), ex.skill, ex.difficulty, t)
             f.ruleId?.let { bumpMistake("rule:$it", RevisionType.RULE, it, ex.skill, ex.difficulty, t) }
         }
         if (!correction.verdict.countsAsCorrect && !generated && correction.verdict != Verdict.CANNOT_ASSESS) {
@@ -226,7 +230,13 @@ class LearningRepository(private val context: Context, val db: AppDatabase, val 
         RevisionType.MISTAKE -> s.refId.toLongOrNull()?.let { dao.mistake(it) }?.let { RevisionTask(mistakeExercise(it), s.key) }
     }
 
-    fun mistakeExercise(m: MistakeEntity): Exercise = RevisionExercises.forMistake(
+    fun mistakeExercise(m: MistakeEntity): Exercise {
+        val source = m.exerciseId?.let { data.exercise(it) }
+        if (source != null && (source.type == ExerciseType.MULTIPLE_CHOICE || source.type == ExerciseType.ORDER_IDEAS)) return source
+        return mistakeAsSentence(m)
+    }
+
+    private fun mistakeAsSentence(m: MistakeEntity): Exercise = RevisionExercises.forMistake(
         m.id, m.original, m.corrected, m.wrongPart, m.rightPart,
         runCatching { MistakeCategory.valueOf(m.category) }.getOrDefault(MistakeCategory.STYLE), m.ruleId, m.explanation,
         runCatching { Skill.valueOf(m.skill) }.getOrDefault(Skill.SENTENCE), CefrLevel.parse(m.level) ?: CefrLevel.A1,

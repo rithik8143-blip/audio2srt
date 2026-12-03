@@ -38,7 +38,7 @@ already build on CI.
 * **Module B, Organizing Thoughts:** main idea, reasons, sequencing, details, PEEC, cause/effect,
   comparison, problem→solution, argument, summary, the investigation framework, abstract ideas,
   introductions/conclusions, qualification and synthesis.
-* **Module C, Grammar in Practice:** 34 concept lessons. Each one has a simple explanation, the rule,
+* **Module C, Grammar in Practice:** 36 concept lessons. Each one has a simple explanation, the rule,
   correct and incorrect examples, an explanation of each mistake, real-life use, practice and
   revision.
 * **Module D, Speaking Fluency:** technique lessons, plus 26 prompts across all 8 topic categories
@@ -136,6 +136,18 @@ The CEFR levels in this app are **educational estimates** from its own assessmen
 official CEFR certification**. The planned months per stage (A1: months 1–2 … C2: months 21–24) are
 planning guides. Progress depends on demonstrated mastery, and completing the app does not
 automatically make anyone C2.
+
+## Tests (run on every push)
+
+* `core`: 30 tests. They cover the correction engine (common errors detected, a false-alarm guard
+  list, a corpus-wide false-alarm check), content consistency (every accepted answer is accepted,
+  every rule exists, every module covers A1–C2), mastery, revision, placement, the planner,
+  assessments and pause detection.
+* `app` (Robolectric): a full repository journey (mistakes → revision → lesson → stage exam
+  promotion → backup → reset → restore → export), a UI journey through onboarding, every tab, a
+  lesson with a correction, speaking, the word bank, listening, assessments and settings, and the
+  start of the placement test.
+* CI also checks the built APK's permissions and fails if `INTERNET` ever appears.
 
 ## Build
 

@@ -106,7 +106,7 @@ fun ModuleScreen(moduleName: String, nav: (String) -> Unit, onBack: () -> Unit) 
                     }
                 }
             }
-            if (!unlocked) Note("Unlocks when you pass the ${myLevel.next()?.code ?: lvl.code} stage examination (Progress → Stage exam).")
+            if (!unlocked && lvl == myLevel.next()) Note("Unlocks when you pass the ${myLevel.code} stage examination (Progress → Stage examination).")
         }
     }
 }
