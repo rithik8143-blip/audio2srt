@@ -132,7 +132,7 @@ fun EditorScreen(
                     SegmentedButton(
                         selected = s.tracking == TrackingType.NUMERICAL, onClick = { vm.edit { it.copy(tracking = TrackingType.NUMERICAL) } },
                         shape = SegmentedButtonDefaults.itemShape(1, 2), modifier = Modifier.testTag("type-numerical"),
-                    ) { Text("Numerical target") }
+                    ) { Text("Number target", maxLines = 1) }
                 }
                 AnimatedVisibility(s.tracking == TrackingType.NUMERICAL) {
                     Column {

@@ -96,8 +96,8 @@ class HistoryViewModel(val type: PeriodType, private val c: AppContainer) : View
                 val wp = pctMap(w)
                 val starts = (7 downTo 0).map { key.start.minusWeeks(it.toLong()) }
                 val history = ChartSpec(
-                    "Weekly completion", "Last 8 weeks", ChartKind.BAR,
-                    starts.map { wp[it] }, starts.map { Format.shortDate(it) }, highlight = 7,
+                    "Weekly completion", "Weeks starting ${Format.shortDate(starts.first())} – ${Format.shortDate(starts.last())}", ChartKind.BAR,
+                    starts.map { wp[it] }, starts.map { "${it.dayOfMonth}" }, highlight = 7,
                 )
                 Triple(listOf(consistency, history), emptyMap(), null)
             }

@@ -115,6 +115,8 @@ class UiFlowTest {
         addTask("Read", numericalTarget = "60", unitTag = "unit-minutes")
         rule.onNode(hasContentDescription("Increase Read")).performClick()
         waitText("5 / 60 minutes")
+        // the "+5 minutes · Undo" snackbar can cover the card on small screens; let it go first
+        rule.waitUntil(12_000) { rule.onAllNodes(hasText("Undo")).fetchSemanticsNodes().isEmpty() }
         tag("value-Read").performClick()
         waitTag("amount-field")
         tag("amount-field").performTextInput("35")

@@ -110,10 +110,10 @@ fun HistoryScreen(vm: HistoryViewModel, onBack: () -> Unit, onOpen: (TaskItem) -
                         }
                         Spacer(Modifier.width(16.dp))
                         if (s.summary.isEmpty) Text("No tasks were recorded for this period.", color = Tokens.colors.textSecondary, modifier = Modifier.weight(1f))
-                        else Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+                        else Row(Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(14.dp)) {
                             StatPill("Tasks", "${s.summary.total}")
-                            StatPill("Completed", "${s.summary.completed}", color = Tokens.colors.success)
-                            StatPill("Unfinished", "${s.summary.remaining}", color = if (s.summary.remaining > 0) Tokens.colors.warning else Tokens.colors.textPrimary)
+                            StatPill("Done", "${s.summary.completed}", color = Tokens.colors.success)
+                            StatPill("Open", "${s.summary.remaining}", color = if (s.summary.remaining > 0) Tokens.colors.warning else Tokens.colors.textPrimary)
                         }
                     }
                     if (s.summary.numericalTotal > 0 || s.summary.checkboxTotal > 0) {

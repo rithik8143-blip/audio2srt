@@ -190,7 +190,7 @@ fun SettingsScreen(vm: SettingsViewModel, onBack: () -> Unit, onArchived: () -> 
             AppCard(Modifier.fillMaxWidth(), contentPadding = PaddingValues(vertical = 6.dp)) {
                 NavRow(Icons.Rounded.Archive, "Archived tasks", "Restore or permanently remove archived tasks", onArchived)
                 HorizontalDivider(color = Tokens.colors.divider)
-                NavRow(Icons.Rounded.DeleteForever, "Erase all task data", "Deletes every task, record and backup-able history on this device", { confirmErase = true }, danger = true)
+                NavRow(Icons.Rounded.DeleteForever, "Erase all task data", "Permanently deletes every task and all history on this device", { confirmErase = true }, danger = true)
             }
 
             SectionTitle("Database")
