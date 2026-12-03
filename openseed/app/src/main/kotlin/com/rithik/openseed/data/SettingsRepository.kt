@@ -15,7 +15,7 @@ import kotlinx.coroutines.flow.map
 
 private val Context.dataStore by preferencesDataStore(name = "settings")
 
-enum class ThemeMode(val label: String) { SYSTEM("System default"), LIGHT("Light"), DARK("Dark") }
+enum class ThemeMode(val label: String) { SYSTEM("System"), LIGHT("Light"), DARK("Dark") }
 enum class StorageMode(val label: String) { APP("App storage (no permission needed)"), PUBLIC("Downloads/OpenSeed folder") }
 
 data class AppSettings(
