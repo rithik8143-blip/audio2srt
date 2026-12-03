@@ -29,6 +29,8 @@ val extractNative by tasks.registering(Copy::class) {
 
 tasks.test {
     dependsOn(extractNative)
+    // One libtorrent session per JVM, like the app (several start/stop cycles in one JVM can crash natively).
+    forkEvery = 1
     val nativeDir = layout.buildDirectory.dir("native")
     doFirst {
         val libs = nativeDir.get().asFile.walkTopDown().filter { it.isFile && it.name.endsWith(".so") }.toList()

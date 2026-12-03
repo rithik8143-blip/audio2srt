@@ -106,14 +106,18 @@ jobs:
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -memory 4096
           working-directory: openseed
           script: |
+            mkdir -p ${{ github.workspace }}/e2e
             adb install -r -g app/build/outputs/apk/debug/app-debug.apk
             adb install -r -g app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
             adb logcat -c
-            adb shell am instrument -w -r com.rithik.openseed.test/androidx.test.runner.AndroidJUnitRunner > ../e2e-out.txt 2>&1 || true
-            cat ../e2e-out.txt | grep -vE "^INSTRUMENTATION_STATUS: (stream|class|current|id|numtests|test)=" | tail -80
-            mkdir -p ../e2e
-            adb exec-out run-as com.rithik.openseed tar c files/e2e > ../e2e/shots.tar || true
-            adb logcat -d -v time > ../e2e/logcat.txt || true
+            adb shell am start -W -n com.rithik.openseed/.ui.MainActivity > ${{ github.workspace }}/e2e/launch.txt 2>&1 || true
+            sleep 15
+            adb exec-out screencap -p > ${{ github.workspace }}/e2e/00-cold-launch.png || true
+            adb shell am force-stop com.rithik.openseed
+            adb shell am instrument -w -r com.rithik.openseed.test/androidx.test.runner.AndroidJUnitRunner > ${{ github.workspace }}/e2e-out.txt 2>&1 || true
+            grep -vE "^INSTRUMENTATION_STATUS: (stream|class|current|id|numtests|test)=" ${{ github.workspace }}/e2e-out.txt | tail -60
+            adb exec-out run-as com.rithik.openseed tar c files/e2e > ${{ github.workspace }}/e2e/shots.tar || true
+            adb logcat -d -v time > ${{ github.workspace }}/e2e/logcat.txt || true
       - name: Publish screenshots to openseed-e2e branch
         if: always()
         run: |
@@ -121,7 +125,7 @@ jobs:
           tar xf shots.tar 2>/dev/null || true
           cp ../e2e-out.txt . 2>/dev/null || echo "emulator did not run" > e2e-out.txt
           touch logcat.txt
-          grep -E "E2E|OpenSeedEngine|AndroidRuntime|FATAL|openseed" logcat.txt | tail -3000 > logcat-app.txt || true
+          grep -E "E2E|OpenSeedEngine|AndroidRuntime|FATAL|openseed|ActivityTaskManager|ActivityManager|TestRunner|MonitoringInstr" logcat.txt | tail -4000 > logcat-app.txt || true
           rm -f shots.tar logcat.txt
           git init -q . && git checkout -q -b openseed-e2e
           git -c user.name=ci -c user.email=ci@local add -A && git -c user.name=ci -c user.email=ci@local commit -qm "e2e ${{ github.sha }}"

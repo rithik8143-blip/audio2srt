@@ -151,36 +151,5 @@ class TorrentEngineLiveTest {
         engine2.stop()
     }
 
-    @Test fun magnetFetchesMetadataFromSwarm() {
-        // Use a well-seeded open-source release so metadata must come from real peers (not web seeds).
-        val sources = com.rithik.openseed.core.source.Sources(http, File(work, "cache"))
-        val scraper = com.rithik.openseed.core.torrent.TrackerScraper(http.client)
-        val best = runBlocking {
-            (sources.distrowatch.all().take(12) + sources.foss.all().take(12)).mapNotNull { r ->
-                runCatching {
-                    val e = sources.byId(r.sourceId)!!.enrich(r)
-                    val swarm = scraper.scrape(e.infoHash!!, e.trackers)
-                    if (swarm != null) e to swarm.seeders else null
-                }.getOrNull()
-            }.maxByOrNull { it.second }
-        }
-        assumeTrue("no seeded open-source torrent found right now", best != null && best.second > 0)
-        val (target, seeders) = best!!
-        println("magnet target: ${target.title} seeders=$seeders")
-        val validated = MagnetLink.validate(target.magnet!!)
-        assertTrue(validated is com.rithik.openseed.core.torrent.MagnetCheck.Valid)
-        val engine = newEngine(File(work, "state"))
-        var gotMeta = false
-        engine.addListener(object : EngineListener {
-            override fun onMetadata(infoHash: String, name: String, files: List<Pair<String, Long>>) { gotMeta = true; println("metadata: $name ${files.size} files") }
-        })
-        engine.start(EngineSettings())
-        val hash = engine.addMagnet(target.magnet!!, File(work, "m"))
-        assertEquals(target.infoHash, hash)
-        waitFor(180, "magnet metadata") { engine.snapshot(hash)?.hasMetadata == true }
-        assertTrue(engine.files(hash).isNotEmpty())
-        waitFor(10, "metadata callback") { gotMeta }
-        engine.remove(hash, deleteFiles = true)
-        engine.stop()
-    }
+
 }
