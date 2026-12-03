@@ -1,0 +1,70 @@
+name: CutWise dev build
+
+on:
+  push:
+    branches: [ cutwise-ai ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Get whisper.cpp
+        run: git clone --depth 1 --branch v1.7.6 https://github.com/ggml-org/whisper.cpp whisper.cpp
+
+      - uses: actions/cache@v4
+        with:
+          path: cutwise/src/main/assets/models
+          key: cutwise-models-v1
+
+      - name: Get bundled models
+        run: |
+          mkdir -p cutwise/src/main/assets/models
+          cd cutwise/src/main/assets/models
+          [ -s ggml-base-q5_1.bin ] || curl -fL -o ggml-base-q5_1.bin https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-base-q5_1.bin
+          [ -s ggml-silero-v5.1.2.bin ] || curl -fL -o ggml-silero-v5.1.2.bin https://huggingface.co/ggml-org/whisper-vad/resolve/main/ggml-silero-v5.1.2.bin
+          ls -la
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.7"
+
+      - name: Unit tests
+        run: |
+          set -o pipefail
+          gradle :cutwise:testReleaseUnitTest --stacktrace 2>&1 | tee test.log
+
+      - name: Build APK
+        run: |
+          set -o pipefail
+          gradle :cutwise:assembleRelease 2>&1 | tee build.log
+          cp cutwise/build/outputs/apk/release/cutwise-release.apk CutWise.apk
+          ls -la CutWise.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cutwise-apk
+          path: CutWise.apk
+
+      - name: Publish CI log
+        if: always()
+        run: |
+          mkdir -p /tmp/ci && cd /tmp/ci
+          cp $GITHUB_WORKSPACE/test.log . 2>/dev/null || true
+          cp $GITHUB_WORKSPACE/build.log . 2>/dev/null || true
+          mkdir -p tests && cp -r $GITHUB_WORKSPACE/cutwise/build/test-results/testReleaseUnitTest/* tests/ 2>/dev/null || true
+          ls -la $GITHUB_WORKSPACE/CutWise.apk > apk.txt 2>/dev/null || echo "no apk" > apk.txt
+          echo "${{ job.status }} run=${{ github.run_number }} sha=${{ github.sha }}" > status.txt
+          git init -q && git checkout -q -b ci-logs && git add -A
+          git -c user.name=ci -c user.email=ci@localhost commit -qm "CI run ${{ github.run_number }}"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" ci-logs

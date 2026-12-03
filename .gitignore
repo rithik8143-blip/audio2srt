@@ -7,3 +7,4 @@ whisper.cpp/
 DeepFilterNet
 dfjni/target/
 enhance/src/main/jniLibs/
+cutwise/src/main/assets/models/
