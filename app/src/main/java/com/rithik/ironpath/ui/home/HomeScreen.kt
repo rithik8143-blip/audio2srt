@@ -74,6 +74,8 @@ class HomeViewModel(private val c: AppContainer) : ViewModel() {
         val ws = Analytics.weekStart(today)
         val weekDays = (0..6).map { ws.plusDays(it.toLong()) }
         val byDay = history.groupBy { it.epochDay }
+        // Days before the program existed are not "missed" – the user simply hadn't started yet.
+        val programCreated = program?.let { java.time.Instant.ofEpochMilli(it.createdAtMs).atZone(java.time.ZoneId.systemDefault()).toLocalDate() }
         val week = weekDays.map { d ->
             val sessions = byDay[d.toEpochDay()].orEmpty()
             val training = profile?.trainingDays?.contains(d.dayOfWeek) == true
@@ -81,6 +83,7 @@ class HomeViewModel(private val c: AppContainer) : ViewModel() {
                 sessions.any { it.status == SessionStatus.COMPLETED.name } -> "done"
                 sessions.any { it.status == SessionStatus.INCOMPLETE.name } -> "partial"
                 !training -> "rest"
+                programCreated != null && d.isBefore(programCreated) -> "before"
                 d.isBefore(today) -> "missed"
                 else -> "planned"
             }
@@ -258,7 +261,7 @@ private fun WeekStrip(week: List<Pair<LocalDate, String>>) {
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
                 Text(d.dayOfWeek.getDisplayName(TextStyle.NARROW, Locale.getDefault()), style = MaterialTheme.typography.labelMedium, color = fg)
-                Text(when (st) { "done" -> "✓"; "partial" -> "½"; "rest" -> "–"; "missed" -> "×"; else -> "•" },
+                Text(when (st) { "done" -> "✓"; "partial" -> "½"; "rest", "before" -> "–"; "missed" -> "×"; else -> "•" },
                     style = MaterialTheme.typography.titleMedium, color = if (d == today && st == "planned") c.accent else fg, textAlign = TextAlign.Center)
             }
         }

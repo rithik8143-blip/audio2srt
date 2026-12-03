@@ -80,7 +80,7 @@ class UiFlowTest {
             waitForTag("skip_checkin")
             rule.onNodeWithTag("skip_checkin").performClick()
         } else {
-            rule.onNodeWithContentDescription("Training").performClick()
+            rule.onNode(hasText("Training") and hasClickAction()).performClick()
             waitFor("line condition", 10_000) { rule.onAllNodesWithText("Upper Body").fetchSemanticsNodes().isNotEmpty() }
             rule.onAllNodesWithText("Upper Body").onFirst().performScrollTo().performClick()
             waitForTag("start_day")
@@ -111,8 +111,9 @@ class UiFlowTest {
         rule.onNodeWithTag("summary_done").performScrollTo().performClick()
 
         // Exercise library: search and open a detail page with all illustration tabs
-        waitFor("line condition", 10_000) { rule.onAllNodesWithContentDescription("Exercises").fetchSemanticsNodes().isNotEmpty() }
-        rule.onNodeWithContentDescription("Exercises").performClick()
+        // Material 3 clears the icon description when a label is shown, so tabs are found by their label.
+        waitFor("Exercises tab", 10_000) { rule.onAllNodes(hasText("Exercises") and hasClickAction()).fetchSemanticsNodes().isNotEmpty() }
+        rule.onNode(hasText("Exercises") and hasClickAction()).performClick()
         waitForTag("exercise_search")
         rule.onNodeWithTag("exercise_search").performTextInput("goblet")
         waitFor("line condition", 10_000) { rule.onAllNodesWithText("Goblet Squat").fetchSemanticsNodes().isNotEmpty() }
