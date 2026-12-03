@@ -41,15 +41,22 @@ class UiFlowTest {
         shadowOf(ApplicationProvider.getApplicationContext<Application>()).grantPermissions(Manifest.permission.POST_NOTIFICATIONS)
     }
 
-    private fun waitForTag(tag: String, timeout: Long = 15_000) {
+    private fun dump(): String {
+        val tree = runCatching { rule.onAllNodes(isRoot()).onFirst().printToString(maxDepth = 30) }.getOrElse { "no tree: $it" }
+        val route = runCatching { rule.activity.window.decorView.toString() }.getOrDefault("")
+        return "$route\n$tree"
+    }
+
+    private fun waitFor(what: String, timeout: Long = 15_000, condition: () -> Boolean) {
         try {
-            rule.waitUntil(timeout) { rule.onAllNodesWithTag(tag).fetchSemanticsNodes().isNotEmpty() }
+            rule.waitUntil(timeout, condition)
         } catch (e: Throwable) {
-            val roots = runCatching { rule.onAllNodes(isRoot()).fetchSemanticsNodes().size }.getOrDefault(-1)
-            val tree = runCatching { rule.onAllNodes(isRoot()).onFirst().printToString(maxDepth = 30) }.getOrElse { "no tree: $it" }
-            throw AssertionError("Tag '$tag' never appeared. roots=$roots\n$tree", e)
+            throw AssertionError("Timed out waiting for: $what\n${dump()}", e)
         }
     }
+
+    private fun waitForTag(tag: String, timeout: Long = 15_000) =
+        waitFor("tag '$tag'", timeout) { rule.onAllNodesWithTag(tag).fetchSemanticsNodes().isNotEmpty() }
 
     private fun exists(tag: String) = rule.onAllNodesWithTag(tag).fetchSemanticsNodes().isNotEmpty()
 
@@ -67,14 +74,14 @@ class UiFlowTest {
         rule.onNodeWithTag("onboarding_finish").performClick()
 
         // Home → start a workout (via Home on training days, via the Training calendar on rest days)
-        rule.waitUntil(20_000) { exists("start_workout") || rule.onAllNodesWithText("RECOVERY DAY").fetchSemanticsNodes().isNotEmpty() }
+        waitFor("line condition", 20_000) { exists("start_workout") || rule.onAllNodesWithText("RECOVERY DAY").fetchSemanticsNodes().isNotEmpty() }
         if (exists("start_workout")) {
             rule.onNodeWithTag("start_workout").performScrollTo().performClick()
             waitForTag("skip_checkin")
             rule.onNodeWithTag("skip_checkin").performClick()
         } else {
             rule.onNodeWithContentDescription("Training").performClick()
-            rule.waitUntil(10_000) { rule.onAllNodesWithText("Upper Body").fetchSemanticsNodes().isNotEmpty() }
+            waitFor("line condition", 10_000) { rule.onAllNodesWithText("Upper Body").fetchSemanticsNodes().isNotEmpty() }
             rule.onAllNodesWithText("Upper Body").onFirst().performScrollTo().performClick()
             waitForTag("start_day")
             rule.onNodeWithTag("start_day").performClick()
@@ -87,7 +94,7 @@ class UiFlowTest {
         waitForTag("rest_bar")
         rule.onNodeWithTag("rest_time").assertExists()
         rule.onNodeWithTag("skip_rest").performClick()
-        rule.waitUntil(10_000) { !exists("rest_bar") }
+        waitFor("line condition", 10_000) { !exists("rest_bar") }
 
         // Pause / resume
         rule.onNodeWithTag("pause").performClick()
@@ -104,11 +111,11 @@ class UiFlowTest {
         rule.onNodeWithTag("summary_done").performScrollTo().performClick()
 
         // Exercise library: search and open a detail page with all illustration tabs
-        rule.waitUntil(10_000) { rule.onAllNodesWithContentDescription("Exercises").fetchSemanticsNodes().isNotEmpty() }
+        waitFor("line condition", 10_000) { rule.onAllNodesWithContentDescription("Exercises").fetchSemanticsNodes().isNotEmpty() }
         rule.onNodeWithContentDescription("Exercises").performClick()
         waitForTag("exercise_search")
         rule.onNodeWithTag("exercise_search").performTextInput("goblet")
-        rule.waitUntil(10_000) { rule.onAllNodesWithText("Goblet Squat").fetchSemanticsNodes().isNotEmpty() }
+        waitFor("line condition", 10_000) { rule.onAllNodesWithText("Goblet Squat").fetchSemanticsNodes().isNotEmpty() }
         rule.onNodeWithText("Goblet Squat").performClick()
         waitForTag("ill_tab_4")
         for (i in 0..4) rule.onNodeWithTag("ill_tab_$i").performClick()
