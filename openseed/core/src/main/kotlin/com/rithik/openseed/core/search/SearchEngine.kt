@@ -6,6 +6,7 @@ import com.rithik.openseed.core.model.RecommendationSection
 import com.rithik.openseed.core.model.SearchFilters
 import com.rithik.openseed.core.model.SearchResponse
 import com.rithik.openseed.core.model.SortOrder
+import com.rithik.openseed.core.model.SourceInfo
 import com.rithik.openseed.core.model.SourceOutcome
 import com.rithik.openseed.core.model.Suggestion
 import com.rithik.openseed.core.model.TorrentResult
@@ -27,6 +28,7 @@ class SearchEngine(
     val sources: Sources,
     private val scraper: TrackerScraper?,
     private val wikipedia: WikipediaTitles?,
+    private val catalog: com.rithik.openseed.core.source.BookCatalog? = null,
 ) {
     data class Options(
         val enabledSources: Set<String>? = null,
@@ -49,6 +51,18 @@ class SearchEngine(
         val srcs = active(options).filter { it.handles(filters.categories) }
         if (parsed.isEmpty) {
             return@coroutineScope SearchResponse(raw, emptyList(), Ranker.facets(emptyList()), false, emptyList(), 0)
+        }
+
+        // Catalog lookup runs alongside the torrent sources.
+        val catalogJob = catalog?.let { cat ->
+            async {
+                val t0 = System.currentTimeMillis()
+                var err: String? = null
+                val list = withTimeoutOrNull(options.sourceTimeoutMs) {
+                    try { cat.search(listOfNotNull(parsed.text.takeIf { it.isNotBlank() }, parsed.creator).joinToString(" ").ifBlank { raw }) } catch (e: Exception) { err = e.message ?: e.javaClass.simpleName; emptyList() }
+                } ?: run { err = err ?: "Timed out"; emptyList() }
+                list to SourceOutcome(CATALOG_INFO, list.size, err, System.currentTimeMillis() - t0)
+            }
         }
 
         suspend fun pass(fuzzy: Boolean): Pair<List<Ranker.Scored>, List<SourceOutcome>> {
@@ -87,7 +101,18 @@ class SearchEngine(
         grouped = enrichTop(grouped, options)
         val facets = Ranker.facets(grouped)
         val filtered = Ranker.sort(grouped.filter { Ranker.matches(it, filters) }, sort)
-        SearchResponse(raw, filtered, facets, usedFuzzy, outcomes, merged)
+        val cat = catalogJob?.await()
+        SearchResponse(raw, filtered, facets, usedFuzzy, outcomes, merged, cat?.first.orEmpty(), cat?.second)
+    }
+
+    companion object {
+        val CATALOG_INFO = SourceInfo(
+            id = "openlibrary",
+            name = "Open Library catalog",
+            homepage = "https://openlibrary.org",
+            legalBasis = "Book catalog: shows where titles can be legally read, borrowed or bought",
+            categories = setOf(Category.BOOKS, Category.AUDIOBOOKS),
+        )
     }
 
     /** Fetch .torrent metadata for feed results and scrape live seeders for non web-seeded results. */

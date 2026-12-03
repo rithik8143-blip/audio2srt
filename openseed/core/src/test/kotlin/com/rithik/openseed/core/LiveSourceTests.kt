@@ -10,6 +10,7 @@ import com.rithik.openseed.core.search.TextMatch
 import com.rithik.openseed.core.source.InternetArchiveSource
 import com.rithik.openseed.core.source.Sources
 import com.rithik.openseed.core.source.WikipediaTitles
+import com.rithik.openseed.core.source.BookCatalog
 import com.rithik.openseed.core.torrent.TorrentMeta
 import com.rithik.openseed.core.torrent.TrackerScraper
 import com.rithik.openseed.core.util.Http
@@ -34,7 +35,7 @@ class LiveSourceTests {
         assumeTrue("set LIVE_TESTS=1 to run", System.getenv("LIVE_TESTS") == "1")
         http = Http(cacheDir = null)
         sources = Sources(http, Files.createTempDirectory("feeds").toFile())
-        engine = SearchEngine(sources, TrackerScraper(http.client), WikipediaTitles(http))
+        engine = SearchEngine(sources, TrackerScraper(http.client), WikipediaTitles(http), BookCatalog(http))
     }
 
     private fun dump(r: SearchResponse, n: Int = 8) {
@@ -67,6 +68,21 @@ class LiveSourceTests {
         dump(r)
         assertFalse("pirated community uploads must be excluded", r.results.any { it.title.contains("atomic habits", true) && it.creator?.contains("clear", true) == true })
         assertFalse(r.results.any { it.id == "ia:atomic-habits-by-james-clear.pdf" })
+    }
+
+    @Test fun commercialAuthorShowsLegalCatalog() = runBlocking {
+        val r = engine.search("Shwetabh Gangwar")
+        dump(r)
+        println("catalog: " + r.catalog.joinToString { "${it.title} / ${it.authors} / ${it.access}" } + " outcome=" + r.catalogOutcome)
+        assertTrue("catalog lookup ran", r.catalogOutcome != null && r.catalogOutcome!!.error == null)
+        assertTrue("author's books listed", r.catalog.any { e -> e.authors.any { it.contains("Gangwar", true) } })
+        assertTrue("buy/borrow links present", r.catalog.first().links.isNotEmpty())
+        assertEquals("all torrent sources were searched", engine.sources.all.size, r.outcomes.size)
+    }
+
+    @Test fun catalogMarksPublicDomainAsFree() = runBlocking {
+        val r = engine.search("Pride and Prejudice Jane Austen")
+        assertTrue(r.catalog.any { it.access == com.rithik.openseed.core.source.CatalogEntry.Access.PUBLIC || it.access == com.rithik.openseed.core.source.CatalogEntry.Access.BORROWABLE })
     }
 
     @Test fun typoTolerant() = runBlocking {

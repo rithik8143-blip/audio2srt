@@ -5,6 +5,7 @@ import android.content.Context
 import com.rithik.openseed.core.search.SearchEngine
 import com.rithik.openseed.core.source.Sources
 import com.rithik.openseed.core.source.WikipediaTitles
+import com.rithik.openseed.core.source.BookCatalog
 import com.rithik.openseed.core.torrent.TrackerScraper
 import com.rithik.openseed.core.util.Http
 import com.rithik.openseed.data.AppDatabase
@@ -22,7 +23,7 @@ class AppContainer(context: Context) {
     val db = AppDatabase.create(context)
     val settings = SettingsRepository(context)
     val sources = Sources(http, context.cacheDir)
-    val searchEngine = SearchEngine(sources, TrackerScraper(http.client), WikipediaTitles(http))
+    val searchEngine = SearchEngine(sources, TrackerScraper(http.client), WikipediaTitles(http), BookCatalog(http))
     val search = SearchRepository(searchEngine, db.history(), settings)
     val downloads = DownloadController(context, db, settings, http)
 

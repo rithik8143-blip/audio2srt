@@ -136,6 +136,10 @@ data class SearchResponse(
     val usedFuzzy: Boolean,
     val outcomes: List<SourceOutcome>,
     val duplicatesMerged: Int,
+    /** Books/works matching the query from the catalog, with legal ways to read, borrow or buy them. */
+    val catalog: List<com.rithik.openseed.core.source.CatalogEntry> = emptyList(),
+    /** Catalog lookup status (null = not configured). */
+    val catalogOutcome: SourceOutcome? = null,
 )
 
 data class Suggestion(val text: String, val kind: Kind, val detail: String? = null) {

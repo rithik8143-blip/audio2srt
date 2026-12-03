@@ -275,40 +275,51 @@ private fun ResultsPanel(
                 }
             }
         }
-        resp?.outcomes?.filter { it.error != null }?.takeIf { it.isNotEmpty() }?.let { failed ->
+        // Which providers answered (and which didn't).
+        if (resp != null) item { ProviderRow(resp) }
+        ui.error?.let { err -> item { EmptyState(Icons.Rounded.SearchOff, "Search failed", err) } }
+
+        val catalog = resp?.catalog.orEmpty()
+        val noTorrents = !ui.loading && ui.error == null && visible.isEmpty()
+        if (noTorrents && hidden(resp, ui)) {
             item {
-                Text(
-                    "Unavailable right now: " + failed.joinToString { "${it.source.name} (${it.error})" },
-                    style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.error,
+                EmptyState(Icons.Rounded.SearchOff, "All results are filtered out", "Relax or reset your filters.") {
+                    TextButton(onClick = onResetFilters) { Text("Reset filters") }
+                }
+            }
+        }
+
+        // Torrents first when there are good ones; catalog first when there are none.
+        if (catalog.isNotEmpty() && visible.size < 3) catalogSection(catalog, ui.searchedQuery, visible.isEmpty(), onSuggestion)
+        items(visible, key = { it.id }) { r -> ResultCard(r, onClick = { onOpen(r.id) }) }
+        if (catalog.isNotEmpty() && visible.size >= 3) catalogSection(catalog, ui.searchedQuery, false, onSuggestion)
+
+        if (noTorrents && !hidden(resp, ui) && resp != null) {
+            item {
+                val searched = resp.outcomes.size + (if (resp.catalogOutcome != null) 1 else 0)
+                EmptyState(
+                    Icons.Rounded.SearchOff,
+                    if (catalog.isEmpty()) "Nothing found in $searched sources" else "No free torrent for this",
+                    if (catalog.isEmpty()) "Every source was searched. Try another spelling, or one of the related searches below."
+                    else "These titles aren't free to distribute, so no source offers a legal torrent. Use the links above to read, borrow or buy them.",
                 )
             }
         }
-        ui.error?.let { err -> item { EmptyState(Icons.Rounded.SearchOff, "Search failed", err) } }
-        if (!ui.loading && ui.error == null && visible.isEmpty()) {
+        if (noTorrents && !hidden(resp, ui) && resp != null && ui.searchedQuery.isNotBlank()) {
+            item { LegalFinders(ui.searchedQuery) }
+        }
+        val related = buildList {
+            catalog.flatMap { it.authors }.distinct().filter { !it.equals(ui.searchedQuery, true) }.take(3).forEach { add(it) }
+            suggestions.filter { it.kind != Suggestion.Kind.HISTORY && !it.text.equals(ui.searchedQuery, true) }.take(4).forEach { add(it.text) }
+        }.distinctBy { it.lowercase() }
+        if (resp != null && !ui.loading && related.isNotEmpty() && (visible.size < 5 || noTorrents)) {
             item {
-                if (hidden(resp, ui)) {
-                    EmptyState(Icons.Rounded.SearchOff, "All results are filtered out", "Relax or reset your filters.") {
-                        TextButton(onClick = onResetFilters) { Text("Reset filters") }
-                    }
-                } else {
-                    EmptyState(
-                        Icons.Rounded.SearchOff, "Nothing found",
-                        "OpenSeed only searches sources that are free and legal to download: public-domain books and films, " +
-                            "Creative Commons music, open datasets and open-source software. Commercial titles won't appear here.",
-                    )
-                }
-            }
-            val didYouMean = suggestions.filter { it.kind != Suggestion.Kind.HISTORY && !it.text.equals(ui.searchedQuery, true) }.take(4)
-            if (!hidden(resp, ui) && didYouMean.isNotEmpty()) {
-                item { Text("Did you mean", style = MaterialTheme.typography.titleSmall) }
-                items(didYouMean) { s ->
-                    Surface(onClick = { onSuggestion(s.text) }, shape = RoundedCornerShape(14.dp), color = MaterialTheme.colorScheme.surfaceContainerLow) {
-                        Text(s.text + (s.detail?.let { " · $it" } ?: ""), modifier = Modifier.padding(14.dp).fillMaxWidth())
-                    }
+                Text(if (noTorrents) "Did you mean / related" else "Related searches", style = MaterialTheme.typography.titleSmall, modifier = Modifier.padding(top = 6.dp))
+                LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(top = 6.dp)) {
+                    items(related) { t -> FilterChip(selected = false, onClick = { onSuggestion(t) }, label = { Text(t) }) }
                 }
             }
         }
-        items(visible, key = { it.id }) { r -> ResultCard(r, onClick = { onOpen(r.id) }) }
     }
 }
 

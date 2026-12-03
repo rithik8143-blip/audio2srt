@@ -86,6 +86,11 @@ class EndToEndTest {
         shot("05-filters")
         instr.uiAutomation.performGlobalAction(android.accessibilityservice.AccessibilityService.GLOBAL_ACTION_BACK)
 
+        // Commercial author: no free torrent, but catalog + legal links (never a bare "Nothing found")
+        search("Shwetabh Gangwar")
+        waitText("book catalog", 90_000)
+        shot("05b-commercial-author")
+
         // Software source
         search("ubuntu")
         waitTag("result")
