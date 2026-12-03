@@ -41,8 +41,15 @@ class UiFlowTest {
         shadowOf(ApplicationProvider.getApplicationContext<Application>()).grantPermissions(Manifest.permission.POST_NOTIFICATIONS)
     }
 
-    private fun waitForTag(tag: String, timeout: Long = 15_000) =
-        rule.waitUntil(timeout) { rule.onAllNodesWithTag(tag).fetchSemanticsNodes().isNotEmpty() }
+    private fun waitForTag(tag: String, timeout: Long = 15_000) {
+        try {
+            rule.waitUntil(timeout) { rule.onAllNodesWithTag(tag).fetchSemanticsNodes().isNotEmpty() }
+        } catch (e: Throwable) {
+            val roots = runCatching { rule.onAllNodes(isRoot()).fetchSemanticsNodes().size }.getOrDefault(-1)
+            val tree = runCatching { rule.onAllNodes(isRoot()).onFirst().printToString(maxDepth = 30) }.getOrElse { "no tree: $it" }
+            throw AssertionError("Tag '$tag' never appeared. roots=$roots\n$tree", e)
+        }
+    }
 
     private fun exists(tag: String) = rule.onAllNodesWithTag(tag).fetchSemanticsNodes().isNotEmpty()
 
