@@ -36,7 +36,18 @@ class EndToEndTest {
         val ctx = instr.targetContext
         // MainActivity is singleTask, so start it like the launcher does (not via ActivityScenario).
         ctx.startActivity(Intent(ctx, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK))
+        dismissSystemDialogs()
         need(By.textContains("Search titles"), 60_000, "home screen")
+    }
+
+    /** The CI emulator's own apps (e.g. Pixel Launcher) sometimes show "isn't responding" over everything. */
+    private fun dismissSystemDialogs() {
+        repeat(3) {
+            val anr = device.wait(Until.findObject(By.textContains("isn't responding")), 3_000) ?: return
+            Log.i("E2E", "dismissing system dialog: ${anr.text}")
+            (device.findObject(By.text("Wait")) ?: device.findObject(By.text("Close app")))?.click()
+            Thread.sleep(1000)
+        }
     }
 
     private fun shot(name: String) {
@@ -46,7 +57,7 @@ class EndToEndTest {
     }
 
     private fun need(sel: BySelector, ms: Long = 90_000, what: String = sel.toString()): UiObject2 =
-        device.wait(Until.findObject(sel), ms) ?: run { shot("FAIL-" + what.filter { it.isLetterOrDigit() }.take(30)); throw AssertionError("Not found: $what") }
+        device.wait(Until.findObject(sel), ms) ?: run { dismissSystemDialogs(); device.wait(Until.findObject(sel), 10_000) } ?: run { shot("FAIL-" + what.filter { it.isLetterOrDigit() }.take(30)); throw AssertionError("Not found: $what") }
 
     private fun gone(sel: BySelector, ms: Long = 90_000) { device.wait(Until.gone(sel), ms) }
 
