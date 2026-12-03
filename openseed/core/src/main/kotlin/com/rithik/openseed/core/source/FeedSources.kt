@@ -25,7 +25,7 @@ data class FeedItem(val fields: Map<String, String>) {
 object Rss {
     private val itemRe = Regex("<item\\b[^>]*>(.*?)</item>", RegexOption.DOT_MATCHES_ALL)
     private val fieldRe = Regex("<([a-zA-Z][\\w:.-]*)(?:\\s[^>]*)?>(.*?)</\\1>", RegexOption.DOT_MATCHES_ALL)
-    private val cdataRe = Regex("^\\s*<!\\[CDATA\\[(.*)]]>\\s*$", RegexOption.DOT_MATCHES_ALL)
+    private val cdataRe = Regex("^\\s*<!\\[CDATA\\[(.*)\\]\\]>\\s*$", RegexOption.DOT_MATCHES_ALL)
 
     fun parse(xml: String): List<FeedItem> = itemRe.findAll(xml).map { m ->
         val map = LinkedHashMap<String, String>()

@@ -114,7 +114,7 @@ object TextMatch {
 
     /** Normalised "core" of a title for grouping editions: drops bracketed parts, version and edition noise. */
     fun titleCore(title: String): String {
-        val noBrackets = title.replace(Regex("\\(.*?\\)|\\[.*?]|\\{.*?}"), " ")
+        val noBrackets = title.replace(Regex("\\(.*?\\)|\\[.*?\\]|\\{.*?\\}"), " ")
         val noSuffix = noBrackets.replace(
             Regex("(?i)\\b(version|vol(ume)?\\.?\\s*\\d+|dramatic reading|abridged|unabridged|audiobook|ebook|librivox|edition|ed\\.)\\b.*$"),
             " ",
