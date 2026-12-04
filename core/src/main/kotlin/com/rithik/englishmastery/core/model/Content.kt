@@ -124,6 +124,8 @@ data class VocabWord(
     val related: List<String>,
     val application: String,
     val domain: VocabDomain,
+    /** Topic set for grouped lessons (empty for words taught in mixed sets). */
+    val topic: String = "",
 )
 
 enum class VocabDomain(val title: String) {

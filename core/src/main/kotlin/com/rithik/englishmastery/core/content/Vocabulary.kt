@@ -108,7 +108,7 @@ internal object VocabularyContent {
 
     private fun list(s: String): List<String> = if (s.isBlank() || s == "—") emptyList() else s.split(",").map { it.trim() }.filter { it.isNotEmpty() && it != "—" }
 
-    val words: List<VocabWord> = raw.map { line ->
+    private val baseWords: List<VocabWord> = raw.map { line ->
         val f = line.split("|")
         require(f.size == 12) { "Vocabulary entry has ${f.size} fields: ${f[0]}" }
         VocabWord(
@@ -119,14 +119,37 @@ internal object VocabularyContent {
         )
     }
 
-    /** Lessons of up to six words per CEFR level, with context-based exercises generated from the entries. */
+    /** Every word: the original mixed sets plus the A1 topic sets. */
+    val words: List<VocabWord> = baseWords + com.rithik.englishmastery.core.content.a1.A1Vocabulary.words
+
+    /**
+     * Lessons with context-based exercises generated from the entries. Mixed sets keep their original
+     * ids (vo-a1-1 …) so saved progress stays valid; topic sets get ids like vo-a1-family-1.
+     */
     val lessons: List<Lesson> = CefrLevel.entries.flatMap { level ->
-        val group = words.filter { it.level == level }
-        group.chunked(6).mapIndexed { i, chunk -> buildLesson(level, i, chunk, group) }
+        val levelWords = words.filter { it.level == level }
+        val mixed = baseWords.filter { it.level == level }
+        val mixedLessons = mixed.chunked(6).mapIndexed { i, chunk ->
+            buildLesson("vo-${level.name.lowercase()}-${i + 1}", "${level.code} words ${i + 1}: " + chunk.joinToString(", ") { it.word },
+                level, i + 1, chunk, mixed, mixed)
+        }
+        var order = mixedLessons.size
+        val topicLessons = levelWords.filter { it.topic.isNotEmpty() }.groupBy { it.topic }.flatMap { (topic, list) ->
+            val slug = topic.lowercase().replace(Regex("[^a-z]+"), "-").trim('-')
+            val parts = list.chunked(10)
+            parts.mapIndexed { i, chunk ->
+                order++
+                val title = "${level.code} · $topic" + if (parts.size > 1) " (${i + 1})" else ""
+                buildLesson("vo-${level.name.lowercase()}-$slug-${i + 1}", title, level, order, chunk, list, levelWords)
+            }
+        }
+        mixedLessons + topicLessons
     }
 
-    private fun buildLesson(level: CefrLevel, index: Int, chunk: List<VocabWord>, levelWords: List<VocabWord>): Lesson {
-        val id = "vo-${level.name.lowercase()}-${index + 1}"
+    private fun buildLesson(
+        id: String, title: String, level: CefrLevel, order: Int, chunk: List<VocabWord>,
+        meaningPool: List<VocabWord>, levelWords: List<VocabWord>,
+    ): Lesson {
         val sections = chunk.map { w ->
             LessonSection(
                 "${w.word} (${w.partOfSpeech})",
@@ -147,7 +170,8 @@ internal object VocabularyContent {
         fun nextId() = "$id-${++n}"
         for ((k, w) in chunk.withIndex()) {
             // 1) Match the meaning
-            val distractors = levelWords.filter { it.word != w.word }.let { TextTools.stableShuffle(it, w.word) }.take(2).map { it.meaning }
+            val pool = if (meaningPool.size >= 3) meaningPool else levelWords
+            val distractors = pool.filter { it.word != w.word && it.meaning != w.meaning }.let { TextTools.stableShuffle(it, w.word) }.take(2).map { it.meaning }
             val options = TextTools.stableShuffle(listOf(w.meaning) + distractors, w.word + "m")
             exercises += Exercise(nextId(), ExerciseType.MULTIPLE_CHOICE, Skill.VOCABULARY, level, "Match the word with its meaning.",
                 "'${w.word}' means...", options = options, answers = listOf(w.meaning), category = MistakeCategory.VOCABULARY,
@@ -160,7 +184,9 @@ internal object VocabularyContent {
                     hint = "Meaning: ${w.meaning}", explanation = "Full sentence: ${w.example}", strict = true)
             }
             // 3) Identify appropriate usage: the word placed in other sentences where its part of speech cannot fit
-            if (k % 2 == 0) {
+            // (Skipped for the large A1 topic sets: many everyday words are both nouns and verbs, so a swapped
+            // word can accidentally make a correct sentence. Those words get meaning, gap-fill and writing practice.)
+            if (k % 2 == 0 && w.topic.isEmpty()) {
                 val myPos = posSet(w.partOfSpeech)
                 val wrongs = levelWords.filter { o -> o.word != w.word && posSet(o.partOfSpeech).none { it in myPos } }
                     .let { TextTools.stableShuffle(it, w.word + "u") }
@@ -189,8 +215,7 @@ internal object VocabularyContent {
                 requirements = listOf(Requirement.ContainsAny(w.synonyms.flatMap { forms(it) }, "Uses a synonym")),
                 category = MistakeCategory.VOCABULARY)
         }
-        val title = "${level.code} words ${index + 1}: " + chunk.joinToString(", ") { it.word }
-        return Lesson(id, Module.VOCABULARY, level, index + 1, title, "Words in context: meaning, usage, collocations and your own sentences.",
+        return Lesson(id, Module.VOCABULARY, level, order, title, "Words in context: meaning, usage, collocations and your own sentences.",
             sections, exercises, emptyList(), 10)
     }
 

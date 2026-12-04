@@ -1,12 +1,14 @@
 package com.rithik.englishmastery.core.content
 
+import com.rithik.englishmastery.core.content.a1.A1Grammar
+
 /** Entry point to all built-in content. Built once, lazily. */
 object Curriculum {
     val data: CurriculumData by lazy {
         CurriculumData(
-            lessons = SentenceLessons.all + OrganizingLessons.all + GrammarLessons.all +
+            lessons = SentenceLessons.all + OrganizingLessons.all + GrammarLessons.all.map { A1Grammar.extend(it) } + A1Grammar.lessons +
                 VocabularyContent.lessons + ReadingContent.lessons,
-            rules = Rules.all,
+            rules = Rules.all + A1Grammar.rules,
             vocabulary = VocabularyContent.words,
             readings = ReadingContent.passages,
             topics = Topics.all,

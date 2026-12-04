@@ -183,7 +183,8 @@ class LearningRepository(private val context: Context, val db: AppDatabase, val 
         addEvidence(lesson.skill, lesson.level, score, EvidenceSource.LESSON_ASSESSMENT)
         // Delayed revision: lesson content returns later.
         if (lesson.module == Module.VOCABULARY) {
-            for (w in data.vocabulary.filter { v -> lesson.title.contains(v.word) && v.level == lesson.level }) {
+            val taught = lesson.sections.map { it.heading.substringBefore(" (") }.toSet()
+            for (w in data.vocabulary.filter { v -> v.word in taught && v.level == lesson.level }) {
                 val key = "vocab:${w.word}"
                 if (dao.revision(key) == null) dao.upsertRevision(RevisionScheduler.newItem(key, RevisionType.VOCAB, w.word, Skill.VOCABULARY, 2, t, 1.0).toEntity())
             }

@@ -67,7 +67,7 @@ fun VocabularyScreen(nav: (String) -> Unit, onBack: () -> Unit) {
 fun WordScreen(word: String, onBack: () -> Unit) {
     val repo = appContainer().repository
     val w = remember(word) { repo.data.word(word) } ?: return
-    val lesson = remember(word) { repo.data.lessons.firstOrNull { it.module.name == "VOCABULARY" && it.title.contains(w.word) } }
+    val lesson = remember(word) { repo.data.lessons.firstOrNull { it.module.name == "VOCABULARY" && it.sections.any { s -> s.heading.substringBefore(" (") == w.word } } }
     Screen(w.word, onBack) {
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) { LevelPill(w.level); Pill(w.partOfSpeech, Palette.TextMuted); Pill(w.domain.title, Palette.TextMuted) }
         Panel {
