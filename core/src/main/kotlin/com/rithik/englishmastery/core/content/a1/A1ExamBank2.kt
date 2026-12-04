@@ -163,6 +163,16 @@ internal object A1ExamBank2 {
         M|What is the opposite of 'buy'?|sell|pay|spend|buy ↔ sell.
         M|What is the opposite of 'always'?|never|often|usually|always ↔ never.
         M|Where do you sleep?|in the bedroom|in the garage|in the kitchen sink|bedroom → sleep.
+        F|I'm going to the ___ to buy some medicine.|pharmacy;chemist|Medicine → pharmacy.
+        F|My sister's husband is my brother-in-___.|law|brother-in-law.
+        F|You need a ___ to open this door.|key|A key opens a lock.
+        F|We dry our hands with a ___.|towel|You dry with a towel.
+        F|It's dark. Please turn on the ___.|light;lamp|Light helps you see.
+        M|Which word is a colour?|purple|pencil|pillow|Purple is a colour.
+        M|What is the opposite of 'remember'?|forget|know|think|remember ↔ forget.
+        M|Which one is a place to swim?|a swimming pool|a library|a post office|swim → pool.
+        M|'I'm exhausted' means:|I'm very tired.|I'm very hungry.|I'm very happy.|exhausted = very tired.
+        M|Which one do you use to tell the time?|a watch|a wallet|a window|watch → time.
     """
 
     val items: List<Exercise> =

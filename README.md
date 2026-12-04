@@ -34,9 +34,9 @@ already build on CI.
 * **3 learning levels × 6 CEFR stages (A1–C2).** Every module has lessons at every stage.
 * **Deep A1 stage (1–2 months of study):** about 505 A1 words in 28 everyday topics, 21 A1 grammar
   topics, 11 sentence-construction and 6 thought-organization steps, 46 A1 reading texts (stories,
-  messages, notices, emails, timetables, adverts), well over 1,000 hand-checked A1 exercises,
+  messages, notices, emails, timetables, adverts), about 2,500 hand-written A1 exercises (plus about 1,600 template vocabulary exercises),
   unlimited generated grammar drills (Learn → Grammar drills) and a separate A1 examination bank
-  (about 110 items and 4 texts that never appear in lessons) used by the A1 stage examination.
+  (about 230 items and 4 texts that never appear in lessons) used by the A1 stage examination.
 * **Module A, Sentence Construction:** the 10-step progression. Basic sentence → subject/predicate →
   agreement → objects/complements → expansion → transformation → compound → complex → advanced →
   natural expression.
