@@ -17,7 +17,7 @@ import com.rithik.englishmastery.core.model.MistakeCategory
 internal object A1Bank {
 
     private val sources: Map<String, List<String>> by lazy {
-        (A1GrammarBank1.all + A1GrammarBank2.all + A1GrammarBank3.all + A1SentenceBank.all + A1OrganizingBank.all + A1VocabBank.all)
+        (A1GrammarBank1.all + A1GrammarBank2.all + A1GrammarBank3.all + A1GrammarBank4.all + A1SentenceBank.all + A1OrganizingBank.all + A1VocabBank.all)
             .groupBy({ it.first }, { it.second })
     }
 
@@ -27,10 +27,15 @@ internal object A1Bank {
         val blocks = sources[lesson.id] ?: return lesson
         val ex = Ex(lesson.id, lesson.skill, lesson.level, lesson.exercises.firstOrNull()?.category ?: MistakeCategory.STYLE,
             lesson.ruleIds, start = lesson.exercises.size)
-        blocks.flatMap { it.trimIndent().lines() }.map { it.trim() }.filter { it.isNotEmpty() && !it.startsWith("#") }.forEach { line ->
+        blocks.forEach { parse(ex, it, lesson.id) }
+        return lesson.copy(exercises = lesson.exercises + ex.list)
+    }
+
+    fun parse(ex: Ex, block: String, where: String) {
+        block.trimIndent().lines().map { it.trim() }.filter { it.isNotEmpty() && !it.startsWith("#") }.forEach { line ->
             val p = line.split("|").map { it.trim() }
             fun answers(s: String) = s.split(";").map { it.trim() }.filter { it.isNotEmpty() }.toTypedArray()
-            fun need(n: Int) = require(p.size == n) { "${lesson.id}: expected $n fields: $line" }
+            fun need(n: Int) = require(p.size == n) { "$where: expected $n fields: $line" }
             when (p[0]) {
                 "F" -> { need(4); ex.fill(p[1], *answers(p[2]), why = p[3]) }
                 "X" -> { need(4); ex.fix(p[1], *answers(p[2]), why = p[3]) }
@@ -39,9 +44,8 @@ internal object A1Bank {
                 "T" -> { need(5); ex.transform(p[1], p[2], *answers(p[3]), why = p[4]) }
                 "C" -> { need(4); ex.combine(p[1], *answers(p[2]), why = p[3]) }
                 "O" -> { need(4); ex.order(p[1], answers(p[2]).toList(), p[3]) }
-                else -> error("${lesson.id}: unknown line type: $line")
+                else -> error("$where: unknown line type: $line")
             }
         }
-        return lesson.copy(exercises = lesson.exercises + ex.list)
     }
 }

@@ -27,6 +27,11 @@ class A1ContentTest {
         val readings = data.readings.count { it.level == CefrLevel.A1 }
         assertTrue("A1 readings: $readings", readings >= 40)
         val exercises = data.lessons.filter { it.level == CefrLevel.A1 }.sumOf { it.exercises.size }
+        val a1 = data.lessons.filter { it.level == CefrLevel.A1 }
+        println("A1 COUNTS: non-vocab lesson exercises=" + a1.filter { it.module != Module.VOCABULARY && it.module != Module.READING }.sumOf { it.exercises.size } +
+            " reading questions=" + data.readings.filter { it.level == CefrLevel.A1 }.sumOf { it.questions.size } +
+            " vocab lesson exercises=" + a1.filter { it.module == Module.VOCABULARY }.sumOf { it.exercises.size } +
+            " exam bank=" + (data.examBank.size + data.examReadings.sumOf { it.questions.size }))
         assertTrue("A1 checked exercises: $exercises", exercises >= 1000)
     }
 

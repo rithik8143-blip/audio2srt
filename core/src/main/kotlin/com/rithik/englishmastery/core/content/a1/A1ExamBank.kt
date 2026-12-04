@@ -147,7 +147,7 @@ internal object A1ExamBank {
             sentences(3), minW(15))
     }
 
-    val items: List<Exercise> = grammar + sentence + vocabulary + organizing
+    val items: List<Exercise> = grammar + sentence + vocabulary + organizing + A1ExamBank2.items
 
     private fun exam(id: String, title: String, kind: String, topic: TopicCategory, text: String, questions: String): ReadingPassage {
         val pid = "exam-a1-rd-$id"

@@ -354,7 +354,8 @@ class LearningRepository(private val context: Context, val db: AppDatabase, val 
 
     /** Audio from the removed recording feature, if any is left from an older version. Deleted once. */
     fun deleteLegacyRecordings() {
-        File(context.filesDir, "recordings").takeIf { it.exists() }?.deleteRecursively()
+        // May also run from app start-up at the same moment, so a folder that vanishes mid-walk is fine.
+        runCatching { File(context.filesDir, "recordings").takeIf { it.isDirectory }?.deleteRecursively() }
     }
 
 
