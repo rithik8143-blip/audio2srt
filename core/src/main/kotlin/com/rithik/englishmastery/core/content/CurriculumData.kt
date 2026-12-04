@@ -33,6 +33,9 @@ class CurriculumData(
     val frameworks: List<Framework>,
     val placement: List<PlacementItem>,
     val placementPassages: List<ReadingPassage>,
+    /** Examination-only items: never shown in lessons, so stage exams test transfer, not memory. */
+    val examBank: List<Exercise> = emptyList(),
+    val examReadings: List<ReadingPassage> = emptyList(),
 ) {
     private val lessonById = lessons.associateBy { it.id }
     private val ruleById = rules.associateBy { it.id }
@@ -42,11 +45,13 @@ class CurriculumData(
             readings.forEach { r -> r.questions.forEach { put(it.id, it) } }
             placementPassages.forEach { r -> r.questions.forEach { put(it.id, it) } }
             placement.forEach { put(it.exercise.id, it.exercise) }
+            examBank.forEach { put(it.id, it) }
+            examReadings.forEach { r -> r.questions.forEach { put(it.id, it) } }
         }
     }
     private val passageByQuestion: Map<String, ReadingPassage> by lazy {
         buildMap {
-            (readings + placementPassages).forEach { p -> p.questions.forEach { put(it.id, p) } }
+            (readings + placementPassages + examReadings).forEach { p -> p.questions.forEach { put(it.id, p) } }
         }
     }
     private val lessonByExercise: Map<String, Lesson> by lazy {
@@ -58,7 +63,7 @@ class CurriculumData(
     fun exercise(id: String): Exercise? = exerciseIndex[id]
     fun passageFor(exerciseId: String): ReadingPassage? = passageByQuestion[exerciseId]
     fun lessonFor(exerciseId: String): Lesson? = lessonByExercise[exerciseId]
-    fun reading(id: String): ReadingPassage? = readings.firstOrNull { it.id == id } ?: placementPassages.firstOrNull { it.id == id }
+    fun reading(id: String): ReadingPassage? = (readings + placementPassages + examReadings).firstOrNull { it.id == id }
     fun word(w: String): VocabWord? = vocabulary.firstOrNull { it.word.equals(w, ignoreCase = true) }
 
     fun lessons(module: Module): List<Lesson> = lessons.filter { it.module == module }.sortedWith(compareBy({ it.level }, { it.order }))

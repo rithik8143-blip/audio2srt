@@ -33,35 +33,51 @@ fun VocabularyScreen(nav: (String) -> Unit, onBack: () -> Unit) {
     val revisions by repo.revisionStates.collectAsState(initial = emptyList())
     val studied = revisions.filter { it.type == RevisionType.VOCAB }.associateBy { it.refId }
     var domain by remember { mutableStateOf<VocabDomain?>(null) }
+    var level by remember { mutableStateOf(CefrLevel.A1) }
+    var topic by remember { mutableStateOf(CORE_WORDS) }
     Screen("Word bank", onBack) {
         Muted("Words are taught in context with collocations and usage. Studied words return on a spaced repetition schedule.")
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            CefrLevel.entries.forEach { l ->
+                val n = repo.data.vocabulary.count { it.level == l }
+                if (n > 0) ToggleChip("${l.code} ($n)", level == l) { level = l; topic = CORE_WORDS }
+            }
+        }
         FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             ToggleChip("All", domain == null) { domain = null }
             VocabDomain.entries.forEach { d -> ToggleChip(d.title, domain == d) { domain = d } }
         }
-        for (level in CefrLevel.entries) {
-            val words = repo.data.vocabulary.filter { it.level == level && (domain == null || it.domain == domain) }
-            if (words.isEmpty()) continue
-            SectionTitle(level.display)
-            words.forEach { w ->
-                val st = studied[w.word]
-                Panel(onClick = { nav("word/${w.word}") }, padding = 12.dp) {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Column(Modifier.weight(1f)) {
-                            Text(w.word, style = MaterialTheme.typography.titleSmall)
-                            Muted(w.meaning)
-                        }
-                        when {
-                            st == null -> {}
-                            st.mastered -> Pill("Long-term")
-                            else -> Pill("Studying", Palette.Amber)
-                        }
+        val levelWords = repo.data.vocabulary.filter { it.level == level && (domain == null || it.domain == domain) }
+        val topics = levelWords.map { it.topic.ifBlank { CORE_WORDS } }.distinct()
+        if (topics.size > 1) {
+            SectionTitle("Topics")
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                topics.forEach { t -> ToggleChip(t, topic == t) { topic = t } }
+            }
+        }
+        val shownTopic = if (topic in topics) topic else topics.firstOrNull() ?: CORE_WORDS
+        val words = levelWords.filter { it.topic.ifBlank { CORE_WORDS } == shownTopic }
+        SectionTitle("${level.display} · $shownTopic (${words.size})")
+        words.forEach { w ->
+            val st = studied[w.word]
+            Panel(onClick = { nav("word/${w.word}") }, padding = 12.dp) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Column(Modifier.weight(1f)) {
+                        Text(w.word, style = MaterialTheme.typography.titleSmall)
+                        Muted(w.meaning)
+                    }
+                    when {
+                        st == null -> {}
+                        st.mastered -> Pill("Long-term")
+                        else -> Pill("Studying", Palette.Amber)
                     }
                 }
             }
         }
     }
 }
+
+private const val CORE_WORDS = "Core words"
 
 @Composable
 fun WordScreen(word: String, onBack: () -> Unit) {

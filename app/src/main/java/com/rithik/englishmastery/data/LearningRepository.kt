@@ -129,7 +129,7 @@ class LearningRepository(private val context: Context, val db: AppDatabase, val 
         val evidenceSource = if (ex.openEnded && source == EvidenceSource.EXERCISE) EvidenceSource.SELF_RATED else source
         addEvidence(ex.skill, ex.level, finalScore, evidenceSource)
 
-        val generated = ex.id.startsWith("mistake-") || ex.id.startsWith("vocab-")
+        val generated = ex.id.startsWith("mistake-") || ex.id.startsWith("vocab-") || ex.id.startsWith("drill-")
         val errors = correction.findings.filter { it.severity == Severity.ERROR }
         for (f in errors) {
             val existing = dao.mistakeBySignature(f.signature)

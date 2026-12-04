@@ -103,6 +103,8 @@ fun AppNav() {
             composable("practice/lesson/{id}") { e -> LessonPractice(e.arguments?.getString("id").orEmpty(), go, back) }
             composable("practice/rule/{id}") { e -> RulePractice(e.arguments?.getString("id").orEmpty(), go, back) }
             composable("practice/revision") { RevisionPractice(go, back) }
+            composable("drills") { DrillsScreen(go, back) }
+            composable("practice/drill/{id}") { e -> DrillPractice(e.arguments?.getString("id") ?: "ALL", go, back) }
             composable("practice/mistakes/{cat}") { e -> MistakePractice(e.arguments?.getString("cat") ?: "ALL", go, back) }
             composable("vocabulary") { VocabularyScreen(go, back) }
             composable("word/{w}") { e -> WordScreen(e.arguments?.getString("w").orEmpty(), back) }

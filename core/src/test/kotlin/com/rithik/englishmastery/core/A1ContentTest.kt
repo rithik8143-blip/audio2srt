@@ -1,0 +1,88 @@
+package com.rithik.englishmastery.core
+
+import com.rithik.englishmastery.core.content.Curriculum
+import com.rithik.englishmastery.core.engine.AssessmentBuilder
+import com.rithik.englishmastery.core.engine.CorrectionEngine
+import com.rithik.englishmastery.core.engine.DrillGenerator
+import com.rithik.englishmastery.core.engine.ErrorPatterns
+import com.rithik.englishmastery.core.model.CefrLevel
+import com.rithik.englishmastery.core.model.ExerciseType
+import com.rithik.englishmastery.core.model.Module
+import com.rithik.englishmastery.core.model.Severity
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Assert.fail
+import org.junit.Test
+
+/** The deep A1 stage: enough words, grammar topics, texts and checked exercises before moving to A2. */
+class A1ContentTest {
+    private val data = Curriculum.data
+
+    @Test
+    fun a1HasDeepCoverage() {
+        val words = data.vocabulary.count { it.level == CefrLevel.A1 }
+        assertTrue("A1 words: $words", words >= 500)
+        val grammar = data.lessons.count { it.level == CefrLevel.A1 && it.module == Module.GRAMMAR_IN_PRACTICE }
+        assertTrue("A1 grammar topics: $grammar", grammar >= 20)
+        val readings = data.readings.count { it.level == CefrLevel.A1 }
+        assertTrue("A1 readings: $readings", readings >= 40)
+        val exercises = data.lessons.filter { it.level == CefrLevel.A1 }.sumOf { it.exercises.size }
+        assertTrue("A1 checked exercises: $exercises", exercises >= 1000)
+    }
+
+    @Test
+    fun drillsAreCheckableAndCorrect() {
+        val failures = ArrayList<String>()
+        for (t in DrillGenerator.topics) {
+            val drills = DrillGenerator.generate(t.ruleId, 60, 7L + t.ruleId.hashCode())
+            assertTrue("${t.ruleId}: only ${drills.size} drills", drills.size >= 20)
+            for (e in drills) {
+                assertTrue(e.id, e.id.startsWith("drill-"))
+                assertTrue("${e.id}: unknown rule ${e.ruleIds}", e.ruleIds.all { data.rule(it) != null })
+                when (e.type) {
+                    ExerciseType.MULTIPLE_CHOICE -> {
+                        assertTrue(e.answers.single() in e.options)
+                        assertEquals(e.options.size, e.options.toSet().size)
+                    }
+                    ExerciseType.FILL_BLANK -> assertTrue(e.prompt.contains(CorrectionEngine.BLANK))
+                    ExerciseType.ARRANGE_WORDS -> assertTrue(e.pieces.size >= 3)
+                    else -> {}
+                }
+                for (a in e.answers) {
+                    val c = CorrectionEngine.check(e, a)
+                    if (!c.verdict.countsAsCorrect) failures += "${e.id}: '$a' -> ${c.verdict} ${c.findings.map { it.why }}"
+                }
+                if (e.type == ExerciseType.CORRECT_SENTENCE && CorrectionEngine.check(e, e.prompt).verdict.countsAsCorrect)
+                    failures += "${e.id}: wrong prompt accepted: ${e.prompt}"
+                val text = when (e.type) {
+                    ExerciseType.FILL_BLANK -> CorrectionEngine.fillSentence(e.prompt, e.answers.first())
+                    ExerciseType.MULTIPLE_CHOICE -> null
+                    else -> e.answers.first()
+                }
+                if (text != null) ErrorPatterns.scan(text).hits.filter { it.severity == Severity.ERROR }
+                    .forEach { failures += "${e.id}: false alarm '${it.wrong}' [${it.key}] in: $text" }
+            }
+        }
+        if (failures.isNotEmpty()) fail(failures.distinct().take(60).joinToString("\n"))
+    }
+
+    @Test
+    fun a1StageExamUsesTheSeparateBank() {
+        val lessonIds = data.lessons.flatMap { it.exercises }.map { it.id }.toSet()
+        assertTrue("exam bank too small: ${data.examBank.size}", data.examBank.size >= 100)
+        assertTrue(data.examBank.none { it.id in lessonIds })
+        val plan = AssessmentBuilder.stage(data, CefrLevel.A1, emptyMap(), 0L, 5L)
+        assertTrue("stage items: ${plan.items.size}", plan.items.size >= 30)
+        val outside = plan.items.filter { !it.id.startsWith("exam-a1-") }
+        assertTrue("non-bank items in A1 stage exam: ${outside.map { it.id }}", outside.isEmpty())
+        assertTrue(plan.items.all { data.exercise(it.id) != null })
+    }
+
+    @Test
+    fun mixedDrillsAreFreshEachTime() {
+        val a = DrillGenerator.generate(null, 10, 1L).map { it.prompt }
+        val b = DrillGenerator.generate(null, 10, 2L).map { it.prompt }
+        assertEquals(10, a.size)
+        assertTrue(a != b)
+    }
+}

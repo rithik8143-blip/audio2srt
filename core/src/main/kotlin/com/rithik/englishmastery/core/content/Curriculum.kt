@@ -1,12 +1,14 @@
 package com.rithik.englishmastery.core.content
 
 import com.rithik.englishmastery.core.content.a1.A1Grammar
+import com.rithik.englishmastery.core.content.a1.A1ExamBank
+import com.rithik.englishmastery.core.content.a1.A1Lessons
 
 /** Entry point to all built-in content. Built once, lazily. */
 object Curriculum {
     val data: CurriculumData by lazy {
         CurriculumData(
-            lessons = SentenceLessons.all + OrganizingLessons.all + GrammarLessons.all.map { A1Grammar.extend(it) } + A1Grammar.lessons +
+            lessons = SentenceLessons.all + A1Lessons.sentence + OrganizingLessons.all + A1Lessons.organizing + GrammarLessons.all.map { A1Grammar.extend(it) } + A1Grammar.lessons +
                 VocabularyContent.lessons + ReadingContent.lessons,
             rules = Rules.all + A1Grammar.rules,
             vocabulary = VocabularyContent.words,
@@ -15,6 +17,8 @@ object Curriculum {
             frameworks = OrganizingLessons.frameworks,
             placement = PlacementContent.all,
             placementPassages = PlacementContent.passages,
+            examBank = A1ExamBank.items,
+            examReadings = A1ExamBank.readings,
         )
     }
 

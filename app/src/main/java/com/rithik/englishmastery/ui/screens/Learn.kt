@@ -9,6 +9,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import com.rithik.englishmastery.core.engine.DrillGenerator
 import com.rithik.englishmastery.core.engine.EvidenceSource
 import com.rithik.englishmastery.core.model.CefrLevel
 import com.rithik.englishmastery.core.model.Lesson
@@ -42,6 +43,7 @@ fun LearnScreen(nav: (String) -> Unit) {
         Module.entries.filter { !it.skill.primary }.forEach { m -> ModuleCard(m, levels[m.skill], progress.keys, nav) }
         SectionTitle("Practice libraries")
         Panel(onClick = { nav("vocabulary") }) { Text("Word bank", style = MaterialTheme.typography.titleMedium); Muted("Every word with meaning, usage, collocations and examples.") }
+        Panel(onClick = { nav("drills") }) { Text("Grammar drills", style = MaterialTheme.typography.titleMedium); Muted("Unlimited, always-new A1 grammar practice. Every set is generated fresh.") }
         Panel(onClick = { nav("topics") }) { Text("Topic library", style = MaterialTheme.typography.titleMedium); Muted("Eight categories, each with beginner, intermediate and advanced questions.") }
     }
 }
@@ -80,6 +82,7 @@ fun ModuleScreen(moduleName: String, nav: (String) -> Unit, onBack: () -> Unit) 
     Screen(m.title, onBack) {
         Muted(m.description)
         if (m == Module.VOCABULARY) SecondaryButton("Open the word bank") { nav("vocabulary") }
+        if (m == Module.GRAMMAR_IN_PRACTICE) SecondaryButton("Unlimited grammar drills") { nav("drills") }
         for (lvl in CefrLevel.entries) {
             val lessons = repo.data.lessons(m, lvl)
             if (lessons.isEmpty()) continue
@@ -176,8 +179,10 @@ fun RulePractice(ruleId: String, nav: (String) -> Unit, onBack: () -> Unit) {
         onBack = onBack, onPractice = { nav("practice/rule/$it") },
         loader = {
             val level = repo.skillLevelsNow()[Skill.GRAMMAR] ?: CefrLevel.A1
-            repo.data.exercisesForRule(ruleId).filter { !it.openEnded }
+            val fixed = repo.data.exercisesForRule(ruleId).filter { !it.openEnded }
                 .sortedBy { kotlin.math.abs(it.level.ordinal - level.ordinal) }.take(8).shuffled().map { RevisionTask(it, "rule:$ruleId") }
+            val drills = if (DrillGenerator.supports(ruleId)) DrillGenerator.generate(ruleId, 4, System.nanoTime()).map { RevisionTask(it, "rule:$ruleId") } else emptyList()
+            (fixed + drills).shuffled()
         },
     ) { vm -> RunSummary(vm, onDone = onBack) }
 }
@@ -202,4 +207,33 @@ fun TopicsScreen(onBack: () -> Unit) {
             Panel { Text(f.name, style = MaterialTheme.typography.titleSmall); Muted(f.whenToUse) }
         }
     }
+}
+
+@Composable
+fun DrillsScreen(nav: (String) -> Unit, onBack: () -> Unit) {
+    Screen("Grammar drills", onBack) {
+        Muted("Each set has 10 new questions built from A1 patterns and word lists, so you can practise as much as you like. Mistakes go to your Mistake Library and the rule comes back in revision.")
+        PrimaryButton("Mixed drill: all topics") { nav("practice/drill/ALL") }
+        SectionTitle("Practise one topic")
+        DrillGenerator.topics.forEach { t ->
+            Panel(onClick = { nav("practice/drill/${t.ruleId}") }, padding = 12.dp) {
+                Text(t.title, style = MaterialTheme.typography.titleSmall)
+            }
+        }
+    }
+}
+
+@Composable
+fun DrillPractice(ruleId: String, nav: (String) -> Unit, onBack: () -> Unit) {
+    val seed = remember(ruleId) { System.nanoTime() }
+    val topic = DrillGenerator.byRule[ruleId]
+    TrackStudyTime("GRAMMAR", "drill-$ruleId-$seed", completed = false)
+    ExerciseRunner(
+        key = "drill-$ruleId-$seed", title = if (topic == null) "Mixed drill" else "Drill: ${topic.title}",
+        config = RunConfig(RunMode.PRACTICE, record = true, source = EvidenceSource.EXERCISE),
+        onBack = onBack, onPractice = { nav("practice/rule/$it") },
+        loader = {
+            DrillGenerator.generate(ruleId.takeIf { it != "ALL" }, 10, seed).map { RevisionTask(it, null) }
+        },
+    ) { vm -> RunSummary(vm, onDone = onBack) }
 }

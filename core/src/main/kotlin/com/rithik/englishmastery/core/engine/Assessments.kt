@@ -92,13 +92,19 @@ object AssessmentBuilder {
     fun stage(data: CurriculumData, level: CefrLevel, lastSeen: Map<String, Long>, now: Long, seed: Long): AssessmentPlan {
         val items = ArrayList<Exercise>()
         for (skill in listOf(Skill.SENTENCE, Skill.GRAMMAR, Skill.ORGANIZING, Skill.VOCABULARY)) {
-            val p = pool(data, skill, level)
-            items += pick(p, 6, lastSeen, now, seed + skill.ordinal, allowOpen = false)
+            // A separate examination bank (items never seen in lessons) is used whenever it covers the level.
+            val bank = data.examBank.filter { it.skill == skill && it.level == level }
+            val p = if (bank.count { !it.openEnded } >= 6) bank else pool(data, skill, level)
+            val count = if (p === bank) (if (skill == Skill.GRAMMAR) 10 else 7) else 6
+            items += pick(p, count, lastSeen, now, seed + skill.ordinal, allowOpen = false)
             if (skill == Skill.SENTENCE || skill == Skill.ORGANIZING) {
-                items += pick(p.filter { it.openEnded }, 1, lastSeen, now, seed + 13 + skill.ordinal, allowOpen = true)
+                val open = p.filter { it.openEnded }.ifEmpty { pool(data, skill, level).filter { it.openEnded } }
+                items += pick(open, 1, lastSeen, now, seed + 13 + skill.ordinal, allowOpen = true)
             }
         }
-        items += readingSet(data, level, seed + 3, 5)
+        val examPassages = data.examReadings.filter { it.level == level }
+        items += if (examPassages.isNotEmpty()) examPassages[((seed + 3) % examPassages.size).toInt().let { if (it < 0) -it else it }].questions
+        else readingSet(data, level, seed + 3, 5)
         return AssessmentPlan(AssessmentType.STAGE, level, items)
     }
 
