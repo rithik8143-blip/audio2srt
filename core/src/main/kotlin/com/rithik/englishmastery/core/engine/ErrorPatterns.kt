@@ -208,7 +208,7 @@ object ErrorPatterns {
         },
 
         // I + are
-        Rule("i-are", SUBJECT_VERB_AGREEMENT, Severity.ERROR, "sva", """\b(I)\s+(are)\b""") { _, _ ->
+        Rule("i-are", SUBJECT_VERB_AGREEMENT, Severity.ERROR, "sva", """(?<!and\s)(?<!or\s)\b(I)\s+(are)\b""") { _, _ ->
             "I am" to "Use 'am' with 'I': 'I am'."
         },
 
