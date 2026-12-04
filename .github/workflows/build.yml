@@ -70,6 +70,9 @@ jobs:
       - name: CutWise unit tests
         run: gradle :cutwise:testReleaseUnitTest --stacktrace
 
+      - name: Academy unit tests
+        run: gradle :academy:testReleaseUnitTest --stacktrace
+
       - name: Build release APKs
         run: gradle assembleRelease --stacktrace
 
@@ -78,6 +81,7 @@ jobs:
           cp app/build/outputs/apk/release/app-release.apk Audio2SRT.apk
           cp enhance/build/outputs/apk/release/enhance-release.apk VoiceEnhance.apk
           cp cutwise/build/outputs/apk/release/cutwise-release.apk CutWise.apk
+          cp academy/build/outputs/apk/release/academy-release.apk BusinessAcademy.apk
 
       - uses: actions/upload-artifact@v4
         with:
@@ -94,7 +98,9 @@ jobs:
             Audio2SRT.apk
             VoiceEnhance.apk
             CutWise.apk
+            BusinessAcademy.apk
           body: |
             **Audio2SRT.apk** – offline audio/video → .srt subtitles (Whisper)
             **VoiceEnhance.apk** – offline noise & echo removal + studio polish (DeepFilterNet3)
             **CutWise.apk** – CUTWISE AI: offline retake detection & automatic talking-head editing (whisper.cpp + Silero VAD + Media3)
+            **BusinessAcademy.apk** – Personal AI Business Academy: 12-level business university, AI mentor (your own Gemini/Claude/OpenAI key), business workspace

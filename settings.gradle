@@ -16,3 +16,4 @@ rootProject.name = "Audio2SRT"
 include ':app'
 include ':enhance'
 include ':cutwise'
+include ':academy'

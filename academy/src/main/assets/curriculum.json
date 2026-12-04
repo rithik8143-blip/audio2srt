@@ -1,0 +1,344 @@
+{
+  "version": 1,
+  "levels": [
+    {
+      "no": 1,
+      "title": "Economics and Business Fundamentals",
+      "summary": "Why businesses exist, how value is created and captured, and the basic economics every decision rests on.",
+      "prerequisites": "None. Start here.",
+      "objectives": [
+        "Explain in your own words what a business is and why customers pay for value",
+        "Use scarcity, opportunity cost, incentives, supply and demand to reason about real decisions",
+        "Describe a business model and tell revenue, gross profit, net profit and cash flow apart",
+        "Sketch a first business model for your philosophy-education brand and name its riskiest assumption"
+      ],
+      "assessment": [
+        "Explains concepts with your own examples, not memorised definitions",
+        "Applies opportunity cost and incentives to a real decision in your business",
+        "Never treats revenue as profit in calculations or reasoning"
+      ],
+      "chapters": [
+        {"title": "What Is a Business?", "summary": "Businesses as systems that solve problems for people in exchange for value; the difference between a hobby, a job and a business."},
+        {"title": "Value Creation and Value Capture", "summary": "Why people pay, how value is perceived, and why creating value is not the same as capturing it."},
+        {"title": "Scarcity and Opportunity Cost", "summary": "Limited time, money and attention; every choice has a hidden price; applying this to your daily hours."},
+        {"title": "Supply, Demand and Prices", "summary": "How markets set prices, elasticity in plain words, and what this means for digital products and courses."},
+        {"title": "Markets and Competition", "summary": "Market types, competitors you see and those you don't, and where attention itself is the scarce market."},
+        {"title": "Incentives and Human Behaviour in Markets", "summary": "Why people and companies do what they are rewarded for; unintended consequences; aligning incentives ethically."},
+        {"title": "Business Models", "summary": "How a business makes money: content, courses, memberships, products, sponsorships; comparing models on effort and risk."},
+        {"title": "Revenue, Costs and Profit", "summary": "Revenue vs gross profit vs net profit vs cash flow vs personal income, with INR worked examples."},
+        {"title": "Thinking from First Principles", "summary": "Breaking business problems into fundamentals, separating facts from assumptions, and testing beliefs cheaply."},
+        {"title": "The Entrepreneur's Mindset", "summary": "Risk, uncertainty, ownership and learning loops; what entrepreneurship really demands with a full-time job."}
+      ]
+    },
+    {
+      "no": 2,
+      "title": "Psychology of Human Behavior",
+      "summary": "How people think, feel and decide, so you can understand your audience deeply and serve them ethically.",
+      "prerequisites": "Level 1: value creation, incentives, business models.",
+      "objectives": [
+        "Explain core human needs and motivations and connect them to buying and learning behaviour",
+        "Recognise major cognitive biases in yourself and in audiences",
+        "Describe how fear, insecurity and conditioning shape behaviour without exploiting them",
+        "Write an ethical persuasion policy for your brand"
+      ],
+      "assessment": [
+        "Identifies biases in realistic scenarios and in own past decisions",
+        "Distinguishes ethical influence from manipulation with reasons",
+        "Connects audience psychology to specific content or product choices"
+      ],
+      "chapters": [
+        {"title": "Human Needs and Motivation", "summary": "Needs, desires and motives; intrinsic vs extrinsic motivation; what your audience is really seeking."},
+        {"title": "How the Mind Makes Decisions", "summary": "Fast and slow thinking, heuristics, and why people rarely decide the way they say they do."},
+        {"title": "Cognitive Biases", "summary": "Confirmation bias, loss aversion, anchoring, social proof and others, with everyday and business examples."},
+        {"title": "Behavioural Economics", "summary": "Where classical economics fails in practice: framing, defaults, mental accounting, present bias."},
+        {"title": "Emotion, Fear and Insecurity", "summary": "The role of emotion in judgement; how fear and insecurity show up in young people's choices."},
+        {"title": "Attention and Perception", "summary": "Why attention is limited, how perception is constructed, and what that means for content."},
+        {"title": "Psychological Conditioning and Beliefs", "summary": "How beliefs and habits form through upbringing, culture and repetition, and how people question them."},
+        {"title": "Trust and Credibility", "summary": "How trust is built and lost; authority, consistency, vulnerability and proof."},
+        {"title": "Ethical Persuasion", "summary": "Influence principles, dark patterns to avoid, and a practical ethics test for marketing."},
+        {"title": "Understanding Your Audience", "summary": "Turning psychology into audience insight: interviews, comments, observation and empathy maps."}
+      ]
+    },
+    {
+      "no": 3,
+      "title": "Customer Research and Market Demand",
+      "summary": "Find real problems, prove people want a solution, and size the opportunity before building.",
+      "prerequisites": "Levels 1–2: value, business models, audience psychology.",
+      "objectives": [
+        "Run problem-discovery interviews without leading questions",
+        "Validate demand with evidence rather than opinions",
+        "Build segments and an ideal customer profile for your audience",
+        "Estimate a market size with transparent assumptions"
+      ],
+      "assessment": [
+        "Interview script avoids leading and hypothetical questions",
+        "Validation plan has measurable pass/fail criteria",
+        "Market sizing states every assumption and its source"
+      ],
+      "chapters": [
+        {"title": "Finding Real Problems", "summary": "Problems vs symptoms vs wants; where to look for painful, frequent, valuable problems."},
+        {"title": "Customer Interviews", "summary": "Asking about past behaviour, not future promises; scripts, note-taking and synthesis."},
+        {"title": "Market Research Methods", "summary": "Primary vs secondary research, surveys, search data, community observation and their limits."},
+        {"title": "Validating Demand", "summary": "Smoke tests, pre-sales, waitlists and small experiments that produce real evidence."},
+        {"title": "Competitor Analysis", "summary": "Direct, indirect and substitute competitors; mapping their offers, gaps and positioning."},
+        {"title": "Customer Segmentation", "summary": "Splitting a broad audience into groups with different needs, contexts and willingness to pay."},
+        {"title": "Ideal Customer Profiles", "summary": "Defining the specific person you serve first, and why narrow beats broad at the start."},
+        {"title": "Jobs To Be Done", "summary": "What progress people are trying to make; functional, emotional and social jobs."},
+        {"title": "Market Sizing", "summary": "Top-down and bottom-up estimates, TAM/SAM/SOM, and honest uncertainty ranges in INR."},
+        {"title": "Product-Market Fit Signals", "summary": "Retention, referrals, pull vs push; how to know you have something people truly want."}
+      ]
+    },
+    {
+      "no": 4,
+      "title": "Branding and Positioning",
+      "summary": "Decide what you stand for, who you are for, and why people should choose you.",
+      "prerequisites": "Level 3: segments, ICP, competitor analysis.",
+      "objectives": [
+        "Write a brand purpose and positioning statement grounded in research",
+        "Identify a defensible point of difference",
+        "Design a consistent voice and story for an educational brand"
+      ],
+      "assessment": [
+        "Positioning names audience, problem, alternative and difference",
+        "Differentiation is backed by evidence or a credible plan",
+        "Brand story is consistent with the mission and audience research"
+      ],
+      "chapters": [
+        {"title": "What a Brand Really Is", "summary": "Brand as the sum of perceptions and promises, not a logo."},
+        {"title": "Brand Purpose and Mission", "summary": "Turning your mission about human suffering and awareness into a clear purpose."},
+        {"title": "Positioning", "summary": "Choosing a place in the audience's mind relative to alternatives."},
+        {"title": "Differentiation", "summary": "Real vs cosmetic differences; perspective, format, depth and personality as differentiators."},
+        {"title": "Brand Strategy", "summary": "Connecting purpose, positioning, offers and channels into one coherent plan."},
+        {"title": "Brand Storytelling", "summary": "Origin story, the audience as hero, and stories that teach."},
+        {"title": "Brand Trust", "summary": "Consistency, honesty, delivering on promises, and handling mistakes publicly."},
+        {"title": "Competitive Advantage", "summary": "Moats for small creators: expertise, community, catalogue, distribution and brand."},
+        {"title": "Audience Perception", "summary": "Measuring how people actually see you; feedback loops and repositioning."},
+        {"title": "Building an Educational Brand", "summary": "Credibility without credentials, teaching style, and long-term reputation."}
+      ]
+    },
+    {
+      "no": 5,
+      "title": "Content Strategy and Storytelling",
+      "summary": "Build a media engine that grows an audience and supports your business model.",
+      "prerequisites": "Level 4: positioning and brand story.",
+      "objectives": [
+        "Choose a content business model and channel strategy that fits your time",
+        "Plan and produce educational content with a repeatable system",
+        "Use storytelling to make philosophy and psychology clear and engaging"
+      ],
+      "assessment": [
+        "Content plan ties each format to an audience goal and business goal",
+        "Production system fits the available 3–4 hours per day",
+        "Experiments have hypotheses and metrics"
+      ],
+      "chapters": [
+        {"title": "Content Business Models", "summary": "How content turns into revenue: ads, sponsorships, products, memberships and funnels."},
+        {"title": "YouTube Strategy", "summary": "Topics, titles, thumbnails, retention and long-form vs Shorts for educational channels."},
+        {"title": "Instagram Strategy", "summary": "Reels, carousels and community on Instagram for ideas-driven creators."},
+        {"title": "Audience Development", "summary": "From viewer to subscriber to community member to customer."},
+        {"title": "Storytelling for Teaching", "summary": "Narrative structures that make abstract ideas concrete and memorable."},
+        {"title": "Educational Content Design", "summary": "Clarity, examples, pacing and checking understanding in video and text."},
+        {"title": "Content Research", "summary": "Finding questions people ask, validating topics and researching responsibly."},
+        {"title": "Production Systems", "summary": "Scripting, recording, editing and publishing workflows, including AI tools."},
+        {"title": "Distribution", "summary": "Repurposing, cross-posting, SEO for video and collaborations."},
+        {"title": "Building a Media Brand", "summary": "Series, formats, recognisable style and long-term catalogue value."}
+      ]
+    },
+    {
+      "no": 6,
+      "title": "Copywriting and Communication",
+      "summary": "Write and speak so that people understand, trust and act.",
+      "prerequisites": "Levels 2 and 5: psychology and storytelling.",
+      "objectives": [
+        "Write clear, persuasive copy without manipulation",
+        "Craft hooks, headlines and structured stories",
+        "Present and negotiate with confidence"
+      ],
+      "assessment": [
+        "Copy is clear, specific and honest about outcomes",
+        "Hooks are tested against alternatives",
+        "Negotiation plan includes BATNA and walk-away point"
+      ],
+      "chapters": [
+        {"title": "Writing Fundamentals", "summary": "Clarity, brevity, structure and the reader's attention."},
+        {"title": "Persuasive Writing", "summary": "Problem, promise, proof and call to action, ethically."},
+        {"title": "Headlines and Hooks", "summary": "Curiosity, specificity and relevance in the first seconds."},
+        {"title": "Story Structure", "summary": "Setup, tension, insight and resolution in scripts and posts."},
+        {"title": "Marketing Communication", "summary": "Messaging hierarchy and consistent messages across channels."},
+        {"title": "Sales Copywriting", "summary": "Landing pages, course pages and emails that convert honestly."},
+        {"title": "Public Communication", "summary": "Speaking on camera, handling criticism and public disagreement."},
+        {"title": "Presentations", "summary": "Structuring talks and slides that teach and persuade."},
+        {"title": "Negotiation", "summary": "Interests vs positions, BATNA, anchoring and sponsorship negotiations."},
+        {"title": "Clear Thinking, Clear Writing", "summary": "How writing exposes muddled thinking and how to fix both."}
+      ]
+    },
+    {
+      "no": 7,
+      "title": "Marketing and Distribution",
+      "summary": "Get your offers in front of the right people in a measurable, repeatable way.",
+      "prerequisites": "Levels 3–6.",
+      "objectives": [
+        "Design a marketing plan combining organic and paid channels",
+        "Build a simple funnel and email system",
+        "Measure acquisition with the right metrics"
+      ],
+      "assessment": [
+        "Plan names channels, audience, message, budget and metrics",
+        "Funnel stages have conversion assumptions",
+        "Analytics separate vanity metrics from decision metrics"
+      ],
+      "chapters": [
+        {"title": "Marketing Fundamentals", "summary": "Market, message, medium; the marketing mix for digital education."},
+        {"title": "Organic Marketing", "summary": "Content, community and word of mouth as compounding channels."},
+        {"title": "Paid Marketing", "summary": "When ads make sense, targeting, creative testing and budgets in INR."},
+        {"title": "Content Distribution", "summary": "Getting each piece of content to more of the right people."},
+        {"title": "SEO", "summary": "Search intent, keywords and evergreen content for websites and YouTube."},
+        {"title": "Social Media Marketing", "summary": "Platform dynamics, algorithms and community management."},
+        {"title": "Email Marketing", "summary": "Owning your audience: lead magnets, newsletters and sequences."},
+        {"title": "Funnels", "summary": "Awareness to purchase stages, and where people drop out."},
+        {"title": "Customer Acquisition", "summary": "Channels, CAC and choosing where to focus first."},
+        {"title": "Marketing Analytics", "summary": "Metrics, attribution limits and running marketing experiments."}
+      ]
+    },
+    {
+      "no": 8,
+      "title": "Sales and Consumer Behavior",
+      "summary": "Help the right people buy, and keep them happy after they do.",
+      "prerequisites": "Levels 2, 6 and 7.",
+      "objectives": [
+        "Map a customer's buying decision and objections",
+        "Price offers using value and psychology ethically",
+        "Design retention for courses and memberships"
+      ],
+      "assessment": [
+        "Objection handling is honest and addresses real concerns",
+        "Pricing rationale uses value, costs and alternatives",
+        "Retention plan has measurable targets"
+      ],
+      "chapters": [
+        {"title": "Sales Fundamentals", "summary": "Sales as helping decisions; sales in creator businesses."},
+        {"title": "How People Buy", "summary": "Buying journeys, triggers, risk and the role of trust."},
+        {"title": "Customer Objections", "summary": "Price, time, trust and fit objections and honest answers."},
+        {"title": "Ethical Persuasion in Sales", "summary": "Urgency, scarcity and proof without false claims."},
+        {"title": "Sales Conversations", "summary": "Discovery calls, listening and closing respectfully."},
+        {"title": "Pricing Psychology", "summary": "Anchoring, tiers, payment plans and Indian price sensitivity."},
+        {"title": "Conversion", "summary": "Improving conversion across pages, webinars and launches."},
+        {"title": "Customer Retention", "summary": "Onboarding, completion rates and churn in memberships."},
+        {"title": "Relationship Building", "summary": "Long-term customer relationships and community loyalty."},
+        {"title": "Sales Systems", "summary": "Repeatable launches, evergreen funnels and CRM basics."}
+      ]
+    },
+    {
+      "no": 9,
+      "title": "Product Development",
+      "summary": "Turn validated problems into courses, apps and digital products people value.",
+      "prerequisites": "Levels 3 and 8.",
+      "objectives": [
+        "Choose product opportunities based on evidence",
+        "Build and test an MVP quickly",
+        "Iterate toward product-market fit"
+      ],
+      "assessment": [
+        "MVP scope is the smallest test of the riskiest assumption",
+        "Validation uses behaviour, not compliments",
+        "Iteration decisions cite user data"
+      ],
+      "chapters": [
+        {"title": "Product Opportunities", "summary": "Where products come from: audience problems, content demand and gaps."},
+        {"title": "Product Research", "summary": "Researching needs, alternatives and willingness to pay."},
+        {"title": "MVP Development", "summary": "Minimum viable products for courses, apps and communities."},
+        {"title": "Software and App Businesses", "summary": "How app businesses work: costs, distribution, retention and monetisation."},
+        {"title": "Digital Products", "summary": "Ebooks, workbooks, templates and toolkits: creation and delivery."},
+        {"title": "Course Development", "summary": "Learning design, curriculum, cohort vs self-paced and completion."},
+        {"title": "Product Validation", "summary": "Pre-sales, pilots and beta cohorts."},
+        {"title": "User Experience", "summary": "Usability, onboarding and designing for learners."},
+        {"title": "Product Iteration", "summary": "Feedback loops, prioritisation and versioning."},
+        {"title": "Reaching Product-Market Fit", "summary": "Measuring fit and deciding to persevere, pivot or stop."}
+      ]
+    },
+    {
+      "no": 10,
+      "title": "Finance, Accounting and Profitability",
+      "summary": "Understand the numbers that decide whether a business survives and grows.",
+      "prerequisites": "Level 1 chapter 8; Levels 7–9.",
+      "objectives": [
+        "Read and build simple P&L and cash-flow models in INR",
+        "Calculate unit economics, CAC and LTV",
+        "Budget and forecast with scenarios; know tax basics to ask the right questions"
+      ],
+      "assessment": [
+        "Models separate revenue, gross profit, net profit and cash",
+        "Unit economics use stated assumptions",
+        "Forecasts include best, base and worst cases"
+      ],
+      "chapters": [
+        {"title": "Revenue", "summary": "Revenue streams, recognition and recurring vs one-time revenue."},
+        {"title": "Expenses", "summary": "Types of expenses for creator businesses and tools."},
+        {"title": "Gross and Net Profit", "summary": "Margins, what goes where, and worked INR examples."},
+        {"title": "Cash Flow", "summary": "Why profitable businesses still run out of cash; timing of money."},
+        {"title": "Fixed and Variable Costs", "summary": "Cost behaviour, break-even and operating leverage."},
+        {"title": "Pricing for Profit", "summary": "Cost-plus, value-based and competitive pricing with margins."},
+        {"title": "Unit Economics, CAC and LTV", "summary": "Per-customer economics and when growth is healthy."},
+        {"title": "Budgeting", "summary": "Monthly budgets, runway and spending discipline."},
+        {"title": "Forecasting", "summary": "Scenario forecasts toward ₹10–20 lakh monthly revenue and what profit that implies."},
+        {"title": "Tax Fundamentals and Financial Decisions", "summary": "GST and income tax concepts to discuss with a professional; separating business and personal money."}
+      ]
+    },
+    {
+      "no": 11,
+      "title": "Business Management and Leadership",
+      "summary": "Run the business through systems and people instead of personal effort alone.",
+      "prerequisites": "Levels 1–10.",
+      "objectives": [
+        "Document core processes and operating rhythms",
+        "Decide what to delegate and how to hire",
+        "Lead a small team with clear goals and feedback"
+      ],
+      "assessment": [
+        "SOPs are specific enough for someone else to follow",
+        "Hiring plan ties roles to bottlenecks and budget",
+        "Performance measures are leading and lagging"
+      ],
+      "chapters": [
+        {"title": "Business Operations", "summary": "What operations are in a content and education business."},
+        {"title": "Systems and Processes", "summary": "SOPs, checklists and automation."},
+        {"title": "Productivity", "summary": "Focus, energy and deep work with a full-time job."},
+        {"title": "Leadership", "summary": "Vision, responsibility and leading by example."},
+        {"title": "Hiring", "summary": "First hires and freelancers: editors, researchers, community managers."},
+        {"title": "Team Management", "summary": "Goals, communication, feedback and remote teams."},
+        {"title": "Delegation", "summary": "What to keep, what to hand over and how to check quality."},
+        {"title": "Organisational Structure", "summary": "Roles and structures as the business grows."},
+        {"title": "Performance Measurement", "summary": "KPIs, OKRs and dashboards that drive decisions."},
+        {"title": "Operational Efficiency", "summary": "Finding bottlenecks and improving throughput."}
+      ]
+    },
+    {
+      "no": 12,
+      "title": "Entrepreneurship and Scaling",
+      "summary": "Grow a durable company: strategy, scale, partnerships, capital and risk.",
+      "prerequisites": "Levels 1–11.",
+      "objectives": [
+        "Build a long-term strategy and optimise the business model",
+        "Plan scaling and partnerships with risk controls",
+        "Allocate capital and time toward the highest-return opportunities"
+      ],
+      "assessment": [
+        "Strategy shows trade-offs and what you will not do",
+        "Scaling plan identifies constraints and risks",
+        "Capital allocation compares options with expected returns"
+      ],
+      "chapters": [
+        {"title": "Entrepreneurial Strategy", "summary": "Choosing where to play and how to win."},
+        {"title": "Business Model Optimisation", "summary": "Improving margins, mix of revenue streams and leverage."},
+        {"title": "Sustainable Competitive Advantage", "summary": "Building advantages that compound over years."},
+        {"title": "Scaling", "summary": "What breaks when you grow and how to prepare."},
+        {"title": "Expansion", "summary": "New audiences, languages, products and geographies."},
+        {"title": "Strategic Partnerships", "summary": "Collaborations, licensing and sponsorship partnerships."},
+        {"title": "Capital Allocation", "summary": "Reinvesting profits, bootstrapping vs outside capital."},
+        {"title": "Risk Management", "summary": "Platform risk, key-person risk, legal and reputational risk."},
+        {"title": "Innovation", "summary": "Staying relevant: experiments, new formats and AI."},
+        {"title": "Long-Term Strategy", "summary": "Building a company that lasts and stays true to its mission."}
+      ]
+    }
+  ]
+}
