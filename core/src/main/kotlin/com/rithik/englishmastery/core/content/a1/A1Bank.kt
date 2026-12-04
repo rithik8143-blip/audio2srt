@@ -12,11 +12,12 @@ import com.rithik.englishmastery.core.model.MistakeCategory
  *   A|sentence to arrange                                 (arrange the words)
  *   T|instruction|source|answer;other answer|why          (transform)
  *   C|two sentences|answer;other answer|why               (combine)
+ *   O|instruction|first idea;second idea;...|why           (put ideas in order)
  */
 internal object A1Bank {
 
     private val sources: Map<String, List<String>> by lazy {
-        (A1GrammarBank1.all + A1GrammarBank2.all + A1GrammarBank3.all)
+        (A1GrammarBank1.all + A1GrammarBank2.all + A1GrammarBank3.all + A1SentenceBank.all + A1OrganizingBank.all + A1VocabBank.all)
             .groupBy({ it.first }, { it.second })
     }
 
@@ -37,6 +38,7 @@ internal object A1Bank {
                 "A" -> { need(2); ex.arrange(p[1]) }
                 "T" -> { need(5); ex.transform(p[1], p[2], *answers(p[3]), why = p[4]) }
                 "C" -> { need(4); ex.combine(p[1], *answers(p[2]), why = p[3]) }
+                "O" -> { need(4); ex.order(p[1], answers(p[2]).toList(), p[3]) }
                 else -> error("${lesson.id}: unknown line type: $line")
             }
         }

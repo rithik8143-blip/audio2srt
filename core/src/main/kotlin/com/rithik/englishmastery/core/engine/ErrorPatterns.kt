@@ -117,7 +117,7 @@ object ErrorPatterns {
     private fun previousWord(text: String, index: Int): String? {
         val before = text.substring(0, index).trimEnd()
         val m = Regex("([A-Za-z']+)$").find(before) ?: return null
-        return m.value.lowercase()
+        return m.value.lowercase().trim('\'').ifEmpty { null }
     }
 
     private val SUBJUNCTIVE_TRIGGERS = setOf("insist", "demand", "suggest", "recommend", "essential", "important", "vital", "request", "require", "propose", "ask", "urge", "crucial", "necessary")
