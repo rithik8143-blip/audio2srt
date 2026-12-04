@@ -253,13 +253,133 @@ interface UsageDao {
     suspend fun add(u: AiUsage)
 }
 
+@Dao
+interface OfflineDao {
+    // lesson progress
+    @Query("SELECT * FROM lesson_state")
+    fun lessonStates(): Flow<List<LessonState>>
+
+    @Query("SELECT * FROM lesson_state WHERE lessonKey = :key")
+    fun lessonState(key: String): Flow<LessonState?>
+
+    @Query("SELECT * FROM lesson_state WHERE lessonKey = :key")
+    suspend fun lessonStateNow(key: String): LessonState?
+
+    @Query("SELECT * FROM lesson_state")
+    suspend fun lessonStatesNow(): List<LessonState>
+
+    @Upsert
+    suspend fun upsertLessonState(s: LessonState)
+
+    // assessments
+    @Insert
+    suspend fun addAttempt(a: Attempt): Long
+
+    @Query("SELECT * FROM attempts ORDER BY createdAt DESC")
+    fun attempts(): Flow<List<Attempt>>
+
+    @Insert
+    suspend fun addAnswers(a: List<AnswerRecord>)
+
+    @Query("SELECT * FROM answers ORDER BY createdAt DESC")
+    fun answers(): Flow<List<AnswerRecord>>
+
+    @Query("SELECT * FROM answers ORDER BY createdAt DESC")
+    suspend fun answersNow(): List<AnswerRecord>
+
+    // written work
+    @Insert
+    suspend fun addReflection(r: Reflection): Long
+
+    @Query("SELECT * FROM reflections ORDER BY createdAt DESC")
+    fun reflections(): Flow<List<Reflection>>
+
+    @Query("SELECT * FROM reflections WHERE ref LIKE :prefix || '%' ORDER BY createdAt DESC")
+    fun reflectionsFor(prefix: String): Flow<List<Reflection>>
+
+    @Delete
+    suspend fun deleteReflection(r: Reflection)
+
+    // simulations
+    @Upsert
+    suspend fun upsertSimRun(r: SimRun): Long
+
+    @Query("SELECT * FROM sim_runs ORDER BY updatedAt DESC")
+    fun simRuns(): Flow<List<SimRun>>
+
+    @Query("SELECT * FROM sim_runs WHERE simId = :simId AND finished = 0 ORDER BY updatedAt DESC LIMIT 1")
+    suspend fun openSimRun(simId: String): SimRun?
+
+    // revision
+    @Insert
+    suspend fun addRevision(r: List<RevisionItem>)
+
+    @Query("SELECT * FROM revision WHERE done = 0 ORDER BY createdAt")
+    fun openRevision(): Flow<List<RevisionItem>>
+
+    @Query("SELECT * FROM revision WHERE done = 0")
+    suspend fun openRevisionNow(): List<RevisionItem>
+
+    @Query("UPDATE revision SET done = 1 WHERE questionId IN (:ids)")
+    suspend fun resolveRevision(ids: List<String>)
+
+    // documents
+    @Insert
+    suspend fun addDocument(d: DocumentEntity): Long
+
+    @Update
+    suspend fun updateDocument(d: DocumentEntity)
+
+    @Delete
+    suspend fun deleteDocument(d: DocumentEntity)
+
+    @Query("SELECT * FROM documents ORDER BY importedAt DESC")
+    fun documents(): Flow<List<DocumentEntity>>
+
+    @Query("SELECT * FROM documents ORDER BY importedAt DESC")
+    suspend fun documentsNow(): List<DocumentEntity>
+
+    @Query("SELECT * FROM documents WHERE id = :id")
+    fun document(id: Long): Flow<DocumentEntity?>
+
+    @Query("SELECT * FROM documents WHERE sha256 = :sha LIMIT 1")
+    suspend fun documentByHash(sha: String): DocumentEntity?
+
+    @Query("SELECT * FROM doc_marks WHERE docId = :docId ORDER BY page")
+    fun marks(docId: Long): Flow<List<DocMark>>
+
+    @Insert
+    suspend fun addMark(m: DocMark): Long
+
+    @Delete
+    suspend fun deleteMark(m: DocMark)
+
+    @Query("DELETE FROM doc_marks WHERE docId = :docId")
+    suspend fun deleteMarksOf(docId: Long)
+
+    // audit
+    @Query("SELECT * FROM audit_answers")
+    fun auditAnswers(): Flow<List<AuditAnswerEntity>>
+
+    @Query("SELECT * FROM audit_answers")
+    suspend fun auditAnswersNow(): List<AuditAnswerEntity>
+
+    @Upsert
+    suspend fun upsertAudit(a: AuditAnswerEntity)
+
+    @Query("DELETE FROM audit_answers")
+    suspend fun clearAudit()
+}
+
 @Database(
     entities = [
         LessonEntity::class, ChapterProgress::class, Bookmark::class, Note::class, ChatThread::class,
         ChatMessage::class, MemoryItem::class, StudySession::class, Project::class, ProjectTask::class,
         WorkspaceDoc::class, Milestone::class, RoadmapProposal::class, AssessmentResult::class, AiUsage::class,
+        LessonState::class, Attempt::class, AnswerRecord::class, Reflection::class, SimRun::class,
+        RevisionItem::class, DocumentEntity::class, DocMark::class, AuditAnswerEntity::class,
     ],
-    version = 1,
+    version = 2,
     exportSchema = true,
 )
 abstract class AcademyDb : RoomDatabase() {
@@ -269,12 +389,13 @@ abstract class AcademyDb : RoomDatabase() {
     abstract fun memory(): MemoryDao
     abstract fun workspace(): WorkspaceDao
     abstract fun usage(): UsageDao
+    abstract fun offline(): OfflineDao
 
     companion object {
         fun create(context: Context): AcademyDb =
             Room.databaseBuilder(context, AcademyDb::class.java, "academy.db")
-                // Future schema changes must add explicit Migration objects here; no destructive fallback,
-                // so the user's learning history is never silently wiped.
+                // Explicit migrations only; no destructive fallback, so learning history is never silently wiped.
+                .addMigrations(Migrations.MIGRATION_1_2)
                 .build()
     }
 }

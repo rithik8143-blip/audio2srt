@@ -1,0 +1,83 @@
+{
+  "concepts": ["first_principles", "assumption", "fact_vs_belief", "five_whys", "hypothesis", "experiment", "confirmation_bias", "evidence_ladder"],
+  "questions": [
+    {"id": "1.9a.1", "type": "mcq", "lesson": 1, "difficulty": 1, "competency": "PROBLEM_SOLVING", "objective": "Analogy vs first principles",
+     "prompt": "'Other creators post daily, so I should too' is an example of…",
+     "options": ["First-principles reasoning", "Reasoning by analogy", "A verified fact", "A hypothesis test"],
+     "answer": 1, "explanation": "It copies a practice without checking its assumptions."},
+    {"id": "1.9a.2", "type": "match", "lesson": 1, "difficulty": 2, "competency": "PROBLEM_SOLVING", "objective": "Fact, assumption, belief, opinion",
+     "prompt": "Classify each statement.",
+     "pairs": [["My last video had 3,400 views", "Fact"], ["Viewers will pay for a journal", "Assumption"], ["Selling is always manipulative", "Belief"], ["Dark thumbnails look nicer", "Opinion"]],
+     "explanation": "Facts can be verified; assumptions need testing; beliefs and opinions should be examined."},
+    {"id": "1.9a.3", "type": "order", "lesson": 1, "difficulty": 2, "competency": "PROBLEM_SOLVING", "objective": "Process",
+     "prompt": "Order the steps of first-principles problem solving.",
+     "items": ["State the problem precisely", "List assumptions behind the usual solution", "Challenge each assumption", "Identify fundamental truths", "Rebuild a solution", "Test it cheaply"],
+     "explanation": "Break down, then rebuild, then test."},
+    {"id": "1.9a.4", "type": "tf", "lesson": 1, "difficulty": 1, "competency": "PROBLEM_SOLVING", "objective": "When to use",
+     "prompt": "You should use full first-principles reasoning for every small daily decision.",
+     "answer": false, "explanation": "It is slow; reserve it for important, uncertain decisions."},
+    {"id": "1.9b.1", "type": "order", "lesson": 2, "difficulty": 2, "competency": "DECISION_MAKING", "objective": "Evidence ladder",
+     "prompt": "Order the evidence from weakest to strongest.",
+     "items": ["Your own opinion", "Friends saying 'nice idea'", "Comments saying 'I'd buy that'", "Joining a waitlist", "Pre-paying", "Paying again and recommending"],
+     "explanation": "Behaviour and payment beat words."},
+    {"id": "1.9b.2", "type": "mcq", "lesson": 2, "difficulty": 2, "competency": "DECISION_MAKING", "objective": "Hypothesis",
+     "prompt": "Which is a good testable hypothesis?",
+     "options": ["People will love my course", "If I offer a ₹299 journal to 2,000 followers, at least 20 will pre-order within 14 days", "Philosophy is important", "My content is better than others"],
+     "answer": 1, "explanation": "It predicts a measurable outcome with a threshold and deadline."},
+    {"id": "1.9b.3", "type": "scenario", "lesson": 2, "difficulty": 3, "competency": "DECISION_MAKING", "objective": "Confirmation bias",
+     "prompt": "You set a threshold of 20 pre-orders and got 8. A friend says 'eight is great for a start, call it a success.' Best response?",
+     "options": ["Agree and build the full product", "Treat it as a miss, find out why by interviewing non-buyers, then change and retest", "Stop the business entirely", "Ignore the data"],
+     "answer": 1, "explanation": "Reinterpreting a missed threshold is confirmation bias; learn why, then change and retest."},
+    {"id": "1.9b.4", "type": "fill", "lesson": 2, "difficulty": 1, "competency": "PROBLEM_SOLVING", "objective": "Bias",
+     "prompt": "Noticing mainly the evidence that supports what you already believe is called ______ bias.",
+     "accept": ["confirmation"], "explanation": "Set thresholds in advance to protect against it."},
+    {"id": "1.9b.5", "type": "written", "lesson": 2, "difficulty": 3, "competency": "PROBLEM_SOLVING", "objective": "Experiment design",
+     "prompt": "Write one experiment for this month: belief, hypothesis, test, threshold, deadline, and what you'll do if it fails.",
+     "keywords": ["hypothesis", "threshold", "deadline", "test", "if", "fails"],
+     "rubric": ["Belief turned into a falsifiable hypothesis", "Test measures behaviour, not opinions", "Threshold and deadline set in advance", "Clear plan for both outcomes"],
+     "model": "Belief: my audience wants live sessions. Hypothesis: if I announce a free live reflection session a week ahead, 40 people attend live and 10 ask for another. Test: one session on Sunday 8 pm. Threshold: 40 live / 10 requests. Deadline: next Sunday. If it fails: survey attendees about timing and format, then test a recorded workshop instead."}
+  ],
+  "socratic": {
+    "title": "Question one 'rule' you follow",
+    "start": "s1",
+    "nodes": {
+      "s1": {"question": "Name one rule about content or business you follow because 'everyone says so'.",
+             "hints": ["Posting frequency?", "Video length?", "Needing a big audience before selling?"],
+             "perspectives": "Common rules often began as someone's context-specific experience.",
+             "next": [{"label": "I have one", "to": "s2"}]},
+      "s2": {"question": "What evidence supports this rule for *your* audience — not in general?",
+             "hints": ["Your own analytics?", "A test you ran?"],
+             "perspectives": "If the only evidence is that others say it, it's an untested assumption.",
+             "next": [{"label": "I have evidence", "to": "s3"}, {"label": "Mostly others say it", "to": "s4"}]},
+      "s3": {"question": "Could the evidence have another explanation? Can you think of a counterexample?",
+             "hints": ["Was something else different that week?"],
+             "perspectives": "Alternative explanations keep you honest; correlation is not causation.",
+             "next": [{"label": "Continue", "to": "s5"}]},
+      "s4": {"question": "What would happen if the opposite of the rule were true for your audience?",
+             "hints": ["Fewer, deeper videos?", "Selling to a small audience?"],
+             "perspectives": "Imagining the opposite exposes the assumption and suggests a test.",
+             "next": [{"label": "Continue", "to": "s5"}]},
+      "s5": {"question": "Design the cheapest test that could prove the rule wrong within two weeks.",
+             "hints": ["One video, one post, one offer"],
+             "perspectives": "Write it as an experiment card. Whatever happens, you replace a belief with evidence.",
+             "next": []}
+    }
+  },
+  "case": {
+    "title": "SpaceX: rethinking why rockets cost so much",
+    "company": "Space Exploration Technologies (SpaceX)",
+    "body": "## Background\nSpaceX was founded in 2002 with the goal of dramatically reducing the cost of access to space. At the time, launches were very expensive and rockets were generally discarded after one use.\n\n## The first-principles argument\nIn a widely quoted 2012 interview, Elon Musk described asking what a rocket is made of (aluminium alloys, titanium, copper, carbon fibre and so on) and what those materials cost on the commodity market. He said the raw materials were only a small percentage — he cited around 2% — of a typical rocket's price. The gap suggested that cost came mostly from how rockets were designed, built and thrown away, not from physics.\n\n## The approach\n- More in-house manufacturing to control cost.\n- Iterative design with frequent testing, including public failures.\n- Pursuing reusability: in December 2015 a Falcon 9 first stage landed successfully after an orbital launch, and reflown boosters later became routine.\n\n## Lessons\n1. Asking 'what is this made of, and what must it cost?' exposes assumptions hidden in an industry's prices.\n2. First-principles insights still require years of testing and failure to become reality.\n3. Quoted figures from interviews are claims; treat them as illustrations of reasoning, not audited data.",
+    "questions": [
+      {"q": "What assumption about rockets did the reasoning challenge?", "model": "That rockets must be expensive and single-use; cost was treated as fixed by the industry rather than by fundamental material and physics limits."},
+      {"q": "Apply the same question to your product: what is it 'made of' and what must it cost?", "model": "A course is made of ideas, recordings, worksheets and support time. The cost to produce copies is low; the real costs are creation time and support. That suggests investing in one high-quality version and reusing it, while pricing on value rather than on production cost."}
+    ],
+    "sources": "Based on SpaceX's public history (founded 2002; first orbital-class booster landing December 2015) and Elon Musk's widely quoted 2012 interview remarks; the 2% figure is his claim."
+  },
+  "assignment": {
+    "title": "Belief → test",
+    "task": "Choose one important belief about your business. Write facts, assumptions and unknowns; run five whys on the related problem; turn the belief into a hypothesis with a threshold and deadline; and plan what you'll do for each outcome.",
+    "rubric": ["Facts, assumptions and unknowns are clearly separated", "Five whys reaches a deeper cause", "Hypothesis is falsifiable with threshold and deadline", "Decision plan covers continue / change / stop"],
+    "model": "Belief: I need 1 lakh subscribers before selling. Facts: 2,300 subscribers, ~150 comments/month. Assumptions: small audiences don't buy. Unknown: willingness to pay. Five whys → root: fear that selling looks greedy. Hypothesis: 15 people pre-order a ₹299 journal in 10 days. Continue if ≥15, change offer if 5–14, rethink audience if <5."
+  },
+  "simulation": "sim_validate_app"
+}

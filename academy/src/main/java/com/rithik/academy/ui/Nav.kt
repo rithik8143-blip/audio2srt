@@ -15,7 +15,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Build
 import androidx.compose.material.icons.filled.DateRange
-import androidx.compose.material.icons.filled.Face
+import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Settings
@@ -46,10 +46,10 @@ import androidx.navigation.navArgument
 enum class Tab(val route: String, val label: String, val icon: ImageVector) {
     LEARN("learn", "Learn", Icons.Filled.Home),
     BUSINESS("business", "Business", Icons.Filled.Build),
-    MENTORS("mentors", "Mentors", Icons.Filled.Face),
-    ANALYTICS("analytics", "Analytics", Icons.Filled.DateRange),
     LIBRARY("library", "Library", Icons.Filled.Search),
+    ANALYTICS("analytics", "Analytics", Icons.Filled.DateRange),
     GOALS("goals", "Goals", Icons.Filled.Star),
+    RESOURCES("resources", "Resources", Icons.Filled.Info),
 }
 
 @Composable
@@ -81,25 +81,48 @@ fun AcademyRoot() {
         NavHost(nav, startDestination = Tab.LEARN.route, modifier = Modifier.padding(pad)) {
             composable(Tab.LEARN.route) { LearnHome(nav) }
             composable(Tab.BUSINESS.route) { BusinessHome(nav) }
-            composable(Tab.MENTORS.route) { MentorsScreen(nav) }
-            composable(Tab.ANALYTICS.route) { AnalyticsScreen(nav) }
             composable(Tab.LIBRARY.route) { LibraryScreen(nav) }
+            composable(Tab.ANALYTICS.route) { AnalyticsScreen(nav) }
             composable(Tab.GOALS.route) { GoalsScreen(nav) }
+            composable(Tab.RESOURCES.route) { ResourcesScreen(nav) }
             composable("settings") { SettingsScreen(nav) }
-            composable("usage") { UsageScreen(nav) }
             composable("memory") { MemoryScreen(nav) }
+            composable("archive") { ArchiveScreen(nav) }
             composable("session") { SessionScreen(nav) }
+            composable("audit") { AuditScreen(nav) }
+            composable("glossary") { GlossaryScreen(nav) }
+            composable("calculators") { CalculatorsScreen(nav) }
+            composable("simulations") { SimulationsScreen(nav) }
+            composable("templates") { TemplatesScreen(nav) }
+            composable("revision") { RevisionScreen(nav) }
             composable("level/{n}", listOf(navArgument("n") { type = NavType.IntType })) {
                 LevelScreen(nav, it.arguments!!.getInt("n"))
             }
             composable("chapter/{l}/{c}", listOf(navArgument("l") { type = NavType.IntType }, navArgument("c") { type = NavType.IntType })) {
                 ChapterScreen(nav, it.arguments!!.getInt("l"), it.arguments!!.getInt("c"))
             }
-            composable("lesson/{id}", listOf(navArgument("id") { type = NavType.LongType })) {
-                ReaderScreen(nav, it.arguments!!.getLong("id"))
+            composable("lesson/{key}") { ReaderScreen(nav, it.arguments!!.getString("key")!!) }
+            composable("quiz/{kind}/{l}/{c}?lesson={lesson}", listOf(navArgument("l") { type = NavType.IntType }, navArgument("c") { type = NavType.IntType },
+                navArgument("lesson") { type = NavType.IntType; defaultValue = 0 })) {
+                QuizScreen(nav, it.arguments!!.getString("kind")!!, it.arguments!!.getInt("l"), it.arguments!!.getInt("c"), it.arguments!!.getInt("lesson"))
             }
+            composable("socratic/{l}/{c}", listOf(navArgument("l") { type = NavType.IntType }, navArgument("c") { type = NavType.IntType })) {
+                SocraticScreen(nav, it.arguments!!.getInt("l"), it.arguments!!.getInt("c"))
+            }
+            composable("case/{l}/{c}", listOf(navArgument("l") { type = NavType.IntType }, navArgument("c") { type = NavType.IntType })) {
+                CaseScreen(nav, it.arguments!!.getInt("l"), it.arguments!!.getInt("c"))
+            }
+            composable("assignment/{l}/{c}", listOf(navArgument("l") { type = NavType.IntType }, navArgument("c") { type = NavType.IntType })) {
+                AssignmentScreen(nav, it.arguments!!.getInt("l"), it.arguments!!.getInt("c"))
+            }
+            composable("sim/{id}") { SimulationScreen(nav, it.arguments!!.getString("id")!!) }
+            composable("concept/{id}") { ConceptScreen(nav, it.arguments!!.getString("id")!!) }
+            composable("calc/{id}") { CalculatorScreen(nav, it.arguments!!.getString("id")!!) }
             composable("chat/{id}", listOf(navArgument("id") { type = NavType.LongType })) {
-                ChatScreen(nav, it.arguments!!.getLong("id"))
+                ArchivedChatScreen(nav, it.arguments!!.getLong("id"))
+            }
+            composable("oldlesson/{id}", listOf(navArgument("id") { type = NavType.LongType })) {
+                ArchivedLessonScreen(nav, it.arguments!!.getLong("id"))
             }
             composable("project/{id}", listOf(navArgument("id") { type = NavType.LongType })) {
                 ProjectScreen(nav, it.arguments!!.getLong("id"))
@@ -107,13 +130,16 @@ fun AcademyRoot() {
             composable("doc/{id}", listOf(navArgument("id") { type = NavType.LongType })) {
                 DocScreen(nav, it.arguments!!.getLong("id"))
             }
-            composable("note/{id}?lesson={lesson}&project={project}", listOf(
+            composable("reader/{id}", listOf(navArgument("id") { type = NavType.LongType })) {
+                DocumentReaderScreen(nav, it.arguments!!.getLong("id"))
+            }
+            composable("note/{id}?ref={ref}&project={project}", listOf(
                 navArgument("id") { type = NavType.LongType },
-                navArgument("lesson") { type = NavType.LongType; defaultValue = -1L },
+                navArgument("ref") { type = NavType.StringType; nullable = true; defaultValue = null },
                 navArgument("project") { type = NavType.LongType; defaultValue = -1L },
             )) {
                 val a = it.arguments!!
-                NoteScreen(nav, a.getLong("id"), a.getLong("lesson").takeIf { v -> v > 0 }, a.getLong("project").takeIf { v -> v > 0 })
+                NoteScreen(nav, a.getLong("id"), a.getString("ref"), a.getLong("project").takeIf { v -> v > 0 })
             }
         }
     }

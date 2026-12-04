@@ -1,0 +1,82 @@
+{
+  "concepts": ["business_model", "value_proposition", "revenue_stream", "cost_structure", "recurring_revenue", "minimum_viable_offer", "diversification"],
+  "questions": [
+    {"id": "1.7a.1", "type": "mcq", "lesson": 1, "difficulty": 1, "competency": "STRATEGY", "objective": "Definition",
+     "prompt": "A business model is best described as…",
+     "options": ["How a business makes money", "The logic of how a business creates, delivers and captures value", "A financial spreadsheet", "A company's logo and brand"],
+     "answer": 1, "explanation": "Revenue is only one of nine blocks."},
+    {"id": "1.7a.2", "type": "match", "lesson": 1, "difficulty": 2, "competency": "STRATEGY", "objective": "Building blocks",
+     "prompt": "Match each item to its business model block.",
+     "pairs": [["Overthinking college students", "Customer segments"], ["YouTube and an email list", "Channels"], ["A ₹299 guided journal", "Revenue streams"], ["Your research and scripting", "Key activities"]],
+     "explanation": "Each block answers a different question."},
+    {"id": "1.7a.3", "type": "mcq", "lesson": 1, "difficulty": 3, "competency": "STRATEGY", "objective": "Coherence",
+     "prompt": "Which model is incoherent?",
+     "options": ["Free videos → email list → ₹299 workbook for students", "₹25,000 luxury coaching sold mainly to school students with pocket money", "Membership for committed learners with monthly live sessions", "Sponsorship from a relevant journaling app for a large audience"],
+     "answer": 1, "explanation": "Price and segment contradict each other."},
+    {"id": "1.7a.4", "type": "tf", "lesson": 1, "difficulty": 1, "competency": "FINANCE", "objective": "Recurring revenue",
+     "prompt": "Recurring revenue is more predictable but requires delivering value every period.",
+     "answer": true, "explanation": "Members leave when the ongoing value drops."},
+    {"id": "1.7b.1", "type": "numeric", "lesson": 2, "difficulty": 2, "competency": "DECISION_MAKING", "objective": "Weighted score",
+     "prompt": "Weights: demand 0.3, effort 0.2, speed 0.2, trust 0.15, asset 0.15. A stream scores 4, 4, 4, 5, 4. What is its weighted score (two decimals)?",
+     "answer": 4.15, "tolerance": 0.01, "explanation": "0.3×4 + 0.2×4 + 0.2×4 + 0.15×5 + 0.15×4 = 1.2+0.8+0.8+0.75+0.6 = 4.15."},
+    {"id": "1.7b.2", "type": "order", "lesson": 2, "difficulty": 2, "competency": "STRATEGY", "objective": "Sequencing",
+     "prompt": "Order this common sequence for an educational creator.",
+     "items": ["Content builds trust", "Email list", "Low-priced digital product", "Course or cohort", "Membership"],
+     "explanation": "Each step builds the asset the next one needs. It's a common pattern, not a law."},
+    {"id": "1.7b.3", "type": "mcq", "lesson": 2, "difficulty": 2, "competency": "RISK", "objective": "Early diversification",
+     "prompt": "Why is launching six revenue streams at once usually a mistake for a part-time founder?",
+     "options": ["It is illegal", "Scarce time is spread so thin that none works well, and you can't tell what's working", "Customers hate choice", "Revenue becomes too high"],
+     "answer": 1, "explanation": "Sequence first; diversify after one stream works."},
+    {"id": "1.7b.4", "type": "numeric", "lesson": 2, "difficulty": 1, "competency": "FINANCE", "objective": "Small test revenue",
+     "prompt": "2,000 engaged followers, 1% buy a ₹299 journal. Revenue in ₹ (before fees)?",
+     "answer": 5980, "tolerance": 0, "explanation": "2,000 × 1% = 20 buyers × ₹299 = ₹5,980."},
+    {"id": "1.7b.5", "type": "written", "lesson": 2, "difficulty": 3, "competency": "STRATEGY", "objective": "Choose first stream",
+     "prompt": "Name your first revenue stream and write a 60-day test with one measurable success signal.",
+     "keywords": ["60", "days", "buyers", "price", "signal", "test"],
+     "rubric": ["One stream chosen with reasons from audience and capacity", "Success signal is measurable (number, date)", "Test is achievable with available time", "States what happens if the signal is missed"],
+     "model": "First stream: a ₹299 guided journal on noticing overthinking. Test: by day 60, 30 paid buyers from YouTube and Instagram traffic plus a waitlist. If fewer than 10 buy, I'll interview 5 viewers to learn why before changing the offer."}
+  ],
+  "socratic": {
+    "title": "Which revenue stream first?",
+    "start": "s1",
+    "nodes": {
+      "s1": {"question": "Which of the six revenue streams would you launch first if you had to choose today? Why that one?",
+             "hints": ["Content, courses, apps, community, books, sponsorships"],
+             "perspectives": "Your instinct is data about your motivation, but it needs to be tested against demand and capacity.",
+             "next": [{"label": "Sponsorships", "to": "s2"}, {"label": "Course or product", "to": "s3"}, {"label": "App or book", "to": "s4"}]},
+      "s2": {"question": "How large and engaged is your audience today? What would a sponsor need to see?",
+             "hints": ["Views per video? Niche fit?"],
+             "perspectives": "Sponsorships usually require reach; early on, the income is small and trust risk is high. A product often teaches you more.",
+             "next": [{"label": "Continue", "to": "s5"}]},
+      "s3": {"question": "What evidence do you have that people want it? Has anyone asked?",
+             "hints": ["Comments? DMs?"],
+             "perspectives": "Direct requests are strong evidence. Without them, start with a smaller test offer.",
+             "next": [{"label": "Continue", "to": "s5"}]},
+      "s4": {"question": "How many hours would the first version take, and what happens if nobody buys?",
+             "hints": ["Months of work?", "Could you test demand before building?"],
+             "perspectives": "Apps and books are slow and costly to build. Validate the idea with a smaller offer first unless building them is already your strength.",
+             "next": [{"label": "Continue", "to": "s5"}]},
+      "s5": {"question": "What is the smallest version you could sell within 30 days to find out?",
+             "hints": ["A workbook? A 2-hour workshop?"],
+             "perspectives": "That minimum viable offer is your next experiment. Write it in Goals.",
+             "next": []}
+    }
+  },
+  "case": {
+    "title": "Encyclopaedia Britannica and Wikipedia: when a new model arrives",
+    "company": "Encyclopaedia Britannica; Wikipedia (Wikimedia Foundation)",
+    "body": "## Background\nFor generations, Encyclopaedia Britannica sold expensive multi-volume printed sets, often through door-to-door salespeople. Its model: expert authors, high prices, prestige.\n\n## Disruption\n- In the 1990s, CD-ROM encyclopedias such as Microsoft's Encarta were sold cheaply or bundled with computers (Encarta was discontinued in 2009).\n- Wikipedia launched in 2001: written by volunteers, free to read, funded mainly by donations to the non-profit Wikimedia Foundation.\n- In 2012 Britannica announced it would stop printing its encyclopedia and focus on digital products and educational services.\n\n## Model comparison\n| | Britannica (print era) | Wikipedia |\n|---|---|---|\n| Value | Authoritative, curated | Vast, free, constantly updated |\n| Revenue | High-price sales | Donations |\n| Key resource | Paid experts, salesforce | Volunteer community, software |\n| Cost structure | High | Comparatively low per article |\n\n## Lessons\n1. A new model can beat a better-quality product on access and cost.\n2. Incumbents survive by rebuilding their model (Britannica moved to digital and education services).\n3. For educators: free access is now the default; paid value must come from structure, guidance, depth and trust.",
+    "questions": [
+      {"q": "Which business model blocks did Wikipedia change compared with Britannica?", "model": "Key resources (volunteers instead of paid experts), revenue streams (donations instead of sales), channels (internet instead of salesforce), and price (free)."},
+      {"q": "If free information is everywhere, what can you charge for?", "model": "Structure, guided practice, personal application, accountability, community and a trusted perspective — things free information doesn't provide by itself."}
+    ],
+    "sources": "Based on widely documented public history (Wikipedia launch 2001, Encarta discontinued 2009, Britannica's 2012 announcement ending print editions)."
+  },
+  "assignment": {
+    "title": "Your business model: today and in 12 months",
+    "task": "Fill all nine blocks for your business today and for 12 months from now. Circle the most uncertain block and write a cheap test for it. Then score the six revenue streams and choose your first, with a 60-day success signal.",
+    "rubric": ["All nine blocks filled specifically for both dates", "Model is coherent (no contradictions)", "Most uncertain block has a concrete test", "Revenue stream choice uses the scoring and has a measurable signal"],
+    "model": "Today: segment = overthinking students; value = clear explanations; channels = YouTube; revenue = none; costs = time + mic. In 12 months: add email list, ₹299 journal, small cohort course. Most uncertain: willingness to pay. Test: pre-sell 20 journals before writing them fully. First stream: journal (score 4.15)."
+  },
+  "simulation": "sim_first_year"
+}

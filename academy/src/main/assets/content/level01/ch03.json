@@ -1,0 +1,78 @@
+{
+  "concepts": ["scarcity", "constraint", "opportunity_cost", "sunk_cost", "marginal_thinking", "trade_off"],
+  "questions": [
+    {"id": "1.3a.1", "type": "mcq", "lesson": 1, "difficulty": 1, "competency": "DECISION_MAKING", "objective": "Scarcity",
+     "prompt": "Scarcity means…",
+     "options": ["Some products are rare", "Resources are limited relative to wants, so we must choose", "Prices are always rising", "Only poor people face limits"],
+     "answer": 1, "explanation": "Scarcity applies to everyone and forces choices."},
+    {"id": "1.3a.2", "type": "numeric", "lesson": 1, "difficulty": 2, "competency": "PROBLEM_SOLVING", "objective": "Budget constraint",
+     "prompt": "You have 20 hours a week. A long video takes 8 hours and a Short takes 1 hour. If you make 2 long videos, how many Shorts can you still make?",
+     "answer": 4, "tolerance": 0, "explanation": "20 − 2×8 = 4 hours left → 4 Shorts."},
+    {"id": "1.3a.3", "type": "mcq", "lesson": 1, "difficulty": 2, "competency": "PROBLEM_SOLVING", "objective": "Binding constraint",
+     "prompt": "Which is the best definition of a binding constraint?",
+     "options": ["Any rule you dislike", "The limit you hit first, which actually stops more output now", "A legal contract", "Your total salary"],
+     "answer": 1, "explanation": "Improving anything other than the binding constraint changes little."},
+    {"id": "1.3b.1", "type": "scenario", "lesson": 2, "difficulty": 2, "competency": "DECISION_MAKING", "objective": "Opportunity cost",
+     "prompt": "Saturday options: freelance edit (₹5,000 now), finish a course module (estimated ₹20,000 over six months), or rest. If you take the edit, what is its opportunity cost?",
+     "options": ["₹0 because the edit pays", "₹5,000", "The value of the best alternative given up — likely the course module", "The cost of the editing software"],
+     "answer": 2, "explanation": "Opportunity cost is the value of the next best option you give up."},
+    {"id": "1.3b.2", "type": "tf", "lesson": 2, "difficulty": 1, "competency": "DECISION_MAKING", "objective": "Sunk cost",
+     "prompt": "Money already spent on podcast equipment is a good reason to keep making a podcast nobody listens to.",
+     "answer": false, "explanation": "That is the sunk-cost fallacy. Decide on future value only."},
+    {"id": "1.3b.3", "type": "match", "lesson": 2, "difficulty": 2, "competency": "DECISION_MAKING", "objective": "Concepts",
+     "prompt": "Match the term to its meaning.",
+     "pairs": [["Opportunity cost", "Value of the best alternative given up"], ["Sunk cost", "Cost already paid that cannot be recovered"], ["Marginal thinking", "Comparing the extra benefit and cost of one more unit"], ["Trade-off", "Getting more of one thing by giving up some of another"]],
+     "explanation": "These four ideas are the core of economic decision-making."},
+    {"id": "1.3b.4", "type": "fill", "lesson": 2, "difficulty": 1, "competency": "DECISION_MAKING", "objective": "Saying yes means saying no",
+     "prompt": "Complete the habit: 'If I do this, I will ___ do something else.'",
+     "accept": ["not"], "explanation": "Every yes is a no to the best alternative."},
+    {"id": "1.3b.5", "type": "written", "lesson": 2, "difficulty": 3, "competency": "DECISION_MAKING", "objective": "Apply to own life",
+     "prompt": "Describe one commitment you will stop or shrink because its opportunity cost is too high. Explain the alternative you gain.",
+     "keywords": ["opportunity cost", "alternative", "hours", "value", "stop", "instead"],
+     "rubric": ["Names a real, specific commitment", "States the best alternative it blocks", "Compares values honestly (not only money)", "Commits to a concrete change"],
+     "model": "I will stop posting daily on three platforms. It takes about 6 hours a week and brings little engagement on two of them. Instead I will use those hours to finish a lead magnet, which can build an email list I own. That alternative has more long-term value."}
+  ],
+  "socratic": {
+    "title": "Is your time really your scarcest resource?",
+    "start": "s1",
+    "nodes": {
+      "s1": {"question": "What do you believe is the main thing holding your business back: time, money, skills or something else?",
+             "hints": ["What would you do with 10 extra hours?", "With ₹50,000?"],
+             "perspectives": "Many people say money, but for part-time founders the binding limit is often focused time or clarity about what to do.",
+             "next": [{"label": "Time", "to": "s2"}, {"label": "Money", "to": "s3"}, {"label": "Clarity / skills", "to": "s4"}]},
+      "s2": {"question": "What evidence supports this? How many hours last week went to work that moved the business forward versus busy work?",
+             "hints": ["Check your actual calendar", "Scrolling counts too"],
+             "perspectives": "Often the problem is not total hours but focused hours. Protecting two deep-work blocks can matter more than finding extra time.",
+             "next": [{"label": "Continue", "to": "s5"}]},
+      "s3": {"question": "If someone gave you ₹50,000 tomorrow, what exactly would you spend it on, and would that solve the real problem?",
+             "hints": ["Equipment?", "An editor?"],
+             "perspectives": "If the answer is 'equipment', money may not be the binding constraint. If it is 'an editor to free 8 hours', money is buying time.",
+             "next": [{"label": "Continue", "to": "s5"}]},
+      "s4": {"question": "What would you need to know to act confidently next week? Could you learn it in one evening?",
+             "hints": ["A specific skill?", "A decision you keep postponing?"],
+             "perspectives": "Unclear priorities waste scarce hours. A clear decision can be worth more than extra time.",
+             "next": [{"label": "Continue", "to": "s5"}]},
+      "s5": {"question": "What would change if your answer were wrong? Can you think of a counterexample from your own week?",
+             "hints": ["A week you had time but still didn't produce?"],
+             "perspectives": "Testing your own belief against evidence is the first-principles habit. Write down what you will measure this week to find the real constraint.",
+             "next": []}
+    }
+  },
+  "case": {
+    "title": "Netflix 2011: choosing between DVDs and streaming",
+    "company": "Netflix",
+    "body": "## Background\nBy 2011 Netflix ran two businesses: DVD rental by post and a growing streaming service. Streaming needed heavy investment in content licences and technology; DVDs were profitable but expected to decline.\n\n## The decision\nIn July 2011 Netflix announced a price change that effectively split DVD and streaming into separate plans, raising the cost for customers who wanted both. In September 2011 it announced that the DVD business would be renamed **Qwikster** with a separate website. Customer reaction was strongly negative, and within weeks (October 2011) the company cancelled the Qwikster plan. Netflix reported a large loss of US subscribers in that quarter — widely reported as around 800,000.\n\n## What happened next\nNetflix kept prioritising streaming and later original content. Streaming became its core business; the DVD service was eventually closed in 2023.\n\n## Opportunity-cost lessons\n1. The company's scarce resources (money for content, management attention) pushed it to prioritise one business.\n2. The strategic direction (streaming) proved right, but the *execution* ignored the customer's cost: two websites, two bills, a sudden price increase.\n3. Choosing a direction and communicating the trade-off are different skills.",
+    "questions": [
+      {"q": "What was the opportunity cost of continuing to invest heavily in DVDs in 2011?", "model": "Money and attention that could build the streaming library and technology — the future business."},
+      {"q": "Netflix's direction was right but customers were angry. What does this teach about making trade-offs visible to your audience?", "model": "When you change something (prices, free content, format), explain the reason and reduce the cost for loyal people; a correct strategy can still damage trust if the change feels imposed."}
+    ],
+    "sources": "Based on widely reported public events (Netflix announcements of July–October 2011, DVD service closure in 2023). Subscriber figure is the commonly reported approximation."
+  },
+  "assignment": {
+    "title": "Your real time budget",
+    "task": "Track your real hours for three evenings. Build a weekly time budget listing each recurring task and its honest hours. Identify your binding constraint and the opportunity cost of your lowest-value task. Decide one thing to stop or shrink.",
+    "rubric": ["Uses measured hours, not guesses", "Budget adds up to the real available time", "Identifies a binding constraint with evidence", "Names a lowest-value task and its opportunity cost", "Makes a specific stop/shrink decision"],
+    "model": "Available: 3.5 h × 5 evenings = 17.5 h. Script 4 h, record 2 h, edit 6 h, thumbnails 1.5 h, social posting 3 h, replies 1 h = 17.5 h. Binding constraint: editing time. Lowest-value task: posting on three platforms (3 h, little result). Opportunity cost: 3 h that could cut editing backlog. Decision: post only to YouTube Shorts and Instagram, reuse captions — saves 2 h."
+  },
+  "simulation": "sim_time_budget"
+}

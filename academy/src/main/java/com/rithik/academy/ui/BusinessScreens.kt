@@ -41,7 +41,6 @@ import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
 import com.rithik.academy.data.DocSection
 import com.rithik.academy.data.WorkspaceDoc
-import com.rithik.academy.mentor.MentorMode
 import kotlinx.coroutines.launch
 
 @Composable
@@ -54,7 +53,7 @@ fun BusinessHome(nav: NavHostController) {
     ScrollPage("My Business", nav, back = false) {
         Muted("Your real company, built step by step alongside your studies. Everything here stays on this phone.")
         SectionTitle("Workspace")
-        DocSection.workspace.forEach { section ->
+        (DocSection.workspace + "Assignments").forEach { section ->
             val inSection = docs.filter { it.section == section && it.projectId == null }
             InfoCard(Modifier.padding(bottom = 8.dp), onClick = {
                 scope.launch {
@@ -111,7 +110,7 @@ fun ProjectScreen(nav: NavHostController, projectId: Long) {
                 SectionTitle(label, Modifier.weight(1f))
                 IconButton(onClick = { editing = label }) { Icon(Icons.Filled.Edit, "Edit $label") }
             }
-            if (value.isBlank()) Muted("Not written yet. Tip: work it out with the Project Mentor, then write it in your own words.")
+            if (value.isBlank()) Muted("Not written yet. Tip: use the Business Model or Offer templates, then write it in your own words.")
             else MarkdownView(value, body = MaterialTheme.typography.bodyMedium)
         }
 
@@ -157,17 +156,15 @@ fun ProjectScreen(nav: NavHostController, projectId: Long) {
         }
         TextButton(onClick = { nav.navigate("note/0?project=$projectId") }) { Icon(Icons.Filled.Add, null); Text(" Add note") }
 
-        SectionTitle("AI discussions")
-        threads.filter { it.contextRef == "project:$projectId" }.forEach { t ->
-            TextButton(onClick = { nav.navigate("chat/${t.id}") }) { Text("${t.title} · ${dateTime(t.updatedAt)}") }
+        val oldChats = threads.filter { it.contextRef == "project:$projectId" }
+        if (oldChats.isNotEmpty()) {
+            SectionTitle("Archived AI discussions")
+            oldChats.forEach { t -> TextButton(onClick = { nav.navigate("chat/${t.id}") }) { Text("${t.title} · ${dateTime(t.updatedAt)}") } }
         }
+        SectionTitle("Plan with templates")
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Button(onClick = {
-                scope.launch { nav.navigate("chat/" + app.mentor.createThread(MentorMode.PROJECT, "Project mentor: ${p.name}", "project:$projectId")) }
-            }) { Text("Project Mentor") }
-            OutlinedButton(onClick = {
-                scope.launch { nav.navigate("chat/" + app.mentor.createThread(MentorMode.RESEARCH, "Research: ${p.name}", "project:$projectId")) }
-            }) { Text("Research") }
+            Button(onClick = { nav.navigate("templates") }) { Text("Templates") }
+            OutlinedButton(onClick = { nav.navigate("calculators") }) { Text("Calculators") }
         }
     }
 
@@ -223,13 +220,11 @@ fun DocScreen(nav: NavHostController, docId: Long) {
                 OutlinedTextField(body, { body = it }, Modifier.fillMaxWidth().height(480.dp), label = { Text("Markdown") },
                     textStyle = MaterialTheme.typography.bodyMedium.copy(fontFamily = FontFamily.Monospace))
             } else {
-                if (d.markdown.isBlank()) Muted("Empty. Tap the pencil to write, or build it with the Business Analyst.")
+                if (d.markdown.isBlank()) Muted("Empty. Tap the pencil to write, or start from a template (Learn → Templates).")
                 else androidx.compose.foundation.text.selection.SelectionContainer { MarkdownView(d.markdown) }
                 Spacer(Modifier.height(16.dp))
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Button(onClick = {
-                        scope.launch { nav.navigate("chat/" + app.mentor.createThread(MentorMode.ANALYST, "Analyst: ${d.title}", "doc:${d.id}")) }
-                    }) { Text("Discuss with Analyst") }
+                    OutlinedButton(onClick = { nav.navigate("note/0?ref=doc:${d.id}") }) { Text("Add a note") }
                 }
                 Spacer(Modifier.height(30.dp))
             }

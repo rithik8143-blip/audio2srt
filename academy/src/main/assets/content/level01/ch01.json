@@ -1,0 +1,91 @@
+{
+  "concepts": ["business", "value", "customer", "exchange", "trust", "hobby_vs_business"],
+  "questions": [
+    {"id": "1.1.1", "type": "mcq", "lesson": 1, "difficulty": 1, "competency": "STRATEGY", "objective": "Define a business",
+     "prompt": "Which description best defines a business?",
+     "options": ["Any activity that earns money once", "A repeatable system that creates value and captures enough of it to sustain itself", "A registered company with employees", "A popular social media account"],
+     "answer": 1, "explanation": "Registration, employees or popularity are not required. What matters is a repeatable value-creating system that sustains itself through exchange."},
+    {"id": "1.1.2", "type": "tf", "lesson": 1, "difficulty": 1, "competency": "STRATEGY", "objective": "Hobby vs business",
+     "prompt": "A channel with excellent videos and a large audience but no way for anyone to pay is already a complete business.",
+     "answer": false, "explanation": "It has strong value creation and marketing, but no sales or finance loop yet. It is an audience, not yet a business."},
+    {"id": "1.1.3", "type": "match", "lesson": 1, "difficulty": 2, "competency": "PROBLEM_SOLVING", "objective": "Diagnose the weak part",
+     "prompt": "Match each symptom to the weakest part of the business system.",
+     "pairs": [["People watch but nobody buys", "Sales"], ["Buyers ask for refunds", "Value delivery"], ["Revenue grows but you are always short of cash", "Finance"], ["Very few people find the content", "Marketing"]],
+     "explanation": "Use the five-part model as a diagnostic: find the part whose failure explains the symptom."},
+    {"id": "1.1.4", "type": "order", "lesson": 1, "difficulty": 2, "competency": "STRATEGY", "objective": "Five parts in order",
+     "prompt": "Put the flow of a business system in order, starting from the customer's problem.",
+     "items": ["A person has a problem", "Value is created", "Marketing makes people aware", "Sales turns interest into a decision", "Value is delivered", "Money flows back into the business"],
+     "explanation": "Problem → value creation → marketing → sales → delivery → exchange back into finance."},
+    {"id": "1.1.5", "type": "fill", "lesson": 1, "difficulty": 1, "competency": "STRATEGY", "objective": "Freelance vs business",
+     "prompt": "When a freelancer stops working, income stops. A business differs because it builds ______ systems that keep creating value.",
+     "accept": ["repeatable", "repeatable systems", "repeatable system"], "explanation": "Repeatability (products, processes, libraries, teams) is what turns time-for-money work into a business."},
+    {"id": "1.2.1", "type": "mcq", "lesson": 2, "difficulty": 1, "competency": "MARKETING", "objective": "User vs payer",
+     "prompt": "In a sponsored YouTube video, who is usually the payer?",
+     "options": ["The viewer", "The sponsoring brand", "The video editor", "The creator"],
+     "answer": 1, "explanation": "The viewer pays with attention and trust; the brand pays money for access to that audience."},
+    {"id": "1.2.2", "type": "mcq", "lesson": 2, "difficulty": 2, "competency": "RISK", "objective": "Trust as an asset",
+     "prompt": "What is a sponsor really buying from an educational creator?",
+     "options": ["Video file storage", "The creator's editing software", "Influence built on the audience's trust", "Nothing measurable"],
+     "answer": 2, "explanation": "Views alone are cheap; trusted recommendations to a specific audience are what sponsors value — which is why careless sponsorships damage the creator."},
+    {"id": "1.2.3", "type": "tf", "lesson": 2, "difficulty": 1, "competency": "MARKETING", "objective": "Currencies of exchange",
+     "prompt": "Free viewers pay nothing, so their satisfaction does not affect revenue.",
+     "answer": false, "explanation": "They pay with attention and trust. Sponsorship, ad and product revenue all depend on them."},
+    {"id": "1.2.4", "type": "scenario", "lesson": 2, "difficulty": 3, "competency": "DECISION_MAKING", "objective": "Protecting trust",
+     "prompt": "A brand offers ₹30,000 to promote a product you have not tried and that you suspect is low quality. Your audience is 8,000 people who trust you on mental clarity. What is the strongest response?",
+     "options": ["Accept; the money is easy and the audience will forget", "Accept but hide the sponsorship label", "Ask to test the product first; decline if it doesn't meet your standard, and explain your standard to the brand", "Promote it twice to earn more"],
+     "answer": 2, "explanation": "Testing protects the trust that every future exchange depends on. Hiding the label is dishonest (and against platform rules)."},
+    {"id": "1.2.5", "type": "written", "lesson": 2, "difficulty": 2, "competency": "COMMUNICATION", "objective": "Exchange map",
+     "prompt": "Write the exchange map for a ₹499 guided journal: who is the user, who pays, what does each give and receive?",
+     "keywords": ["user", "pay", "₹499", "clarity", "journal", "trust"],
+     "rubric": ["Names the user and the payer (same person here)", "States what the buyer gives (money, time, attention)", "States the value received in concrete terms", "Mentions what the creator receives besides money (trust, feedback, email)"],
+     "model": "User and payer are the same person: someone who overthinks and wants clarity. They give ₹499 plus the time to complete the journal and some trust. They receive structured prompts that help them notice thought patterns. The creator receives ₹499 minus costs, plus feedback and a deeper relationship with a customer who may buy again."}
+  ],
+  "socratic": {
+    "title": "What makes something a business?",
+    "start": "s1",
+    "nodes": {
+      "s1": {"question": "Think of a YouTube channel you watch often. Is it a business? What makes you say so?",
+             "hints": ["Who pays, and for what?", "Would it continue if the creator earned nothing?"],
+             "perspectives": "Many channels look like businesses but are funded by the creator's day job. The test is not popularity but whether an exchange sustains the system.",
+             "next": [{"label": "I think it is a business", "to": "s2"}, {"label": "I don't think it is", "to": "s3"}]},
+      "s2": {"question": "What evidence do you have that money flows back to the creator? What are you assuming?",
+             "hints": ["Ads, sponsors, products, memberships?", "Could the income be smaller than the costs?"],
+             "perspectives": "Seeing ads or sponsors suggests an exchange, but not whether it covers costs. A business can exist and still be unsustainable.",
+             "next": [{"label": "Continue", "to": "s4"}]},
+      "s3": {"question": "What is missing? Which of the five parts would need to exist for it to become one?",
+             "hints": ["Value creation, marketing, sales, delivery, finance"],
+             "perspectives": "Usually sales and finance are missing: there is value and attention but no offer.",
+             "next": [{"label": "Continue", "to": "s4"}]},
+      "s4": {"question": "Now apply this to your own plan. If you stopped working for a month, what in your business would keep creating value?",
+             "hints": ["Old videos?", "A product people can buy without you?"],
+             "perspectives": "Anything that keeps working without your daily time — a catalogue, a product, a process — is the start of a real business system.",
+             "next": [{"label": "What if the opposite were true?", "to": "s5"}]},
+      "s5": {"question": "Suppose nothing would keep working. What is the long-term consequence for someone with a full-time job and 3–4 hours an evening?",
+             "hints": ["Burnout?", "Growth limited by your hours?"],
+             "perspectives": "A business that depends entirely on your hours grows only as fast as your hours. Building repeatable assets is how a part-time founder escapes that limit.",
+             "next": []}
+    }
+  },
+  "case": {
+    "title": "The Mumbai dabbawalas: a business is a system",
+    "company": "Mumbai dabbawalas (Nutan Mumbai Tiffin Box Suppliers Charity Trust)",
+    "body": "## Background\nSince the late nineteenth century (1890 is the commonly cited start), Mumbai's dabbawalas have collected home-cooked lunch boxes from homes and delivered them to offices across the city, then returned the empty boxes the same afternoon. Widely reported figures put the workforce at around 5,000 people handling on the order of 200,000 boxes a day; treat these as approximate.\n\n## How the system works\n- **Value:** home food delivered on time to people who cannot carry it or cook at work.\n- **Delivery:** boxes pass through several hands and ride the suburban trains; a short code painted on each lid tells handlers the origin, station and destination building.\n- **Coordination:** fixed routes, fixed time windows, and groups that work like small self-managed teams.\n- **Technology:** almost none. The system relies on process, discipline and shared rules.\n\n## Why it is studied\nThe dabbawalas are often used in management courses as an example of reliability achieved through simple, repeatable processes. A frequently repeated claim of near-perfect accuracy comes from press coverage and is disputed; what is not disputed is that the service has run reliably for generations.\n\n## Lessons\n1. A business is a system — the process is the product.\n2. Trust comes from reliability repeated every day.\n3. Simple tools can beat complex ones when the process is clear.",
+    "questions": [
+      {"q": "Which of the five business parts is the dabbawalas' greatest strength, and why?", "model": "Value delivery: the reliable, time-bound process is what customers pay for. Marketing is mostly word of mouth because reliability creates trust."},
+      {"q": "What would break if one step of the relay failed? What does that teach about designing your own content system?", "model": "A single failed handoff makes a box late, damaging trust. Your own system (script → record → edit → publish → promote) also needs clear handoffs and simple rules so one weak step doesn't stop everything."}
+    ],
+    "sources": "Based on widely published accounts of the Mumbai dabbawalas; figures are approximate and commonly reported, not independently verified here."
+  },
+  "assignment": {
+    "title": "Your business as a five-part system",
+    "task": "Describe your planned business using the five parts (value creation, marketing, sales, delivery, finance). For each part write what exists today and what is missing. Mark the weakest part and propose one small action for the next 7 days.",
+    "rubric": [
+      "All five parts are described specifically (not generic phrases)",
+      "Honestly states what is missing today",
+      "Identifies one weakest part with a reason",
+      "Proposes a 7-day action that is small, concrete and checkable"
+    ],
+    "model": "Value creation: weekly 10-minute videos on overthinking (exists). Marketing: posting only on YouTube, no Shorts (weak). Sales: no offer yet (missing — weakest). Delivery: n/a until an offer exists. Finance: costs are mic and software, no income. Weakest part: sales, because there is no way for viewers who want more to pay. 7-day action: ask viewers in a community post which of three small paid resources they'd want, and count replies."
+  },
+  "simulation": "sim_sponsorship"
+}

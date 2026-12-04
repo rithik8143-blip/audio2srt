@@ -1,0 +1,75 @@
+{
+  "concepts": ["market", "segment", "competition", "substitute", "status_quo", "market_structure", "barrier_to_entry", "niche"],
+  "questions": [
+    {"id": "1.5a.1", "type": "match", "lesson": 1, "difficulty": 2, "competency": "STRATEGY", "objective": "Rings of competition",
+     "prompt": "For a philosophy channel helping overthinkers, match each option to its type of competition.",
+     "pairs": [["Another psychology YouTube channel", "Direct competitor"], ["A therapist", "Indirect competitor"], ["A web series on a streaming app", "Attention substitute"], ["Deciding to just live with it", "Status quo"]],
+     "explanation": "Competition is everything the customer could choose instead."},
+    {"id": "1.5a.2", "type": "tf", "lesson": 1, "difficulty": 1, "competency": "STRATEGY", "objective": "Competition as signal",
+     "prompt": "Having some competition can be evidence that real demand exists.",
+     "answer": true, "explanation": "Zero competition may mean no demand. The question is whether you can serve a segment better."},
+    {"id": "1.5a.3", "type": "mcq", "lesson": 1, "difficulty": 2, "competency": "STRATEGY", "objective": "Customer view",
+     "prompt": "What is the best starting point for mapping competitors?",
+     "options": ["Your product's features", "The customer's job to be done and every way they could do it", "The biggest company in your industry", "Your favourite creators"],
+     "answer": 1, "explanation": "Start from the customer's need; then list every alternative."},
+    {"id": "1.5b.1", "type": "mcq", "lesson": 2, "difficulty": 2, "competency": "STRATEGY", "objective": "Market structures",
+     "prompt": "Most creator and online-education markets are best described as…",
+     "options": ["Perfect competition", "Monopolistic competition", "Oligopoly", "Monopoly"],
+     "answer": 1, "explanation": "Many sellers, low barriers, differentiated products."},
+    {"id": "1.5b.2", "type": "order", "lesson": 2, "difficulty": 2, "competency": "STRATEGY", "objective": "Spectrum",
+     "prompt": "Order the market structures from most sellers to fewest.",
+     "items": ["Perfect competition", "Monopolistic competition", "Oligopoly", "Monopoly"],
+     "explanation": "From many identical sellers to a single seller."},
+    {"id": "1.5b.3", "type": "mcq", "lesson": 2, "difficulty": 2, "competency": "STRATEGY", "objective": "Barriers small players can build",
+     "prompt": "Which barrier to entry can a small creator realistically build?",
+     "options": ["A government licence", "A billion-rupee factory", "Years of trust, a content library and an email list", "Exclusive control of the internet"],
+     "answer": 2, "explanation": "Trust, catalogue and owned audience take time to copy."},
+    {"id": "1.5b.4", "type": "fill", "lesson": 2, "difficulty": 1, "competency": "MARKETING", "objective": "Niche",
+     "prompt": "A narrowly defined segment with specific needs is called a ______.",
+     "accept": ["niche"], "explanation": "Niches let small players be the obvious best choice."},
+    {"id": "1.5b.5", "type": "written", "lesson": 2, "difficulty": 3, "competency": "STRATEGY", "objective": "Niche statement",
+     "prompt": "Write one niche statement for your business (audience × problem × style) and explain why existing competitors serve it poorly.",
+     "keywords": ["audience", "problem", "style", "competitors", "evidence", "specific"],
+     "rubric": ["Audience is specific", "Problem is specific and painful", "Style/approach is distinctive", "Gives evidence that alternatives fall short"],
+     "model": "Indian college students (audience) who overthink social situations and family expectations (problem), taught through simple explanations of Stoic and Buddhist ideas with 10-minute exercises (style). Generic motivation channels are shallow; therapy is costly and stigmatised for many students; academic philosophy content is hard to apply."}
+  ],
+  "socratic": {
+    "title": "Who is your real competitor?",
+    "start": "s1",
+    "nodes": {
+      "s1": {"question": "Name the one competitor you most worry about. Why that one?",
+             "hints": ["A bigger channel?", "Something outside your category?"],
+             "perspectives": "People usually name a similar creator. Often the real competitor is the status quo or entertainment.",
+             "next": [{"label": "A similar creator", "to": "s2"}, {"label": "Something else", "to": "s3"}]},
+      "s2": {"question": "If that creator disappeared tomorrow, would your audience come to you? What evidence do you have?",
+             "hints": ["Would they just watch other things?"],
+             "perspectives": "If not, that creator is not your main competition — attention and the status quo are.",
+             "next": [{"label": "Continue", "to": "s4"}]},
+      "s3": {"question": "What does that alternative give people that you don't?",
+             "hints": ["Ease? Fun? Social proof?"],
+             "perspectives": "Understanding why an alternative wins tells you what to add or how to position against it.",
+             "next": [{"label": "Continue", "to": "s4"}]},
+      "s4": {"question": "What can you do that the strongest alternative cannot, for a specific group of people?",
+             "hints": ["Depth? Language? Practice? Community?"],
+             "perspectives": "That answer is the seed of your positioning, studied fully in Level 4.",
+             "next": []}
+    }
+  },
+  "case": {
+    "title": "Zerodha: competing by changing the model",
+    "company": "Zerodha",
+    "body": "## Background\nZerodha was founded in 2010 by Nithin Kamath and Nikhil Kamath. At the time, Indian stock brokers typically charged a percentage of each trade's value.\n\n## The different model\n- **Flat, low fees** instead of percentage-based brokerage, and later (from around 2015) zero brokerage on equity delivery trades.\n- **Technology-first** trading platforms to keep costs low.\n- **Free education:** Zerodha Varsity, a free library of lessons on markets and trading, built trust and helped new investors understand the product.\n- **Bootstrapped:** the company is widely reported to have grown without venture capital funding.\n\n## Result\nZerodha grew into one of India's largest brokers by active clients (widely reported as the largest for several years around 2019–2021), forcing the industry to adapt to discount pricing.\n\n## Lessons\n1. You can win a crowded market by changing the model, not by copying incumbents.\n2. Free education can be marketing: it builds trust before any sale.\n3. A low-cost structure makes low prices sustainable.",
+    "questions": [
+      {"q": "Which ring of competition did Zerodha's free education help it win?", "model": "It reduced the status quo ('investing is too complicated, I won't start') and built trust against direct competitors, turning learners into customers."},
+      {"q": "How could your free content play the role Varsity played for Zerodha?", "model": "A structured free learning path builds trust and teaches the audience why your paid product is useful, so paid offers feel like a natural next step rather than a hard sell."}
+    ],
+    "sources": "Based on widely reported public information about Zerodha (founding 2010, pricing model, Varsity). Rankings are as commonly reported and may have changed."
+  },
+  "assignment": {
+    "title": "Competitor map and niche choice",
+    "task": "Build a competitor map with two options from each ring (direct, indirect, attention) plus the status quo. Then write three niche statements, score each 1–5 on passion, demand evidence, competitor weakness and ability to deliver, and pick one to test.",
+    "rubric": ["Map covers all three rings and the status quo", "Each option has a real strength and weakness", "Niche statements are specific (audience × problem × style)", "Scores are justified and a choice is made"],
+    "model": "Direct: two philosophy channels (strong production; generic, no practice). Indirect: therapy (deep; costly), a self-help book (cheap; no guidance). Attention: reels, web series (fun; no growth). Status quo: 'it's just my nature'. Niches: (1) overthinking students — 5,4,4,4 = 17; (2) young professionals with career anxiety — 3,4,3,3 = 13; (3) philosophy for parents — 2,3,4,2 = 11. Test niche 1."
+  },
+  "simulation": "sim_competitor_launch"
+}

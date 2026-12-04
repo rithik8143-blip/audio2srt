@@ -17,10 +17,12 @@ import java.security.MessageDigest
 /** Pure format/validation logic (unit-tested). */
 object BackupFormat {
     const val FORMAT = "academy-backup"
-    const val SCHEMA_VERSION = 1
+    const val SCHEMA_VERSION = 2
 
     val TABLES = listOf("lessons", "chapter_progress", "bookmarks", "notes", "threads", "messages", "memory", "sessions",
-        "projects", "tasks", "docs", "milestones", "proposals", "assessments", "usage")
+        "projects", "tasks", "docs", "milestones", "proposals", "assessments", "usage",
+        // v2 (offline)
+        "lesson_state", "attempts", "answers", "reflections", "sim_runs", "revision", "documents", "doc_marks", "audit_answers")
 
     fun sha256(s: String): String = MessageDigest.getInstance("SHA-256").digest(s.toByteArray())
         .joinToString("") { "%02x".format(it) }
@@ -84,11 +86,11 @@ class BackupService(private val context: Context, private val db: AcademyDb, pri
             counts[t] = rows.length()
         }
         val s = prefs.current
-        // API keys are deliberately NOT included.
+        // Imported document FILES are not inside the backup (only their metadata); keep the originals yourself.
         val p = JSONObject()
-            .put("theme", s.theme.name).put("monthlyBudgetInr", s.monthlyBudgetInr).put("inrPerUsd", s.inrPerUsd)
+            .put("theme", s.theme.name)
             .put("reminderEnabled", s.reminderEnabled).put("reminderHour", s.reminderHour).put("reminderMinute", s.reminderMinute)
-            .put("auditDone", s.auditDone).put("auditThreadId", s.auditThreadId)
+            .put("auditDone", s.auditDone)
             .put("currentLevel", s.currentLevel).put("currentChapter", s.currentChapter).put("unlockedLevel", s.unlockedLevel)
         val data = JSONObject().put("tables", tables).put("prefs", p).toString()
         val text = BackupFormat.wrap(data, appVersion, System.currentTimeMillis())
@@ -136,13 +138,10 @@ class BackupService(private val context: Context, private val db: AcademyDb, pri
             prefs.update {
                 it.copy(
                     theme = runCatching { ThemeMode.valueOf(p.optString("theme")) }.getOrDefault(it.theme),
-                    monthlyBudgetInr = p.optInt("monthlyBudgetInr", it.monthlyBudgetInr),
-                    inrPerUsd = p.optDouble("inrPerUsd", it.inrPerUsd),
                     reminderEnabled = p.optBoolean("reminderEnabled", it.reminderEnabled),
                     reminderHour = p.optInt("reminderHour", it.reminderHour),
                     reminderMinute = p.optInt("reminderMinute", it.reminderMinute),
                     auditDone = p.optBoolean("auditDone", it.auditDone),
-                    auditThreadId = p.optLong("auditThreadId", it.auditThreadId),
                     currentLevel = p.optInt("currentLevel", it.currentLevel),
                     currentChapter = p.optInt("currentChapter", it.currentChapter),
                     unlockedLevel = p.optInt("unlockedLevel", it.unlockedLevel),

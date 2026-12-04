@@ -9,8 +9,6 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import com.rithik.academy.ui.AcademyRoot
 import com.rithik.academy.ui.AcademyTheme
-import com.rithik.academy.ui.BudgetDialogHost
-import com.rithik.academy.ui.MemoryReviewHost
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -22,8 +20,6 @@ class MainActivity : ComponentActivity() {
             AcademyTheme(settings.theme) {
                 Surface {
                     AcademyRoot()
-                    BudgetDialogHost()
-                    MemoryReviewHost()
                 }
             }
         }

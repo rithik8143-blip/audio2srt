@@ -7,9 +7,13 @@ import com.rithik.academy.data.Project
 import com.rithik.academy.data.ProjectTask
 import com.rithik.academy.data.RoadmapProposal
 import com.rithik.academy.data.WorkspaceDoc
-import com.rithik.academy.mentor.Prompts
 
 object WorkspaceSeed {
+    const val MISSION = "Create a business that helps people develop awareness about human suffering through philosophy, " +
+        "psychology, critical thinking, logical reasoning and a deeper understanding of the human mind. " +
+        "Planned hybrid model: content & media, courses, digital products/apps, membership & community, books, " +
+        "sponsorships — validated and developed one at a time. Long-term aim: ₹10–20 lakh monthly revenue (revenue, not profit)."
+
     val projectKinds = listOf(
         "YouTube" to "YouTube channel",
         "Instagram" to "Instagram",
@@ -37,7 +41,7 @@ object WorkspaceSeed {
         }
         if (w.docsNow().isEmpty()) {
             w.upsertDoc(WorkspaceDoc(section = DocSection.VISION, title = "Business Vision",
-                markdown = "## Mission\n${Prompts.MISSION}\n\n## Objectives\n- \n\n## Positioning\n- \n\n## Long-term strategy\n- "))
+                markdown = "## Mission\n${MISSION}\n\n## Objectives\n- \n\n## Positioning\n- \n\n## Long-term strategy\n- "))
             sectionHints.forEach { (section, hint) ->
                 w.upsertDoc(WorkspaceDoc(section = section, title = section, markdown = "_${hint}_\n\n"))
             }

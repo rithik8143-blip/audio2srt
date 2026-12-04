@@ -71,6 +71,10 @@ android {
 
     testOptions {
         unitTests.returnDefaultValues = true
+        unitTests.all {
+            // Lets the migration test read Room's exported schema.
+            systemProperty 'schemaDir', "$projectDir/schemas"
+        }
     }
 }
 
@@ -92,6 +96,9 @@ dependencies {
 
     implementation 'androidx.work:work-runtime-ktx:2.9.1'
     implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.8.1'
+
+    // Offline PDF text extraction for imported documents (Apache 2.0).
+    implementation 'com.tom-roush:pdfbox-android:2.0.27.0'
 
     testImplementation 'junit:junit:4.13.2'
     // Real org.json on the JVM test classpath (android.jar only has stubs).

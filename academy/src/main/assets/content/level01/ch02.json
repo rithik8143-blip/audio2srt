@@ -1,0 +1,78 @@
+{
+  "concepts": ["value", "perceived_value", "willingness_to_pay", "value_capture", "consumer_surplus", "monetisation"],
+  "questions": [
+    {"id": "1.2a.1", "type": "mcq", "lesson": 1, "difficulty": 1, "competency": "MARKETING", "objective": "Perceived value",
+     "prompt": "Why can the same tea be worth more at a railway platform at 6 a.m. than at a café on Sunday?",
+     "options": ["Tea is cheaper to make at stations", "Context changes the benefit and the alternatives, so perceived value changes", "Customers at stations are richer", "It cannot; value is fixed"],
+     "answer": 1, "explanation": "Value is judged in context: urgency, lack of alternatives and convenience raise perceived value."},
+    {"id": "1.2a.2", "type": "match", "lesson": 1, "difficulty": 2, "competency": "MARKETING", "objective": "Types of value",
+     "prompt": "Match each benefit of a mind-focused course to its type of value.",
+     "pairs": [["A 10-minute technique to interrupt a thought loop", "Functional"], ["Feeling less alone with anxiety", "Emotional"], ["Being part of a respected community of thinkers", "Social"], ["Living more consciously and intentionally", "Meaning"]],
+     "explanation": "Most buyers are moved by emotional and meaning value, not only functional value."},
+    {"id": "1.2a.3", "type": "mcq", "lesson": 1, "difficulty": 2, "competency": "MARKETING", "objective": "Raising perceived value",
+     "prompt": "Which change most increases perceived value without changing the product?",
+     "options": ["Adding 30 more hours of video", "Describing a specific outcome and showing an example of someone achieving it", "Lowering the price to ₹9", "Using more technical terms"],
+     "answer": 1, "explanation": "Specific outcomes and credible proof raise the believed chance of success. More content can raise effort and lower value."},
+    {"id": "1.2a.4", "type": "tf", "lesson": 1, "difficulty": 1, "competency": "MARKETING", "objective": "Cost includes effort",
+     "prompt": "The customer's 'cost' includes time, effort and risk, not just the price.",
+     "answer": true, "explanation": "Lowering effort and risk raises perceived value as much as lowering price does."},
+    {"id": "1.2b.1", "type": "numeric", "lesson": 2, "difficulty": 2, "competency": "FINANCE", "objective": "Consumer surplus",
+     "prompt": "A buyer would pay up to ₹6,000 for a course priced at ₹1,500. What is the consumer surplus in ₹?",
+     "answer": 4500, "tolerance": 0, "explanation": "Consumer surplus = willingness to pay − price = 6,000 − 1,500 = ₹4,500."},
+    {"id": "1.2b.2", "type": "mcq", "lesson": 2, "difficulty": 2, "competency": "STRATEGY", "objective": "Creation vs capture",
+     "prompt": "Wikipedia is an example of a project that…",
+     "options": ["Captures more value than it creates", "Creates huge value and deliberately captures little, mostly through donations", "Creates little value", "Captures value through ads"],
+     "answer": 1, "explanation": "It shows that creation and capture are separate choices."},
+    {"id": "1.2b.3", "type": "fill", "lesson": 2, "difficulty": 1, "competency": "FINANCE", "objective": "Monetisation",
+     "prompt": "The method a business uses to capture value (ads, sales, subscriptions, sponsorships) is called ______.",
+     "accept": ["monetisation", "monetization"], "explanation": "Monetisation is how value created turns into revenue."},
+    {"id": "1.2b.4", "type": "scenario", "lesson": 2, "difficulty": 3, "competency": "DECISION_MAKING", "objective": "Fair capture",
+     "prompt": "Your workbook helps buyers a lot. Sales are steady at ₹299. A friend suggests ₹2,999 with a fake 'only 10 left' timer. What is the best reasoning?",
+     "options": ["Do it — higher capture is always better", "Test a moderately higher price honestly and watch refunds and repeat buyers; never use fake scarcity", "Make it free", "Raise the price and remove the content to cut costs"],
+     "answer": 1, "explanation": "Price can be tested, but fake scarcity captures value by deceiving customers, destroying trust."},
+    {"id": "1.2b.5", "type": "written", "lesson": 2, "difficulty": 2, "competency": "STRATEGY", "objective": "Capture mechanisms",
+     "prompt": "Which value-capture mechanism fits your audience best right now, and why? Mention one trade-off.",
+     "keywords": ["audience", "trust", "price", "product", "sponsor", "membership", "trade-off"],
+     "rubric": ["Chooses one mechanism clearly", "Reasons from the audience's situation (size, needs, budget)", "Names a real trade-off", "Mentions how trust is protected"],
+     "model": "A low-priced digital workbook fits best: my audience is small (about 2,000) and mostly students with limited budgets, so a ₹299 product is affordable and tests real demand. Trade-off: low revenue per sale, so I need many buyers. Trust is protected because it is directly useful and has a refund promise."}
+  ],
+  "socratic": {
+    "title": "Is it fair to charge for help with suffering?",
+    "start": "s1",
+    "nodes": {
+      "s1": {"question": "Some people feel that charging money for help with emotional suffering is wrong. What do you think, and why?",
+             "hints": ["What happens to the helper if nobody pays?", "Do doctors and teachers charge?"],
+             "perspectives": "There is a real ethical tension. But unpaid help is often unsustainable, and charging can be fair when the value is real and the price leaves people better off.",
+             "next": [{"label": "Charging is fine", "to": "s2"}, {"label": "It should be free", "to": "s3"}]},
+      "s2": {"question": "What conditions would make charging unfair? Name at least two.",
+             "hints": ["False promises?", "Exploiting desperation?"],
+             "perspectives": "Unfair when the value is exaggerated, when pressure exploits vulnerable people, or when nobody can access any free help.",
+             "next": [{"label": "Continue", "to": "s4"}]},
+      "s3": {"question": "If everything is free, how will the work continue in five years? What assumptions are you making about your time and money?",
+             "hints": ["Who pays your costs?", "What if the day job ends?"],
+             "perspectives": "Free work is funded by someone — often the creator's own exhaustion. A mix of free and paid can keep help widely available.",
+             "next": [{"label": "Continue", "to": "s4"}]},
+      "s4": {"question": "Design a rule for your brand: what will always stay free, and what will be paid?",
+             "hints": ["Core ideas free, guided practice paid?", "Scholarships for those who cannot pay?"],
+             "perspectives": "Many educational brands keep core ideas free and charge for structure, depth, accountability or community — capturing value from those who want more without locking out those in need.",
+             "next": []}
+    }
+  },
+  "case": {
+    "title": "Amul: redesigning who captures value",
+    "company": "Gujarat Cooperative Milk Marketing Federation (Amul)",
+    "body": "## Background\nIn 1946, dairy farmers in Kaira district, Gujarat, formed a cooperative after struggling with the prices paid by private middlemen. The cooperative grew under the leadership of Tribhuvandas Patel and later Dr. Verghese Kurien, and the model was expanded nationally through India's Operation Flood programme from 1970.\n\n## The value problem\nFarmers created the value (milk), but intermediaries controlled collection, processing and access to city markets, so a large share of the value was captured further down the chain.\n\n## The redesign\n- Farmers became **owners** of collection, processing and marketing through village cooperatives.\n- The brand **Amul** built consumer trust and allowed the cooperative to sell processed products (butter, milk powder, later many more).\n- Because farmers own the system, more of the consumer's rupee flows back to them than under the earlier middleman model.\n\n## Lessons\n1. Who owns the system decides who captures the value.\n2. A trusted brand lets producers capture value that would otherwise go to intermediaries.\n3. For creators: platforms are today's intermediaries. Owning direct channels (email list, your own products) increases the share of value you capture.",
+    "questions": [
+      {"q": "Who created the value of milk, and who captured most of it before the cooperative?", "model": "Farmers created it; intermediaries who controlled collection and market access captured a large share."},
+      {"q": "Which 'intermediaries' sit between you and your audience, and how could you own more of the chain?", "model": "Platforms like YouTube and Instagram control distribution and ad revenue. Building an email list, selling your own products and a community you control lets you capture more value directly."}
+    ],
+    "sources": "Based on the publicly documented history of the Kaira cooperative, Amul and Operation Flood. Dates are those commonly cited; figures intentionally omitted."
+  },
+  "assignment": {
+    "title": "From → To → Because",
+    "task": "Write a From → To → Because statement for one offer you might create. Then list (a) one way to raise belief, (b) one way to reduce effort for the customer, (c) one fair price range with your reasoning.",
+    "rubric": ["'From' uses the customer's own words and a specific pain", "'To' is a concrete, observable result", "'Because' explains a believable mechanism", "Belief, effort and price ideas are specific and honest"],
+    "model": "From: 'I replay conversations for hours and can't sleep.' To: 'Within 3 weeks I can catch a replay loop and return to the present in under 5 minutes.' Because: a short nightly journaling method based on noticing thoughts without fighting them. Belief: share two anonymised before/after reflections from beta readers. Effort: 10-minute daily prompts. Price: ₹299–₹499 — affordable for students and low risk for a first product."
+  },
+  "simulation": "sim_pricing_first_product"
+}

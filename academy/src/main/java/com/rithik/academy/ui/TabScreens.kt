@@ -1,6 +1,7 @@
 package com.rithik.academy.ui
 
 import android.content.Intent
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -9,8 +10,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
@@ -46,52 +45,16 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
-import com.rithik.academy.ai.AiOrchestrator
 import com.rithik.academy.data.MemoryItem
 import com.rithik.academy.data.MemoryKind
 import com.rithik.academy.data.Note
 import com.rithik.academy.data.NoteCategory
-import com.rithik.academy.mentor.MentorMode
+import com.rithik.academy.engine.Competency
+import com.rithik.academy.engine.SearchDoc
+import com.rithik.academy.engine.SearchIndex
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
-
-// ================================================================= Mentors
-
-@Composable
-fun MentorsScreen(nav: NavHostController) {
-    val app = app()
-    val threads by app.db.chat().threads().collectAsState(emptyList())
-    val scope = rememberCoroutineScope()
-    ScrollPage("AI Mentors", nav, back = false) {
-        Muted("Six capabilities, one mentor that remembers what you've learned. Each answer shows which cloud model wrote it.")
-        SectionTitle("Start a conversation")
-        MentorMode.capabilities.forEach { mode ->
-            InfoCard(Modifier.padding(bottom = 8.dp), onClick = {
-                scope.launch { nav.navigate("chat/" + app.mentor.createThread(mode, mode.label + " · " + dateTime(System.currentTimeMillis()))) }
-            }) {
-                Text(mode.label, style = MaterialTheme.typography.titleMedium)
-                Muted(mode.blurb)
-            }
-        }
-        InfoCard(Modifier.padding(bottom = 8.dp), onClick = { nav.navigate(Tab.LIBRARY.route) }) {
-            Text("Knowledge Library", style = MaterialTheme.typography.titleMedium)
-            Muted("Your notes, saved discussions, memory and research — searchable.")
-        }
-        SectionTitle("Recent conversations")
-        if (threads.isEmpty()) Muted("None yet.")
-        threads.take(25).forEach { t ->
-            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                TextButton(onClick = { nav.navigate("chat/${t.id}") }, modifier = Modifier.weight(1f)) {
-                    Column(Modifier.fillMaxWidth()) {
-                        Text(t.title, style = MaterialTheme.typography.bodyMedium, maxLines = 1)
-                        Text("${MentorMode.of(t.mode).label} · ${dateTime(t.updatedAt)}${if (t.keep) " · kept" else ""}",
-                            style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.outline)
-                    }
-                }
-            }
-        }
-        Muted("Conversations you don't keep (♥) or save to memory are removed after 60 days without activity.", Modifier.padding(top = 8.dp))
-    }
-}
+import kotlinx.coroutines.withContext
 
 // ================================================================= Analytics
 
@@ -99,59 +62,62 @@ fun MentorsScreen(nav: NavHostController) {
 fun AnalyticsScreen(nav: NavHostController) {
     val app = app()
     val s by app.prefs.flow.collectAsState()
-    val lessons by app.db.learn().allLessons().collectAsState(emptyList())
+    val states by app.db.offline().lessonStates().collectAsState(emptyList())
     val chapters by app.db.learn().chapterProgress().collectAsState(emptyList())
     val sessions by app.db.learn().sessions().collectAsState(emptyList())
-    val assessments by app.db.learn().assessments().collectAsState(emptyList())
-    val memory by app.db.memory().all().collectAsState(emptyList())
+    val attempts by app.db.offline().attempts().collectAsState(emptyList())
+    val answers by app.db.offline().answers().collectAsState(emptyList())
+    val sims by app.db.offline().simRuns().collectAsState(emptyList())
+    val reflections by app.db.offline().reflections().collectAsState(emptyList())
+    val revision by app.db.offline().openRevision().collectAsState(emptyList())
     val tasks by app.db.workspace().allTasks().collectAsState(emptyList())
     val milestones by app.db.workspace().milestones().collectAsState(emptyList())
     val docs by app.db.workspace().docs().collectAsState(emptyList())
-    val spent by remember { app.db.usage().spentSinceFlow(AiOrchestrator.monthStart()) }.collectAsState(0.0)
+
+    // Evidence: auto-marked answers + finished simulation decision quality (counts toward decision-making).
+    val evidence = answers.filter { it.correct >= 0 }.map { Competency.Evidence(it.competency, it.score, it.maxScore) } +
+        sims.filter { it.finished && it.maxQuality > 0 }.map { Competency.Evidence("DECISION_MAKING", it.quality.toDouble(), it.maxQuality.toDouble()) }
+    val profile = Competency.profile(evidence)
 
     ScrollPage("Analytics", nav, back = false) {
-        SectionTitle("Learning")
+        SectionTitle("Learning progress")
         InfoCard {
             Stat("Unlocked level", "${s.unlockedLevel} of 12")
             Stat("Chapters completed", "${chapters.count { it.completed }} of 120")
-            Stat("Lessons completed", "${lessons.count { it.completed }} (${lessons.count { it.markdown.isNotBlank() }} written)")
+            Stat("Lessons completed", "${states.count { it.completed }}")
             Stat("Study time recorded", "${sessions.sumOf { it.minutes }} min over ${sessions.map { it.day }.distinct().size} days")
-            Stat("Session evaluations", "${assessments.count { it.scope == "QUIZ" }}")
-            Stat("Level exams", assessments.filter { it.scope == "LEVEL" }.let { e -> "${e.size} taken, ${e.count { it.passed }} passed" })
+            Stat("Quizzes and tests", "${attempts.size} (${attempts.count { it.passed }} passed)")
+            Stat("Level exams", attempts.filter { it.kind == "LEVEL" }.let { e -> "${e.size} taken, ${e.count { it.passed }} passed" })
+            Stat("Written reflections & assignments", "${reflections.size}")
+            Stat("Simulations finished", "${sims.count { it.finished }}")
         }
-        val weak = memory.filter { it.kind == MemoryKind.STRUGGLED }
+
+        SectionTitle("Entrepreneurial competency profile")
+        Muted("Scores are the share of auto-marked answers you got right in each skill (plus simulation decisions for decision-making). A score appears only after ${Competency.MIN_EVIDENCE}+ pieces of evidence. Self-assessed written work is not scored.")
+        profile.forEach { c ->
+            Row(Modifier.fillMaxWidth().padding(top = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+                Text(c.label, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f))
+                Text(c.percent?.let { "$it%" } ?: "—", style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.secondary)
+            }
+            if (c.percent != null) Progress(c.percent / 100f)
+            Muted(if (c.evidence == 0) "No evidence yet" else "${c.evidence} pieces of evidence · ${"%.1f".format(c.points)}/${"%.1f".format(c.maxPoints)} points")
+        }
+
         SectionTitle("Revision needed")
-        if (weak.isEmpty()) Muted("No known gaps yet. Gaps appear from evaluations and from conversations you save to memory.")
-        weak.take(12).forEach { Text("• ${it.topic.ifBlank { it.text }}", style = MaterialTheme.typography.bodyMedium) }
-
-        SectionTitle("Recent assessments")
-        if (assessments.isEmpty()) Muted("None yet.")
-        assessments.take(10).forEach { a ->
-            Text("${shortDate(a.createdAt)} · ${if (a.scope == "LEVEL") "Level ${a.levelNo} exam" else "L${a.levelNo} C${a.chapterNo} evaluation"} · ${a.score}/${a.maxScore}",
-                style = MaterialTheme.typography.bodyMedium)
-            if (a.feedback.isNotBlank()) Muted("Revise: ${a.feedback}")
-        }
-
-        SectionTitle("Competency profile")
-        InfoCard {
-            Muted("The 10-skill profile (strategy, finance, marketing, sales, communication, leadership, problem-solving, decision-making, creativity, risk) will be scored with evidence once chapter exams and practical reviews arrive. Until then nothing is shown here, rather than made-up scores.")
+        if (revision.isEmpty()) Muted("Nothing to revise right now.")
+        else {
+            revision.groupBy { it.reason }.keys.take(10).forEach { Text("• $it", style = MaterialTheme.typography.bodyMedium) }
+            TextButton(onClick = { nav.navigate("revision") }) { Text("Open revision plan") }
         }
 
         SectionTitle("Business execution")
         InfoCard {
             Stat("Tasks done", "${tasks.count { it.done }} of ${tasks.size}")
             Stat("Approved milestones", "${milestones.count { it.done }} done of ${milestones.size}")
-            Stat("Workspace documents", "${docs.count { it.markdown.length > 200 }} with real content")
+            Stat("Workspace documents with content", "${docs.count { it.markdown.length > 200 }}")
         }
-        Muted("These measure what you've built and done — not revenue or business success. Real-world results (audience, sales, profit) should be tracked from your platforms.",
+        Muted("These measure learning and execution — not revenue or business success. Track real-world results (audience, sales, profit) from your platforms and bank, and compare them here only as your own notes.",
             Modifier.padding(top = 6.dp))
-
-        SectionTitle("AI spending this month")
-        InfoCard(onClick = { nav.navigate("usage") }) {
-            Stat("Estimated spend", "${inr(spent)} of ${inr(s.monthlyBudgetInr.toDouble())}")
-            Progress((spent / s.monthlyBudgetInr.coerceAtLeast(1)).toFloat())
-            Muted("Estimates from token counts. Tap for details.", Modifier.padding(top = 4.dp))
-        }
     }
 }
 
@@ -161,83 +127,91 @@ fun Stat(label: String, value: String) = Row(Modifier.fillMaxWidth().padding(ver
     Text(value, style = MaterialTheme.typography.bodyMedium)
 }
 
-// ================================================================= Library
+// ================================================================= Library (offline search)
 
 @Composable
 fun LibraryScreen(nav: NavHostController) {
     val app = app()
     val notes by app.db.notes().all().collectAsState(emptyList())
-    val threads by app.db.chat().threads().collectAsState(emptyList())
-    val memory by app.db.memory().all().collectAsState(emptyList())
-    val bookmarks by app.db.learn().bookmarks().collectAsState(emptyList())
     val docs by app.db.workspace().docs().collectAsState(emptyList())
-    val lessons by app.db.learn().allLessons().collectAsState(emptyList())
+    val imported by app.db.offline().documents().collectAsState(emptyList())
+    val bookmarks by app.db.learn().bookmarks().collectAsState(emptyList())
+    val reflections by app.db.offline().reflections().collectAsState(emptyList())
     var q by rememberSaveable { mutableStateOf("") }
     var cat by rememberSaveable { mutableStateOf("All") }
-    val cats = listOf("All", "Notes", "Discussions", "Lessons", "Bookmarks", "Documents", "Memory")
-    fun hit(vararg s: String) = q.isBlank() || s.any { it.contains(q, ignoreCase = true) }
+    val cats = listOf("All", "Lessons", "Concepts", "Cases", "Notes", "Business", "Documents", "Reflections")
+
+    // Index rebuilds when your data changes; bundled content is always included.
+    var index by remember { mutableStateOf<SearchIndex?>(null) }
+    LaunchedEffect(notes, docs, imported, reflections) {
+        index = withContext(Dispatchers.Default) {
+            val c = app.content
+            val out = ArrayList<SearchDoc>()
+            app.curriculum.levels.forEach { lv -> (1..10).forEach { ch ->
+                c.chapter(lv.no, ch)?.let { cc ->
+                    cc.lessons.forEach { l -> out += SearchDoc("Lessons", "${l.key} ${l.title}", "lesson/${l.key}", l.sections.joinToString("\n") { it.title + "\n" + it.body }, 2) }
+                    out += SearchDoc("Cases", cc.case.title, "case/${lv.no}/$ch", cc.case.body)
+                }
+            } }
+            c.glossary.forEach { k -> out += SearchDoc("Concepts", k.term, "concept/${k.id}", "${k.def}\n${k.explain}\n${k.example}", 5) }
+            c.templates.forEach { t -> out += SearchDoc("Business", "Template: ${t.title}", "templates", t.body) }
+            notes.forEach { n -> out += SearchDoc("Notes", n.title, "note/${n.id}", n.body + " " + n.category) }
+            docs.forEach { d -> out += SearchDoc("Business", d.title, "doc/${d.id}", d.markdown + " " + d.section) }
+            reflections.forEach { r -> out += SearchDoc("Reflections", r.prompt.take(80), "", r.text) }
+            imported.forEach { d -> out += SearchDoc("Documents", d.title, "reader/${d.id}", (app.documents.text(d) ?: "").take(300_000)) }
+            SearchIndex(out)
+        }
+    }
+    val hits = remember(q, index, cat) { index?.search(q, 80)?.filter { cat == "All" || it.doc.kind == cat } ?: emptyList() }
 
     Page("Knowledge Library", nav, back = false, actions = {
         IconButton(onClick = { nav.navigate("note/0") }) { Icon(Icons.Filled.Add, "New note") }
     }) { pad ->
         Column(Modifier.fillMaxSize().padding(pad).verticalScroll(rememberScrollState()).padding(horizontal = 18.dp)) {
-            OutlinedTextField(q, { q = it }, Modifier.fillMaxWidth(), placeholder = { Text("Search everything") }, singleLine = true)
+            OutlinedTextField(q, { q = it }, Modifier.fillMaxWidth(), placeholder = { Text("Search lessons, concepts, notes, documents…") }, singleLine = true)
             Row(Modifier.padding(vertical = 6.dp).horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 cats.forEach { c -> FilterChip(selected = cat == c, onClick = { cat = c }, label = { Text(c) }) }
             }
-            fun show(c: String) = cat == "All" || cat == c
-
-            if (show("Notes")) {
-                val list = notes.filter { hit(it.title, it.body, it.category) }
-                if (list.isNotEmpty() || cat == "Notes") SectionTitle("Notes")
-                list.forEach { n ->
+            if (q.isNotBlank()) {
+                if (index == null) Busy("Building the offline index…")
+                else if (hits.isEmpty()) Muted("No results for “$q”.")
+                hits.forEach { h ->
+                    InfoCard(Modifier.padding(bottom = 6.dp), onClick = { if (h.doc.route.isNotBlank()) nav.navigate(h.doc.route) }) {
+                        Text(h.doc.kind, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.secondary)
+                        Text(h.doc.title, style = MaterialTheme.typography.titleSmall)
+                        Muted(h.snippet)
+                    }
+                }
+            } else {
+                Muted("Try: revenue, profit, cash flow, CAC, LTV, market demand, product-market fit, branding, positioning, marketing, consumer psychology, strategy.")
+                SectionTitle("Browse")
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    OutlinedButton(onClick = { nav.navigate("glossary") }) { Text("Concepts") }
+                    OutlinedButton(onClick = { nav.navigate(Tab.RESOURCES.route) }) { Text("Documents") }
+                    OutlinedButton(onClick = { nav.navigate("memory") }) { Text("Memory") }
+                }
+                SectionTitle("Notes")
+                if (notes.isEmpty()) Muted("No notes yet. Tap + to write one.")
+                notes.take(30).forEach { n ->
                     InfoCard(Modifier.padding(bottom = 6.dp), onClick = { nav.navigate("note/${n.id}") }) {
                         Text(n.title, style = MaterialTheme.typography.titleSmall)
-                        Text(n.category, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.secondary)
+                        Text(n.category + (n.ref?.let { " · $it" } ?: ""), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.secondary)
                         Muted(n.body.take(140))
                     }
                 }
-                if (list.isEmpty() && cat == "Notes") Muted("No notes yet. Tap + to write one.")
-            }
-            if (show("Discussions")) {
-                val list = threads.filter { (it.keep || cat == "Discussions") && hit(it.title, it.mode) }
-                if (list.isNotEmpty()) SectionTitle(if (cat == "Discussions") "All discussions" else "Kept discussions")
-                list.forEach { t ->
-                    TextButton(onClick = { nav.navigate("chat/${t.id}") }) { Text("${t.title} · ${shortDate(t.updatedAt)}") }
-                }
-            }
-            if (show("Lessons")) {
-                val list = lessons.filter { it.markdown.isNotBlank() && hit(it.title, it.focus, if (q.length > 2) it.markdown else "") }
-                if (list.isNotEmpty()) SectionTitle("Saved lessons (offline)")
-                list.forEach { l -> TextButton(onClick = { nav.navigate("lesson/${l.id}") }) { Text("L${l.levelNo}.${l.chapterNo}.${l.lessonNo} ${l.title}") } }
-            }
-            if (show("Bookmarks")) {
-                val list = bookmarks.filter { hit(it.sectionTitle, it.excerpt) }
-                if (list.isNotEmpty()) SectionTitle("Bookmarks")
-                list.forEach { b ->
-                    InfoCard(Modifier.padding(bottom = 6.dp), onClick = { nav.navigate("lesson/${b.lessonId}") }) {
-                        Text(b.sectionTitle, style = MaterialTheme.typography.titleSmall)
-                        Muted(b.excerpt.take(140))
+                val lessonMarks = bookmarks.filter { it.lessonId == -1L }
+                if (lessonMarks.isNotEmpty()) {
+                    SectionTitle("Bookmarks")
+                    lessonMarks.forEach { b ->
+                        val key = b.sectionTitle.substringBefore(" › ")
+                        InfoCard(Modifier.padding(bottom = 6.dp), onClick = { nav.navigate("lesson/$key") }) {
+                            Text(b.sectionTitle, style = MaterialTheme.typography.titleSmall)
+                            Muted(b.excerpt.take(140))
+                        }
                     }
                 }
-            }
-            if (show("Documents")) {
-                val list = docs.filter { hit(it.title, it.section, if (q.length > 2) it.markdown else "") }
-                if (list.isNotEmpty()) SectionTitle("Business documents")
-                list.forEach { d -> TextButton(onClick = { nav.navigate("doc/${d.id}") }) { Text("${d.title} (${d.section})") } }
-            }
-            if (show("Memory")) {
-                val list = memory.filter { hit(it.text, it.topic, MemoryKind.label(it.kind)) }
-                if (list.isNotEmpty() || cat == "Memory") {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        SectionTitle("Learning memory", Modifier.weight(1f))
-                        TextButton(onClick = { nav.navigate("memory") }) { Text("Manage") }
-                    }
-                }
-                list.take(if (cat == "Memory") 200 else 8).forEach { m ->
-                    Text("${MemoryKind.label(m.kind)}: ${if (m.topic.isNotBlank()) m.topic + " — " else ""}${m.text}", style = MaterialTheme.typography.bodyMedium,
-                        modifier = Modifier.padding(vertical = 2.dp))
-                }
+                SectionTitle("Archive")
+                TextButton(onClick = { nav.navigate("archive") }) { Text("Earlier AI conversations and lessons (read-only)") }
             }
             Spacer(Modifier.height(30.dp))
         }
@@ -245,12 +219,12 @@ fun LibraryScreen(nav: NavHostController) {
 }
 
 @Composable
-fun NoteScreen(nav: NavHostController, noteId: Long, lessonId: Long?, projectId: Long?) {
+fun NoteScreen(nav: NavHostController, noteId: Long, ref: String?, projectId: Long?) {
     val app = app()
     val scope = rememberCoroutineScope()
     val context = LocalContext.current
     var loaded by remember { mutableStateOf(noteId == 0L) }
-    var note by remember { mutableStateOf(Note(title = "", body = "", lessonId = lessonId, projectId = projectId)) }
+    var note by remember { mutableStateOf(Note(title = "", body = "", projectId = projectId, ref = ref)) }
     var title by rememberSaveable { mutableStateOf("") }
     var body by rememberSaveable { mutableStateOf("") }
     var category by rememberSaveable { mutableStateOf(NoteCategory.NOTE) }
@@ -258,7 +232,7 @@ fun NoteScreen(nav: NavHostController, noteId: Long, lessonId: Long?, projectId:
     var confirmDelete by remember { mutableStateOf(false) }
     LaunchedEffect(noteId) {
         if (noteId > 0) app.db.notes().get(noteId)?.let { note = it; title = it.title; body = it.body; category = it.category }
-        else if (lessonId != null) app.db.learn().lessonNow(lessonId)?.let { if (title.isBlank()) title = "Lesson: ${it.title}" }
+        else if (ref != null && ref.startsWith("lesson:") && title.isBlank()) app.content.lesson(ref.removePrefix("lesson:"))?.let { title = "Lesson: ${it.title}" }
         loaded = true
     }
     fun save(then: () -> Unit = {}) = scope.launch {
@@ -316,7 +290,7 @@ fun MemoryScreen(nav: NavHostController) {
         }) { Icon(Icons.Filled.Share, "Export") }
         IconButton(onClick = { editing = MemoryItem(kind = MemoryKind.INSIGHT, text = "") }) { Icon(Icons.Filled.Add, "Add") }
     }) {
-        Muted("What the mentor remembers about your learning and business. It's stored only on this phone and sent (in short form) with AI requests so teaching can build on it. Edit or delete anything.")
+        Muted("What the app remembers about your learning and business: concepts you missed in assessments are added automatically, and you can add your own. Stored only on this phone. Edit or delete anything.")
         MemoryKind.all.forEach { k ->
             val list = memory.filter { it.kind == k }
             if (list.isNotEmpty()) {
@@ -332,7 +306,7 @@ fun MemoryScreen(nav: NavHostController) {
                 }
             }
         }
-        if (memory.isEmpty()) EmptyState("Nothing remembered yet", "Use “Save to memory” at the end of a discussion.")
+        if (memory.isEmpty()) EmptyState("Nothing remembered yet", "Missed questions add revision notes here; you can also add entries with +.")
         else {
             Spacer(Modifier.height(16.dp))
             OutlinedButton(onClick = { confirmClear = true }) { Text("Delete all memory") }
@@ -389,7 +363,7 @@ fun GoalsScreen(nav: NavHostController) {
         val pending = proposals.filter { it.status == "PENDING" }
         if (pending.isNotEmpty()) {
             SectionTitle("Waiting for your approval")
-            Muted("AI suggestions never change your roadmap on their own.")
+            Muted("Earlier AI suggestions never change your roadmap on their own.")
             pending.forEach { p ->
                 InfoCard(Modifier.padding(top = 8.dp)) {
                     Text(p.title, style = MaterialTheme.typography.titleMedium)
@@ -404,7 +378,7 @@ fun GoalsScreen(nav: NavHostController) {
             }
         }
         SectionTitle("Official roadmap")
-        if (milestones.isEmpty()) Muted("No milestones yet. Add your own with +, or approve suggestions from the Business Analyst or Project Mentor.")
+        if (milestones.isEmpty()) Muted("No milestones yet. Add your own with +. Lessons and the audit report suggest good first milestones.")
         milestones.forEach { m ->
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Checkbox(m.done, { scope.launch { app.db.workspace().upsertMilestone(m.copy(done = it, doneAt = if (it) System.currentTimeMillis() else 0)) } })

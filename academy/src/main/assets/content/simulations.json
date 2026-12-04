@@ -1,0 +1,221 @@
+[
+{
+ "id": "sim_sponsorship", "title": "The ₹50,000 sponsorship", "chapters": ["1.1", "1.6"], "difficulty": 1,
+ "intro": "You run an educational channel about overthinking and self-awareness. 12,000 subscribers, about 4,000 views per video, and a small but loyal community. All figures and companies in this simulation are **fictional**.",
+ "metrics": {"cash": 10000, "audience": 12000, "trust": 70, "energy": 70},
+ "start": "n1",
+ "nodes": {
+  "n1": {"text": "**Situation.** A brand called *QuickCalm Gummies* offers **₹50,000** for a 60-second integrated promotion. Their ads claim the gummies 'end anxiety in 24 hours'. You have not tried them. Your savings goal this quarter is ₹40,000 for a better microphone and an editor.\n\n**Constraints:** the brand wants the video live within 10 days and asks you not to mention side effects.\n\n**What do you do?**",
+   "choices": [
+    {"label": "Accept as offered", "quality": 0, "effects": {"cash": 50000, "trust": -25, "audience": -300}, "to": "n2a",
+     "feedback": "You gained ₹50,000 immediately. But the claim is unrealistic for a vulnerable audience, and hiding side effects is dishonest. Several viewers comment that they feel betrayed."},
+    {"label": "Ask for product details, evidence for the claim, and the right to give an honest review", "quality": 2, "effects": {"energy": -5}, "to": "n2b",
+     "feedback": "Good reasoning: you neither refuse automatically nor accept blindly. You gather evidence and protect your editorial independence."},
+    {"label": "Decline politely without explanation", "quality": 1, "effects": {}, "to": "n2c",
+     "feedback": "Safe for trust, but you missed a chance to explain your standards to the brand and possibly to your audience."}
+   ]},
+  "n2a": {"text": "**Two weeks later.** The video's comments are mixed. A popular commentator criticises creators who promote 'miracle' supplements and names your video. Another sponsor you hoped to work with goes quiet.\n\n**What now?**",
+   "choices": [
+    {"label": "Delete critical comments", "quality": 0, "effects": {"trust": -15, "audience": -400}, "to": "end_bad",
+     "feedback": "Hiding criticism looks defensive and deepens the trust problem."},
+    {"label": "Publicly acknowledge the mistake, remove the promotion, and publish your new sponsorship standards", "quality": 2, "effects": {"trust": 15, "cash": -5000, "energy": -10}, "to": "end_recover",
+     "feedback": "Owning the mistake costs you some money (you refund part of the fee) but rebuilds credibility. Many viewers respect the honesty."}
+   ]},
+  "n2b": {"text": "**The brand replies.** They can't share any clinical evidence for '24 hours'. They offer **₹35,000** if you test the product and speak honestly, without the claim. You try it for a week: it's a mild sweet with herbs; you notice no effect.\n\n**Your decision?**",
+   "choices": [
+    {"label": "Decline, and propose a future deal if they ever have evidence", "quality": 2, "effects": {"trust": 5}, "to": "n3",
+     "feedback": "You protect your audience and keep the relationship professional."},
+    {"label": "Accept ₹35,000 and say 'I didn't notice an effect, but some people like it'", "quality": 1, "effects": {"cash": 35000, "trust": -8}, "to": "n3",
+     "feedback": "Honest, but promoting a product you found useless still spends trust for money."}
+   ]},
+  "n2c": {"text": "**A week later** you still need ₹40,000 for equipment and an editor. A meditation-journal company you genuinely use offers **₹20,000** for an honest mention.",
+   "choices": [
+    {"label": "Accept, disclose clearly, and share how you actually use it", "quality": 2, "effects": {"cash": 20000, "trust": 3}, "to": "n3",
+     "feedback": "Aligned sponsorship: relevant, honest, disclosed. Smaller money, no trust damage."},
+    {"label": "Decline all sponsors forever", "quality": 1, "effects": {}, "to": "n3",
+     "feedback": "Principled, but you may be closing off income that could fund your mission without harming anyone."}
+   ]},
+  "n3": {"text": "**Alternative opportunity.** Instead of waiting for sponsors, you could launch a ₹299 guided journal to your audience. It takes about 25 hours to create.\n\n**Do you build it?**",
+   "choices": [
+    {"label": "Yes — pre-sell first to test demand", "quality": 2, "effects": {"cash": 14950, "energy": -15, "trust": 5}, "to": "end_good",
+     "feedback": "50 pre-orders × ₹299 = ₹14,950 (fictional). You validated demand before investing all the hours, and created a product that serves your mission."},
+    {"label": "Not now — focus on videos", "quality": 1, "effects": {}, "to": "end_good",
+     "feedback": "Reasonable if you lack time, but you stay dependent on sponsors for income."}
+   ]},
+  "end_bad": {"end": true, "text": "The short-term cash came with a long-term cost in trust and reach.", "lessons": ["Trust is the asset sponsors are really buying — once spent it's expensive to rebuild.", "Unrealistic health claims are a red flag, especially for vulnerable audiences.", "Responding to criticism by hiding it makes things worse."]},
+  "end_recover": {"end": true, "text": "You made a mistake and recovered by owning it.", "lessons": ["Mistakes can be survived when handled honestly and quickly.", "Written sponsorship standards prevent repeating the error."]},
+  "end_good": {"end": true, "text": "You protected trust and found income that fits your mission.", "lessons": ["Evaluate sponsorships on revenue, brand alignment, audience trust, ethics and long-term effects.", "Ask for evidence and editorial independence before accepting.", "Your own products can reduce dependence on sponsors."]}
+ }
+},
+{
+ "id": "sim_pricing_first_product", "title": "Pricing your first product", "chapters": ["1.2", "1.4"], "difficulty": 1,
+ "intro": "You're launching a guided journal for overthinkers. 3,000 engaged followers, mostly students and young professionals. Figures are **fictional** and illustrate elasticity.",
+ "metrics": {"cash": 0, "audience": 3000, "trust": 65, "energy": 70},
+ "start": "n1",
+ "nodes": {
+  "n1": {"text": "**Choose a launch price.** Your informal poll suggests students find ₹500+ expensive. Production cost per copy is near zero; payment fees are about 8%.",
+   "choices": [
+    {"label": "₹99", "quality": 1, "effects": {"cash": 7286, "trust": 2}, "to": "n2low", "feedback": "80 buyers × ₹99 = ₹7,920 revenue, ~₹7,286 after fees. Many buyers, low revenue; some may not take it seriously."},
+    {"label": "₹299", "quality": 2, "effects": {"cash": 13754, "trust": 3}, "to": "n2mid", "feedback": "50 buyers × ₹299 = ₹14,950 revenue, ~₹13,754 after fees. Balanced reach and revenue for this audience."},
+    {"label": "₹999", "quality": 1, "effects": {"cash": 11030, "trust": -2}, "to": "n2high", "feedback": "12 buyers × ₹999 = ₹11,988 revenue, ~₹11,030 after fees. Demand here is elastic: many students drop out at this price."}
+   ]},
+  "n2low": {"text": "**Feedback arrives.** Buyers like it, but completion is low. A friend suggests raising the price to ₹299 for the next batch.",
+   "choices": [
+    {"label": "Raise to ₹299 and add a short onboarding video", "quality": 2, "effects": {"cash": 11000, "energy": -5}, "to": "end", "feedback": "Higher price plus better onboarding increases revenue and seriousness."},
+    {"label": "Keep ₹99 forever", "quality": 1, "effects": {"cash": 6000}, "to": "end", "feedback": "Accessible, but revenue may not justify your time."}
+   ]},
+  "n2mid": {"text": "**Feedback arrives.** Several working professionals say they'd pay more for a version with a live Q&A.",
+   "choices": [
+    {"label": "Add a ₹1,499 tier with two live sessions; keep ₹299", "quality": 2, "effects": {"cash": 14990, "energy": -10, "trust": 3}, "to": "end", "feedback": "Tiered pricing serves two segments with different elasticity, transparently."},
+    {"label": "Raise everyone to ₹1,499", "quality": 0, "effects": {"cash": 4497, "trust": -5}, "to": "end", "feedback": "Students drop out; you lose most buyers and goodwill."}
+   ]},
+  "n2high": {"text": "**Feedback arrives.** The 12 buyers love it. Several followers say 'I want it but can't afford ₹999'.",
+   "choices": [
+    {"label": "Create a transparent student price (₹299) with simple verification", "quality": 2, "effects": {"cash": 9000, "trust": 5}, "to": "end", "feedback": "You serve both segments without deceiving anyone."},
+    {"label": "Run a fake '90% off — today only' sale every week", "quality": 0, "effects": {"cash": 6000, "trust": -15}, "to": "end", "feedback": "Fake urgency trains people to distrust your prices."}
+   ]},
+  "end": {"end": true, "text": "Your first pricing cycle is complete.", "lessons": ["Price affects who buys, how many buy and how seriously they engage.", "Demand elasticity differs by segment; transparent tiers can serve several.", "Fake discounts borrow from future trust."]}
+ }
+},
+{
+ "id": "sim_time_budget", "title": "Twenty hours a week", "chapters": ["1.3", "1.10"], "difficulty": 1,
+ "intro": "You have about 20 business hours a week beside your job. Three opportunities arrive in the same month. Figures are **fictional**.",
+ "metrics": {"cash": 0, "audience": 5000, "trust": 65, "energy": 70},
+ "start": "n1",
+ "nodes": {
+  "n1": {"text": "**This month's options** (hours are honest estimates):\n- A: Freelance editing job — 12 h, ₹12,000.\n- B: Build your first ₹299 product — 15 h, uncertain income, builds an asset.\n- C: Start Instagram, TikTok-style Shorts and a podcast at once — 18 h total.\n\nYou can realistically do about 20 hours. **What's your plan?**",
+   "choices": [
+    {"label": "A + start B slowly", "quality": 1, "effects": {"cash": 12000, "energy": -15}, "to": "n2", "feedback": "Cash now, but the product will take two months. Watch your energy."},
+    {"label": "B fully, plus your normal weekly video", "quality": 2, "effects": {"energy": -10}, "to": "n2b", "feedback": "You invest in an asset that compounds. Opportunity cost: ₹12,000 of freelance income."},
+    {"label": "Try A, B and C", "quality": 0, "effects": {"energy": -40, "trust": -5}, "to": "n2c", "feedback": "45 hours of work in 20 hours of time. Quality drops everywhere and you're exhausted."}
+   ]},
+  "n2": {"text": "**End of month.** You finished the edit and half the product. You're tired. Next month, a similar freelance job is offered.",
+   "choices": [
+    {"label": "Decline and finish the product", "quality": 2, "effects": {"cash": 8000, "energy": 5}, "to": "end", "feedback": "The product launches and earns a first ₹8,000; it keeps selling without new hours."},
+    {"label": "Accept again", "quality": 1, "effects": {"cash": 12000, "energy": -15}, "to": "end", "feedback": "Steady cash, but you've rebuilt the trap: your income depends entirely on your hours."}
+   ]},
+  "n2b": {"text": "**End of month.** The product is ready. Do you launch with a pre-sale to your email list (300 people) or post it publicly?",
+   "choices": [
+    {"label": "Email list first, then public", "quality": 2, "effects": {"cash": 9000, "trust": 3}, "to": "end", "feedback": "Your warmest audience buys first and gives feedback before the public launch."},
+    {"label": "Public only", "quality": 1, "effects": {"cash": 5000}, "to": "end", "feedback": "Works, but you skipped the feedback loop with your most engaged people."}
+   ]},
+  "n2c": {"text": "**You're behind on everything.** Energy is low and your weekly video was late twice.",
+   "choices": [
+    {"label": "Cut back to YouTube + product; pause the rest", "quality": 2, "effects": {"energy": 20}, "to": "end", "feedback": "Choosing fewer priorities restores quality and energy."},
+    {"label": "Push harder with less sleep", "quality": 0, "effects": {"energy": -25, "trust": -5}, "to": "end", "feedback": "This path leads towards burnout."}
+   ]},
+  "end": {"end": true, "text": "The month is over.", "lessons": ["Every yes has an opportunity cost.", "Assets (products, libraries) compound; hours don't.", "Fewer priorities done well beat many done poorly."]}
+ }
+},
+{
+ "id": "sim_competitor_launch", "title": "A bigger competitor enters", "chapters": ["1.5"], "difficulty": 2,
+ "intro": "Your channel serves overthinking students. A well-funded **fictional** competitor, *MindFlix*, launches a slick channel with daily videos and paid ads. All figures are fictional.",
+ "metrics": {"cash": 15000, "audience": 8000, "trust": 70, "energy": 65},
+ "start": "n1",
+ "nodes": {
+  "n1": {"text": "MindFlix posts daily general 'mindset' videos with high production value. Your view counts drop 20% this month. **Your response?**",
+   "choices": [
+    {"label": "Copy them: post daily, broaden topics", "quality": 0, "effects": {"energy": -30, "trust": -10, "audience": -500}, "to": "n2a", "feedback": "You can't outspend them. Your content becomes generic and your loyal niche notices."},
+    {"label": "Go deeper into your niche: practical exercises for students, community Q&A", "quality": 2, "effects": {"trust": 10, "audience": 300, "energy": -10}, "to": "n2b", "feedback": "You compete where they're weak: depth, specificity, relationship."},
+    {"label": "Do nothing and hope it passes", "quality": 1, "effects": {"audience": -400}, "to": "n2b", "feedback": "Your loyal core stays, but you lose drifting viewers."}
+   ]},
+  "n2a": {"text": "Three months later you're exhausted and growth hasn't returned. **Next move?**",
+   "choices": [
+    {"label": "Return to your niche and say so openly", "quality": 2, "effects": {"trust": 8, "energy": 15}, "to": "end", "feedback": "Recovering focus is better late than never."},
+    {"label": "Spend your ₹15,000 savings on ads", "quality": 0, "effects": {"cash": -15000, "audience": 600}, "to": "end", "feedback": "Paid reach without a clear difference rarely sticks."}
+   ]},
+  "n2b": {"text": "Some viewers say MindFlix is 'nice but generic'. A student asks for a structured 4-week programme. **Next move?**",
+   "choices": [
+    {"label": "Pilot a small paid 4-week cohort (₹999) for 20 students", "quality": 2, "effects": {"cash": 18000, "trust": 5, "energy": -10}, "to": "end", "feedback": "Your difference becomes a product. Competitors with generic content can't easily copy a close-knit cohort."},
+    {"label": "Make a long video criticising MindFlix", "quality": 0, "effects": {"trust": -8}, "to": "end", "feedback": "Attacking competitors rarely builds trust; focus on your audience."}
+   ]},
+  "end": {"end": true, "text": "The competitive season ends.", "lessons": ["Small players win on depth, specificity and relationship, not scale.", "Copying a bigger competitor usually means losing on their terms.", "Your difference should become your product."]}
+ }
+},
+{
+ "id": "sim_cash_crunch", "title": "Profitable but out of cash", "chapters": ["1.8"], "difficulty": 2,
+ "intro": "Your small business is profitable on paper. Monthly costs: editor ₹15,000, tools ₹3,000. Bank balance: ₹25,000. Figures are **fictional**.",
+ "metrics": {"cash": 25000, "audience": 15000, "trust": 70, "energy": 65},
+ "start": "n1",
+ "nodes": {
+  "n1": {"text": "**Month 1.** You sign a ₹60,000 sponsorship (aligned, honest). Payment terms: 60 days after the video goes live. This month's product sales: ₹8,000. **What do you do about payment terms?**",
+   "choices": [
+    {"label": "Accept 60 days without discussion", "quality": 1, "effects": {"cash": -10000}, "to": "n2", "feedback": "Cash: 25,000 + 8,000 − 18,000 = ₹15,000 left."},
+    {"label": "Ask for 50% upfront, 50% on delivery", "quality": 2, "effects": {"cash": 20000}, "to": "n2", "feedback": "The brand agrees to 50% upfront. Cash: 25,000 + 8,000 + 30,000 − 18,000 = ₹45,000."}
+   ]},
+  "n2": {"text": "**Month 2.** Sales are slow (₹5,000). Your editor's fee is due. A course platform offers an annual plan for ₹24,000 upfront (saves ₹6,000 vs monthly).",
+   "choices": [
+    {"label": "Pay the annual plan now to save money", "quality": 0, "effects": {"cash": -37000}, "to": "n3", "feedback": "You saved on paper but drained cash at the worst moment."},
+    {"label": "Stay monthly until cash is healthier", "quality": 2, "effects": {"cash": -15000}, "to": "n3", "feedback": "Paying a bit more for flexibility protects your runway."}
+   ]},
+  "n3": {"text": "**Month 3.** Check your cash (shown above). If it's low, you must act. **What now?**",
+   "choices": [
+    {"label": "Pre-sell next month's cohort to your email list", "quality": 2, "effects": {"cash": 20000, "energy": -10}, "to": "end", "feedback": "Prepaid revenue fixes timing — as long as you deliver."},
+    {"label": "Put business costs on a credit card and hope", "quality": 0, "effects": {"cash": 5000, "trust": 0, "energy": -15}, "to": "end", "feedback": "High-interest debt to cover timing gaps is risky and stressful."},
+    {"label": "Pause the editor for a month", "quality": 1, "effects": {"cash": 15000, "energy": -15}, "to": "end", "feedback": "Cash improves, but your own workload rises."}
+   ]},
+  "end": {"end": true, "text": "Quarter complete. Compare your final cash with ₹25,000 at the start.", "lessons": ["You pay bills with cash, not profit.", "Negotiate payment terms; ask for deposits.", "Flexibility can be worth more than discounts when cash is tight."]}
+ }
+},
+{
+ "id": "sim_validate_app", "title": "Build the app or test first?", "chapters": ["1.9"], "difficulty": 2,
+ "intro": "You have an idea for a daily-reflection app for overthinkers. You can build Android apps. Figures are **fictional**.",
+ "metrics": {"cash": 30000, "audience": 6000, "trust": 65, "energy": 70},
+ "start": "n1",
+ "nodes": {
+  "n1": {"text": "Building a polished app would take ~200 hours (10 weeks of evenings) and ₹10,000 in tools. **How do you start?**",
+   "choices": [
+    {"label": "Build the full app, then launch", "quality": 0, "effects": {"energy": -35, "cash": -10000}, "to": "n2a", "feedback": "Ten weeks with no evidence of demand."},
+    {"label": "Test demand first: a 14-day reflection challenge by email with daily prompts", "quality": 2, "effects": {"energy": -10}, "to": "n2b", "feedback": "You test the core value (daily reflection) without building software."},
+    {"label": "Ask followers 'Would you use an app like this?'", "quality": 1, "effects": {}, "to": "n2c", "feedback": "Opinions are weak evidence; most say yes."}
+   ]},
+  "n2a": {"text": "Launch day: 120 downloads, 9 people still using it after two weeks. **What did you learn, and what now?**",
+   "choices": [
+    {"label": "Interview the 9 active users and simplify", "quality": 2, "effects": {"trust": 5, "energy": -5}, "to": "end", "feedback": "Late, but you're finally learning from behaviour."},
+    {"label": "Add more features", "quality": 0, "effects": {"energy": -20}, "to": "end", "feedback": "More features rarely fix missing demand."}
+   ]},
+  "n2b": {"text": "400 people join the free email challenge; 170 complete 10+ days; 60 ask for 'something to keep going'. **Next step?**",
+   "choices": [
+    {"label": "Pre-sell a ₹199/month app subscription to completers before building", "quality": 2, "effects": {"cash": 7960, "trust": 3}, "to": "end", "feedback": "40 pre-orders × ₹199 = ₹7,960. Now you build with evidence and early users."},
+    {"label": "Build the full app now", "quality": 1, "effects": {"energy": -30, "cash": -10000}, "to": "end", "feedback": "Better evidence than before, but you skipped testing willingness to pay."}
+   ]},
+  "n2c": {"text": "82% of poll respondents say they'd use it. **Is that enough evidence to build?**",
+   "choices": [
+    {"label": "No — run a behavioural test (email challenge or pre-sale)", "quality": 2, "effects": {"energy": -10}, "to": "n2b", "feedback": "Correct: move up the evidence ladder."},
+    {"label": "Yes — 82% is convincing", "quality": 0, "effects": {"energy": -35, "cash": -10000}, "to": "n2a", "feedback": "Stated intentions overestimate real use."}
+   ]},
+  "end": {"end": true, "text": "Your validation journey is complete.", "lessons": ["Test the core value before building the full product.", "Behaviour and payment are stronger evidence than polls.", "Build with early users, not for imagined ones."]}
+ }
+},
+{
+ "id": "sim_first_year", "title": "Your first year (long simulation)", "chapters": ["1.7", "1.10"], "difficulty": 3,
+ "intro": "A long simulation across one year, in six two-month rounds. A **fictional** competitor, *ZenScroll*, grows alongside you. All numbers are fictional and simplified. Your choices change cash, audience, trust and energy; the summary compares your path with ZenScroll's.",
+ "metrics": {"cash": 20000, "audience": 3000, "trust": 60, "energy": 75},
+ "start": "r1",
+ "nodes": {
+  "r1": {"text": "**Months 1–2.** Choose your main focus.", "choices": [
+    {"label": "Consistent weekly videos + start an email list", "quality": 2, "effects": {"audience": 1500, "trust": 5, "energy": -10}, "to": "r2", "feedback": "Steady growth and an owned channel."},
+    {"label": "Viral-style daily Shorts on any trending topic", "quality": 1, "effects": {"audience": 3500, "trust": -5, "energy": -20}, "to": "r2", "feedback": "Fast reach, weaker fit with your mission."},
+    {"label": "Spend months planning a perfect course before publishing anything", "quality": 0, "effects": {"audience": 200, "energy": -10}, "to": "r2", "feedback": "No feedback, little growth."}]},
+  "r2": {"text": "**Months 3–4.** ZenScroll launches a ₹4,999 course with heavy ads. Your move?", "choices": [
+    {"label": "Launch a ₹299 minimum viable product to test willingness to pay", "quality": 2, "effects": {"cash": 15000, "trust": 5, "energy": -10}, "to": "r3", "feedback": "Real evidence and first testimonials."},
+    {"label": "Copy ZenScroll with a ₹4,999 course of your own", "quality": 0, "effects": {"cash": 5000, "trust": -5, "energy": -25}, "to": "r3", "feedback": "Your audience isn't ready for that price; few buy."},
+    {"label": "Keep growing content only", "quality": 1, "effects": {"audience": 1500}, "to": "r3", "feedback": "Growth continues; still no revenue loop."}]},
+  "r3": {"text": "**Months 5–6.** An off-mission sponsor offers ₹40,000; an aligned one offers ₹12,000.", "choices": [
+    {"label": "Take the aligned ₹12,000 deal", "quality": 2, "effects": {"cash": 12000, "trust": 3}, "to": "r4", "feedback": "Income that fits the mission."},
+    {"label": "Take the off-mission ₹40,000", "quality": 0, "effects": {"cash": 40000, "trust": -20, "audience": -800}, "to": "r4", "feedback": "Big cash, real damage to trust."},
+    {"label": "Take neither; focus on your product", "quality": 1, "effects": {"cash": 6000}, "to": "r4", "feedback": "Product sales continue modestly."}]},
+  "r4": {"text": "**Months 7–8.** You're tired. Editing eats 8 hours a week.", "choices": [
+    {"label": "Hire a part-time editor (₹8,000/month)", "quality": 2, "effects": {"cash": -16000, "energy": 25}, "to": "r5", "feedback": "You buy back time for higher-value work."},
+    {"label": "Keep doing everything yourself", "quality": 1, "effects": {"energy": -20}, "to": "r5", "feedback": "Cash preserved, energy falling."},
+    {"label": "Stop publishing for two months", "quality": 0, "effects": {"audience": -1000, "energy": 20}, "to": "r5", "feedback": "Rest helps, but the audience drifts."}]},
+  "r5": {"text": "**Months 9–10.** Your best customers ask for something deeper.", "choices": [
+    {"label": "Pilot a 4-week cohort for 25 people at ₹1,999", "quality": 2, "effects": {"cash": 49975, "trust": 8, "energy": -15}, "to": "r6", "feedback": "Deep value, strong testimonials (fictional revenue ₹49,975)."},
+    {"label": "Launch a monthly membership immediately", "quality": 1, "effects": {"cash": 12000, "energy": -15}, "to": "r6", "feedback": "Recurring revenue begins but monthly delivery is demanding."}]},
+  "r6": {"text": "**Months 11–12.** ZenScroll's ads got expensive and their refunds rose (fictional). Plan next year.", "choices": [
+    {"label": "Double down on the cohort, email list and selected aligned sponsors", "quality": 2, "effects": {"trust": 5, "energy": 5}, "to": "end", "feedback": "A coherent model built on trust."},
+    {"label": "Launch an app, a book and a membership all at once", "quality": 0, "effects": {"energy": -30}, "to": "end", "feedback": "Spreading scarce time across everything risks all of it."}]},
+  "end": {"end": true, "text": "**Year complete.** ZenScroll (fictional) ended the year with higher revenue but low trust and heavy ad costs; compare your metrics.", "lessons": ["Sequence revenue streams; let each build the next.", "Trust compounds; off-mission money costs more than it pays.", "Buying back time is an investment when it frees higher-value work.", "Energy is a business resource."]}
+ }
+}
+]

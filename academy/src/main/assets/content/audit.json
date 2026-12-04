@@ -1,0 +1,23 @@
+{
+ "intro": "This interview takes about 15 minutes. One question at a time. Answer honestly — there are no wrong answers, and nothing leaves your phone. If an answer is short or unclear, you'll get a follow-up.",
+ "questions": [
+  {"id": "activities", "type": "text", "area": "Current business activities", "q": "What are you doing for your business today? Describe your weekly activities (for example: making videos, writing, posting).", "minWords": 12, "followUp": "Can you be more specific — what did you actually do last week, and how many hours did it take?"},
+  {"id": "content_exp", "type": "choice", "area": "Content experience", "q": "How long have you been creating content?", "options": ["Not started yet", "Less than 6 months", "6–24 months", "More than 2 years"]},
+  {"id": "platforms", "type": "multi", "area": "Existing audience", "q": "Where do you publish? (choose all that apply)", "options": ["YouTube", "Instagram", "Email newsletter", "Podcast", "Blog/website", "Nowhere yet"]},
+  {"id": "audience_size", "type": "number", "area": "Existing audience", "q": "Roughly how many followers or subscribers do you have in total across platforms?", "min": 0},
+  {"id": "engagement", "type": "choice", "area": "Existing audience", "q": "How engaged is your audience?", "options": ["Hardly any comments or messages", "A few comments per post", "Regular comments and some DMs asking for help", "People ask for more (courses, products, sessions)"]},
+  {"id": "products", "type": "text", "area": "Current products", "q": "Do you sell anything today (products, courses, services)? If yes, what and at what price? If no, write 'none'.", "minWords": 1},
+  {"id": "revenue", "type": "number", "area": "Revenue streams", "q": "Average monthly business revenue over the last 3 months, in ₹ (0 if none).", "min": 0},
+  {"id": "revenue_sources", "type": "multi", "area": "Revenue streams", "q": "Which revenue streams do you have today?", "options": ["Platform ads", "Sponsorships", "Digital products", "Courses/coaching", "Membership", "Books", "None yet"]},
+  {"id": "hours", "type": "number", "area": "Available working time", "q": "How many hours per week can you realistically give the business (not counting the daily study hour)?", "min": 0, "max": 80},
+  {"id": "budget", "type": "number", "area": "Available resources", "q": "How much money (₹) could you invest in the business over the next 3 months without stress?", "min": 0},
+  {"id": "tools", "type": "text", "area": "Available resources", "q": "What tools, equipment and help do you have (camera, mic, software, editor, friends who help)?", "minWords": 5, "followUp": "Anything else — software you're good at, people you could ask for help?"},
+  {"id": "skills", "type": "multi", "area": "Skills", "q": "Which skills do you already have at a good level?", "options": ["Writing/scripting", "Speaking on camera", "Video editing", "Design/thumbnails", "Research", "Teaching/explaining", "Selling", "Building apps/tech", "Community building", "Finance/numbers"]},
+  {"id": "knowledge", "type": "scale", "area": "Business knowledge", "q": "How confident are you about business basics (pricing, profit, marketing)? 1 = not at all, 5 = very confident.", "min": 1, "max": 5},
+  {"id": "limitations", "type": "text", "area": "Current limitations", "q": "What is holding you back most right now?", "minWords": 8, "followUp": "What evidence tells you that's the main limit? What happened the last time it got in the way?"},
+  {"id": "goal_12m", "type": "text", "area": "Business objectives", "q": "What would make the next 12 months a success for your business? Be as concrete as you can (numbers, launches, audience).", "minWords": 10, "followUp": "How would you measure that? Give one number you'd like to reach."},
+  {"id": "first_stream", "type": "choice", "area": "Business objectives", "q": "Which revenue stream excites you most to start with?", "options": ["Content & media (ads, sponsors)", "Courses", "Digital products/apps", "Membership & community", "Books", "Not sure"]},
+  {"id": "strengths", "type": "text", "area": "Entrepreneurial strengths and weaknesses", "q": "What are your biggest strengths as a creator or entrepreneur?", "minWords": 6},
+  {"id": "weaknesses", "type": "text", "area": "Entrepreneurial strengths and weaknesses", "q": "What weaknesses or habits get in your way (for example perfectionism, avoiding selling, inconsistency)?", "minWords": 6, "followUp": "Can you give one recent example?"}
+ ]
+}

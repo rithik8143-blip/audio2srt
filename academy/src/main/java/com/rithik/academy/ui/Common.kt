@@ -51,11 +51,8 @@ import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import com.rithik.academy.AcademyApp
-import com.rithik.academy.data.MemoryKind
-import com.rithik.academy.mentor.MemoryCandidate
 import com.rithik.academy.text.Markdown
 import com.rithik.academy.text.MdBlock
-import kotlinx.coroutines.launch
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -206,54 +203,3 @@ fun Chip(text: String, modifier: Modifier = Modifier) = Surface(
     color = MaterialTheme.colorScheme.secondaryContainer, shape = RoundedCornerShape(50), modifier = modifier
 ) { Text(text, style = MaterialTheme.typography.labelSmall, modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp),
     color = MaterialTheme.colorScheme.onSecondaryContainer) }
-
-// ---------------------------------------------------------------- app-wide dialogs
-
-/** Shown when a request would exceed the monthly budget. Approves ONE request; never raises the budget. */
-@Composable
-fun BudgetDialogHost() {
-    val app = app()
-    val ask by app.mentor.budgetAsk.collectAsState()
-    val a = ask ?: return
-    AlertDialog(
-        onDismissRequest = { app.mentor.dismissBudgetAsk() },
-        title = { Text("Monthly AI budget reached") },
-        text = {
-            Text("Spent this month: ${inr(a.spentInr)} of ${inr(a.budgetInr.toDouble())} (estimate).\n" +
-                "This request will cost about ${inr(a.estimateInr)}.\n\n" +
-                "Allow just this one request? Your budget will not be changed. These are estimates; your provider's bill is the real number.")
-        },
-        confirmButton = { TextButton(onClick = a.retry) { Text("Allow once") } },
-        dismissButton = { TextButton(onClick = { app.mentor.dismissBudgetAsk() }) { Text("Cancel") } },
-    )
-}
-
-@Composable
-fun MemoryReviewHost() {
-    val app = app()
-    val review by app.mentor.memoryReview.collectAsState()
-    val r = review ?: return
-    val keep = remember(r) { mutableStateListOf(*r.items.toTypedArray()) }
-    val scope = rememberCoroutineScope()
-    AlertDialog(
-        onDismissRequest = { app.mentor.dismissMemoryReview() },
-        title = { Text("Save to learning memory?") },
-        text = {
-            Column(Modifier.verticalScroll(rememberScrollState())) {
-                Muted("Untick anything that's wrong. You can edit or delete memory later in Library → Memory.")
-                Spacer(Modifier.height(8.dp))
-                r.items.forEach { item: MemoryCandidate ->
-                    Row(verticalAlignment = Alignment.Top) {
-                        Checkbox(checked = item in keep, onCheckedChange = { if (it) keep.add(item) else keep.remove(item) })
-                        Column(Modifier.padding(top = 12.dp)) {
-                            Text(MemoryKind.label(item.kind), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.secondary)
-                            Text(if (item.topic.isNotBlank()) "${item.topic}: ${item.text}" else item.text, style = MaterialTheme.typography.bodyMedium)
-                        }
-                    }
-                }
-            }
-        },
-        confirmButton = { TextButton(onClick = { scope.launch { app.mentor.saveMemory(r.threadId, keep.toList()) } }) { Text("Save ${keep.size}") } },
-        dismissButton = { TextButton(onClick = { app.mentor.dismissMemoryReview() }) { Text("Cancel") } },
-    )
-}

@@ -1,0 +1,78 @@
+{
+  "concepts": ["demand", "supply", "equilibrium", "elasticity", "pricing_power", "substitute"],
+  "questions": [
+    {"id": "1.4a.1", "type": "mcq", "lesson": 1, "difficulty": 1, "competency": "STRATEGY", "objective": "Law of demand",
+     "prompt": "According to the law of demand, when the price of a course falls (all else equal)…",
+     "options": ["Fewer people want it", "More people are willing to buy it", "Supply falls", "Nothing changes"],
+     "answer": 1, "explanation": "Lower price → higher quantity demanded."},
+    {"id": "1.4a.2", "type": "mcq", "lesson": 1, "difficulty": 2, "competency": "STRATEGY", "objective": "Shift vs movement",
+     "prompt": "Exam season causes more searches for anxiety help at every price. This is…",
+     "options": ["A movement along the demand curve", "A shift of the demand curve to the right", "A shift of supply", "An equilibrium"],
+     "answer": 1, "explanation": "A non-price factor changes demand at every price → the curve shifts."},
+    {"id": "1.4a.3", "type": "tf", "lesson": 1, "difficulty": 2, "competency": "STRATEGY", "objective": "Digital supply",
+     "prompt": "Because extra digital copies cost almost nothing, generic content tends to become cheap or free, while distinctive, trusted content keeps value.",
+     "answer": true, "explanation": "Abundant supply pushes generic prices down; scarcity of trust and distinctiveness holds value."},
+    {"id": "1.4a.4", "type": "match", "lesson": 1, "difficulty": 2, "competency": "STRATEGY", "objective": "Shifts",
+     "prompt": "Match the event to its main effect.",
+     "pairs": [["Thousands of new creators enter your niche", "Supply of alternatives rises"], ["A viral trend makes your topic popular", "Demand rises"], ["A recession cuts students' pocket money", "Demand falls"], ["A platform bans a competitor format", "Supply of alternatives falls"]],
+     "explanation": "Separate demand-side and supply-side causes before predicting prices."},
+    {"id": "1.4b.1", "type": "numeric", "lesson": 2, "difficulty": 2, "competency": "FINANCE", "objective": "Revenue effect",
+     "prompt": "You sell 100 workbooks at ₹300. At ₹400 you sell 80. What is the new monthly revenue in ₹?",
+     "answer": 32000, "tolerance": 0, "explanation": "400 × 80 = ₹32,000 (up from ₹30,000)."},
+    {"id": "1.4b.2", "type": "mcq", "lesson": 2, "difficulty": 2, "competency": "FINANCE", "objective": "Elastic vs inelastic",
+     "prompt": "Price rises 10% and quantity falls 25%. Demand is…",
+     "options": ["Inelastic, revenue rises", "Elastic, revenue falls", "Perfectly inelastic", "Not measurable"],
+     "answer": 1, "explanation": "25 ÷ 10 = 2.5 > 1 → elastic → revenue falls."},
+    {"id": "1.4b.3", "type": "mcq", "lesson": 2, "difficulty": 2, "competency": "MARKETING", "objective": "Sources of pricing power",
+     "prompt": "Which factor most honestly increases pricing power?",
+     "options": ["A fake countdown timer", "A distinctive method with proof of results for a defined audience", "Hiding the price until checkout", "Copying a competitor"],
+     "answer": 1, "explanation": "Distinctiveness, proof and a clear audience reduce substitutes and raise value."},
+    {"id": "1.4b.4", "type": "numeric", "lesson": 2, "difficulty": 3, "competency": "FINANCE", "objective": "Elasticity calculation",
+     "prompt": "Price rises from ₹500 to ₹600 (20%) and buyers fall from 50 to 45 (10%). What is the price elasticity (to one decimal)?",
+     "answer": 0.5, "tolerance": 0.05, "explanation": "10% ÷ 20% = 0.5 → inelastic."},
+    {"id": "1.4b.5", "type": "written", "lesson": 2, "difficulty": 3, "competency": "STRATEGY", "objective": "Segment pricing ethics",
+     "prompt": "Should you offer a cheaper student version of a course? Give the economic reason and one ethical safeguard.",
+     "keywords": ["elastic", "students", "segment", "price", "fair", "transparent"],
+     "rubric": ["Identifies that students are more price-elastic", "Explains revenue or reach benefit", "Names a transparent, fair safeguard", "Considers whether full-price buyers feel cheated"],
+     "model": "Yes: students are more price-elastic (limited budgets, many free alternatives), so a lower price reaches many who would otherwise not buy, while professionals keep paying more for added live support. Safeguard: make the difference transparent (student version lacks live calls) and verify student status simply, so nobody feels tricked."}
+  ],
+  "socratic": {
+    "title": "Should education be cheap?",
+    "start": "s1",
+    "nodes": {
+      "s1": {"question": "If you lowered your course price to ₹99, what do you predict would happen to sales, revenue and how seriously buyers take the course?",
+             "hints": ["Think of elasticity", "Do people value what they pay little for?"],
+             "perspectives": "Sales may rise, revenue may rise or fall depending on elasticity, and completion rates sometimes drop when people invest little.",
+             "next": [{"label": "Revenue would rise", "to": "s2"}, {"label": "Revenue would fall", "to": "s3"}]},
+      "s2": {"question": "What would have to be true about your audience for that to happen? How could you test it cheaply?",
+             "hints": ["Many price-sensitive buyers?", "A small price test for one week?"],
+             "perspectives": "It requires elastic demand — lots of people who want it but find the current price too high. A time-limited honest test reveals this.",
+             "next": [{"label": "Continue", "to": "s4"}]},
+      "s3": {"question": "Why? What does that tell you about the buyers you already have?",
+             "hints": ["They already value it highly?", "Few new buyers exist?"],
+             "perspectives": "If current buyers value it highly and few others want it, demand is inelastic: cutting price just gives away revenue.",
+             "next": [{"label": "Continue", "to": "s4"}]},
+      "s4": {"question": "What if the opposite were true? Design a pricing plan that works in both cases.",
+             "hints": ["Two tiers?", "Scholarships?"],
+             "perspectives": "Tiered pricing and transparent scholarships let you serve both elastic and inelastic segments without guessing wrong.",
+             "next": []}
+    }
+  },
+  "case": {
+    "title": "Reliance Jio and the Indian mobile data market (2016 onward)",
+    "company": "Reliance Jio Infocomm",
+    "body": "## Background\nBefore 2016, mobile data in India was relatively expensive for most users, and several telecom operators competed mainly on voice calls.\n\n## The move\nReliance Jio launched commercial services in September 2016 with free data and voice for an introductory period (extended into early 2017), followed by very low data prices. It had built a 4G-only network and could offer large amounts of data cheaply.\n\n## What happened\n- A huge supply of cheap data shifted the market: data prices across the industry fell sharply as competitors were forced to respond.\n- Demand turned out to be highly elastic: data usage in India grew enormously as prices fell, helping fuel video platforms and online education.\n- Weaker operators struggled; the industry consolidated (for example, Vodafone India and Idea Cellular merged in 2018, and several smaller operators exited).\n\n## Lessons\n1. A big supply shift can reset a whole market's prices.\n2. When demand is elastic, low prices can massively expand usage.\n3. Competitors without the cost structure to match lower prices may not survive.\n4. For creators: cheap data created the large online audience you now serve.",
+    "questions": [
+      {"q": "Was demand for mobile data elastic or inelastic? What evidence suggests that?", "model": "Elastic: when prices fell sharply, usage grew enormously, showing many people wanted data but found earlier prices too high."},
+      {"q": "Why could Jio sustain low prices while some competitors could not?", "model": "It had built a new 4G-only network designed for data and large financial backing, giving it a cost structure and runway competitors lacked."}
+    ],
+    "sources": "Based on widely reported public events (Jio launch September 2016, introductory offers into 2017, Vodafone–Idea merger 2018). No specific price figures are stated because they varied by plan and time."
+  },
+  "assignment": {
+    "title": "Demand and supply map for your topic",
+    "task": "List five factors that could shift demand for your topic over the next year and three that could shift the supply of alternatives. For each say whether it raises or lowers your pricing power, and what you will do about it.",
+    "rubric": ["Separates demand-side from supply-side factors correctly", "Factors are specific to the topic and audience", "States direction of effect for each", "Includes at least two concrete responses"],
+    "model": "Demand: rising mental-health awareness (+), exam seasons (+, seasonal), regional-language internet users growing (+), recession reducing student budgets (−), short attention spans favouring Shorts (mixed). Supply: AI-generated motivational videos (+ supply, lowers generic pricing), more therapists on social media (+ quality alternatives), platform algorithm changes (uncertain). Responses: build a distinctive explanatory style (for example in a regional language); create a paid guided practice that free videos don't provide."
+  },
+  "simulation": "sim_pricing_first_product"
+}

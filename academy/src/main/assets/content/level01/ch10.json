@@ -1,0 +1,78 @@
+{
+  "concepts": ["risk_vs_uncertainty", "affordable_loss", "learning_loop", "deep_work", "impact_effort", "leading_indicator", "burnout"],
+  "questions": [
+    {"id": "1.10a.1", "type": "mcq", "lesson": 1, "difficulty": 2, "competency": "RISK", "objective": "Risk vs uncertainty",
+     "prompt": "Launching a brand-new kind of course for an audience you've never sold to is mostly…",
+     "options": ["Risk with known probabilities", "Uncertainty, where probabilities can't be reliably estimated", "Guaranteed success", "Insurance"],
+     "answer": 1, "explanation": "New ventures face uncertainty; experiments reduce it."},
+    {"id": "1.10a.2", "type": "mcq", "lesson": 1, "difficulty": 2, "competency": "RISK", "objective": "Affordable loss",
+     "prompt": "Which statement uses affordable-loss thinking?",
+     "options": ["This could make ₹10 lakh, so I'll invest all my savings", "I'll spend up to 20 hours and ₹5,000 testing this; if it fails I keep my job and savings", "I'll quit my job to focus", "I'll borrow to launch faster"],
+     "answer": 1, "explanation": "Decide what you can afford to lose before acting."},
+    {"id": "1.10a.3", "type": "order", "lesson": 1, "difficulty": 1, "competency": "PROBLEM_SOLVING", "objective": "Learning loop",
+     "prompt": "Order the learning loop.",
+     "items": ["Build something small", "Put it in front of real people", "Measure behaviour", "Learn", "Adjust"],
+     "explanation": "Repeat weekly; progress compounds."},
+    {"id": "1.10a.4", "type": "tf", "lesson": 1, "difficulty": 1, "competency": "LEADERSHIP", "objective": "Identity fusion",
+     "prompt": "A failed experiment proves you are not capable of being an entrepreneur.",
+     "answer": false, "explanation": "It is data about that experiment, not about your worth."},
+    {"id": "1.10b.1", "type": "match", "lesson": 2, "difficulty": 2, "competency": "LEADERSHIP", "objective": "Impact-effort",
+     "prompt": "Match each task to the right quadrant action.",
+     "pairs": [["Adding a product link to your top 5 videos", "Do now"], ["Building your first course", "Schedule deep work"], ["Replying to routine comments", "Batch"], ["Redesigning your logo for the fourth time", "Drop"]],
+     "explanation": "High impact first; drop low-impact/high-effort work."},
+    {"id": "1.10b.2", "type": "mcq", "lesson": 2, "difficulty": 2, "competency": "STRATEGY", "objective": "Leading indicators",
+     "prompt": "Which is a leading indicator for a future course business?",
+     "options": ["Last year's tax return", "Weekly email sign-ups from engaged viewers", "Total revenue last year", "Your equipment cost"],
+     "answer": 1, "explanation": "Sign-ups predict future sales; revenue lags."},
+    {"id": "1.10b.3", "type": "numeric", "lesson": 2, "difficulty": 1, "competency": "PROBLEM_SOLVING", "objective": "Sustainable hours",
+     "prompt": "You work 3 hours on 5 evenings and 5 hours on Saturday. Weekly business hours?",
+     "answer": 20, "tolerance": 0, "explanation": "3×5 + 5 = 20 hours."},
+    {"id": "1.10b.4", "type": "fill", "lesson": 2, "difficulty": 1, "competency": "LEADERSHIP", "objective": "Consistency",
+     "prompt": "Complete the principle: ______ beats intensity.",
+     "accept": ["consistency"], "explanation": "A sustainable rhythm compounds."},
+    {"id": "1.10b.5", "type": "written", "lesson": 2, "difficulty": 3, "competency": "LEADERSHIP", "objective": "Operating rhythm",
+     "prompt": "Describe your weekly operating rhythm, your deep-work blocks, one rest commitment, and five leading indicators you'll track.",
+     "keywords": ["weekly", "deep work", "rest", "indicators", "review", "sign-ups"],
+     "rubric": ["Rhythm fits the real available hours", "Deep work is scheduled in best-energy times", "Includes rest and a weekly review", "Five leading indicators are measurable"],
+     "model": "Mon plan + research, Tue script (deep), Wed record, Thu edit, Fri light tasks, Sat academy + course building (deep, 4 h), Sun rest + 30-min review. Rest: no work Sunday daytime. Indicators: videos published, email sign-ups, saves, 'helped me' comments, academy sessions completed."}
+  ],
+  "socratic": {
+    "title": "What would make this sustainable for ten years?",
+    "start": "s1",
+    "nodes": {
+      "s1": {"question": "How do you feel at the end of a typical evening of work on your business?",
+             "hints": ["Energised? Drained? Anxious?"],
+             "perspectives": "Your feeling is data about the sustainability of your current system.",
+             "next": [{"label": "Mostly energised", "to": "s2"}, {"label": "Mostly drained", "to": "s3"}]},
+      "s2": {"question": "What specifically energises you? How could you give it more of your best hours?",
+             "hints": ["Research? Writing? Talking to viewers?"],
+             "perspectives": "Building the business around energising work increases consistency.",
+             "next": [{"label": "Continue", "to": "s4"}]},
+      "s3": {"question": "Which task drains you most? Is it high-impact? Could it be simplified, batched or delegated?",
+             "hints": ["Editing? Posting everywhere?"],
+             "perspectives": "Draining low-impact tasks are the first to drop or delegate.",
+             "next": [{"label": "Continue", "to": "s4"}]},
+      "s4": {"question": "If you kept your current pace for ten years, what would your life look like? Is that the life your mission is about?",
+             "hints": ["Health? Relationships? Joy?"],
+             "perspectives": "A mission about reducing suffering should not be built on your own chronic suffering. Sustainable pace is part of integrity.",
+             "next": []}
+    }
+  },
+  "case": {
+    "title": "Sara Blakely and Spanx: building beside a job",
+    "company": "Spanx",
+    "body": "## Background\nSara Blakely was selling fax machines door to door when she came up with the idea for a new kind of shapewear around 1998. She has said she started with about $5,000 of personal savings.\n\n## How she built it\n- She kept her sales job while developing the product, working on it in her spare time.\n- She researched patents herself and wrote much of her own patent application to save money.\n- She persuaded a hosiery mill to produce a prototype after several refused.\n- Early sales came through department stores; a mention by Oprah Winfrey in 2000 brought major attention.\n- She reportedly avoided outside investment for many years and retained ownership; in 2012 Forbes listed her as a billionaire.\n\n## Lessons\n1. Affordable loss: limited savings, kept her income while testing.\n2. Sales skills from her job transferred directly to selling her product.\n3. Doing things yourself early saves cash, but focus on what matters most.\n4. Rare outcomes like hers are not typical — the method (small bets, persistence) matters more than the headline result.",
+    "questions": [
+      {"q": "Which skills from her day job helped Blakely's business? Which of your job skills could help yours?", "model": "Selling, handling rejection and persistence. For you: whatever your job trains (communication, discipline, analysis, technology) can transfer to content, sales or operations."},
+      {"q": "Why is it dangerous to use her outcome as your target?", "model": "It is survivorship bias: we hear about rare successes, not the many who tried similar things. Use the method — affordable loss and persistence — not the headline as your plan."}
+    ],
+    "sources": "Based on widely published interviews and profiles of Sara Blakely and Spanx (Forbes billionaire listing 2012). Personal savings figure is her own commonly quoted statement."
+  },
+  "assignment": {
+    "title": "Your part-time operating system",
+    "task": "Write (1) your 90-day affordable-loss statement, (2) your weekly rhythm with deep-work blocks and rest, (3) five leading indicators, and (4) your personal burnout warning sign and response.",
+    "rubric": ["Affordable loss stated in hours and rupees", "Rhythm matches real available time and energy", "Indicators are measurable weekly", "Burnout plan is specific and kind"],
+    "model": "Affordable loss: 180 hours and ₹15,000 over 90 days; no borrowing. Rhythm: Tue/Sat deep work, Sun rest. Indicators: videos, sign-ups, saves, offers made, study sessions. Warning sign: dreading the evening for 3+ days. Response: drop to maintenance mode for a week (one video, no new projects) and talk to a friend."
+  },
+  "simulation": "sim_first_year"
+}

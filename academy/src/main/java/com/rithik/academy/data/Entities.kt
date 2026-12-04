@@ -52,6 +52,8 @@ data class Note(
     val projectId: Long? = null,
     val createdAt: Long = System.currentTimeMillis(),
     val updatedAt: Long = System.currentTimeMillis(),
+    /** v2: link to offline content, e.g. "lesson:1.3.2", "doc:5", "case:1.4". */
+    val ref: String? = null,
 )
 
 object NoteCategory {
@@ -136,6 +138,8 @@ data class StudySession(
     val minutes: Int = 0,
     val startedAt: Long = System.currentTimeMillis(),
     val finishedAt: Long = 0,
+    /** v2: offline lesson key ("1.3.2"). `lessonId` refers to legacy AI lessons. */
+    val lessonKey: String? = null,
 )
 
 @Entity(tableName = "projects")
@@ -229,4 +233,115 @@ data class AiUsage(
     val outputTokens: Int,
     val costInr: Double,
     val createdAt: Long = System.currentTimeMillis(),
+)
+
+// ============================================================ v2 (offline) tables
+
+/** Progress on a bundled lesson, keyed "level.chapter.lesson". */
+@Entity(tableName = "lesson_state")
+data class LessonState(
+    @PrimaryKey val lessonKey: String,
+    val sectionsDone: String = "",
+    val completed: Boolean = false,
+    val lastOpened: Long = 0,
+    val completedAt: Long = 0,
+)
+
+/** One quiz, chapter test, level exam or revision quiz. */
+@Entity(tableName = "attempts")
+data class Attempt(
+    @PrimaryKey(autoGenerate = true) val id: Long = 0,
+    val kind: String, // SESSION | CHAPTER | LEVEL | REVISION
+    val levelNo: Int,
+    val chapterNo: Int,
+    val score: Double,
+    val maxScore: Double,
+    val passed: Boolean,
+    val createdAt: Long = System.currentTimeMillis(),
+)
+
+/** Evidence for competency scores and revision planning. `correct`: 1 / 0, or -1 for self-assessed. */
+@Entity(tableName = "answers")
+data class AnswerRecord(
+    @PrimaryKey(autoGenerate = true) val id: Long = 0,
+    val attemptId: Long,
+    val questionId: String,
+    val lessonKey: String,
+    val competency: String,
+    val correct: Int,
+    val score: Double,
+    val maxScore: Double,
+    val response: String,
+    val createdAt: Long = System.currentTimeMillis(),
+)
+
+/** Written work: Socratic reflections, case answers, assignments (with rubric self-scores). */
+@Entity(tableName = "reflections")
+data class Reflection(
+    @PrimaryKey(autoGenerate = true) val id: Long = 0,
+    val kind: String, // SOCRATIC | CASE | ASSIGNMENT
+    val ref: String,  // "1.3" chapter or "1.3:s2" node
+    val prompt: String,
+    val text: String,
+    val selfScore: Int = -1,
+    val maxScore: Int = 0,
+    val createdAt: Long = System.currentTimeMillis(),
+)
+
+@Entity(tableName = "sim_runs")
+data class SimRun(
+    @PrimaryKey(autoGenerate = true) val id: Long = 0,
+    val simId: String,
+    val path: String,
+    val finished: Boolean,
+    val quality: Int,
+    val maxQuality: Int,
+    val metrics: String,
+    val startedAt: Long = System.currentTimeMillis(),
+    val updatedAt: Long = System.currentTimeMillis(),
+)
+
+@Entity(tableName = "revision")
+data class RevisionItem(
+    @PrimaryKey(autoGenerate = true) val id: Long = 0,
+    val lessonKey: String,
+    val questionId: String,
+    val reason: String,
+    val done: Boolean = false,
+    val createdAt: Long = System.currentTimeMillis(),
+)
+
+@Entity(tableName = "documents")
+data class DocumentEntity(
+    @PrimaryKey(autoGenerate = true) val id: Long = 0,
+    val title: String,
+    val fileName: String,
+    val mime: String,
+    val localPath: String,
+    val sizeBytes: Long,
+    val sha256: String,
+    val pages: Int,
+    /** EXTRACTED | NO_TEXT (scanned, needs OCR) | UNSUPPORTED */
+    val textStatus: String,
+    val textPath: String?,
+    val resourceId: String?,
+    val lastPage: Int = 0,
+    val importedAt: Long = System.currentTimeMillis(),
+)
+
+@Entity(tableName = "doc_marks")
+data class DocMark(
+    @PrimaryKey(autoGenerate = true) val id: Long = 0,
+    val docId: Long,
+    val page: Int,
+    val label: String,
+    val createdAt: Long = System.currentTimeMillis(),
+)
+
+@Entity(tableName = "audit_answers")
+data class AuditAnswerEntity(
+    @PrimaryKey val qid: String,
+    val value: String,
+    val followUp: String?,
+    val updatedAt: Long = System.currentTimeMillis(),
 )
