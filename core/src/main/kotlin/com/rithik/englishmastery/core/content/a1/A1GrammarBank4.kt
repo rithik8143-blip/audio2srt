@@ -70,7 +70,6 @@ internal object A1GrammarBank4 {
             F|Put the milk ___ the fridge.|in|Inside → in.
             X|I'm going at the market.|I'm going to the market.|Movement → to.
             X|He is sitting on his car.|He is sitting in his car.|Inside a car → in.
-            X|I'll see you in the morning on Monday.|I'll see you on Monday morning.|Day + part of day → on.
             M|Choose the correct sentence.|My shoes are next to the door.|My shoes are next the door.|My shoes are next of the door.|next to.
             M|Choose the correct sentence.|We arrived at the airport.|We arrived to the airport.|We arrived in to the airport.|arrive at a place.
             A|The children are playing in front of the house.
