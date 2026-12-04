@@ -96,7 +96,7 @@ class DocumentService(private val context: Context, private val db: AcademyDb) {
             val file = File(dir, "$stamp.$kind")
             tmp.renameTo(file)
             var pages = 0
-            var text: String? = null
+            var text: String?
             var status = "EXTRACTED"
             when (kind) {
                 "pdf" -> {

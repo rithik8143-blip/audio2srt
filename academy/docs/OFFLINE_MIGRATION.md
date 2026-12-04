@@ -105,4 +105,4 @@ opt-in, user-imported, license-checked, and the app will keep working without it
 | 9 | Optional local LLM | Not started (feasibility above) |
 | 10 | Backup/restore (v2 format, reads v1 backups) | This build |
 | 11 | Legally reusable resources | Catalog with license metadata + browser download + import; nothing is bundled that isn't ours |
-| 12 | Airplane-mode testing + final APK | Unit tests on CI; device airplane-mode test still to be done by you |
+| 12 | Airplane-mode testing + final APK | Unit tests + APK permission check on CI; device airplane-mode test still to be done by you |

@@ -76,6 +76,11 @@ jobs:
       - name: Build release APKs
         run: gradle assembleRelease --stacktrace
 
+      - name: Business Academy offline check (no INTERNET permission)
+        run: |
+          AAPT2=$(ls $ANDROID_HOME/build-tools/*/aapt2 | tail -1)
+          if $AAPT2 dump permissions academy/build/outputs/apk/release/academy-release.apk | grep -q "android.permission.INTERNET"; then exit 1; fi
+
       - name: Collect APKs
         run: |
           cp app/build/outputs/apk/release/app-release.apk Audio2SRT.apk
@@ -103,4 +108,4 @@ jobs:
             **Audio2SRT.apk** – offline audio/video → .srt subtitles (Whisper)
             **VoiceEnhance.apk** – offline noise & echo removal + studio polish (DeepFilterNet3)
             **CutWise.apk** – CUTWISE AI: offline retake detection & automatic talking-head editing (whisper.cpp + Silero VAD + Media3)
-            **BusinessAcademy.apk** – Personal AI Business Academy: 12-level business university, AI mentor (your own Gemini/Claude/OpenAI key), business workspace
+            **BusinessAcademy.apk** – Offline Business Academy: 12-level curriculum (Level 1 complete), quizzes, exams, simulations, calculators, workspace, document library — no internet permission

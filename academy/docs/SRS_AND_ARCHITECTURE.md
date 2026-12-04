@@ -1,5 +1,9 @@
 # Personal AI Business Academy — Requirements & Architecture
 
+> **Superseded in part (2026-12-04):** the app is now fully offline. Everything about AI providers, routing,
+> budgets and keys below describes v1 only. See [`OFFLINE_MIGRATION.md`](OFFLINE_MIGRATION.md) for the current
+> architecture. Curriculum, workspace, backup and data principles still apply.
+
 This is the persistent project requirements document (spec §31). It turns
 [`../ACADEMY_MASTER_PROMPT.md`](../ACADEMY_MASTER_PROMPT.md) into buildable requirements, architecture and a
 roadmap. Future sessions must read this file and `../DEVELOPMENT_LOG.md` before changing the app.
