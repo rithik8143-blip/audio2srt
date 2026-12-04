@@ -44,7 +44,7 @@ class ContentValidationTest {
 
     @Test
     fun everyModuleHasLessonsAtEveryLevel() {
-        for (m in Module.entries.filter { it != Module.LISTENING }) {
+        for (m in Module.entries.filter { it != Module.LISTENING && it != Module.REAL_LIFE }) {
             for (l in CefrLevel.entries) {
                 assertTrue("${m.title} has no lesson at $l", data.lessons(m, l).isNotEmpty())
             }

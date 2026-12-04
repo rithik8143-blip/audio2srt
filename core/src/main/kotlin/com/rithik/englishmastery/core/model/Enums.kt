@@ -16,7 +16,7 @@ enum class Skill(val title: String, val primary: Boolean, val short: String) {
     }
 }
 
-/** Learning modules A–F map one-to-one to skills. */
+/** Learning modules A–F map one-to-one to skills; G (real-life English) also trains sentence skills. */
 enum class Module(val letter: Char, val skill: Skill, val title: String, val description: String) {
     SENTENCE_CONSTRUCTION('A', Skill.SENTENCE, "Sentence Construction",
         "Build natural, complete and grammatically correct sentences."),
@@ -29,7 +29,9 @@ enum class Module(val letter: Char, val skill: Skill, val title: String, val des
     READING('E', Skill.READING, "Reading Comprehension",
         "From short stories to complex arguments and abstract passages."),
     LISTENING('F', Skill.LISTENING, "Listening Comprehension",
-        "Built-in A1 listening read aloud by your phone's offline voice, plus audio files you import.");
+        "Built-in A1 listening read aloud by your phone's offline voice, plus audio files you import."),
+    REAL_LIFE('G', Skill.SENTENCE, "Real-life English",
+        "Ready-to-use phrases for everyday situations: cafés, shops, transport, the doctor, the phone and work.");
 
     companion object {
         fun forSkill(skill: Skill): Module = entries.first { it.skill == skill }

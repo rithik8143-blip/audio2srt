@@ -16,6 +16,7 @@ import com.rithik.englishmastery.core.model.MistakeCategory
  *   D|sentence read aloud;accepted alternative             (listening: dictation)
  *   L|text read aloud|sentence with ___|answer;other|why   (listening: complete the gap)
  *   Q|text read aloud|question|correct|wrong|wrong|why     (listening: comprehension)
+ *   W|writing task|model answer|minimum words              (write your own)
  */
 internal object A1Bank {
 
@@ -50,6 +51,7 @@ internal object A1Bank {
                 "D" -> { need(2); val a = answers(p[1]); ex.dictation(a.first(), *a.drop(1).toTypedArray()) }
                 "L" -> { need(5); ex.listenFill(p[1], p[2], *answers(p[3]), why = p[4]) }
                 "Q" -> { need(7); ex.listenChoice(p[1], p[2], listOf(p[3], p[4], p[5]), 0, p[6]) }
+                "W" -> { need(4); ex.free(p[1], p[2], com.rithik.englishmastery.core.content.minW(p[3].toInt())) }
                 else -> error("$where: unknown line type: $line")
             }
         }

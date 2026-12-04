@@ -112,6 +112,17 @@ class A1ContentTest {
     }
 
     @Test
+    fun realLifeSituationsAreCovered() {
+        val lessons = data.lessons(Module.REAL_LIFE, CefrLevel.A1)
+        assertTrue("situations: ${lessons.size}", lessons.size >= 12)
+        lessons.forEach { l ->
+            assertTrue("${l.id}: ${l.exercises.size}", l.exercises.size >= 15)
+            assertTrue("${l.id} has no listening", l.exercises.any { it.audio != null })
+            assertTrue("${l.id} has no writing", l.exercises.any { it.type.openEnded })
+        }
+    }
+
+    @Test
     fun mixedDrillsAreFreshEachTime() {
         val a = DrillGenerator.generate(null, 10, 1L).map { it.prompt }
         val b = DrillGenerator.generate(null, 10, 2L).map { it.prompt }

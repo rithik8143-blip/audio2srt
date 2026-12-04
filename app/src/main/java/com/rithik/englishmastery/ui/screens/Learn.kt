@@ -28,6 +28,7 @@ fun blockFor(module: Module) = when (module) {
     Module.VOCABULARY -> "VOCABULARY"
     Module.READING -> "READING"
     Module.LISTENING -> "LISTENING"
+    Module.REAL_LIFE -> "SENTENCE"
 }
 
 @Composable

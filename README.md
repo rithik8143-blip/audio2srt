@@ -51,6 +51,10 @@ already build on CI.
   usage, writing your own sentences, rewriting, and spaced repetition.
 * **Module E, Reading:** 56 original passages, from short stories to philosophical essays. Questions
   cover the main idea, evidence, inference, assumptions, fact vs opinion, summary and evaluation.
+* **Module G, Real-life English (A1):** 12 everyday situations (meeting people, café, shopping,
+  directions, tickets, hotel, doctor, phone, not understanding, first day at work, invitations, bank
+  and forms). Each has key phrases, a model dialogue, a politeness tip, listening, phrase choice,
+  correction, ordering a dialogue and a short writing task (about 200 exercises).
 * **Module F, Listening:** 8 built-in A1 listening lessons (about 110 exercises: dictation, listen
   and fill the gap, listen and answer). They are read aloud by the phone's own **offline text-to-speech**
   voice — no recordings ship with the app, nothing is recorded and nothing goes online. If the phone
