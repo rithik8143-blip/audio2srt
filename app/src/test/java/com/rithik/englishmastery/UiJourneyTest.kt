@@ -58,6 +58,8 @@ class UiJourneyTest {
         // Onboarding → start as a beginner
         click("Start from the beginning (A1)")
         waitFor("Today's training")
+        waitFor("Continue learning", substring = true)
+        check(compose.onAllNodesWithText("Speaking", substring = true).fetchSemanticsNodes().isEmpty()) { "Speaking still appears on Today" }
         click("Continue learning", substring = true)
         // The first block is a sentence lesson
         waitFor("Start exercises", substring = true)
@@ -89,21 +91,10 @@ class UiJourneyTest {
         waitFor("Not quite")
         back(); back(); back()
 
-        // Sub-screens: speaking list and a prompt, word bank, topic library, listening, assessments, settings
+        // Sub-screens: word bank, topic library, listening, assessments, settings. Speaking is gone everywhere.
         tab("Learn")
-        click("Speaking prompts")
-        waitFor("Speaking prompts")
-        click(Curriculum.data.speaking.first { it.level.name == "A1" }.prompt)
-        waitFor("Prepare your thoughts".uppercase())
-        // Speaking without recording: timer, then self-assessment
-        click("Start speaking timer")
-        click("Stop timer")
-        waitFor("Speak again (repeat the exercise)")
-        for (i in 0 until 6) compose.onAllNodesWithText("4")[i].performScrollTo().performClick()
-        click("Save self-assessment")
-        waitFor("Self-assessment saved", substring = true)
-        compose.waitUntil(5_000) { compose.onAllNodesWithText("Start recording").fetchSemanticsNodes().isEmpty() }
-        back(); back()
+        waitFor("Word bank")
+        check(compose.onAllNodesWithText("Speaking", substring = true).fetchSemanticsNodes().isEmpty()) { "Speaking still appears on Learn" }
 
         click("Word bank"); waitFor("busy"); click("busy"); waitFor("Collocations".uppercase()); back(); back()
         click("Topic library"); waitFor("Beginner", substring = true); back()

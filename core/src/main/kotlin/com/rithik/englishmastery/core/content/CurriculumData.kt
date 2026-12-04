@@ -8,7 +8,6 @@ import com.rithik.englishmastery.core.model.Lesson
 import com.rithik.englishmastery.core.model.Module
 import com.rithik.englishmastery.core.model.ReadingPassage
 import com.rithik.englishmastery.core.model.Skill
-import com.rithik.englishmastery.core.model.SpeakingPrompt
 import com.rithik.englishmastery.core.model.TopicTriple
 import com.rithik.englishmastery.core.model.VocabWord
 
@@ -20,7 +19,6 @@ enum class PlacementSection(val title: String, val skill: Skill?) {
     ORGANIZING("Thought organization", Skill.ORGANIZING),
     READING("Reading comprehension", Skill.READING),
     WRITING("Writing", null),
-    SPEAKING("Speaking (optional)", Skill.SPEAKING),
 }
 
 data class PlacementItem(val section: PlacementSection, val exercise: Exercise, val passageId: String? = null)
@@ -31,13 +29,10 @@ class CurriculumData(
     val rules: List<GrammarRule>,
     val vocabulary: List<VocabWord>,
     val readings: List<ReadingPassage>,
-    val speaking: List<SpeakingPrompt>,
     val topics: List<TopicTriple>,
     val frameworks: List<Framework>,
     val placement: List<PlacementItem>,
     val placementPassages: List<ReadingPassage>,
-    /** Prompts used outside the speaking library (e.g. the placement speaking task). */
-    val extraPrompts: List<SpeakingPrompt> = emptyList(),
 ) {
     private val lessonById = lessons.associateBy { it.id }
     private val ruleById = rules.associateBy { it.id }
@@ -64,7 +59,6 @@ class CurriculumData(
     fun passageFor(exerciseId: String): ReadingPassage? = passageByQuestion[exerciseId]
     fun lessonFor(exerciseId: String): Lesson? = lessonByExercise[exerciseId]
     fun reading(id: String): ReadingPassage? = readings.firstOrNull { it.id == id } ?: placementPassages.firstOrNull { it.id == id }
-    fun speakingPrompt(id: String): SpeakingPrompt? = speaking.firstOrNull { it.id == id } ?: extraPrompts.firstOrNull { it.id == id }
     fun word(w: String): VocabWord? = vocabulary.firstOrNull { it.word.equals(w, ignoreCase = true) }
 
     fun lessons(module: Module): List<Lesson> = lessons.filter { it.module == module }.sortedWith(compareBy({ it.level }, { it.order }))

@@ -123,9 +123,7 @@ class ContentValidationTest {
         data.rules.forEach { r -> r.correct.forEach { texts += r.id to it } }
         data.lessons.forEach { l -> l.sections.forEach { s -> s.examples.filter { it.correct }.forEach { texts += l.id to it.text } } }
         data.readings.forEach { texts += it.id to it.text }
-        data.speaking.forEach { texts += it.id to it.modelAnswer }
         data.vocabulary.forEach { texts += it.word to it.example }
-        texts += "placement-model" to Curriculum.placementSpeakingModel
 
         val failures = texts.flatMap { (id, t) ->
             ErrorPatterns.scan(t).hits.filter { it.severity == Severity.ERROR }.map { "$id: '${it.wrong}' -> '${it.right}' [${it.key}] in: $t" }
@@ -138,8 +136,7 @@ class ContentValidationTest {
         for (c in TopicCategory.entries) {
             val triples = data.topics.filter { it.category == c }
             assertTrue("no topic for $c", triples.isNotEmpty())
-            val speakingLevels = data.speaking.filter { it.topic == c }.map { it.level.learningLevel }.toSet()
-            assertEquals("speaking prompts for $c must cover beginner/intermediate/advanced", LearningLevel.entries.toSet(), speakingLevels)
+            assertTrue(triples.all { it.beginner.isNotBlank() && it.intermediate.isNotBlank() && it.advanced.isNotBlank() })
         }
     }
 
@@ -163,7 +160,7 @@ class ContentValidationTest {
 
     @Test
     fun printContentSummary() {
-        println("Lessons: ${data.lessons.size}; exercises: ${data.allExercises.size}; rules: ${data.rules.size}; words: ${data.vocabulary.size}; readings: ${data.readings.size}; speaking prompts: ${data.speaking.size}; placement items: ${data.placement.size}")
+        println("Lessons: ${data.lessons.size}; exercises: ${data.allExercises.size}; rules: ${data.rules.size}; words: ${data.vocabulary.size}; readings: ${data.readings.size}; placement items: ${data.placement.size}")
         for (m in Module.entries) println("  ${m.title}: " + CefrLevel.entries.joinToString { l -> "$l=${data.lessons(m, l).size}" })
     }
 }

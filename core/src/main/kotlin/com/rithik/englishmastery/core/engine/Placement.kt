@@ -27,7 +27,6 @@ data class PlacementProfile(
     val recurringMistakes: List<Pair<MistakeCategory, Int>>,
     val recommendedLessonIds: List<String>,
     val roadmap: List<RoadmapStep>,
-    val speakingAssessed: Boolean,
     val notes: List<String>,
     val createdAt: Long,
 )
@@ -104,7 +103,6 @@ object PlacementEngine {
         answers: List<PlacementAnswer>,
         writingTexts: List<String>,
         writingSelfLevel: CefrLevel?,
-        speakingSelfLevel: CefrLevel?,
         data: CurriculumData,
         now: Long,
     ): PlacementProfile {
@@ -131,15 +129,12 @@ object PlacementEngine {
         // Production skills are capped by the writing sample: recognising good sentences is easier than producing them.
         val sentence = CefrLevel.min(sentenceObjective, CefrLevel.entries[minOf(writing.ordinal + 1, 5)])
         val organizing = CefrLevel.min(organizingObjective, CefrLevel.entries[minOf(writing.ordinal + 1, 5)])
-        val speaking = speakingSelfLevel ?: CefrLevel.min(sentence, organizing).also {
-            notes += "The speaking task was skipped, so your speaking level is estimated from your writing and sentence construction. Do speaking tasks to refine it."
-        }
         val levels = mapOf(
             Skill.SENTENCE to sentence, Skill.ORGANIZING to organizing, Skill.GRAMMAR to grammar,
-            Skill.SPEAKING to speaking, Skill.VOCABULARY to vocab, Skill.READING to reading,
-            Skill.LISTENING to CefrLevel.min(reading, speaking),
+            Skill.VOCABULARY to vocab, Skill.READING to reading,
+            Skill.LISTENING to reading,
         )
-        notes += "Listening has no built-in test. Its starting level follows your reading and speaking until you practise with imported audio."
+        notes += "Listening has no built-in test. Its starting level follows your reading until you practise with imported audio."
         val overall = Skill.primarySkills.map { levels.getValue(it) }.minBy { it.ordinal }
 
         val ranked = Skill.assessedSkills.sortedWith(compareBy({ levels.getValue(it).ordinal }, { sectionScoreFor(it, sectionScores) }))
@@ -150,7 +145,7 @@ object PlacementEngine {
             .entries.sortedByDescending { it.value }.map { it.key to it.value }.take(5)
 
         val recommended = listOf(Module.SENTENCE_CONSTRUCTION, Module.ORGANIZING_THOUGHTS, Module.GRAMMAR_IN_PRACTICE,
-            Module.SPEAKING_FLUENCY, Module.VOCABULARY, Module.READING)
+            Module.VOCABULARY, Module.READING)
             .mapNotNull { m ->
                 val lvl = levels.getValue(m.skill)
                 data.lessons(m).firstOrNull { it.level == lvl } ?: data.lessons(m).lastOrNull { it.level.ordinal <= lvl.ordinal }
@@ -161,20 +156,11 @@ object PlacementEngine {
         }
 
         return PlacementProfile(levels, writing, overall, sectionScores, strongest, weakest, mistakes, recommended,
-            roadmap, speakingSelfLevel != null, notes, now)
+            roadmap, notes, now)
     }
 
     private fun sectionScoreFor(skill: Skill, scores: Map<PlacementSection, Double>): Double =
         scores.entries.firstOrNull { it.key.skill == skill }?.value ?: 0.0
-
-    /** Convert a 1..5 rubric average into a rough CEFR estimate for self-assessed speaking or writing. */
-    fun levelFromRubric(average: Double): CefrLevel = when {
-        average < 1.75 -> CefrLevel.A1
-        average < 2.5 -> CefrLevel.A2
-        average < 3.25 -> CefrLevel.B1
-        average < 4.0 -> CefrLevel.B2
-        else -> CefrLevel.C1
-    }
 }
 
 object RoadmapText {

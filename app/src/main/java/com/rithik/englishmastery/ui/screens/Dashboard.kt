@@ -28,7 +28,6 @@ import java.util.Locale
 
 fun blockRoute(b: PlanBlock): String = when {
     b.kind == BlockKind.MISTAKE_REVISION -> "practice/revision"
-    b.speakingPromptId != null -> "speaking/${b.speakingPromptId}"
     b.readingId != null -> "lesson/lesson-${b.readingId}"
     b.lessonId != null -> "lesson/${b.lessonId}"
     else -> "learn"
@@ -36,7 +35,6 @@ fun blockRoute(b: PlanBlock): String = when {
 
 fun blockRef(b: PlanBlock): String? = when {
     b.kind == BlockKind.MISTAKE_REVISION -> "revision"
-    b.speakingPromptId != null -> b.speakingPromptId
     b.readingId != null -> "lesson-${b.readingId}"
     else -> b.lessonId
 }

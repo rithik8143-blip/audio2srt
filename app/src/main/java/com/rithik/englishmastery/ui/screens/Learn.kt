@@ -24,7 +24,6 @@ fun blockFor(module: Module) = when (module) {
     Module.SENTENCE_CONSTRUCTION -> "SENTENCE"
     Module.ORGANIZING_THOUGHTS -> "ORGANIZING"
     Module.GRAMMAR_IN_PRACTICE -> "GRAMMAR"
-    Module.SPEAKING_FLUENCY -> "SPEAKING"
     Module.VOCABULARY -> "VOCABULARY"
     Module.READING -> "READING"
     Module.LISTENING -> "LISTENING"
@@ -36,13 +35,12 @@ fun LearnScreen(nav: (String) -> Unit) {
     val levels by repo.skillLevels.collectAsState(initial = emptyMap())
     val progress by repo.lessonProgress.collectAsState(initial = emptyMap())
     Screen("Learn") {
-        Muted("Seven connected skills. Lessons unlock as you demonstrate mastery, not by time spent.")
+        Muted("Six connected skills. Lessons unlock as you demonstrate mastery, not by time spent.")
         SectionTitle("Primary skills")
         Module.entries.filter { it.skill.primary }.forEach { m -> ModuleCard(m, levels[m.skill], progress.keys, nav) }
         SectionTitle("Supporting skills")
         Module.entries.filter { !it.skill.primary }.forEach { m -> ModuleCard(m, levels[m.skill], progress.keys, nav) }
         SectionTitle("Practice libraries")
-        Panel(onClick = { nav("speaking") }) { Text("Speaking prompts", style = MaterialTheme.typography.titleMedium); Muted("All prompts by topic and level, with preparation, model answers and self-assessment.") }
         Panel(onClick = { nav("vocabulary") }) { Text("Word bank", style = MaterialTheme.typography.titleMedium); Muted("Every word with meaning, usage, collocations and examples.") }
         Panel(onClick = { nav("topics") }) { Text("Topic library", style = MaterialTheme.typography.titleMedium); Muted("Eight categories, each with beginner, intermediate and advanced questions.") }
     }
@@ -81,7 +79,6 @@ fun ModuleScreen(moduleName: String, nav: (String) -> Unit, onBack: () -> Unit) 
     val myLevel = levels[m.skill] ?: CefrLevel.A1
     Screen(m.title, onBack) {
         Muted(m.description)
-        if (m == Module.SPEAKING_FLUENCY) SecondaryButton("Open speaking prompts") { nav("speaking") }
         if (m == Module.VOCABULARY) SecondaryButton("Open the word bank") { nav("vocabulary") }
         for (lvl in CefrLevel.entries) {
             val lessons = repo.data.lessons(m, lvl)
@@ -189,7 +186,7 @@ fun RulePractice(ruleId: String, nav: (String) -> Unit, onBack: () -> Unit) {
 fun TopicsScreen(onBack: () -> Unit) {
     val repo = appContainer().repository
     Screen("Topic library", onBack) {
-        Muted("Every topic has a beginner, intermediate and advanced version. Use them for speaking, writing and organizing practice.")
+        Muted("Every topic has a beginner, intermediate and advanced version. Use them for writing and organizing practice.")
         repo.data.topics.groupBy { it.category }.forEach { (cat, list) ->
             SectionTitle(cat.title)
             list.forEach { t ->

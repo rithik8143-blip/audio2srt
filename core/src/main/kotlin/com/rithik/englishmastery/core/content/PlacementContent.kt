@@ -164,8 +164,6 @@ internal object PlacementContent {
 
     val all: List<PlacementItem> = items.toList()
 
-    val speakingPrompt = "Introduce yourself and describe one goal you have for the next year. Explain why it matters to you and how you plan to achieve it. (About 1 minute.)"
-    val speakingModel = "Hi, I'm Rahul. I work as a data analyst in Hyderabad. One goal I have for next year is to give a presentation at an international conference. It matters to me because I want to share my team's work and build my confidence. To achieve it, I'm practising speaking every day and I've asked my manager for feedback on my slides."
 
     fun objectiveCount() = all.count { it.exercise.type != ExerciseType.PARAGRAPH }
     fun exercises(): List<Exercise> = all.map { it.exercise }

@@ -5,13 +5,11 @@ import com.rithik.englishmastery.core.model.CefrLevel
 import com.rithik.englishmastery.core.model.Lesson
 import com.rithik.englishmastery.core.model.Module
 import com.rithik.englishmastery.core.model.Skill
-import com.rithik.englishmastery.core.model.TopicCategory
 
 enum class BlockKind(val title: String, val minutes: Int, val skill: Skill?) {
-    SENTENCE("Sentence Construction", 15, Skill.SENTENCE),
-    ORGANIZING("Organizing Thoughts", 15, Skill.ORGANIZING),
-    GRAMMAR("Grammar in Practice", 10, Skill.GRAMMAR),
-    SPEAKING("Speaking Fluency", 15, Skill.SPEAKING),
+    SENTENCE("Sentence Construction", 20, Skill.SENTENCE),
+    ORGANIZING("Organizing Thoughts", 20, Skill.ORGANIZING),
+    GRAMMAR("Grammar in Practice", 15, Skill.GRAMMAR),
     MISTAKE_REVISION("Mistake Revision", 5, null),
 }
 
@@ -22,7 +20,6 @@ data class PlanBlock(
     val detail: String,
     val lessonId: String? = null,
     val practiceMode: Boolean = false,
-    val speakingPromptId: String? = null,
     val readingId: String? = null,
     val vocabWords: List<String> = emptyList(),
     val revisionKeys: List<String> = emptyList(),
@@ -39,7 +36,6 @@ data class PlannerInput(
     val lessonScores: Map<String, Double>,
     val dueRevisionKeys: List<String>,
     val recentMistakeRuleIds: List<String>,
-    val recentSpeakingIds: Set<String>,
     val knownVocab: Set<String>,
     val readingsDone: Set<String>,
 )
@@ -94,21 +90,7 @@ object DailyPlanner {
             lessonBlock(BlockKind.GRAMMAR, Module.GRAMMAR_IN_PRACTICE, levelOf(Skill.GRAMMAR), input, data)?.let { blocks += it }
         }
 
-        // D. Speaking — rotate through the eight topic categories
-        val speakLevel = levelOf(Skill.SPEAKING)
-        val category = TopicCategory.entries[(input.epochDay % TopicCategory.entries.size).toInt()]
-        val candidates = data.speaking.filter { it.level.ordinal <= speakLevel.ordinal }
-        val prompt = candidates.filter { it.id !in input.recentSpeakingIds }.let { fresh ->
-            fresh.filter { it.topic == category }.maxByOrNull { it.level.ordinal }
-                ?: fresh.maxByOrNull { it.level.ordinal }
-        } ?: candidates.maxByOrNull { it.level.ordinal }
-        if (prompt != null) {
-            blocks += PlanBlock(BlockKind.SPEAKING, BlockKind.SPEAKING.minutes, prompt.kind,
-                "${prompt.topic.title}: prepare, record, review and repeat.", speakingPromptId = prompt.id,
-                vocabWords = words.take(2))
-        }
-
-        // E. Mistake revision
+        // D. Mistake revision
         blocks += PlanBlock(BlockKind.MISTAKE_REVISION, BlockKind.MISTAKE_REVISION.minutes, "Mistake revision",
             if (input.dueRevisionKeys.isEmpty()) "Nothing due — review one of your recent mistakes or today's words."
             else "${input.dueRevisionKeys.size.coerceAtMost(8)} item(s) due for review.",

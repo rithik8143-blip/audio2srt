@@ -141,18 +141,6 @@ data class ReadingPassage(
     val questions: List<Exercise>,
 )
 
-data class SpeakingPrompt(
-    val id: String,
-    val level: CefrLevel,
-    val topic: TopicCategory,
-    val kind: String,
-    val prompt: String,
-    val prepNotes: List<String>,
-    val targetSeconds: Int,
-    val modelAnswer: String,
-    val usefulLanguage: List<String>,
-)
-
 /** A topic with beginner, intermediate and advanced versions, used across modules. */
 data class TopicTriple(
     val id: String,

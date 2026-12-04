@@ -56,7 +56,6 @@ data class StoredProfile(
     val recurringMistakes: List<MistakeCount>,
     val recommendedLessonIds: List<String>,
     val roadmap: List<StoredStep>,
-    val speakingAssessed: Boolean,
     val notes: List<String>,
     val createdAt: Long,
 )
@@ -271,11 +270,10 @@ class LearningRepository(private val context: Context, val db: AppDatabase, val 
         val policy = settings.current().policy
         val due = RevisionScheduler.queue(revisions, t, weakSkills(levels, policy), 20).map { it.key }
         val recentMistakes = dao.mistakes().first().filter { t - it.lastSeen < 14 * RevisionScheduler.DAY_MS }.mapNotNull { it.ruleId }.distinct()
-        val recentSpeaking = dao.sessionsSince(today() - 6).first().filter { it.block == "SPEAKING" && it.completed }.mapNotNull { it.refId }.toSet()
         val knownVocab = revisions.filter { it.type == RevisionType.VOCAB }.map { it.refId }.toSet()
         val readingsDone = progress.filter { it.completedAt != null && it.lessonId.startsWith("lesson-rd-") }.map { it.lessonId.removePrefix("lesson-") }.toSet()
         return DailyPlanner.plan(PlannerInput(today(), levels, progress.filter { it.completedAt != null }.map { it.lessonId }.toSet(),
-            progress.associate { it.lessonId to it.bestScore }, due, recentMistakes, recentSpeaking, knownVocab, readingsDone), data)
+            progress.associate { it.lessonId to it.bestScore }, due, recentMistakes, knownVocab, readingsDone), data)
     }
 
     // ------------------------------------------------------------------ sessions & consistency
@@ -299,7 +297,7 @@ class LearningRepository(private val context: Context, val db: AppDatabase, val 
             profile.skillLevels.mapKeys { it.key.name }.mapValues { it.value.name }, profile.writingLevel.name, profile.overall.name,
             profile.sectionScores.mapKeys { it.key.name }, profile.strongest.map { it.name }, profile.weakest.map { it.name },
             profile.recurringMistakes.map { MistakeCount(it.first.name, it.second) }, profile.recommendedLessonIds,
-            profile.roadmap.map { StoredStep(it.level.name, it.months, it.focus) }, profile.speakingAssessed, profile.notes, profile.createdAt,
+            profile.roadmap.map { StoredStep(it.level.name, it.months, it.focus) }, profile.notes, profile.createdAt,
         )
         dao.insertPlacement(PlacementEntity(json = json.encodeToString(stored), createdAt = now()))
         for ((s, l) in profile.skillLevels) if (s != Skill.LISTENING) addEvidence(s, l, 0.7, EvidenceSource.PLACEMENT)
@@ -321,10 +319,9 @@ class LearningRepository(private val context: Context, val db: AppDatabase, val 
 
     suspend fun lastSeenMap(): Map<String, Long> = dao.lastSeen().associate { it.exerciseId to it.createdAt }
 
-    suspend fun saveAssessment(type: AssessmentType, level: CefrLevel, results: List<Pair<Exercise, Double>>, speakingScore: Double?): AssessmentOutcome {
+    suspend fun saveAssessment(type: AssessmentType, level: CefrLevel, results: List<Pair<Exercise, Double>>): AssessmentOutcome {
         val policy = settings.current().policy
         val sections = AssessmentBuilder.sectionScores(results).toMutableMap()
-        if (speakingScore != null) sections[Skill.SPEAKING] = speakingScore
         val overall = if (sections.isEmpty()) 0.0 else sections.values.average()
         var passed: Boolean? = null
         var promoted: CefrLevel? = null
@@ -352,14 +349,13 @@ class LearningRepository(private val context: Context, val db: AppDatabase, val 
         runCatching { Skill.valueOf(k) to v.toDouble() }.getOrNull()
     }.toMap()
 
-    // ------------------------------------------------------------------ speaking
+    // ------------------------------------------------------------------ legacy files
 
     /** Audio from the removed recording feature, if any is left from an older version. Deleted once. */
     fun deleteLegacyRecordings() {
         File(context.filesDir, "recordings").takeIf { it.exists() }?.deleteRecursively()
     }
 
-    suspend fun speakingSelfAssessed(level: CefrLevel, score: Double) = addEvidence(Skill.SPEAKING, level, score, EvidenceSource.SELF_RATED)
 
     // ------------------------------------------------------------------ listening
 

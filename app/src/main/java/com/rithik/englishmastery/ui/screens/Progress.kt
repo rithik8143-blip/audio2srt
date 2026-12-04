@@ -43,7 +43,7 @@ fun ProgressScreen(nav: (String) -> Unit) {
     Screen("Progress") {
         Panel(highlight = true) {
             Text("Estimated stage: ${overall.display}", style = MaterialTheme.typography.titleLarge)
-            Muted("${overall.learningLevel.title}. Your stage is set by your weakest primary skill, so strong grammar cannot hide weak speaking.")
+            Muted("${overall.learningLevel.title}. Your stage is set by your weakest primary skill, so strong grammar cannot hide weak organizing.")
             Note("CEFR levels here are educational estimates from the app's own assessments, not official CEFR certification.")
         }
 
@@ -54,7 +54,7 @@ fun ProgressScreen(nav: (String) -> Unit) {
                 val m = MasteryEngine.mastery(evidence, s, lvl, now, policy)
                 SkillRow(s.title, lvl, m.mastery.toFloat(), policy.thresholdFor(s).toFloat(), "${m.confidence.title} (${m.items} results)")
             }
-            Note("The marker on each bar is the mastery threshold (${(policy.threshold * 100).toInt()}% for objective skills, ${(policy.openTaskThreshold * 100).toInt()}% for speaking and organizing, which are partly self-rated).")
+            Note("The marker on each bar is the mastery threshold (${(policy.threshold * 100).toInt()}% for objective skills, ${(policy.openTaskThreshold * 100).toInt()}% for organizing, whose writing tasks are partly self-rated).")
         }
 
         // Stage readiness
@@ -117,8 +117,8 @@ fun ProgressScreen(nav: (String) -> Unit) {
         if (p != null) {
             SectionTitle("Placement profile")
             Panel {
-                KeyValue("Strongest", p.strongest.joinToString { runCatching { Skill.valueOf(it).short }.getOrDefault(it) })
-                KeyValue("Weakest", p.weakest.joinToString { runCatching { Skill.valueOf(it).short }.getOrDefault(it) })
+                KeyValue("Strongest", p.strongest.mapNotNull { runCatching { Skill.valueOf(it).short }.getOrNull() }.joinToString())
+                KeyValue("Weakest", p.weakest.mapNotNull { runCatching { Skill.valueOf(it).short }.getOrNull() }.joinToString())
                 if (p.recurringMistakes.isNotEmpty()) KeyValue("Recurring mistakes", p.recurringMistakes.joinToString { categoryTitle(it.category) })
                 SmallTextButton("View full profile and roadmap →") { nav("placement/result") }
             }
@@ -161,15 +161,8 @@ fun AssessmentRun(typeName: String, nav: (String) -> Unit, onBack: () -> Unit) {
     val repo = c.repository
     val type = AssessmentType.valueOf(typeName)
     var plan by remember { mutableStateOf<AssessmentPlan?>(null) }
-    var speakingScore by remember { mutableStateOf<Double?>(null) }
     var outcome by remember { mutableStateOf<AssessmentOutcome?>(null) }
-    var stage by remember { mutableIntStateOf(0) } // 0 items, 1 speaking, 2 result
     TrackStudyTime("ASSESSMENT", typeName, outcome != null)
-
-    if (stage == 1 && plan?.speakingPrompt != null) {
-        SpeakingScreen(plan!!.speakingPrompt!!.id, onBack = { stage = 2 }, overrideTitle = "${type.title}: speaking", onRubricSaved = { speakingScore = it })
-        return
-    }
 
     ExerciseRunner(
         key = "assessment-$typeName", title = type.title,
@@ -189,17 +182,8 @@ fun AssessmentRun(typeName: String, nav: (String) -> Unit, onBack: () -> Unit) {
         },
     ) { vm ->
         val p = plan
-        if (p?.speakingPrompt != null && stage == 0) {
-            Panel(highlight = true) {
-                Text("Written part complete", style = MaterialTheme.typography.titleMedium)
-                Muted("The last part is speaking: answer one prompt aloud and complete the self-assessment. Your speaking score comes from that rubric.")
-                PrimaryButton("Go to the speaking task") { stage = 1 }
-                SecondaryButton("Skip speaking (the result will show it as not assessed)") { stage = 2 }
-            }
-            return@ExerciseRunner
-        }
         LaunchedEffect(Unit) {
-            if (outcome == null && p != null) outcome = repo.saveAssessment(type, p.level, vm.results.map { it.exercise to it.score }, speakingScore)
+            if (outcome == null && p != null) outcome = repo.saveAssessment(type, p.level, vm.results.map { it.exercise to it.score })
         }
         val o = outcome
         if (o == null) { Muted("Scoring…"); return@ExerciseRunner }
@@ -226,7 +210,6 @@ fun AssessmentResult(o: AssessmentOutcome, onDone: () -> Unit, nav: (String) -> 
             val t = settings.policy.thresholdFor(s)
             SkillRow(s.title, o.level, v.toFloat(), t.toFloat(), if (v >= t) "Above threshold" else "Below threshold")
         }
-        if (Skill.SPEAKING !in o.sections && o.type != AssessmentType.WEEKLY) Note("Speaking was not assessed in this attempt.")
     }
     if (o.weaknesses.isNotEmpty()) {
         SectionTitle("Weaknesses identified")

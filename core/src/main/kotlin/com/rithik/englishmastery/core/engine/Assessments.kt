@@ -5,12 +5,11 @@ import com.rithik.englishmastery.core.model.CefrLevel
 import com.rithik.englishmastery.core.model.Exercise
 import com.rithik.englishmastery.core.model.ExerciseType
 import com.rithik.englishmastery.core.model.Skill
-import com.rithik.englishmastery.core.model.SpeakingPrompt
 
 enum class AssessmentType(val title: String, val source: EvidenceSource, val description: String) {
     LESSON("Lesson assessment", EvidenceSource.LESSON_ASSESSMENT, "The exercises at the end of a lesson."),
     WEEKLY("Weekly skill assessment", EvidenceSource.WEEKLY, "A short skill-by-skill check of the past week, with weaknesses identified."),
-    MONTHLY("Monthly comprehensive examination", EvidenceSource.MONTHLY, "A broad examination including writing, sentence construction, thought organization and a speaking review."),
+    MONTHLY("Monthly comprehensive examination", EvidenceSource.MONTHLY, "A broad examination including writing, sentence construction and thought organization."),
     STAGE("Stage mastery examination", EvidenceSource.STAGE_EXAM, "A CEFR-aligned examination. Every skill must reach its threshold to move to the next stage."),
     REVISION("Revision session", EvidenceSource.REVISION, "Delayed review of items that are due."),
 }
@@ -19,7 +18,6 @@ data class AssessmentPlan(
     val type: AssessmentType,
     val level: CefrLevel,
     val items: List<Exercise>,
-    val speakingPrompt: SpeakingPrompt?,
 )
 
 /**
@@ -71,7 +69,7 @@ object AssessmentBuilder {
         }
         items += readingSet(data, levels[Skill.READING] ?: CefrLevel.A1, seed, 3)
         val overall = Skill.primarySkills.mapNotNull { levels[it] }.minByOrNull { it.ordinal } ?: CefrLevel.A1
-        return AssessmentPlan(AssessmentType.WEEKLY, overall, items, null)
+        return AssessmentPlan(AssessmentType.WEEKLY, overall, items)
     }
 
     fun monthly(data: CurriculumData, levels: Map<Skill, CefrLevel>, lastSeen: Map<String, Long>, now: Long, seed: Long): AssessmentPlan {
@@ -88,8 +86,7 @@ object AssessmentBuilder {
         }
         items += readingSet(data, levels[Skill.READING] ?: CefrLevel.A1, seed + 7, 5)
         val overall = Skill.primarySkills.mapNotNull { levels[it] }.minByOrNull { it.ordinal } ?: CefrLevel.A1
-        val speak = data.speaking.filter { it.level == (levels[Skill.SPEAKING] ?: overall) }.let { if (it.isEmpty()) null else it[(seed % it.size).toInt().let { i -> if (i < 0) -i else i }] }
-        return AssessmentPlan(AssessmentType.MONTHLY, overall, items, speak)
+        return AssessmentPlan(AssessmentType.MONTHLY, overall, items)
     }
 
     fun stage(data: CurriculumData, level: CefrLevel, lastSeen: Map<String, Long>, now: Long, seed: Long): AssessmentPlan {
@@ -102,8 +99,7 @@ object AssessmentBuilder {
             }
         }
         items += readingSet(data, level, seed + 3, 5)
-        val speak = data.speaking.filter { it.level == level }.let { if (it.isEmpty()) null else it[(seed % it.size).toInt().let { i -> if (i < 0) -i else i }] }
-        return AssessmentPlan(AssessmentType.STAGE, level, items, speak)
+        return AssessmentPlan(AssessmentType.STAGE, level, items)
     }
 
     /** Average score per skill, from (exercise, score) results. */

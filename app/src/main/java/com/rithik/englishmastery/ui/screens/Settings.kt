@@ -75,7 +75,7 @@ fun SettingsScreen(nav: (String) -> Unit, onBack: () -> Unit, onReset: () -> Uni
                 value = s.masteryThreshold, onValueChange = { v -> scope.launch { repo.settings.update { it.copy(masteryThreshold = (Math.round(v * 20) / 20f)) } } },
                 valueRange = MasteryPolicy.MIN_THRESHOLD.toFloat()..MasteryPolicy.MAX_THRESHOLD.toFloat(), steps = 6,
             )
-            Muted("Applies to objective skills (grammar, sentences, vocabulary, reading). Speaking and organizing use a threshold 10 points lower because they are partly self-rated, and they need more evidence before they count. 80% is recommended.")
+            Muted("Applies to objective skills (grammar, sentences, vocabulary, reading). Organizing uses a threshold 10 points lower because its writing tasks are partly self-rated, and they need more evidence before they count. 80% is recommended.")
         }
 
         SectionTitle("Daily programme")
@@ -85,7 +85,7 @@ fun SettingsScreen(nav: (String) -> Unit, onBack: () -> Unit, onReset: () -> Uni
             Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 (3..7).forEach { d -> ToggleChip("$d", s.weeklyTargetDays == d) { scope.launch { repo.settings.update { it.copy(weeklyTargetDays = d) } } } }
             }
-            Muted("Sentence 15 · Organizing 15 · Grammar 10 · Speaking 15 · Mistake revision 5. Vocabulary and reading are woven in.")
+            Muted("Sentence 20 · Organizing 20 · Grammar 15 · Mistake revision 5. Vocabulary and reading are woven in.")
         }
 
         SectionTitle("Revision reminders")

@@ -1,11 +1,10 @@
 package com.rithik.englishmastery.core.model
 
-/** The seven skills the app develops. The first four are the primary skills. */
+/** The six skills the app develops. The first three are the primary skills. */
 enum class Skill(val title: String, val primary: Boolean, val short: String) {
     SENTENCE("Sentence Construction", true, "Sentences"),
     ORGANIZING("Organizing Thoughts", true, "Organizing"),
     GRAMMAR("Grammar in Practice", true, "Grammar"),
-    SPEAKING("Speaking Fluency", true, "Speaking"),
     VOCABULARY("Vocabulary", false, "Vocabulary"),
     READING("Reading Comprehension", false, "Reading"),
     LISTENING("Listening Comprehension", false, "Listening");
@@ -13,11 +12,11 @@ enum class Skill(val title: String, val primary: Boolean, val short: String) {
     companion object {
         val primarySkills = entries.filter { it.primary }
         /** Skills that have built-in, automatically scored content. Listening depends on user audio. */
-        val assessedSkills = listOf(SENTENCE, ORGANIZING, GRAMMAR, SPEAKING, VOCABULARY, READING)
+        val assessedSkills = listOf(SENTENCE, ORGANIZING, GRAMMAR, VOCABULARY, READING)
     }
 }
 
-/** Learning modules A–G map one-to-one to skills. */
+/** Learning modules A–F map one-to-one to skills. */
 enum class Module(val letter: Char, val skill: Skill, val title: String, val description: String) {
     SENTENCE_CONSTRUCTION('A', Skill.SENTENCE, "Sentence Construction",
         "Build natural, complete and grammatically correct sentences."),
@@ -25,13 +24,11 @@ enum class Module(val letter: Char, val skill: Skill, val title: String, val des
         "Plan ideas before you express them: main idea, support, sequence and argument."),
     GRAMMAR_IN_PRACTICE('C', Skill.GRAMMAR, "Grammar in Practice",
         "Grammar taught through real use: when and why each structure is used."),
-    SPEAKING_FLUENCY('D', Skill.SPEAKING, "Speaking Fluency",
-        "Prepare, record, review and repeat structured speaking tasks."),
-    VOCABULARY('E', Skill.VOCABULARY, "Vocabulary Development",
+    VOCABULARY('D', Skill.VOCABULARY, "Vocabulary Development",
         "Words in context, with collocations, usage and spaced repetition."),
-    READING('F', Skill.READING, "Reading Comprehension",
+    READING('E', Skill.READING, "Reading Comprehension",
         "From short stories to complex arguments and abstract passages."),
-    LISTENING('G', Skill.LISTENING, "Listening Comprehension",
+    LISTENING('F', Skill.LISTENING, "Listening Comprehension",
         "Practise with audio files you import from your device.");
 
     companion object {

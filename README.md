@@ -41,19 +41,17 @@ already build on CI.
 * **Module C, Grammar in Practice:** 36 concept lessons. Each one has a simple explanation, the rule,
   correct and incorrect examples, an explanation of each mistake, real-life use, practice and
   revision.
-* **Module D, Speaking Fluency:** technique lessons, plus 26 prompts across all 8 topic categories
-  (1, 2, 3 and 5 minutes), each with model answers and a self-assessment.
-* **Module E, Vocabulary:** 70 words, each with meaning, part of speech, example, usage, synonyms,
+* **Module D, Vocabulary:** 70 words, each with meaning, part of speech, example, usage, synonyms,
   antonyms, collocations, related words and how to apply it. Exercises include matching, gap-fill,
   usage, writing your own sentences, rewriting, and spaced repetition.
-* **Module F, Reading:** 12 original passages, from short stories to philosophical essays. Questions
+* **Module E, Reading:** 12 original passages, from short stories to philosophical essays. Questions
   cover the main idea, evidence, inference, assumptions, fact vs opinion, summary and evaluation.
-* **Module G, Listening:** there are **no built-in audio lessons**. You import your own audio. The
+* **Module F, Listening:** there are **no built-in audio lessons**. You import your own audio. The
   app gives you a player (pause, replay, ±10 s, seek), notes, a transcript, a summary that the
   writing checker reviews, and your own comprehension questions that you mark yourself.
 * **Topic library:** 8 categories, each with beginner, intermediate and advanced versions.
 * **Placement assessment:** grammar, vocabulary, sentence construction, thought organization and
-  reading at every level, two writing tasks and an optional speaking task.
+  reading at every level, and two writing tasks.
 
 The CI test `ContentValidationTest` prints exact counts and checks that the content is consistent.
 
@@ -87,12 +85,12 @@ The engine uses four sources:
 * Mastery is tracked **separately for each skill and each CEFR stage**. Recent evidence counts more
   (30-day half-life). Assessments count more than practice.
 * The overall stage is the learner's **weakest primary skill**, so strong grammar cannot hide weak
-  speaking.
+  organizing.
 * **Stage exam:** every section must reach its own threshold. Lessons do not unlock just because time
   has passed or because the previous lessons were completed.
 * **How the threshold was checked:** objective items (multiple choice with 3–4 options, fill-in,
   ordering) are scored exactly. 80% is well above the guessing floor, so the threshold stays at 80%
-  (it can be set from 60% to 95%). Open tasks (speaking, organizing) are partly self-rated. That is
+  (it can be set from 60% to 95%). Open organizing tasks are partly self-rated. That is
   noisier and tends to underrate partly good answers, so they use the threshold minus 10 points and
   need more evidence before they count.
 
@@ -107,12 +105,13 @@ SM-2–style spaced repetition, adjusted for:
 Revision items can be a learner's **own wrong sentences** ("you wrote this earlier, correct it"),
 rules, words or exercises. Previously mastered items still come back now and then.
 
-## Speaking practice (no recording)
+## No speaking module
 
-The app does not record, play back or transcribe speech, and it does not ask for the microphone.
-For each prompt you read it, prepare (with an optional 60-second timer), speak aloud against a
-target-length timer, compare with the model answer and rate yourself on a six-line checklist. That
-rating is the speaking evidence used for mastery and for the speaking section of exams.
+Speaking practice has been removed from the app entirely: no speaking prompts, no speaking lessons,
+no speaking timer or self-rating, and no speaking part in placement or exams. The app does not use
+the microphone. The primary skills are sentence construction, organizing thoughts and grammar; the
+daily plan is Sentence 20 · Organizing 20 · Grammar 15 · Mistake revision 5 minutes. Speaking data
+saved by older versions is ignored; all other progress is kept.
 
 ## Data and privacy
 
@@ -138,10 +137,10 @@ automatically make anyone C2.
 * `core`: 30 tests. They cover the correction engine (common errors detected, a false-alarm guard
   list, a corpus-wide false-alarm check), content consistency (every accepted answer is accepted,
   every rule exists, every module covers A1–C2), mastery, revision, placement, the planner,
-  assessments and the speaking self-assessment rubric.
+  and assessments.
 * `app` (Robolectric): a full repository journey (mistakes → revision → lesson → stage exam
   promotion → backup → reset → restore → export), a UI journey through onboarding, every tab, a
-  lesson with a correction, speaking, the word bank, listening, assessments and settings, and the
+  lesson with a correction, the word bank, listening, assessments and settings, and the
   start of the placement test.
 * CI also checks the built APK's permissions and fails if `INTERNET` ever appears.
 

@@ -15,7 +15,6 @@ import com.rithik.englishmastery.core.engine.PlacementEngine
 import com.rithik.englishmastery.core.engine.PlannerInput
 import com.rithik.englishmastery.core.engine.RevisionScheduler
 import com.rithik.englishmastery.core.engine.RevisionType
-import com.rithik.englishmastery.core.engine.SpeechAnalysis
 import com.rithik.englishmastery.core.model.CefrLevel
 import com.rithik.englishmastery.core.model.Skill
 import org.junit.Assert.assertEquals
@@ -56,7 +55,7 @@ class EnginesTest {
         val m = MasteryEngine.mastery(ev, Skill.GRAMMAR, CefrLevel.A2, now)
         assertTrue("recent evidence should dominate: ${m.mastery}", m.mastery > 0.75)
         assertEquals(Confidence.HIGH, m.confidence)
-        val none = MasteryEngine.mastery(emptyList(), Skill.SPEAKING, CefrLevel.A2, now)
+        val none = MasteryEngine.mastery(emptyList(), Skill.ORGANIZING, CefrLevel.A2, now)
         assertEquals(Confidence.NONE, none.confidence)
     }
 
@@ -64,10 +63,10 @@ class EnginesTest {
     fun stageExamNeedsEverySection() {
         val policy = MasteryPolicy()
         val (passed, sections) = MasteryEngine.stageExamResult(
-            mapOf(Skill.GRAMMAR to 0.98, Skill.SENTENCE to 0.9, Skill.SPEAKING to 0.4, Skill.ORGANIZING to 0.85), policy)
-        assertFalse("strong grammar must not hide weak speaking", passed)
-        assertTrue(sections.first { it.skill == Skill.SPEAKING }.passed.not())
-        val (ok, _) = MasteryEngine.stageExamResult(mapOf(Skill.GRAMMAR to 0.85, Skill.SPEAKING to 0.75), policy)
+            mapOf(Skill.GRAMMAR to 0.98, Skill.SENTENCE to 0.9, Skill.ORGANIZING to 0.4, Skill.READING to 0.85), policy)
+        assertFalse("strong grammar must not hide weak organizing", passed)
+        assertTrue(sections.first { it.skill == Skill.ORGANIZING }.passed.not())
+        val (ok, _) = MasteryEngine.stageExamResult(mapOf(Skill.GRAMMAR to 0.85, Skill.ORGANIZING to 0.75), policy)
         assertTrue(ok)
     }
 
@@ -82,11 +81,10 @@ class EnginesTest {
             val good = item.section == PlacementSection.GRAMMAR || item.exercise.level.ordinal <= CefrLevel.A2.ordinal
             PlacementAnswer(item.exercise.id, item.section, item.exercise.level, if (good) 1.0 else 0.0, emptyList())
         }
-        val profile = PlacementEngine.buildProfile(answers, listOf("I like my job. It is good."), null, null, data, now)
+        val profile = PlacementEngine.buildProfile(answers, listOf("I like my job. It is good."), null, data, now)
         assertEquals(CefrLevel.C2, profile.skillLevels[Skill.GRAMMAR])
         assertTrue("overall must follow the weakest primary skill", profile.overall.ordinal <= CefrLevel.A2.ordinal)
         assertTrue(profile.weakest.isNotEmpty() && profile.strongest.isNotEmpty())
-        assertFalse(profile.speakingAssessed)
         assertTrue(profile.recommendedLessonIds.isNotEmpty())
         assertEquals(profile.overall, profile.roadmap.first().level)
     }
@@ -106,7 +104,7 @@ class EnginesTest {
     @Test
     fun dailyPlanIsSixtyMinutesWithAllBlocks() {
         val levels = Skill.entries.associateWith { CefrLevel.A1 }
-        val input = PlannerInput(10, levels, emptySet(), emptyMap(), listOf("rule:sva"), emptyList(), emptySet(), emptySet(), emptySet())
+        val input = PlannerInput(10, levels, emptySet(), emptyMap(), listOf("rule:sva"), emptyList(), emptySet(), emptySet())
         val plan = DailyPlanner.plan(input, data)
         assertEquals(60, plan.totalMinutes)
         assertEquals(BlockKind.entries.toSet(), plan.blocks.map { it.kind }.toSet())
@@ -128,16 +126,9 @@ class EnginesTest {
         val stage = AssessmentBuilder.stage(data, CefrLevel.B1, emptyMap(), now, 42)
         val skills = stage.items.map { it.skill }.toSet()
         assertTrue(skills.containsAll(listOf(Skill.SENTENCE, Skill.GRAMMAR, Skill.ORGANIZING, Skill.VOCABULARY, Skill.READING)))
-        assertTrue(stage.speakingPrompt != null)
         val weekly = AssessmentBuilder.weekly(data, levels, emptyMap(), now, 7)
         assertTrue(weekly.items.size >= 12)
         assertTrue(weekly.items.none { it.openEnded && it.skill != Skill.READING })
     }
 
-    @Test
-    fun speakingRubricScore() {
-        assertEquals(6, SpeechAnalysis.rubric.size)
-        assertEquals(0.8, SpeechAnalysis.score(SpeechAnalysis.rubric.associate { it.id to 4 }), 1e-9)
-        assertEquals(0.0, SpeechAnalysis.score(emptyMap()), 1e-9)
-    }
 }

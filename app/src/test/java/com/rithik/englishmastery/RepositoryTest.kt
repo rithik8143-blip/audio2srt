@@ -71,33 +71,28 @@ class RepositoryTest {
         // The daily plan has the five blocks and 60 minutes
         val plan = repo.dailyPlan()
         assertEquals(60, plan.totalMinutes)
-        assertEquals(5, plan.blocks.size)
+        assertEquals(4, plan.blocks.size)
+        assertTrue("no speaking block", plan.blocks.none { it.kind.name == "SPEAKING" })
 
         // A failed stage exam does not promote; a passed one does
-        val items = repo.data.lessons.filter { it.level == CefrLevel.A1 }.flatMap { it.exercises }.filter { !it.openEnded }.take(20)
-        val failed = repo.saveAssessment(AssessmentType.STAGE, CefrLevel.A1, items.map { it to 1.0 }, speakingScore = 0.2)
+        val items = listOf(Skill.SENTENCE, Skill.GRAMMAR, Skill.ORGANIZING, Skill.VOCABULARY, Skill.READING).map { s ->
+            repo.data.allExercises.first { it.skill == s && it.level == CefrLevel.A1 }
+        }
+        val failed = repo.saveAssessment(AssessmentType.STAGE, CefrLevel.A1, items.map { it to if (it.skill == Skill.ORGANIZING) 0.2 else 1.0 })
         assertEquals(false, failed.passed)
         assertEquals(CefrLevel.A1, repo.skillLevelsNow()[Skill.SENTENCE])
         val passedItems = listOf(Skill.SENTENCE, Skill.GRAMMAR, Skill.ORGANIZING, Skill.VOCABULARY, Skill.READING).map { s ->
             repo.data.allExercises.first { it.skill == s && it.level == CefrLevel.A1 } to 0.95
         }
-        val passed = repo.saveAssessment(AssessmentType.STAGE, CefrLevel.A1, passedItems, speakingScore = 0.9)
+        val passed = repo.saveAssessment(AssessmentType.STAGE, CefrLevel.A1, passedItems)
         assertEquals(true, passed.passed)
         assertEquals(CefrLevel.A2, passed.promotedTo)
-        assertEquals(CefrLevel.A2, repo.skillLevelsNow()[Skill.SPEAKING])
+        assertEquals(CefrLevel.A2, repo.skillLevelsNow()[Skill.ORGANIZING])
+        assertTrue("speaking is not an exam section", Skill.entries.none { it.name == "SPEAKING" } && passed.sections.keys.none { it.name == "SPEAKING" })
 
         // Study session logging
         repo.logSession("SENTENCE", "sc-a1-basic", System.currentTimeMillis() - 10 * 60_000, completed = true)
         assertTrue(repo.sessionsSince(repo.today()).first().isNotEmpty())
-
-        // Speaking practice (no recording): the self-assessment is stored as speaking evidence,
-        // and the completed prompt is not suggested again by the planner this week.
-        val before = repo.evidence.first().count { it.skill == Skill.SPEAKING }
-        repo.speakingSelfAssessed(CefrLevel.A2, 0.8)
-        assertEquals(before + 1, repo.evidence.first().count { it.skill == Skill.SPEAKING })
-        val speakingBlock = repo.dailyPlan().blocks.first { it.speakingPromptId != null }
-        repo.logSession("SPEAKING", speakingBlock.speakingPromptId, System.currentTimeMillis() - 5 * 60_000, completed = true)
-        assertTrue(repo.dailyPlan().blocks.first { it.speakingPromptId != null }.speakingPromptId != speakingBlock.speakingPromptId)
 
         // Backup → reset → preview → restore
         val out = ByteArrayOutputStream()
@@ -113,9 +108,8 @@ class RepositoryTest {
         val safety = c.backup.restore(preview)
         assertTrue("a safety copy is written before restoring", safety.exists())
         assertEquals(1, repo.mistakes.first().size)
-        assertEquals(CefrLevel.A2, repo.skillLevelsNow()[Skill.SPEAKING])
+        assertEquals(CefrLevel.A2, repo.skillLevelsNow()[Skill.GRAMMAR])
         assertTrue(repo.settings.current().onboardingDone)
-        assertTrue("speaking evidence survives backup/restore", repo.evidence.first().count { it.skill == Skill.SPEAKING } >= before + 1)
 
         // Exports work
         val csv = ByteArrayOutputStream().also { c.backup.exportMistakesCsv(it) }.toString()
@@ -143,7 +137,9 @@ class RepositoryTest {
         assertEquals(1, preview.manifest.version)
         c.backup.restore(preview)
         assertEquals(CefrLevel.B1, repo.skillLevelsNow()[Skill.GRAMMAR])
-        assertEquals(1, repo.evidence.first().count { it.skill == Skill.SPEAKING })
+        // Old speaking data is ignored safely; other progress is restored.
+        assertTrue(repo.evidence.first().isEmpty())
+        assertEquals(6, repo.skillLevelsNow().size)
         assertFalse(File(app.filesDir, "recordings").exists())
     }
 

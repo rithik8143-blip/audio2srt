@@ -1,12 +1,10 @@
 package com.rithik.englishmastery.ui.screens
 
-import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import com.rithik.englishmastery.core.content.Curriculum
 import com.rithik.englishmastery.core.content.PlacementSection
 import com.rithik.englishmastery.core.engine.EvidenceSource
 import com.rithik.englishmastery.core.engine.PlacementAnswer
@@ -24,7 +22,7 @@ import kotlinx.coroutines.launch
 fun OnboardingScreen(nav: (String) -> Unit, onStartBeginner: () -> Unit) {
     Screen("Welcome") {
         Text("English Mastery", style = MaterialTheme.typography.headlineSmall)
-        Muted("A structured, long-term programme from beginner to advanced English — built around seven connected skills: sentence construction, organizing thoughts, grammar in practice and speaking fluency, supported by vocabulary, reading and listening.")
+        Muted("A structured, long-term programme from beginner to advanced English — built around six connected skills: sentence construction, organizing thoughts and grammar in practice, supported by vocabulary, reading and listening.")
         Panel {
             SectionTitle("How it works")
             BulletList(listOf(
@@ -49,14 +47,13 @@ fun OnboardingScreen(nav: (String) -> Unit, onStartBeginner: () -> Unit) {
     }
 }
 
-/** The placement assessment: objective sections, two writing tasks and an optional speaking task. */
+/** The placement assessment: objective sections and two writing tasks. */
 @Composable
 fun PlacementScreen(nav: (String) -> Unit, onBack: () -> Unit, onDone: () -> Unit) {
     val c = appContainer()
     val repo = c.repository
     val scope = rememberCoroutineScope()
-    var step by remember { mutableIntStateOf(0) } // 0 intro, 1 test, 2 speaking, 3 computing
-    var speakingLevel by remember { mutableStateOf<CefrLevel?>(null) }
+    var step by remember { mutableIntStateOf(0) } // 0 intro, 1 test, 3 computing
     val items = remember { repo.data.placement }
     val bySection = remember { items.associateBy { it.exercise.id } }
     var answers by remember { mutableStateOf<List<PlacementAnswer>>(emptyList()) }
@@ -65,13 +62,11 @@ fun PlacementScreen(nav: (String) -> Unit, onBack: () -> Unit, onDone: () -> Uni
     fun finish() {
         step = 3
         scope.launch {
-            val profile = PlacementEngine.buildProfile(answers, writing, null, speakingLevel, repo.data, repo.now())
+            val profile = PlacementEngine.buildProfile(answers, writing, null, repo.data, repo.now())
             repo.applyPlacement(profile)
             onMain { onDone() }
         }
     }
-
-    BackHandler(enabled = step == 2) { finish() }
 
     when (step) {
         0 -> Screen("Placement assessment", onBack) {
@@ -80,7 +75,7 @@ fun PlacementScreen(nav: (String) -> Unit, onBack: () -> Unit, onDone: () -> Uni
                 SectionTitle("Sections")
                 PlacementSection.entries.forEach { s ->
                     val n = items.count { it.section == s }
-                    KeyValue(s.title, if (s == PlacementSection.SPEAKING) "optional, self-assessed" else "$n task(s)")
+                    KeyValue(s.title, "$n task(s)")
                 }
             }
             Note("Questions get harder as you go. It's fine not to know the advanced ones — answer what you can. You will not see corrections until the end.")
@@ -105,14 +100,9 @@ fun PlacementScreen(nav: (String) -> Unit, onBack: () -> Unit, onDone: () -> Uni
             }
             Panel(highlight = true) {
                 Text("Written sections complete", style = MaterialTheme.typography.titleMedium)
-                Muted("The final, optional part is speaking: answer one prompt aloud for about a minute and rate it with a short checklist. Without it, your speaking level is estimated from your writing.")
+                Muted("Your answers are scored. Tap below to see your skill-by-skill profile.")
             }
-            PrimaryButton("Do the speaking task") { step = 2 }
-            SecondaryButton("Skip speaking and see my profile") { finish() }
-        }
-        2 -> {
-            SpeakingScreen(Curriculum.PLACEMENT_PROMPT_ID, onBack = { finish() }, overrideTitle = "Placement: speaking",
-                onRubricSaved = { score -> speakingLevel = PlacementEngine.levelFromRubric(score * 5) }, recordEvidence = false)
+            PrimaryButton("See my profile") { finish() }
         }
         else -> Screen("Placement") { Muted("Building your profile…") }
     }
@@ -139,8 +129,8 @@ fun PlacementResultScreen(nav: (String) -> Unit, onBack: () -> Unit) {
             KeyValue("Writing", CefrLevel.parse(p.writingLevel)?.display ?: p.writingLevel)
         }
         Panel {
-            KeyValue("Strongest", p.strongest.joinToString { runCatching { Skill.valueOf(it).title }.getOrDefault(it) })
-            KeyValue("Weakest", p.weakest.joinToString { runCatching { Skill.valueOf(it).title }.getOrDefault(it) })
+            KeyValue("Strongest", p.strongest.mapNotNull { runCatching { Skill.valueOf(it).title }.getOrNull() }.joinToString())
+            KeyValue("Weakest", p.weakest.mapNotNull { runCatching { Skill.valueOf(it).title }.getOrNull() }.joinToString())
         }
         if (p.recurringMistakes.isNotEmpty()) {
             SectionTitle("Recurring mistakes")
@@ -160,7 +150,7 @@ fun PlacementResultScreen(nav: (String) -> Unit, onBack: () -> Unit) {
             }
         }
         Note("Month estimates are planning guides, not promises. You move on when you demonstrate mastery.")
-        p.notes.forEach { Note(it) }
+        p.notes.filterNot { it.contains("peaking") }.forEach { Note(it) }
         Note("These are educational estimates, not official CEFR certification.")
         PrimaryButton("Go to today's training") { nav("home") }
     }

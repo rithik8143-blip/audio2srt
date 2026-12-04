@@ -56,7 +56,7 @@ data class MasteryPolicy(
     val openTaskThreshold: Double get() = (threshold - 0.10).coerceIn(0.5, 0.95)
 
     fun thresholdFor(skill: Skill): Double = when (skill) {
-        Skill.SPEAKING, Skill.ORGANIZING -> openTaskThreshold
+        Skill.ORGANIZING -> openTaskThreshold
         else -> threshold
     }
 
