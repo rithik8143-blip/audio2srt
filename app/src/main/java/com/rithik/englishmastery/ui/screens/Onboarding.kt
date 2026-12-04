@@ -39,7 +39,7 @@ fun OnboardingScreen(nav: (String) -> Unit, onStartBeginner: () -> Unit) {
             BulletList(listOf(
                 "Works fully offline. The app has no internet permission at all.",
                 "No account, no ads, no tracking, no paid AI service.",
-                "Recordings and progress stay on this phone. Back them up yourself from Settings.",
+                "Your progress stays on this phone. Back it up yourself from Settings.",
             ))
         }
         Note("CEFR levels in this app are educational estimates from its own assessments, not official certification. Completing the app does not automatically make anyone C2 proficient.")
@@ -80,7 +80,7 @@ fun PlacementScreen(nav: (String) -> Unit, onBack: () -> Unit, onDone: () -> Uni
                 SectionTitle("Sections")
                 PlacementSection.entries.forEach { s ->
                     val n = items.count { it.section == s }
-                    KeyValue(s.title, if (s == PlacementSection.SPEAKING) "optional recording" else "$n task(s)")
+                    KeyValue(s.title, if (s == PlacementSection.SPEAKING) "optional, self-assessed" else "$n task(s)")
                 }
             }
             Note("Questions get harder as you go. It's fine not to know the advanced ones — answer what you can. You will not see corrections until the end.")
@@ -105,9 +105,9 @@ fun PlacementScreen(nav: (String) -> Unit, onBack: () -> Unit, onDone: () -> Uni
             }
             Panel(highlight = true) {
                 Text("Written sections complete", style = MaterialTheme.typography.titleMedium)
-                Muted("The final, optional part is speaking: record a one-minute answer and rate it with a short checklist. Without it, your speaking level is estimated from your writing.")
+                Muted("The final, optional part is speaking: answer one prompt aloud for about a minute and rate it with a short checklist. Without it, your speaking level is estimated from your writing.")
             }
-            PrimaryButton("Record the speaking task") { step = 2 }
+            PrimaryButton("Do the speaking task") { step = 2 }
             SecondaryButton("Skip speaking and see my profile") { finish() }
         }
         2 -> {

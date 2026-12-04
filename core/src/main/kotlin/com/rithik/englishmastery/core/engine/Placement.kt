@@ -132,7 +132,7 @@ object PlacementEngine {
         val sentence = CefrLevel.min(sentenceObjective, CefrLevel.entries[minOf(writing.ordinal + 1, 5)])
         val organizing = CefrLevel.min(organizingObjective, CefrLevel.entries[minOf(writing.ordinal + 1, 5)])
         val speaking = speakingSelfLevel ?: CefrLevel.min(sentence, organizing).also {
-            notes += "Speaking was not recorded, so its level is estimated from your writing and sentence construction. Record a speaking task to refine it."
+            notes += "The speaking task was skipped, so your speaking level is estimated from your writing and sentence construction. Do speaking tasks to refine it."
         }
         val levels = mapOf(
             Skill.SENTENCE to sentence, Skill.ORGANIZING to organizing, Skill.GRAMMAR to grammar,

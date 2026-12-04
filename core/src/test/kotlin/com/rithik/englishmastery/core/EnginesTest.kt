@@ -22,8 +22,6 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
-import kotlin.math.PI
-import kotlin.math.sin
 
 class EnginesTest {
     private val day = 86_400_000L
@@ -137,23 +135,9 @@ class EnginesTest {
     }
 
     @Test
-    fun pauseDetectionFindsLongSilence() {
-        val rate = 16000
-        fun tone(seconds: Double) = ShortArray((rate * seconds).toInt()) { i -> (8000 * sin(2 * PI * 220 * i / rate)).toInt().toShort() }
-        fun silence(seconds: Double) = ShortArray((rate * seconds).toInt())
-        val pcm = tone(1.0) + silence(3.0) + tone(1.0) + silence(0.5) + tone(1.0)
-        val stats = SpeechAnalysis.detectPauses(pcm, rate)
-        assertEquals(1, stats.longPauses)
-        assertTrue(stats.longestPauseMs in 2800..3200)
-        assertTrue(stats.voicedMs in 2700..3300)
-    }
-
-    @Test
-    fun speechMetrics() {
-        val m = SpeechAnalysis.analyze("Um, first I wake up early, and then, you know, I go to work because I like it.", 30_000, null, listOf("first", "because"))
-        assertTrue(m.fillers.containsKey("um"))
-        assertTrue(m.fillers.containsKey("you know"))
-        assertEquals(listOf("first", "because"), m.usefulLanguageUsed)
-        assertTrue(m.wordsPerMinute != null)
+    fun speakingRubricScore() {
+        assertEquals(6, SpeechAnalysis.rubric.size)
+        assertEquals(0.8, SpeechAnalysis.score(SpeechAnalysis.rubric.associate { it.id to 4 }), 1e-9)
+        assertEquals(0.0, SpeechAnalysis.score(emptyMap()), 1e-9)
     }
 }

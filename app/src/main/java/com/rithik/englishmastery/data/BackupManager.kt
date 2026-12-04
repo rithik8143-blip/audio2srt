@@ -42,22 +42,22 @@ data class BackupData(
     val skillLevels: List<SkillLevelEntity>,
     val placements: List<PlacementEntity>,
     val sessions: List<StudySessionEntity>,
-    val recordings: List<RecordingEntity>,
     val audios: List<AudioImportEntity>,
     val questions: List<ListeningQuestionEntity>,
     val settings: AppSettings,
 )
 
-data class BackupPreview(val file: File, val manifest: BackupManifest, val recordingFiles: Int)
+data class BackupPreview(val file: File, val manifest: BackupManifest)
 
 /**
- * Versioned, local-only backup: a ZIP with manifest.json, data.json and the recordings.
+ * Versioned, local-only backup: a ZIP with manifest.json and data.json.
+ * Format 1 (older app versions) also contained speaking recordings; those are ignored on restore.
  * Restoring never silently overwrites progress: the caller shows a preview, the user confirms,
  * and a safety copy of the current data is written first so the restore can be undone.
  */
 class BackupManager(private val context: Context, private val repo: LearningRepository) {
     companion object {
-        const val VERSION = 1
+        const val VERSION = 2
         private const val MAX_SAFETY = 3
     }
 
@@ -68,13 +68,13 @@ class BackupManager(private val context: Context, private val repo: LearningRepo
 
     private suspend fun snapshot() = BackupData(
         dao.allAttempts(), dao.allEvidence(), dao.allMistakes(), dao.revisions(), dao.lessonProgressNow(), dao.allAssessments(),
-        dao.skillLevelsNow(), dao.allPlacements(), dao.allSessions(), dao.recordingsNow(), dao.allAudios(), dao.allQuestions(),
+        dao.skillLevelsNow(), dao.allPlacements(), dao.allSessions(), dao.allAudios(), dao.allQuestions(),
         repo.settings.current(),
     )
 
     private fun counts(d: BackupData) = mapOf(
         "attempts" to d.attempts.size, "mistakes" to d.mistakes.size, "lessons" to d.lessons.count { it.completedAt != null },
-        "assessments" to d.assessments.size, "recordings" to d.recordings.size, "audio" to d.audios.size, "sessions" to d.sessions.size,
+        "assessments" to d.assessments.size, "audio" to d.audios.size, "sessions" to d.sessions.size,
     )
 
     suspend fun writeBackup(out: OutputStream) = withContext(Dispatchers.IO) {
@@ -83,13 +83,6 @@ class BackupManager(private val context: Context, private val repo: LearningRepo
         ZipOutputStream(out.buffered()).use { zip ->
             zip.putNextEntry(ZipEntry("manifest.json")); zip.write(json.encodeToString(manifest).toByteArray()); zip.closeEntry()
             zip.putNextEntry(ZipEntry("data.json")); zip.write(json.encodeToString(data).toByteArray()); zip.closeEntry()
-            for (r in data.recordings) {
-                val f = repo.recordingFile(r)
-                if (!f.exists()) continue
-                zip.putNextEntry(ZipEntry("recordings/${f.name}"))
-                f.inputStream().use { it.copyTo(zip) }
-                zip.closeEntry()
-            }
         }
     }
 
@@ -98,7 +91,6 @@ class BackupManager(private val context: Context, private val repo: LearningRepo
         val tmp = File(context.cacheDir, "restore-pending.zip")
         input.use { i -> tmp.outputStream().use { i.copyTo(it) } }
         var manifest: BackupManifest? = null
-        var recordings = 0
         var hasData = false
         ZipInputStream(tmp.inputStream().buffered()).use { zip ->
             var e = zip.nextEntry
@@ -106,7 +98,6 @@ class BackupManager(private val context: Context, private val repo: LearningRepo
                 when {
                     e.name == "manifest.json" -> manifest = json.decodeFromString<BackupManifest>(zip.readBytes().decodeToString())
                     e.name == "data.json" -> hasData = true
-                    e.name.startsWith("recordings/") -> recordings++
                 }
                 e = zip.nextEntry
             }
@@ -115,7 +106,7 @@ class BackupManager(private val context: Context, private val repo: LearningRepo
         require(m.format == BackupManifest.FORMAT) { "This file is not an English Mastery backup." }
         require(m.version <= VERSION) { "This backup was made by a newer version of the app (format ${m.version}). Please update the app first." }
         require(hasData) { "The backup file is incomplete (no data)." }
-        BackupPreview(tmp, m, recordings)
+        BackupPreview(tmp, m)
     }
 
     /** Replace all data with the backup. A safety copy of the current data is saved first. */
@@ -134,33 +125,24 @@ class BackupManager(private val context: Context, private val repo: LearningRepo
 
     private suspend fun restoreFrom(zipFile: File) {
         var data: BackupData? = null
-        val tmpRecordings = File(context.cacheDir, "restore-recordings").apply { deleteRecursively(); mkdirs() }
         ZipInputStream(zipFile.inputStream().buffered()).use { zip ->
             var e = zip.nextEntry
             while (e != null) {
-                when {
-                    e.name == "data.json" -> data = json.decodeFromString<BackupData>(zip.readBytes().decodeToString())
-                    e.name.startsWith("recordings/") && !e.isDirectory -> {
-                        val name = File(e.name).name
-                        if (!name.contains("..")) File(tmpRecordings, name).outputStream().use { zip.copyTo(it) }
-                    }
-                }
+                // Recordings from format-1 backups are skipped: the app no longer records audio.
+                if (e.name == "data.json") data = json.decodeFromString<BackupData>(zip.readBytes().decodeToString())
                 e = zip.nextEntry
             }
         }
         val d = data ?: error("The backup has no data.")
         repo.db.withTransaction {
             dao.clearAttempts(); dao.clearEvidence(); dao.deleteAllMistakes(); dao.clearRevisions(); dao.clearLessonProgress()
-            dao.clearAssessments(); dao.clearSkillLevels(); dao.clearPlacements(); dao.clearSessions(); dao.deleteAllRecordings()
+            dao.clearAssessments(); dao.clearSkillLevels(); dao.clearPlacements(); dao.clearSessions()
             dao.clearAudios(); dao.clearQuestions()
             dao.insertAttempts(d.attempts); dao.insertEvidenceList(d.evidence); dao.insertMistakes(d.mistakes)
             dao.insertRevisions(d.revisions); dao.insertLessonProgress(d.lessons); dao.insertAssessments(d.assessments)
             dao.insertSkillLevels(d.skillLevels); dao.insertPlacements(d.placements); dao.insertSessions(d.sessions)
-            dao.insertRecordings(d.recordings); dao.insertAudios(d.audios); dao.insertQuestions(d.questions)
+            dao.insertAudios(d.audios); dao.insertQuestions(d.questions)
         }
-        repo.recordingsDir.listFiles()?.forEach { it.delete() }
-        tmpRecordings.listFiles()?.forEach { it.copyTo(File(repo.recordingsDir, it.name), overwrite = true) }
-        tmpRecordings.deleteRecursively()
         repo.settings.replace(d.settings.copy(onboardingDone = true))
     }
 

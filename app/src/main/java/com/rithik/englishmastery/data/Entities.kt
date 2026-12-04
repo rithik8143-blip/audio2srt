@@ -130,23 +130,6 @@ data class StudySessionEntity(
 )
 
 @Serializable
-@Entity(tableName = "recordings", indices = [Index("promptId")])
-data class RecordingEntity(
-    @PrimaryKey(autoGenerate = true) val id: Long = 0,
-    val promptId: String,
-    val fileName: String,
-    val durationMs: Long,
-    val transcript: String?,
-    /** ON_DEVICE, MANUAL or NONE. */
-    val transcriptSource: String,
-    val rubric: String?,
-    val selfScore: Double?,
-    val longPauses: Int?,
-    val speakingRatio: Double?,
-    val createdAt: Long,
-)
-
-@Serializable
 @Entity(tableName = "audio_imports")
 data class AudioImportEntity(
     @PrimaryKey(autoGenerate = true) val id: Long = 0,

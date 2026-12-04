@@ -42,7 +42,7 @@ fun LearnScreen(nav: (String) -> Unit) {
         SectionTitle("Supporting skills")
         Module.entries.filter { !it.skill.primary }.forEach { m -> ModuleCard(m, levels[m.skill], progress.keys, nav) }
         SectionTitle("Practice libraries")
-        Panel(onClick = { nav("speaking") }) { Text("Speaking prompts", style = MaterialTheme.typography.titleMedium); Muted("All prompts by topic and level, with recording and review.") }
+        Panel(onClick = { nav("speaking") }) { Text("Speaking prompts", style = MaterialTheme.typography.titleMedium); Muted("All prompts by topic and level, with preparation, model answers and self-assessment.") }
         Panel(onClick = { nav("vocabulary") }) { Text("Word bank", style = MaterialTheme.typography.titleMedium); Muted("Every word with meaning, usage, collocations and examples.") }
         Panel(onClick = { nav("topics") }) { Text("Topic library", style = MaterialTheme.typography.titleMedium); Muted("Eight categories, each with beginner, intermediate and advanced questions.") }
     }

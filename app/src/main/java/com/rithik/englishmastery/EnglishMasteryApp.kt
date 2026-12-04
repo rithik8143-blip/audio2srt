@@ -2,7 +2,6 @@ package com.rithik.englishmastery
 
 import android.app.Application
 import android.content.Context
-import com.rithik.englishmastery.audio.OnDeviceTranscriber
 import com.rithik.englishmastery.core.content.Curriculum
 import com.rithik.englishmastery.data.AppDatabase
 import com.rithik.englishmastery.data.BackupManager
@@ -18,7 +17,6 @@ class AppContainer(context: Context) {
     val settings = SettingsStore(context)
     val repository = LearningRepository(context, database, settings)
     val backup = BackupManager(context, repository)
-    val transcriber = OnDeviceTranscriber(context)
     /** For short writes that must outlive a screen (e.g. logging study time when leaving it). */
     val appScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
 }
@@ -32,6 +30,8 @@ class EnglishMasteryApp : Application() {
         container = AppContainer(this)
         // Build the curriculum index in the background so the first screen opens instantly.
         Thread { Curriculum.data.allExercises.size }.start()
+        // Recording was removed from the app: delete any audio left by an older version.
+        Thread { container.repository.deleteLegacyRecordings() }.start()
     }
 }
 

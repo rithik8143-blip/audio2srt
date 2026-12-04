@@ -2,20 +2,11 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
-    <!-- Microphone for speaking practice. Recordings stay on the device. -->
-    <uses-permission android:name="android.permission.RECORD_AUDIO" />
     <!-- Local revision reminders. -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <!-- Privacy: the app never needs the network, so make sure no library adds it. -->
     <uses-permission android:name="android.permission.INTERNET" tools:node="remove" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" tools:node="remove" />
-
-    <!-- Needed on Android 11+ to find the device's speech recognition service. -->
-    <queries>
-        <intent>
-            <action android:name="android.speech.RecognitionService" />
-        </intent>
-    </queries>
 
     <application
         android:name=".EnglishMasteryApp"

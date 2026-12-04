@@ -33,12 +33,10 @@ fun SettingsScreen(nav: (String) -> Unit, onBack: () -> Unit, onReset: () -> Uni
     val repo = c.repository
     val scope = rememberCoroutineScope()
     val s by repo.settings.settings.collectAsState(initial = AppSettings())
-    val recordings by repo.recordings.collectAsState(initial = emptyList())
     var message by remember { mutableStateOf<String?>(null) }
     var preview by remember { mutableStateOf<BackupPreview?>(null) }
     var confirmReset by remember { mutableStateOf(false) }
     var resetText by remember { mutableStateOf("") }
-    var confirmRecordings by remember { mutableStateOf(false) }
     var safetyToRestore by remember { mutableStateOf<File?>(null) }
 
     val createBackup = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/zip")) { uri ->
@@ -135,14 +133,6 @@ fun SettingsScreen(nav: (String) -> Unit, onBack: () -> Unit, onReset: () -> Uni
             SecondaryButton("Export progress report (text)") { exportReport.launch("english-mastery-progress.txt") }
         }
 
-        SectionTitle("Recordings")
-        Panel {
-            val size = recordings.sumOf { repo.recordingFile(it).length() } / (1024.0 * 1024.0)
-            KeyValue("Saved recordings", "${recordings.size} (%.1f MB)".format(size))
-            Muted("Play or delete individual recordings from each speaking prompt.")
-            SecondaryButton("Delete all recordings", enabled = recordings.isNotEmpty()) { confirmRecordings = true }
-        }
-
         SectionTitle("Assessment")
         Panel {
             SecondaryButton("Retake the placement assessment") { nav("placement") }
@@ -152,13 +142,13 @@ fun SettingsScreen(nav: (String) -> Unit, onBack: () -> Unit, onReset: () -> Uni
         SectionTitle("Your data")
         Panel {
             SecondaryButton("Reset all learning data…") { confirmReset = true }
-            Muted("Deletes progress, mistakes, recordings, assessments and settings from this phone. Make a backup first if you might want them back.")
+            Muted("Deletes progress, mistakes, assessments and settings from this phone. Make a backup first if you might want them back.")
         }
 
         SectionTitle("About")
         Panel {
             KeyValue("Version", BuildConfig.VERSION_NAME)
-            Muted("Fully offline. No internet permission, no account, no subscription, no advertising and no analytics. Speech transcription uses only Android's on-device recogniser, where available.")
+            Muted("Fully offline. No internet permission, no account, no subscription, no advertising and no analytics.")
             Muted("CEFR estimates are educational and not official certification.")
         }
     }
@@ -170,8 +160,8 @@ fun SettingsScreen(nav: (String) -> Unit, onBack: () -> Unit, onReset: () -> Uni
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     Text("Created ${DateFormat.getDateTimeInstance().format(Date(p.manifest.createdAt))} with version ${p.manifest.appVersion}.")
-                    Text(p.manifest.counts.entries.joinToString { "${it.value} ${it.key}" })
-                    Text("${p.recordingFiles} recording file(s).")
+                    // Older backups also list recordings; the app no longer has them, so they are not shown or restored.
+                    Text(p.manifest.counts.filterKeys { it != "recordings" }.entries.joinToString { "${it.value} ${it.key}" })
                     Text("This replaces ALL current progress on this phone. A safety copy of your current data will be saved first, so you can undo this from Settings.", color = Palette.Amber)
                 }
             },
@@ -199,13 +189,6 @@ fun SettingsScreen(nav: (String) -> Unit, onBack: () -> Unit, onReset: () -> Uni
             dismissButton = { TextButton(onClick = { safetyToRestore = null }) { Text("Cancel") } },
         )
     }
-    if (confirmRecordings) AlertDialog(
-        onDismissRequest = { confirmRecordings = false },
-        title = { Text("Delete all recordings?") },
-        text = { Text("All ${recordings.size} audio recordings and their transcripts will be deleted. Your speaking self-assessment results are kept.") },
-        confirmButton = { TextButton(onClick = { confirmRecordings = false; scope.launch { repo.deleteAllRecordings(); message = "Recordings deleted." } }) { Text("Delete") } },
-        dismissButton = { TextButton(onClick = { confirmRecordings = false }) { Text("Cancel") } },
-    )
     if (confirmReset) AlertDialog(
         onDismissRequest = { confirmReset = false; resetText = "" },
         title = { Text("Reset all data?") },

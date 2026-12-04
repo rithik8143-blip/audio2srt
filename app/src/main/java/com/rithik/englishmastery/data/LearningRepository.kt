@@ -271,7 +271,7 @@ class LearningRepository(private val context: Context, val db: AppDatabase, val 
         val policy = settings.current().policy
         val due = RevisionScheduler.queue(revisions, t, weakSkills(levels, policy), 20).map { it.key }
         val recentMistakes = dao.mistakes().first().filter { t - it.lastSeen < 14 * RevisionScheduler.DAY_MS }.mapNotNull { it.ruleId }.distinct()
-        val recentSpeaking = dao.recordings().first().filter { t - it.createdAt < 7 * RevisionScheduler.DAY_MS }.map { it.promptId }.toSet()
+        val recentSpeaking = dao.sessionsSince(today() - 6).first().filter { it.block == "SPEAKING" && it.completed }.mapNotNull { it.refId }.toSet()
         val knownVocab = revisions.filter { it.type == RevisionType.VOCAB }.map { it.refId }.toSet()
         val readingsDone = progress.filter { it.completedAt != null && it.lessonId.startsWith("lesson-rd-") }.map { it.lessonId.removePrefix("lesson-") }.toSet()
         return DailyPlanner.plan(PlannerInput(today(), levels, progress.filter { it.completedAt != null }.map { it.lessonId }.toSet(),
@@ -354,21 +354,9 @@ class LearningRepository(private val context: Context, val db: AppDatabase, val 
 
     // ------------------------------------------------------------------ speaking
 
-    val recordingsDir: File get() = File(context.filesDir, "recordings").apply { mkdirs() }
-    fun recordingFile(r: RecordingEntity) = File(recordingsDir, r.fileName)
-    fun recordingsFor(promptId: String) = dao.recordingsFor(promptId)
-    val recordings = dao.recordings()
-
-    suspend fun saveRecording(r: RecordingEntity): Long = dao.insertRecording(r)
-    suspend fun updateRecording(r: RecordingEntity) = dao.upsertRecording(r)
-
-    suspend fun deleteRecording(r: RecordingEntity) {
-        recordingFile(r).delete(); dao.deleteRecording(r.id)
-    }
-
-    suspend fun deleteAllRecordings() {
-        recordingsDir.listFiles()?.forEach { it.delete() }
-        dao.deleteAllRecordings()
+    /** Audio from the removed recording feature, if any is left from an older version. Deleted once. */
+    fun deleteLegacyRecordings() {
+        File(context.filesDir, "recordings").takeIf { it.exists() }?.deleteRecursively()
     }
 
     suspend fun speakingSelfAssessed(level: CefrLevel, score: Double) = addEvidence(Skill.SPEAKING, level, score, EvidenceSource.SELF_RATED)
@@ -396,10 +384,9 @@ class LearningRepository(private val context: Context, val db: AppDatabase, val 
     suspend fun resetAll() {
         db.withTransaction {
             dao.clearAttempts(); dao.clearEvidence(); dao.deleteAllMistakes(); dao.clearRevisions(); dao.clearLessonProgress()
-            dao.clearAssessments(); dao.clearSkillLevels(); dao.clearPlacements(); dao.clearSessions(); dao.deleteAllRecordings()
+            dao.clearAssessments(); dao.clearSkillLevels(); dao.clearPlacements(); dao.clearSessions()
             dao.clearAudios(); dao.clearQuestions()
         }
-        recordingsDir.listFiles()?.forEach { it.delete() }
         settings.clear()
     }
 }

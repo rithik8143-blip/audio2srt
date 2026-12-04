@@ -158,8 +158,8 @@ internal object SpeakingContent {
         lesson("sp-a1-basics", Module.SPEAKING_FLUENCY, A1, 1, "Speaking in complete sentences", "Short, clear, complete answers") {
             section("Answer in sentences", "Instead of one word, answer with a full sentence. Then add one more detail.",
                 "Q: Do you like tea? ✗ 'Yes.'", "Q: Do you like tea? 'Yes, I like tea. I drink it every morning.'")
-            section("The speaking workflow", "1. Read the prompt. 2. Prepare: note 3 key words. 3. Record. 4. Listen. 5. Read the transcript (if available). 6. Compare with the model answer. 7. Note one improvement. 8. Record again.")
-            section("Honest feedback", "The app can measure timing and pauses, and transcribe speech on devices that support on-device recognition. It cannot judge pronunciation or confidence, so you will rate those yourself with a simple checklist.")
+            section("The speaking workflow", "1. Read the prompt. 2. Prepare: note 3 key words. 3. Speak your answer aloud, using a timer. 4. Compare with the model answer. 5. Rate yourself with the checklist. 6. Note one improvement. 7. Speak again.")
+            section("Honest feedback", "The app does not record or listen to you. You judge your own answer with a simple six-line checklist, and that rating is how speaking progress is measured.")
             exercises(MistakeCategory.SENTENCE_STRUCTURE, listOf("sentence-basics")) {
                 mcq("Which is the best spoken answer to 'Where do you work?'", listOf("I work in a hospital in the city centre.", "Hospital.", "Work hospital city."), 0, "A complete sentence with one detail.")
                 free("Prepare: write the first two sentences you would say to introduce yourself.", "Hello, my name is Asha. I'm a nurse, and I live in Kochi.", sentences(2), minW(10))

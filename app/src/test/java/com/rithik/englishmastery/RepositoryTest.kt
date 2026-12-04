@@ -90,10 +90,14 @@ class RepositoryTest {
         repo.logSession("SENTENCE", "sc-a1-basic", System.currentTimeMillis() - 10 * 60_000, completed = true)
         assertTrue(repo.sessionsSince(repo.today()).first().isNotEmpty())
 
-        // A recording file is included in the backup
-        val recFile = File(repo.recordingsDir, "rec-test.wav").apply { writeBytes(ByteArray(100) { it.toByte() }) }
-        repo.saveRecording(com.rithik.englishmastery.data.RecordingEntity(promptId = "sp-ev-a1", fileName = recFile.name, durationMs = 1000,
-            transcript = "hello", transcriptSource = "MANUAL", rubric = null, selfScore = null, longPauses = 0, speakingRatio = 0.5, createdAt = 1))
+        // Speaking practice (no recording): the self-assessment is stored as speaking evidence,
+        // and the completed prompt is not suggested again by the planner this week.
+        val before = repo.evidence.first().count { it.skill == Skill.SPEAKING }
+        repo.speakingSelfAssessed(CefrLevel.A2, 0.8)
+        assertEquals(before + 1, repo.evidence.first().count { it.skill == Skill.SPEAKING })
+        val speakingBlock = repo.dailyPlan().blocks.first { it.speakingPromptId != null }
+        repo.logSession("SPEAKING", speakingBlock.speakingPromptId, System.currentTimeMillis() - 5 * 60_000, completed = true)
+        assertTrue(repo.dailyPlan().blocks.first { it.speakingPromptId != null }.speakingPromptId != speakingBlock.speakingPromptId)
 
         // Backup → reset → preview → restore
         val out = ByteArrayOutputStream()
@@ -103,24 +107,52 @@ class RepositoryTest {
         repo.resetAll()
         assertTrue(repo.mistakes.first().isEmpty())
         assertFalse(repo.settings.current().onboardingDone)
-        assertFalse(File(repo.recordingsDir, "rec-test.wav").exists())
 
         val preview = c.backup.preview(ByteArrayInputStream(bytes))
-        assertEquals(1, preview.manifest.version)
-        assertEquals(1, preview.recordingFiles)
+        assertEquals(2, preview.manifest.version)
         val safety = c.backup.restore(preview)
         assertTrue("a safety copy is written before restoring", safety.exists())
         assertEquals(1, repo.mistakes.first().size)
         assertEquals(CefrLevel.A2, repo.skillLevelsNow()[Skill.SPEAKING])
         assertTrue(repo.settings.current().onboardingDone)
-        assertTrue(File(repo.recordingsDir, "rec-test.wav").exists())
-        assertEquals(1, repo.recordings.first().size)
+        assertTrue("speaking evidence survives backup/restore", repo.evidence.first().count { it.skill == Skill.SPEAKING } >= before + 1)
 
         // Exports work
         val csv = ByteArrayOutputStream().also { c.backup.exportMistakesCsv(it) }.toString()
         assertTrue(csv.startsWith("category,"))
         val report = ByteArrayOutputStream().also { c.backup.exportProgressReport(it) }.toString()
         assertTrue(report.contains("not official CEFR certification"))
+    }
+
+    /** A format-1 backup from the old version (with recordings) still restores; recordings are skipped. */
+    @Test
+    fun restoresOldBackupWithRecordings() = runBlocking {
+        val data = """{"attempts":[],"evidence":[{"id":1,"skill":"SPEAKING","level":"B1","score":0.7,"source":"SELF_RATED","createdAt":1}],
+            "mistakes":[],"revisions":[],"lessons":[],"assessments":[],"skillLevels":[{"skill":"GRAMMAR","level":"B1","updatedAt":1}],
+            "placements":[],"sessions":[],"recordings":[{"id":3,"promptId":"sp-ev-a1","fileName":"rec.wav","durationMs":1000,"transcript":"hi",
+            "transcriptSource":"MANUAL","rubric":null,"selfScore":0.8,"longPauses":0,"speakingRatio":0.5,"createdAt":1}],
+            "audios":[],"questions":[],"settings":{"onboardingDone":true}}"""
+        val manifest = """{"format":"english-mastery-backup","version":1,"appVersion":"1.0.9","createdAt":1,"counts":{"recordings":1}}"""
+        val zip = ByteArrayOutputStream()
+        java.util.zip.ZipOutputStream(zip).use { z ->
+            z.putNextEntry(java.util.zip.ZipEntry("manifest.json")); z.write(manifest.toByteArray()); z.closeEntry()
+            z.putNextEntry(java.util.zip.ZipEntry("data.json")); z.write(data.toByteArray()); z.closeEntry()
+            z.putNextEntry(java.util.zip.ZipEntry("recordings/rec.wav")); z.write(ByteArray(64)); z.closeEntry()
+        }
+        val preview = c.backup.preview(ByteArrayInputStream(zip.toByteArray()))
+        assertEquals(1, preview.manifest.version)
+        c.backup.restore(preview)
+        assertEquals(CefrLevel.B1, repo.skillLevelsNow()[Skill.GRAMMAR])
+        assertEquals(1, repo.evidence.first().count { it.skill == Skill.SPEAKING })
+        assertFalse(File(app.filesDir, "recordings").exists())
+    }
+
+    @Test
+    fun deletesLeftoverRecordingFiles() {
+        val dir = File(app.filesDir, "recordings").apply { mkdirs() }
+        File(dir, "old.wav").writeBytes(ByteArray(10))
+        repo.deleteLegacyRecordings()
+        assertFalse(dir.exists())
     }
 
     @Test

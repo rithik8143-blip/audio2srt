@@ -94,8 +94,15 @@ class UiJourneyTest {
         click("Speaking prompts")
         waitFor("Speaking prompts")
         click(Curriculum.data.speaking.first { it.level.name == "A1" }.prompt)
-        waitFor("Start recording")
         waitFor("Prepare your thoughts".uppercase())
+        // Speaking without recording: timer, then self-assessment
+        click("Start speaking timer")
+        click("Stop timer")
+        waitFor("Speak again (repeat the exercise)")
+        for (i in 0 until 6) compose.onAllNodesWithText("4")[i].performScrollTo().performClick()
+        click("Save self-assessment")
+        waitFor("Self-assessment saved", substring = true)
+        compose.waitUntil(5_000) { compose.onAllNodesWithText("Start recording").fetchSemanticsNodes().isEmpty() }
         back(); back()
 
         click("Word bank"); waitFor("busy"); click("busy"); waitFor("Collocations".uppercase()); back(); back()

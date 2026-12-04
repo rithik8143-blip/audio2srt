@@ -192,7 +192,7 @@ fun AssessmentRun(typeName: String, nav: (String) -> Unit, onBack: () -> Unit) {
         if (p?.speakingPrompt != null && stage == 0) {
             Panel(highlight = true) {
                 Text("Written part complete", style = MaterialTheme.typography.titleMedium)
-                Muted("The last part is speaking: record your answer to one prompt and complete the self-assessment. Your speaking score comes from that rubric.")
+                Muted("The last part is speaking: answer one prompt aloud and complete the self-assessment. Your speaking score comes from that rubric.")
                 PrimaryButton("Go to the speaking task") { stage = 1 }
                 SecondaryButton("Skip speaking (the result will show it as not assessed)") { stage = 2 }
             }

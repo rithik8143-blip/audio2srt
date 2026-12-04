@@ -3,7 +3,7 @@
 An offline Android app for long-term English development, from A1 to C2. It is built from the
 master prompt in [`ENGLISH_MASTERY_MASTER_PROMPT.md`](ENGLISH_MASTERY_MASTER_PROMPT.md).
 
-* **Offline:** the app has **no INTERNET permission**. It is explicitly removed in the manifest, so
+* **Offline:** the app has **no INTERNET permission** and no microphone permission. It is explicitly removed in the manifest, so
   no library can add it.
 * **Private:** no account, no ads, no analytics. Android cloud backup is turned off, so data does
   not leave the phone that way either. The app has its own manual backup instead.
@@ -42,7 +42,7 @@ already build on CI.
   correct and incorrect examples, an explanation of each mistake, real-life use, practice and
   revision.
 * **Module D, Speaking Fluency:** technique lessons, plus 26 prompts across all 8 topic categories
-  (1, 2, 3 and 5 minutes), each with model answers.
+  (1, 2, 3 and 5 minutes), each with model answers and a self-assessment.
 * **Module E, Vocabulary:** 70 words, each with meaning, part of speech, example, usage, synonyms,
   antonyms, collocations, related words and how to apply it. Exercises include matching, gap-fill,
   usage, writing your own sentences, rewriting, and spaced repetition.
@@ -107,28 +107,24 @@ SM-2–style spaced repetition, adjusted for:
 Revision items can be a learner's **own wrong sentences** ("you wrote this earlier, correct it"),
 rules, words or exercises. Previously mastered items still come back now and then.
 
-## Speaking: what is measured and what is not
+## Speaking practice (no recording)
 
-* Recording is 16 kHz WAV and works offline. Recordings are never uploaded.
-* **Transcription** uses only `SpeechRecognizer.createOnDeviceSpeechRecognizer`, on Android 13+ when
-  the English on-device model is installed. The app checks this first and says plainly when
-  transcription is unavailable.
-* **Measured:** length, the share of time spent speaking, and pauses longer than 2 seconds (from the
-  audio's loudness). From the transcript: pace, fillers, linking words, target phrases and common
-  grammar slips.
-* **Not measured:** pronunciation, accent and confidence. A **six-line self-assessment checklist** is
-  used for these instead.
+The app does not record, play back or transcribe speech, and it does not ask for the microphone.
+For each prompt you read it, prepare (with an optional 60-second timer), speak aloud against a
+target-length timer, compare with the model answer and rate yourself on a six-line checklist. That
+rating is the speaking evidence used for mastery and for the speaking section of exams.
 
 ## Data and privacy
 
-Everything is stored locally: Room for data, DataStore for settings, and private files for
-recordings.
-* **Backup:** a versioned ZIP (`manifest.json` + `data.json` + recordings). **Restore** shows a
+Everything is stored locally: Room for data and DataStore for settings.
+* **Backup:** a versioned ZIP (`manifest.json` + `data.json`). Format 2 is current. Format-1 backups
+  from older versions still restore; any recordings inside them are skipped. **Restore** shows a
   preview and asks for confirmation. A safety copy of the current data is saved first, so the restore
   can be undone from Settings.
 * **Export:** the Mistake Library as CSV, and a progress report as text.
-* **Delete:** each recording, each mistake, all recordings, all mistakes, or a full reset (you type
-  RESET to confirm).
+* **Delete:** each mistake, all mistakes, or a full reset (you type RESET to confirm).
+* **Upgrade from v1 of the database:** only the old `recordings` table is dropped, and leftover audio
+  files are deleted once. All other progress is kept.
 
 ## CEFR disclaimer
 

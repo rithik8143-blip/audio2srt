@@ -9,6 +9,8 @@ import androidx.room.Query
 import androidx.room.Room
 import androidx.room.RoomDatabase
 import androidx.room.Upsert
+import androidx.room.migration.Migration
+import androidx.sqlite.db.SupportSQLiteDatabase
 import kotlinx.coroutines.flow.Flow
 
 @Dao
@@ -63,15 +65,6 @@ interface AppDao {
     @Query("SELECT * FROM study_sessions WHERE epochDay = :day") suspend fun sessionsOn(day: Long): List<StudySessionEntity>
     @Query("SELECT COALESCE(SUM(minutes), 0) FROM study_sessions") fun totalMinutes(): Flow<Double>
 
-    // ---- recordings
-    @Insert suspend fun insertRecording(r: RecordingEntity): Long
-    @Upsert suspend fun upsertRecording(r: RecordingEntity)
-    @Query("SELECT * FROM recordings WHERE promptId = :promptId ORDER BY createdAt DESC") fun recordingsFor(promptId: String): Flow<List<RecordingEntity>>
-    @Query("SELECT * FROM recordings ORDER BY createdAt DESC") fun recordings(): Flow<List<RecordingEntity>>
-    @Query("SELECT * FROM recordings") suspend fun recordingsNow(): List<RecordingEntity>
-    @Query("DELETE FROM recordings WHERE id = :id") suspend fun deleteRecording(id: Long)
-    @Query("DELETE FROM recordings") suspend fun deleteAllRecordings()
-
     // ---- listening
     @Insert suspend fun insertAudio(a: AudioImportEntity): Long
     @Upsert suspend fun upsertAudio(a: AudioImportEntity)
@@ -102,7 +95,6 @@ interface AppDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE) suspend fun insertSkillLevels(x: List<SkillLevelEntity>)
     @Insert(onConflict = OnConflictStrategy.REPLACE) suspend fun insertPlacements(x: List<PlacementEntity>)
     @Insert(onConflict = OnConflictStrategy.REPLACE) suspend fun insertSessions(x: List<StudySessionEntity>)
-    @Insert(onConflict = OnConflictStrategy.REPLACE) suspend fun insertRecordings(x: List<RecordingEntity>)
     @Insert(onConflict = OnConflictStrategy.REPLACE) suspend fun insertAudios(x: List<AudioImportEntity>)
     @Insert(onConflict = OnConflictStrategy.REPLACE) suspend fun insertQuestions(x: List<ListeningQuestionEntity>)
 
@@ -124,16 +116,25 @@ data class LastSeen(val exerciseId: String, val createdAt: Long)
     entities = [
         AttemptEntity::class, EvidenceEntity::class, MistakeEntity::class, RevisionEntity::class,
         LessonProgressEntity::class, AssessmentEntity::class, SkillLevelEntity::class, PlacementEntity::class,
-        StudySessionEntity::class, RecordingEntity::class, AudioImportEntity::class, ListeningQuestionEntity::class,
+        StudySessionEntity::class, AudioImportEntity::class, ListeningQuestionEntity::class,
     ],
-    version = 1,
+    version = 2,
     exportSchema = true,
 )
 abstract class AppDatabase : RoomDatabase() {
     abstract fun dao(): AppDao
 
     companion object {
+        const val NAME = "english_mastery.db"
+
+        /** v2: speaking recordings were removed from the app. Only that table is dropped; all other data is kept. */
+        val MIGRATION_1_2 = object : Migration(1, 2) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("DROP TABLE IF EXISTS `recordings`")
+            }
+        }
+
         fun create(context: Context): AppDatabase =
-            Room.databaseBuilder(context, AppDatabase::class.java, "english_mastery.db").build()
+            Room.databaseBuilder(context, AppDatabase::class.java, NAME).addMigrations(MIGRATION_1_2).build()
     }
 }
