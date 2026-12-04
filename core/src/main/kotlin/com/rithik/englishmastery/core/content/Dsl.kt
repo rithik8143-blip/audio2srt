@@ -116,6 +116,23 @@ internal class Ex(
             pieces = TextTools.stableShuffle(ideasInOrder, ideasInOrder.first()), category = MistakeCategory.THOUGHT_ORGANIZATION,
             ruleIds = listOf("logical-order"), explanation = why, topic = topic))
 
+    /** Listening: the phone reads [sentence] aloud and the learner types it. */
+    fun dictation(sentence: String, vararg alternatives: String) =
+        add(Exercise(id(), ExerciseType.DICTATION, skill, level, "Listen and type exactly what you hear.", "",
+            answers = listOf(sentence) + alternatives, category = MistakeCategory.VOCABULARY, ruleIds = emptyList(),
+            explanation = "The speaker said: $sentence", topic = topic, reference = sentence, audio = sentence, strict = true))
+
+    /** Listening: the phone reads [audio] aloud; the learner completes the written gap in [sentence]. */
+    fun listenFill(audio: String, sentence: String, vararg answers: String, why: String) =
+        add(Exercise(id(), ExerciseType.FILL_BLANK, skill, level, "Listen and complete the sentence.", sentence, answers = answers.toList(),
+            category = MistakeCategory.VOCABULARY, ruleIds = emptyList(), explanation = why, topic = topic, strict = true, audio = audio))
+
+    /** Listening: the phone reads [audio] aloud; the learner answers a question about it. */
+    fun listenChoice(audio: String, question: String, options: List<String>, correct: Int, why: String) =
+        add(Exercise(id(), ExerciseType.MULTIPLE_CHOICE, skill, level, "Listen and choose the answer.", question, options = options,
+            answers = listOf(options[correct]), category = MistakeCategory.READING, ruleIds = emptyList(), explanation = why,
+            topic = topic, strict = true, audio = audio))
+
     fun paragraph(task: String, reference: String, vararg reqs: Requirement, hint: String? = null, topic: TopicCategory? = this.topic,
                   cat: MistakeCategory = MistakeCategory.THOUGHT_ORGANIZATION) =
         add(Exercise(id(), ExerciseType.PARAGRAPH, skill, level, "Write a short text.", task, reference = reference,

@@ -29,7 +29,7 @@ enum class Module(val letter: Char, val skill: Skill, val title: String, val des
     READING('E', Skill.READING, "Reading Comprehension",
         "From short stories to complex arguments and abstract passages."),
     LISTENING('F', Skill.LISTENING, "Listening Comprehension",
-        "Practise with audio files you import from your device.");
+        "Built-in A1 listening read aloud by your phone's offline voice, plus audio files you import.");
 
     companion object {
         fun forSkill(skill: Skill): Module = entries.first { it.skill == skill }
@@ -115,6 +115,7 @@ enum class ExerciseType(val title: String, val openEnded: Boolean) {
     COMBINE_SENTENCES("Combine the sentences", false),
     TRANSFORM("Transform the sentence", false),
     ORDER_IDEAS("Put the ideas in order", false),
+    DICTATION("Listen and type", false),
     EXPAND_SENTENCE("Expand the sentence", true),
     REWRITE("Rewrite naturally", true),
     PARAPHRASE("Say it another way", true),

@@ -88,7 +88,7 @@ class ContentValidationTest {
             val answer = when (e.type) {
                 ExerciseType.ORDER_IDEAS -> e.answers.joinToString("\n")
                 ExerciseType.MULTIPLE_CHOICE, ExerciseType.FILL_BLANK, ExerciseType.ARRANGE_WORDS,
-                ExerciseType.CORRECT_SENTENCE, ExerciseType.COMBINE_SENTENCES, ExerciseType.TRANSFORM -> e.answers.first()
+                ExerciseType.CORRECT_SENTENCE, ExerciseType.COMBINE_SENTENCES, ExerciseType.TRANSFORM, ExerciseType.DICTATION -> e.answers.first()
                 else -> continue
             }
             for (a in if (e.type == ExerciseType.ORDER_IDEAS) listOf(answer) else e.answers.ifEmpty { listOf(answer) }) {

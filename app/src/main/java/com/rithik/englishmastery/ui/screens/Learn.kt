@@ -64,8 +64,10 @@ private fun ModuleCard(m: Module, level: CefrLevel?, touched: Set<String>, nav: 
             }
             if (level != null && m != Module.LISTENING) LevelPill(level)
         }
-        if (m == Module.LISTENING) Muted("No built-in audio. Import your own audio files to practise.")
-        else {
+        if (m == Module.LISTENING) {
+            Meter(if (lessons.isEmpty()) 0f else done.toFloat() / lessons.size)
+            Muted("$done of ${lessons.size} built-in lessons (phone voice, offline) · or import your own audio")
+        } else {
             Meter(if (lessons.isEmpty()) 0f else done.toFloat() / lessons.size)
             Muted("$done of ${lessons.size} lessons completed")
         }

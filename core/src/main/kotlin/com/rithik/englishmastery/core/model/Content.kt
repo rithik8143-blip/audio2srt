@@ -61,6 +61,8 @@ data class Exercise(
     val difficulty: Int = 2,
     /** Strict exercises have one fixed answer form (e.g. a single missing word). */
     val strict: Boolean = false,
+    /** Text the phone reads aloud (offline text-to-speech) for listening exercises. Hidden until answered. */
+    val audio: String? = null,
 ) {
     val openEnded: Boolean get() = type.openEnded
 }

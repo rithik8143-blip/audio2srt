@@ -179,6 +179,7 @@ fun ExerciseView(ex: Exercise, index: Int, enabled: Boolean, onSubmit: (String) 
         }
     }
     Text(ex.instruction, style = MaterialTheme.typography.labelLarge, color = Palette.Green)
+    ex.audio?.let { AudioPanel(ex.id, it, answered = !enabled) }
     if (ex.prompt.isNotBlank()) Text(ex.prompt, style = MaterialTheme.typography.titleMedium)
 
     key(ex.id, index) {
@@ -187,7 +188,35 @@ fun ExerciseView(ex: Exercise, index: Int, enabled: Boolean, onSubmit: (String) 
             ExerciseType.ARRANGE_WORDS -> ArrangeInput(ex, enabled, onSubmit)
             ExerciseType.ORDER_IDEAS -> OrderInput(ex, enabled, onSubmit)
             ExerciseType.FILL_BLANK -> TextInput(ex, enabled, singleLine = true, onSubmit = onSubmit)
+            ExerciseType.DICTATION -> TextInput(ex, enabled, singleLine = false, onSubmit = onSubmit)
             else -> TextInput(ex, enabled, singleLine = false, onSubmit = onSubmit)
+        }
+    }
+}
+
+/** Play / Slow buttons for listening exercises. The text is shown only after the answer is checked. */
+@Composable
+fun AudioPanel(id: String, text: String, answered: Boolean) {
+    val speaker = appContainer().speaker
+    LaunchedEffect(id) { speaker.speak(text) }
+    DisposableEffect(id) { onDispose { speaker.stop() } }
+    Panel(padding = 12.dp) {
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+            PrimaryButton(if (speaker.speaking) "Playing…" else "▶ Play", Modifier.weight(1f)) { speaker.speak(text) }
+            SecondaryButton("Slow", Modifier.weight(1f)) { speaker.speak(text, com.rithik.englishmastery.audio.Speaker.SLOW) }
+        }
+        when (speaker.state) {
+            com.rithik.englishmastery.audio.Speaker.State.NO_ENGLISH_VOICE,
+            com.rithik.englishmastery.audio.Speaker.State.UNAVAILABLE -> {
+                Note("Your phone has no English voice for offline speech yet. Open the settings below, choose your speech engine (for example Speech Services by Google), download an English voice, then come back and tap Play.")
+                SecondaryButton("Open voice settings") { speaker.openVoiceSettings() }
+            }
+            com.rithik.englishmastery.audio.Speaker.State.STARTING -> Muted("Starting the voice…")
+            else -> Muted(if (answered) "Listen again and compare with the text." else "Listen as many times as you like. The text appears after you check.")
+        }
+        if (answered) {
+            SectionTitle("What the speaker said")
+            Text(text, style = MaterialTheme.typography.bodyLarge)
         }
     }
 }
@@ -224,7 +253,7 @@ private fun TextInput(ex: Exercise, enabled: Boolean, singleLine: Boolean, onSub
         modifier = Modifier.fillMaxWidth(),
         minLines = if (singleLine) 1 else if (ex.type == ExerciseType.PARAGRAPH) 6 else 3,
         singleLine = singleLine,
-        placeholder = { Text(if (singleLine) "Type the missing word(s)" else "Type your answer") },
+        placeholder = { Text(if (singleLine) "Type the missing word(s)" else if (ex.type == ExerciseType.DICTATION) "Type what you hear" else "Type your answer") },
         shape = RoundedCornerShape(12.dp),
     )
     if (ex.type.openEnded || ex.type == ExerciseType.PARAGRAPH) {

@@ -4,13 +4,14 @@ import com.rithik.englishmastery.core.content.a1.A1Grammar
 import com.rithik.englishmastery.core.content.a1.A1Bank
 import com.rithik.englishmastery.core.content.a1.A1ExamBank
 import com.rithik.englishmastery.core.content.a1.A1Lessons
+import com.rithik.englishmastery.core.content.a1.A1Listening
 
 /** Entry point to all built-in content. Built once, lazily. */
 object Curriculum {
     val data: CurriculumData by lazy {
         CurriculumData(
             lessons = (SentenceLessons.all + A1Lessons.sentence + OrganizingLessons.all + A1Lessons.organizing + GrammarLessons.all.map { A1Grammar.extend(it) } + A1Grammar.lessons +
-                VocabularyContent.lessons + ReadingContent.lessons).map { A1Bank.apply(it) },
+                VocabularyContent.lessons + ReadingContent.lessons + A1Listening.lessons).map { A1Bank.apply(it) },
             rules = Rules.all + A1Grammar.rules,
             vocabulary = VocabularyContent.words,
             readings = ReadingContent.passages,

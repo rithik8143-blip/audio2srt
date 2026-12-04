@@ -67,10 +67,28 @@ fun ListeningScreen(nav: (String) -> Unit, onBack: () -> Unit) {
             } catch (e: Exception) { error = "Could not import this file: ${e.message}" }
         }
     }
+    val progress by repo.lessonProgress.collectAsState(initial = emptyMap())
     Screen("Listening Comprehension", onBack) {
+        SectionTitle("Built-in listening practice")
+        Muted("Your phone's own voice reads each exercise aloud (offline text-to-speech). You type what you hear or answer a question. Nothing is recorded.")
+        CefrLevel.entries.forEach { lvl ->
+            repo.data.lessons(com.rithik.englishmastery.core.model.Module.LISTENING, lvl).forEach { l ->
+                val p = progress[l.id]
+                Panel(onClick = { nav("lesson/${l.id}") }, padding = 12.dp) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Column(Modifier.weight(1f)) {
+                            Text(l.title, style = MaterialTheme.typography.titleSmall)
+                            Muted("${l.level.code} · ${l.summary}")
+                        }
+                        if (p?.completedAt != null) Text("${(p.bestScore * 100).toInt()}%", style = MaterialTheme.typography.labelMedium, color = Palette.Green)
+                    }
+                }
+            }
+        }
+        SectionTitle("Your own audio")
         Panel(highlight = true) {
             Text("Practise with your own audio", style = MaterialTheme.typography.titleMedium)
-            Muted("This module has no built-in recordings and no text-to-speech. Import audio files from your phone — a podcast episode, a lecture, a recorded conversation — and build your own comprehension practice: notes, questions, transcript and summary.")
+            Muted("Import audio files from your phone — a podcast episode, a lecture, a recorded conversation — and build your own comprehension practice: notes, questions, transcript and summary.")
             PrimaryButton("Import an audio file") { picker.launch(arrayOf("audio/*")) }
             error?.let { Text(it, color = Palette.Rose) }
         }

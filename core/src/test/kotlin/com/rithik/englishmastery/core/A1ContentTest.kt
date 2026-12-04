@@ -93,6 +93,25 @@ class A1ContentTest {
     }
 
     @Test
+    fun builtInListeningIsSpokenAndChecked() {
+        val lessons = data.lessons(Module.LISTENING, CefrLevel.A1)
+        assertTrue("listening lessons: ${lessons.size}", lessons.size >= 8)
+        val ex = lessons.flatMap { it.exercises }
+        assertTrue("listening exercises: ${ex.size}", ex.size >= 100)
+        assertTrue(ex.all { !it.audio.isNullOrBlank() && it.skill == com.rithik.englishmastery.core.model.Skill.LISTENING })
+        // Dictation never shows the sentence before answering.
+        ex.filter { it.type == ExerciseType.DICTATION }.forEach { assertTrue(it.id, it.prompt.isBlank()) }
+
+        val d = ex.first { it.type == ExerciseType.DICTATION && it.answers.first() == "Nice to meet you." }
+        assertTrue(CorrectionEngine.check(d, "nice to meet you").verdict.countsAsCorrect)
+        assertTrue(!CorrectionEngine.check(d, "Nice to see you.").verdict.countsAsCorrect)
+        assertTrue(!CorrectionEngine.check(d, "Nice meet you.").verdict.countsAsCorrect)
+        val typo = CorrectionEngine.check(ex.first { it.type == ExerciseType.DICTATION && it.answers.first() == "Thank you very much." }, "Thank you verry much.")
+        assertTrue("one-letter slip is a note: ${typo.verdict}", typo.verdict.countsAsCorrect)
+        assertTrue("listening misses are not grammar mistakes", typo.errors.isEmpty())
+    }
+
+    @Test
     fun mixedDrillsAreFreshEachTime() {
         val a = DrillGenerator.generate(null, 10, 1L).map { it.prompt }
         val b = DrillGenerator.generate(null, 10, 2L).map { it.prompt }

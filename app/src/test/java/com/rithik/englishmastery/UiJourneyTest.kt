@@ -98,7 +98,7 @@ class UiJourneyTest {
 
         click("Word bank"); waitFor("busy"); click("busy"); waitFor("Collocations".uppercase()); back(); back()
         click("Topic library"); waitFor("Beginner", substring = true); back()
-        click("Listening Comprehension"); waitFor("Import an audio file"); back()
+        click("Listening Comprehension"); waitFor("Import an audio file"); waitFor("Hello and goodbye"); back()
 
         tab("Progress")
         click("Open assessments")

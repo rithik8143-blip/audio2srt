@@ -80,6 +80,7 @@ object CorrectionEngine {
             ExerciseType.FILL_BLANK -> checkFill(ex, a)
             ExerciseType.ARRANGE_WORDS -> checkArrange(ex, a)
             ExerciseType.ORDER_IDEAS -> checkOrder(ex, answer)
+            ExerciseType.DICTATION -> checkDictation(ex, a)
             ExerciseType.CORRECT_SENTENCE, ExerciseType.COMBINE_SENTENCES, ExerciseType.TRANSFORM -> checkClosed(ex, a)
             else -> checkOpen(ex, a)
         }
@@ -132,6 +133,35 @@ object CorrectionEngine {
             notes, emptyList(), ex.reference ?: ex.answers.firstOrNull(), ex.explanation, 1.0,
             if (notes.isEmpty()) "Well done." else "Correct. A few small notes below.", false,
         )
+    }
+
+    /**
+     * Dictation: the learner types what they heard. Case and punctuation don't matter; every word does.
+     * Missed words are listening notes (not grammar mistakes), so they don't fill the Mistake Library.
+     */
+    private fun checkDictation(ex: Exercise, a: String): Correction {
+        if (matchesAccepted(ex, a)) return correct(ex, a)
+        val best = bestAccepted(ex, a) ?: return empty(ex)
+        val ops = TextTools.align(TextTools.words(a), TextTools.words(best))
+        val target = ops.count { it !is TextTools.Op.Del }.coerceAtLeast(1)
+        val wrong = ops.filter { it !is TextTools.Op.Same }
+        val spellingOnly = wrong.all { it is TextTools.Op.Sub && charDistance(it.from, it.to) == 1 && it.to.length >= 4 }
+        val findings = wrong.map { op ->
+            val (heard, said, why) = when (op) {
+                is TextTools.Op.Sub -> Triple(op.from, op.to, if (charDistance(op.from, op.to) <= 1) "Spelling: '${op.to}'." else "You wrote '${op.from}', but the speaker said '${op.to}'.")
+                is TextTools.Op.Ins -> Triple("", op.word, "You missed the word '${op.word}'.")
+                is TextTools.Op.Del -> Triple(op.word, "", "The speaker didn't say '${op.word}'.")
+                is TextTools.Op.Same -> Triple("", "", "")
+            }
+            Finding(MistakeCategory.VOCABULARY, Severity.STYLE, null, heard, said, why, signature(null, MistakeCategory.VOCABULARY, "dictation:$heard"))
+        }
+        val score = (ops.count { it is TextTools.Op.Same }.toDouble() / target).coerceIn(0.0, 1.0)
+        return if (spellingOnly && wrong.size <= 1) {
+            Correction(ex.id, a, best, Verdict.CORRECT_WITH_NOTES, findings, emptyList(), best, ex.explanation, 0.9, "Correct, but check the spelling.", false)
+        } else {
+            Correction(ex.id, a, best, Verdict.INCORRECT, findings, emptyList(), best, ex.explanation, score * 0.8,
+                "${wrong.size} word(s) different from what the speaker said.", false)
+        }
     }
 
     private fun checkChoice(ex: Exercise, a: String): Correction {

@@ -13,6 +13,9 @@ import com.rithik.englishmastery.core.model.MistakeCategory
  *   T|instruction|source|answer;other answer|why          (transform)
  *   C|two sentences|answer;other answer|why               (combine)
  *   O|instruction|first idea;second idea;...|why           (put ideas in order)
+ *   D|sentence read aloud;accepted alternative             (listening: dictation)
+ *   L|text read aloud|sentence with ___|answer;other|why   (listening: complete the gap)
+ *   Q|text read aloud|question|correct|wrong|wrong|why     (listening: comprehension)
  */
 internal object A1Bank {
 
@@ -44,6 +47,9 @@ internal object A1Bank {
                 "T" -> { need(5); ex.transform(p[1], p[2], *answers(p[3]), why = p[4]) }
                 "C" -> { need(4); ex.combine(p[1], *answers(p[2]), why = p[3]) }
                 "O" -> { need(4); ex.order(p[1], answers(p[2]).toList(), p[3]) }
+                "D" -> { need(2); val a = answers(p[1]); ex.dictation(a.first(), *a.drop(1).toTypedArray()) }
+                "L" -> { need(5); ex.listenFill(p[1], p[2], *answers(p[3]), why = p[4]) }
+                "Q" -> { need(7); ex.listenChoice(p[1], p[2], listOf(p[3], p[4], p[5]), 0, p[6]) }
                 else -> error("$where: unknown line type: $line")
             }
         }

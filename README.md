@@ -51,7 +51,10 @@ already build on CI.
   usage, writing your own sentences, rewriting, and spaced repetition.
 * **Module E, Reading:** 56 original passages, from short stories to philosophical essays. Questions
   cover the main idea, evidence, inference, assumptions, fact vs opinion, summary and evaluation.
-* **Module F, Listening:** there are **no built-in audio lessons**. You import your own audio. The
+* **Module F, Listening:** 8 built-in A1 listening lessons (about 110 exercises: dictation, listen
+  and fill the gap, listen and answer). They are read aloud by the phone's own **offline text-to-speech**
+  voice — no recordings ship with the app, nothing is recorded and nothing goes online. If the phone
+  has no English voice, the app links to the voice settings. You can also import your own audio: the
   app gives you a player (pause, replay, ±10 s, seek), notes, a transcript, a summary that the
   writing checker reviews, and your own comprehension questions that you mark yourself.
 * **Topic library:** 8 categories, each with beginner, intermediate and advanced versions.
