@@ -101,6 +101,7 @@ fun AppNav() {
             composable("module/{m}") { e -> ModuleScreen(e.arguments?.getString("m") ?: "SENTENCE_CONSTRUCTION", go, back) }
             composable("lesson/{id}") { e -> LessonScreen(e.arguments?.getString("id").orEmpty(), go, back) }
             composable("practice/lesson/{id}") { e -> LessonPractice(e.arguments?.getString("id").orEmpty(), go, back) }
+            composable("practice/lesson/{id}/{set}") { e -> LessonPractice(e.arguments?.getString("id").orEmpty(), go, back, e.arguments?.getString("set")?.toIntOrNull()) }
             composable("practice/rule/{id}") { e -> RulePractice(e.arguments?.getString("id").orEmpty(), go, back) }
             composable("practice/revision") { RevisionPractice(go, back) }
             composable("drills") { DrillsScreen(go, back) }

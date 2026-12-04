@@ -79,6 +79,15 @@ class A1ContentTest {
     }
 
     @Test
+    fun handWrittenBankTargetsRealLessons() {
+        val ids = data.lessons.map { it.id }.toSet()
+        val missing = com.rithik.englishmastery.core.content.a1.A1Bank.lessonIds - ids
+        assertTrue("bank lessons not found: $missing", missing.isEmpty())
+        val grammar = data.lessons.filter { it.level == CefrLevel.A1 && it.module == Module.GRAMMAR_IN_PRACTICE }
+        grammar.forEach { assertTrue("${it.id}: ${it.exercises.size} exercises", it.exercises.size >= 30) }
+    }
+
+    @Test
     fun mixedDrillsAreFreshEachTime() {
         val a = DrillGenerator.generate(null, 10, 1L).map { it.prompt }
         val b = DrillGenerator.generate(null, 10, 2L).map { it.prompt }

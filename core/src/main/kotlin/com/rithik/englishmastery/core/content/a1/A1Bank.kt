@@ -1,0 +1,45 @@
+package com.rithik.englishmastery.core.content.a1
+
+import com.rithik.englishmastery.core.content.Ex
+import com.rithik.englishmastery.core.model.Lesson
+import com.rithik.englishmastery.core.model.MistakeCategory
+
+/**
+ * Hand-written A1 practice, stored compactly and appended to lessons by id. One exercise per line:
+ *   F|sentence with ___|answer;other answer|why          (fill the gap)
+ *   X|wrong sentence|correct;other correct|why            (correct the sentence)
+ *   M|question|correct option|wrong|wrong|why             (multiple choice)
+ *   A|sentence to arrange                                 (arrange the words)
+ *   T|instruction|source|answer;other answer|why          (transform)
+ *   C|two sentences|answer;other answer|why               (combine)
+ */
+internal object A1Bank {
+
+    private val sources: Map<String, List<String>> by lazy {
+        (A1GrammarBank1.all + A1GrammarBank2.all + A1GrammarBank3.all)
+            .groupBy({ it.first }, { it.second })
+    }
+
+    val lessonIds: Set<String> get() = sources.keys
+
+    fun apply(lesson: Lesson): Lesson {
+        val blocks = sources[lesson.id] ?: return lesson
+        val ex = Ex(lesson.id, lesson.skill, lesson.level, lesson.exercises.firstOrNull()?.category ?: MistakeCategory.STYLE,
+            lesson.ruleIds, start = lesson.exercises.size)
+        blocks.flatMap { it.trimIndent().lines() }.map { it.trim() }.filter { it.isNotEmpty() && !it.startsWith("#") }.forEach { line ->
+            val p = line.split("|").map { it.trim() }
+            fun answers(s: String) = s.split(";").map { it.trim() }.filter { it.isNotEmpty() }.toTypedArray()
+            fun need(n: Int) = require(p.size == n) { "${lesson.id}: expected $n fields: $line" }
+            when (p[0]) {
+                "F" -> { need(4); ex.fill(p[1], *answers(p[2]), why = p[3]) }
+                "X" -> { need(4); ex.fix(p[1], *answers(p[2]), why = p[3]) }
+                "M" -> { need(6); ex.mcq(p[1], listOf(p[2], p[3], p[4]), 0, p[5]) }
+                "A" -> { need(2); ex.arrange(p[1]) }
+                "T" -> { need(5); ex.transform(p[1], p[2], *answers(p[3]), why = p[4]) }
+                "C" -> { need(4); ex.combine(p[1], *answers(p[2]), why = p[3]) }
+                else -> error("${lesson.id}: unknown line type: $line")
+            }
+        }
+        return lesson.copy(exercises = lesson.exercises + ex.list)
+    }
+}

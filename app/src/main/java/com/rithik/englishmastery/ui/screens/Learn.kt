@@ -125,7 +125,16 @@ fun LessonScreen(lessonId: String, nav: (String) -> Unit, onBack: () -> Unit) {
         Muted(lesson.summary)
         lesson.sections.forEach { s -> LessonSectionView(s.heading, s.body, s.examples.map { Triple(it.text, it.correct, it.note) }) }
         progress[lessonId]?.completedAt?.let { Note("Completed before (best ${(progress[lessonId]!!.bestScore * 100).toInt()}%). Practising again adds more evidence of mastery.") }
-        PrimaryButton("Start exercises (${lesson.exercises.size})") { nav("practice/lesson/${lesson.id}") }
+        val sets = lessonSets(lesson.exercises.size)
+        if (sets.size <= 1) PrimaryButton("Start exercises (${lesson.exercises.size})") { nav("practice/lesson/${lesson.id}") }
+        else {
+            Muted("This lesson has ${lesson.exercises.size} exercises in ${sets.size} sets. Do one set per sitting; each set counts towards the lesson.")
+            sets.forEachIndexed { i, r ->
+                val label = "${r.first + 1}–${r.last + 1} of ${lesson.exercises.size}"
+                if (i == 0) PrimaryButton("Start exercises ($label)") { nav("practice/lesson/${lesson.id}/0") }
+                else SecondaryButton("Exercise set ${i + 1} ($label)") { nav("practice/lesson/${lesson.id}/$i") }
+            }
+        }
     }
 }
 
@@ -148,17 +157,20 @@ fun LessonSectionView(heading: String, body: String, examples: List<Triple<Strin
 }
 
 @Composable
-fun LessonPractice(lessonId: String, nav: (String) -> Unit, onBack: () -> Unit) {
+fun LessonPractice(lessonId: String, nav: (String) -> Unit, onBack: () -> Unit, set: Int? = null) {
     val c = appContainer()
     val repo = c.repository
     val lesson: Lesson = remember(lessonId) { repo.data.lesson(lessonId) } ?: return
     var completed by remember { mutableStateOf(false) }
     TrackStudyTime(blockFor(lesson.module), lessonId, completed)
     ExerciseRunner(
-        key = "lesson-$lessonId", title = lesson.title,
+        key = "lesson-$lessonId-${set ?: "all"}", title = if (set == null) lesson.title else "${lesson.title} · set ${set + 1}",
         config = RunConfig(RunMode.PRACTICE, record = true, source = EvidenceSource.EXERCISE, lessonId = lessonId),
         onBack = onBack, onPractice = { nav("practice/rule/$it") },
-        loader = { lesson.exercises.map { RevisionTask(it, null) } },
+        loader = {
+            val range = set?.let { lessonSets(lesson.exercises.size).getOrNull(it) }
+            (if (range == null) lesson.exercises else lesson.exercises.slice(range)).map { RevisionTask(it, null) }
+        },
     ) { vm ->
         LaunchedEffect(Unit) {
             if (!completed) { repo.completeLesson(lesson, vm.averageScore); completed = true }
@@ -236,4 +248,12 @@ fun DrillPractice(ruleId: String, nav: (String) -> Unit, onBack: () -> Unit) {
             DrillGenerator.generate(ruleId.takeIf { it != "ALL" }, 10, seed).map { RevisionTask(it, null) }
         },
     ) { vm -> RunSummary(vm, onDone = onBack) }
+}
+
+/** Long lessons are practised in sets of about 20 exercises. */
+fun lessonSets(total: Int, size: Int = 20): List<IntRange> {
+    if (total <= size + 5) return listOf(0 until total)
+    val n = (total + size - 1) / size
+    val per = (total + n - 1) / n
+    return (0 until n).map { i -> (i * per) until minOf(total, (i + 1) * per) }.filter { !it.isEmpty() }
 }

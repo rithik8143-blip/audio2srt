@@ -1,6 +1,7 @@
 package com.rithik.englishmastery.core.content
 
 import com.rithik.englishmastery.core.content.a1.A1Grammar
+import com.rithik.englishmastery.core.content.a1.A1Bank
 import com.rithik.englishmastery.core.content.a1.A1ExamBank
 import com.rithik.englishmastery.core.content.a1.A1Lessons
 
@@ -8,8 +9,8 @@ import com.rithik.englishmastery.core.content.a1.A1Lessons
 object Curriculum {
     val data: CurriculumData by lazy {
         CurriculumData(
-            lessons = SentenceLessons.all + A1Lessons.sentence + OrganizingLessons.all + A1Lessons.organizing + GrammarLessons.all.map { A1Grammar.extend(it) } + A1Grammar.lessons +
-                VocabularyContent.lessons + ReadingContent.lessons,
+            lessons = (SentenceLessons.all + A1Lessons.sentence + OrganizingLessons.all + A1Lessons.organizing + GrammarLessons.all.map { A1Grammar.extend(it) } + A1Grammar.lessons +
+                VocabularyContent.lessons + ReadingContent.lessons).map { A1Bank.apply(it) },
             rules = Rules.all + A1Grammar.rules,
             vocabulary = VocabularyContent.words,
             readings = ReadingContent.passages,
