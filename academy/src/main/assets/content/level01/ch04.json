@@ -1,61 +1,228 @@
 {
-  "concepts": ["demand", "supply", "equilibrium", "elasticity", "pricing_power", "substitute"],
+  "concepts": [
+    "demand",
+    "supply",
+    "equilibrium",
+    "elasticity",
+    "pricing_power",
+    "substitute"
+  ],
   "questions": [
-    {"id": "1.4a.1", "type": "mcq", "lesson": 1, "difficulty": 1, "competency": "STRATEGY", "objective": "Law of demand",
-     "prompt": "According to the law of demand, when the price of a course falls (all else equal)…",
-     "options": ["Fewer people want it", "More people are willing to buy it", "Supply falls", "Nothing changes"],
-     "answer": 1, "explanation": "Lower price → higher quantity demanded."},
-    {"id": "1.4a.2", "type": "mcq", "lesson": 1, "difficulty": 2, "competency": "STRATEGY", "objective": "Shift vs movement",
-     "prompt": "Exam season causes more searches for anxiety help at every price. This is…",
-     "options": ["A movement along the demand curve", "A shift of the demand curve to the right", "A shift of supply", "An equilibrium"],
-     "answer": 1, "explanation": "A non-price factor changes demand at every price → the curve shifts."},
-    {"id": "1.4a.3", "type": "tf", "lesson": 1, "difficulty": 2, "competency": "STRATEGY", "objective": "Digital supply",
-     "prompt": "Because extra digital copies cost almost nothing, generic content tends to become cheap or free, while distinctive, trusted content keeps value.",
-     "answer": true, "explanation": "Abundant supply pushes generic prices down; scarcity of trust and distinctiveness holds value."},
-    {"id": "1.4a.4", "type": "match", "lesson": 1, "difficulty": 2, "competency": "STRATEGY", "objective": "Shifts",
-     "prompt": "Match the event to its main effect.",
-     "pairs": [["Thousands of new creators enter your niche", "Supply of alternatives rises"], ["A viral trend makes your topic popular", "Demand rises"], ["A recession cuts students' pocket money", "Demand falls"], ["A platform bans a competitor format", "Supply of alternatives falls"]],
-     "explanation": "Separate demand-side and supply-side causes before predicting prices."},
-    {"id": "1.4b.1", "type": "numeric", "lesson": 2, "difficulty": 2, "competency": "FINANCE", "objective": "Revenue effect",
-     "prompt": "You sell 100 workbooks at ₹300. At ₹400 you sell 80. What is the new monthly revenue in ₹?",
-     "answer": 32000, "tolerance": 0, "explanation": "400 × 80 = ₹32,000 (up from ₹30,000)."},
-    {"id": "1.4b.2", "type": "mcq", "lesson": 2, "difficulty": 2, "competency": "FINANCE", "objective": "Elastic vs inelastic",
-     "prompt": "Price rises 10% and quantity falls 25%. Demand is…",
-     "options": ["Inelastic, revenue rises", "Elastic, revenue falls", "Perfectly inelastic", "Not measurable"],
-     "answer": 1, "explanation": "25 ÷ 10 = 2.5 > 1 → elastic → revenue falls."},
-    {"id": "1.4b.3", "type": "mcq", "lesson": 2, "difficulty": 2, "competency": "MARKETING", "objective": "Sources of pricing power",
-     "prompt": "Which factor most honestly increases pricing power?",
-     "options": ["A fake countdown timer", "A distinctive method with proof of results for a defined audience", "Hiding the price until checkout", "Copying a competitor"],
-     "answer": 1, "explanation": "Distinctiveness, proof and a clear audience reduce substitutes and raise value."},
-    {"id": "1.4b.4", "type": "numeric", "lesson": 2, "difficulty": 3, "competency": "FINANCE", "objective": "Elasticity calculation",
-     "prompt": "Price rises from ₹500 to ₹600 (20%) and buyers fall from 50 to 45 (10%). What is the price elasticity (to one decimal)?",
-     "answer": 0.5, "tolerance": 0.05, "explanation": "10% ÷ 20% = 0.5 → inelastic."},
-    {"id": "1.4b.5", "type": "written", "lesson": 2, "difficulty": 3, "competency": "STRATEGY", "objective": "Segment pricing ethics",
-     "prompt": "Should you offer a cheaper student version of a course? Give the economic reason and one ethical safeguard.",
-     "keywords": ["elastic", "students", "segment", "price", "fair", "transparent"],
-     "rubric": ["Identifies that students are more price-elastic", "Explains revenue or reach benefit", "Names a transparent, fair safeguard", "Considers whether full-price buyers feel cheated"],
-     "model": "Yes: students are more price-elastic (limited budgets, many free alternatives), so a lower price reaches many who would otherwise not buy, while professionals keep paying more for added live support. Safeguard: make the difference transparent (student version lacks live calls) and verify student status simply, so nobody feels tricked."}
+    {
+      "id": "1.4a.1",
+      "type": "mcq",
+      "lesson": 1,
+      "difficulty": 1,
+      "competency": "STRATEGY",
+      "objective": "Law of demand",
+      "prompt": "According to the law of demand, when the price of a course falls (all else equal)…",
+      "options": [
+        "Fewer people want it",
+        "More people are willing to buy it",
+        "Supply falls",
+        "Nothing changes"
+      ],
+      "answer": 1,
+      "explanation": "Lower price → higher quantity demanded."
+    },
+    {
+      "id": "1.4a.2",
+      "type": "mcq",
+      "lesson": 1,
+      "difficulty": 2,
+      "competency": "STRATEGY",
+      "objective": "Shift vs movement",
+      "prompt": "Exam season causes more searches for anxiety help at every price. This is…",
+      "options": [
+        "A movement along the demand curve",
+        "A shift of the demand curve to the right",
+        "A shift of supply",
+        "An equilibrium"
+      ],
+      "answer": 1,
+      "explanation": "A non-price factor changes demand at every price → the curve shifts."
+    },
+    {
+      "id": "1.4a.3",
+      "type": "tf",
+      "lesson": 1,
+      "difficulty": 2,
+      "competency": "STRATEGY",
+      "objective": "Digital supply",
+      "prompt": "Because extra digital copies cost almost nothing, generic content tends to become cheap or free, while distinctive, trusted content keeps value.",
+      "answer": true,
+      "explanation": "Abundant supply pushes generic prices down; scarcity of trust and distinctiveness holds value."
+    },
+    {
+      "id": "1.4a.4",
+      "type": "match",
+      "lesson": 1,
+      "difficulty": 2,
+      "competency": "STRATEGY",
+      "objective": "Shifts",
+      "prompt": "Match the event to its main effect.",
+      "pairs": [
+        [
+          "Thousands of new creators enter your niche",
+          "Supply of alternatives rises"
+        ],
+        [
+          "A viral trend makes your topic popular",
+          "Demand rises"
+        ],
+        [
+          "A recession cuts students' pocket money",
+          "Demand falls"
+        ],
+        [
+          "A platform bans a competitor format",
+          "Supply of alternatives falls"
+        ]
+      ],
+      "explanation": "Separate demand-side and supply-side causes before predicting prices."
+    },
+    {
+      "id": "1.4b.1",
+      "type": "numeric",
+      "lesson": 2,
+      "difficulty": 2,
+      "competency": "FINANCE",
+      "objective": "Revenue effect",
+      "prompt": "You sell 100 workbooks at ₹300. At ₹400 you sell 80. What is the new monthly revenue in ₹?",
+      "answer": 32000,
+      "tolerance": 0,
+      "explanation": "400 × 80 = ₹32,000 (up from ₹30,000)."
+    },
+    {
+      "id": "1.4b.2",
+      "type": "mcq",
+      "lesson": 2,
+      "difficulty": 2,
+      "competency": "FINANCE",
+      "objective": "Elastic vs inelastic",
+      "prompt": "Price rises 10% and quantity falls 25%. Demand is…",
+      "options": [
+        "Inelastic, revenue rises",
+        "Elastic, revenue falls",
+        "Perfectly inelastic",
+        "Not measurable"
+      ],
+      "answer": 1,
+      "explanation": "25 ÷ 10 = 2.5 > 1 → elastic → revenue falls."
+    },
+    {
+      "id": "1.4b.3",
+      "type": "mcq",
+      "lesson": 2,
+      "difficulty": 2,
+      "competency": "MARKETING",
+      "objective": "Sources of pricing power",
+      "prompt": "Which factor most honestly increases pricing power?",
+      "options": [
+        "A fake countdown timer",
+        "A distinctive method with proof of results for a defined audience",
+        "Hiding the price until checkout",
+        "Copying a competitor"
+      ],
+      "answer": 1,
+      "explanation": "Distinctiveness, proof and a clear audience reduce substitutes and raise value."
+    },
+    {
+      "id": "1.4b.4",
+      "type": "numeric",
+      "lesson": 2,
+      "difficulty": 3,
+      "competency": "FINANCE",
+      "objective": "Elasticity calculation",
+      "prompt": "Price rises from ₹500 to ₹600 (20%) and buyers fall from 50 to 45 (10%). What is the price elasticity (to one decimal)?",
+      "answer": 0.5,
+      "tolerance": 0.05,
+      "explanation": "10% ÷ 20% = 0.5 → inelastic."
+    },
+    {
+      "id": "1.4b.5",
+      "type": "written",
+      "lesson": 2,
+      "difficulty": 3,
+      "competency": "STRATEGY",
+      "objective": "Segment pricing ethics",
+      "prompt": "Should you offer a cheaper student version of a course? Give the economic reason and one ethical safeguard.",
+      "keywords": [
+        "elastic",
+        "students",
+        "segment",
+        "price",
+        "fair",
+        "transparent"
+      ],
+      "rubric": [
+        "Identifies that students are more price-elastic",
+        "Explains revenue or reach benefit",
+        "Names a transparent, fair safeguard",
+        "Considers whether full-price buyers feel cheated"
+      ],
+      "model": "Yes: students are more price-elastic (limited budgets, many free alternatives), so a lower price reaches many who would otherwise not buy, while professionals keep paying more for added live support. Safeguard: make the difference transparent (student version lacks live calls) and verify student status simply, so nobody feels tricked."
+    }
   ],
   "socratic": {
     "title": "Should education be cheap?",
     "start": "s1",
     "nodes": {
-      "s1": {"question": "If you lowered your course price to ₹99, what do you predict would happen to sales, revenue and how seriously buyers take the course?",
-             "hints": ["Think of elasticity", "Do people value what they pay little for?"],
-             "perspectives": "Sales may rise, revenue may rise or fall depending on elasticity, and completion rates sometimes drop when people invest little.",
-             "next": [{"label": "Revenue would rise", "to": "s2"}, {"label": "Revenue would fall", "to": "s3"}]},
-      "s2": {"question": "What would have to be true about your audience for that to happen? How could you test it cheaply?",
-             "hints": ["Many price-sensitive buyers?", "A small price test for one week?"],
-             "perspectives": "It requires elastic demand — lots of people who want it but find the current price too high. A time-limited honest test reveals this.",
-             "next": [{"label": "Continue", "to": "s4"}]},
-      "s3": {"question": "Why? What does that tell you about the buyers you already have?",
-             "hints": ["They already value it highly?", "Few new buyers exist?"],
-             "perspectives": "If current buyers value it highly and few others want it, demand is inelastic: cutting price just gives away revenue.",
-             "next": [{"label": "Continue", "to": "s4"}]},
-      "s4": {"question": "What if the opposite were true? Design a pricing plan that works in both cases.",
-             "hints": ["Two tiers?", "Scholarships?"],
-             "perspectives": "Tiered pricing and transparent scholarships let you serve both elastic and inelastic segments without guessing wrong.",
-             "next": []}
+      "s1": {
+        "question": "If you lowered your course price to ₹99, what do you predict would happen to sales, revenue and how seriously buyers take the course?",
+        "hints": [
+          "Think of elasticity",
+          "Do people value what they pay little for?"
+        ],
+        "perspectives": "Sales may rise, revenue may rise or fall depending on elasticity, and completion rates sometimes drop when people invest little.",
+        "next": [
+          {
+            "label": "Revenue would rise",
+            "to": "s2"
+          },
+          {
+            "label": "Revenue would fall",
+            "to": "s3"
+          }
+        ]
+      },
+      "s2": {
+        "question": "What would have to be true about your audience for that to happen? How could you test it cheaply?",
+        "hints": [
+          "Many price-sensitive buyers?",
+          "A small price test for one week?"
+        ],
+        "perspectives": "It requires elastic demand — lots of people who want it but find the current price too high. A time-limited honest test reveals this.",
+        "next": [
+          {
+            "label": "Continue",
+            "to": "s4"
+          }
+        ]
+      },
+      "s3": {
+        "question": "Why? What does that tell you about the buyers you already have?",
+        "hints": [
+          "They already value it highly?",
+          "Few new buyers exist?"
+        ],
+        "perspectives": "If current buyers value it highly and few others want it, demand is inelastic: cutting price just gives away revenue.",
+        "next": [
+          {
+            "label": "Continue",
+            "to": "s4"
+          }
+        ]
+      },
+      "s4": {
+        "question": "What if the opposite were true? Design a pricing plan that works in both cases.",
+        "hints": [
+          "Two tiers?",
+          "Scholarships?"
+        ],
+        "perspectives": "Tiered pricing and transparent scholarships let you serve both elastic and inelastic segments without guessing wrong.",
+        "next": []
+      }
     }
   },
   "case": {
@@ -63,16 +230,162 @@
     "company": "Reliance Jio Infocomm",
     "body": "## Background\nBefore 2016, mobile data in India was relatively expensive for most users, and several telecom operators competed mainly on voice calls.\n\n## The move\nReliance Jio launched commercial services in September 2016 with free data and voice for an introductory period (extended into early 2017), followed by very low data prices. It had built a 4G-only network and could offer large amounts of data cheaply.\n\n## What happened\n- A huge supply of cheap data shifted the market: data prices across the industry fell sharply as competitors were forced to respond.\n- Demand turned out to be highly elastic: data usage in India grew enormously as prices fell, helping fuel video platforms and online education.\n- Weaker operators struggled; the industry consolidated (for example, Vodafone India and Idea Cellular merged in 2018, and several smaller operators exited).\n\n## Lessons\n1. A big supply shift can reset a whole market's prices.\n2. When demand is elastic, low prices can massively expand usage.\n3. Competitors without the cost structure to match lower prices may not survive.\n4. For creators: cheap data created the large online audience you now serve.",
     "questions": [
-      {"q": "Was demand for mobile data elastic or inelastic? What evidence suggests that?", "model": "Elastic: when prices fell sharply, usage grew enormously, showing many people wanted data but found earlier prices too high."},
-      {"q": "Why could Jio sustain low prices while some competitors could not?", "model": "It had built a new 4G-only network designed for data and large financial backing, giving it a cost structure and runway competitors lacked."}
+      {
+        "q": "Was demand for mobile data elastic or inelastic? What evidence suggests that?",
+        "model": "Elastic: when prices fell sharply, usage grew enormously, showing many people wanted data but found earlier prices too high."
+      },
+      {
+        "q": "Why could Jio sustain low prices while some competitors could not?",
+        "model": "It had built a new 4G-only network designed for data and large financial backing, giving it a cost structure and runway competitors lacked."
+      }
     ],
     "sources": "Based on widely reported public events (Jio launch September 2016, introductory offers into 2017, Vodafone–Idea merger 2018). No specific price figures are stated because they varied by plan and time."
   },
   "assignment": {
     "title": "Demand and supply map for your topic",
     "task": "List five factors that could shift demand for your topic over the next year and three that could shift the supply of alternatives. For each say whether it raises or lowers your pricing power, and what you will do about it.",
-    "rubric": ["Separates demand-side from supply-side factors correctly", "Factors are specific to the topic and audience", "States direction of effect for each", "Includes at least two concrete responses"],
+    "rubric": [
+      "Separates demand-side from supply-side factors correctly",
+      "Factors are specific to the topic and audience",
+      "States direction of effect for each",
+      "Includes at least two concrete responses"
+    ],
     "model": "Demand: rising mental-health awareness (+), exam seasons (+, seasonal), regional-language internet users growing (+), recession reducing student budgets (−), short attention spans favouring Shorts (mixed). Supply: AI-generated motivational videos (+ supply, lowers generic pricing), more therapists on social media (+ quality alternatives), platform algorithm changes (uncertain). Responses: build a distinctive explanatory style (for example in a regional language); create a paid guided practice that free videos don't provide."
   },
-  "simulation": "sim_pricing_first_product"
+  "simulation": "sim_pricing_first_product",
+  "intro": "Prices are not set by sellers alone. This chapter explains how prices emerge from the interaction of demand (how much people want something at each price) and supply (how much sellers offer at each price), why prices move when either side shifts, and what elasticity reveals about how sensitive buyers are to price. It then applies these ideas to digital products and courses, where extra copies cost almost nothing to make, so the usual supply constraints work differently and pricing power depends on differentiation and trust. You will be able to read real price movements, like vegetable price spikes, and set prices for your own products with reasoning rather than guesswork.",
+  "objectives": [
+    "Explain demand, supply and equilibrium with an everyday example",
+    "Predict how a shift in supply or demand changes price and quantity",
+    "Explain price elasticity of demand and what makes demand more or less elastic",
+    "Calculate a simple elasticity or revenue change from a price change",
+    "Explain how digital products differ in supply and why differentiation creates pricing power",
+    "Draw a demand and supply map for topics in your niche"
+  ],
+  "inquiry": [
+    {
+      "q": "What is the difference between 'demand' and 'wanting something'?",
+      "angle": "clarifying concepts",
+      "hint": "Demand means willingness and ability to pay at a price."
+    },
+    {
+      "q": "Who sets the price of onions in your local market: the seller, the buyer, or neither?",
+      "angle": "clarifying concepts",
+      "hint": "Many buyers and sellers interacting."
+    },
+    {
+      "q": "You assume lowering your course price will bring many more buyers. What would need to be true about elasticity?",
+      "angle": "challenging assumptions",
+      "hint": "Elastic demand, and price as the main barrier."
+    },
+    {
+      "q": "Why do people believe cheap means low quality? When is that belief useful, and when misleading?",
+      "angle": "examining beliefs",
+      "hint": "Price as a signal."
+    },
+    {
+      "q": "'There's too much free content, so nobody will pay' — fact or opinion? What evidence would test it?",
+      "angle": "fact vs opinion",
+      "hint": "Paid products in saturated niches."
+    },
+    {
+      "q": "If digital copies cost nothing, why aren't all digital products free?",
+      "angle": "challenging assumptions",
+      "hint": "Differentiation, trust and creation costs."
+    },
+    {
+      "q": "A topic has huge search demand but thousands of creators. Is that good or bad for you? Can it be both?",
+      "angle": "exposing contradictions",
+      "hint": "Demand and supply together."
+    },
+    {
+      "q": "When a government caps prices during a shortage, who gains and who loses?",
+      "angle": "examining beliefs",
+      "hint": "Consider shortages and queues."
+    },
+    {
+      "q": "Which of your topics has high demand and low supply of good content? How do you know?",
+      "angle": "independent reasoning",
+      "hint": "Search questions with weak answers."
+    },
+    {
+      "q": "Design a pricing test that would reveal how elastic demand for your product is.",
+      "angle": "independent reasoning",
+      "hint": "Two prices to similar audiences, measured fairly."
+    }
+  ],
+  "cases": [
+    {
+      "title": "India's onion price spike of 2019: supply shocks in action",
+      "company": "Indian onion market (farmers, traders, consumers and government)",
+      "body": "## Background\nOnions are a staple in Indian cooking, and demand for them changes little when prices rise: households cut back somewhat but keep buying. Production is concentrated in a few states, especially Maharashtra and Karnataka, and depends heavily on weather.\n\n## The shock\nIn 2019, a delayed monsoon followed by heavy and unseasonal rains damaged the kharif onion crop and delayed harvests. Supply reaching markets fell sharply while demand stayed roughly the same.\n\n## What happened to prices\nWholesale and retail prices rose steeply through the autumn. By November and December 2019, retail onion prices crossed ₹100 per kilogram in many cities, several times the usual level. Onion prices became a major news and political topic.\n\n## Government responses\n- At the end of September 2019 the government banned onion exports to keep more supply at home.\n- Stock limits were imposed on traders to discourage hoarding.\n- The government arranged imports from several countries.\n\n## Resolution\nAs the new crop arrived and imports landed in early 2020, prices fell substantially. Similar but smaller spikes have occurred in other years.\n\n## Concepts at work\n- **Supply shift:** weather reduced supply, shifting the supply curve left.\n- **Inelastic demand:** because people kept buying, price rose sharply rather than quantity falling much.\n- **Policy trade-offs:** export bans help domestic consumers but hurt farmers and exporters who would have earned more abroad.\n\n## Evidence to examine\nPrice levels varied by city and week; figures are approximate as widely reported.",
+      "questions": [
+        {
+          "q": "Use supply, demand and elasticity to explain why onion prices rose so much while consumption fell only a little.",
+          "model": "Supply fell sharply because of crop damage. Demand for onions is inelastic, since they are a staple with few substitutes, so consumers kept buying and competed for limited supply, pushing prices up steeply rather than reducing quantity much."
+        },
+        {
+          "q": "Who gained and who lost from the export ban?",
+          "model": "Domestic consumers gained through more supply at home and lower prices than otherwise. Farmers and exporters lost the higher prices they could have earned abroad, and trading partners lost supply. Policy involves trade-offs between groups."
+        },
+        {
+          "q": "What is the digital-product equivalent of a supply shock, and how would it affect your pricing power?",
+          "model": "A sudden drop in good content on a topic (for example, a major creator stops making videos on it) or a surge of demand (an exam season). With fewer good alternatives, your pricing power rises temporarily; with a flood of new content, it falls."
+        }
+      ],
+      "sources": "Based on widely reported coverage of India's 2019 onion price rise, government notifications on the export ban and stock limits, and import announcements; prices approximate."
+    }
+  ],
+  "assignments": [
+    {
+      "title": "Pricing experiment design",
+      "task": "Choose one product you sell or plan to sell. Write your hypothesis about how price-sensitive your buyers are and why (substitutes, necessity, share of budget, differentiation). Design a fair test of two prices: who sees each, for how long, what you measure (conversion, revenue per visitor, refunds) and the decision rule set in advance. If possible, run it; otherwise, describe what result would change your price.",
+      "rubric": [
+        "States an elasticity hypothesis with reasons",
+        "Test assigns comparable audiences to each price",
+        "Measures revenue per visitor, not just number of buyers",
+        "Includes refunds or satisfaction as a check",
+        "Decision rule is set before results are seen"
+      ],
+      "model": "Hypothesis: demand for my ₹499 journal is fairly inelastic among engaged viewers, because there are few direct substitutes and the price is a small share of their budget. Test: for two weeks, alternate ₹399 and ₹599 by day on the product page; measure revenue per 100 visitors and refunds after 14 days. Rule: choose the price with higher revenue per visitor unless refunds differ by more than 5 points."
+    }
+  ],
+  "practice": [
+    {
+      "title": "Observe a price change",
+      "skills": [
+        "observation",
+        "questioning"
+      ],
+      "task": "Track the price of one vegetable or item at a nearby shop for two weeks (or use past news). Note each change, then write three questions about what shifted: supply, demand or both.",
+      "model": "Tomato prices rose from ₹30 to ₹60/kg in ten days. Questions: was there a weather event in growing areas? Did festival demand rise? Are traders holding stock? Each question points to a different shift."
+    },
+    {
+      "title": "Evaluate an elasticity claim",
+      "skills": [
+        "evidence",
+        "reasoning"
+      ],
+      "task": "A creator says, 'I halved my price and sales tripled, so lower prices are always better.' Evaluate the evidence and reason about revenue.",
+      "model": "If sales tripled at half price, revenue rose 1.5×, so demand was elastic in that range. But it's one test, possibly during a launch; refunds, buyer quality and long-term positioning are unknown. Conclusion: lower prices helped here, not 'always'."
+    },
+    {
+      "title": "Find the assumption about digital supply",
+      "skills": [
+        "assumptions",
+        "contradictions"
+      ],
+      "task": "Analyse: 'Digital products have zero cost, so any price is pure profit.' List the hidden assumptions and the contradiction with what you know about your own work.",
+      "model": "Assumptions: only copying costs matter; creation time is free; marketing, support and platform fees don't exist. Contradiction: my course took 60 hours, and payment gateways take a fee. The marginal cost is near zero; total cost is not."
+    },
+    {
+      "title": "Correct a pricing bias and conclude",
+      "skills": [
+        "biases",
+        "conclusions"
+      ],
+      "task": "Name one bias that might affect how you price (anchoring on a competitor, fear of rejection). Conclude with a pricing decision process that reduces it.",
+      "model": "Bias: anchoring on a famous creator's ₹199 price and fear of rejection. Process: list the value delivered, the range of real alternatives (₹199–₹4,999), choose a test price in the middle and let revenue per visitor decide."
+    }
+  ]
 }

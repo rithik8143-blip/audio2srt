@@ -1,0 +1,121 @@
+{
+  "concepts": ["emotion_appraisal", "affective_forecasting", "fear_appeal", "social_comparison", "manipulation", "ethical_persuasion"],
+  "simulation": "sim_trust_crisis",
+  "intro": "Emotion is not the enemy of good judgement; it is part of how judgement works. This chapter explains emotions as fast appraisals of what events mean for us, shows how feelings spill into unrelated decisions, and explains why we misjudge how we will feel in future. It then turns to the emotions most present in your audience: fear, anxiety and insecurity. You will study how fear appeals work, why they need a sense of efficacy, how social comparison shapes self-worth, what the evidence on social media and young people's mental health does and does not show, and how industries have profited from insecurity. The goal is to understand these forces well enough to serve frightened people without exploiting them.",
+  "objectives": [
+    "Explain emotions as appraisals and show how changing an appraisal changes the emotion",
+    "Describe how mood and emotion influence judgement and where the evidence is weaker",
+    "Explain affective forecasting errors and apply them to your own fears",
+    "Analyse a fear appeal using threat and efficacy",
+    "Describe social comparison and insecurity marketing with real examples",
+    "Summarise the social-media and youth mental-health debate without overstating either side",
+    "Write an ethical policy for how your brand uses fear"
+  ],
+  "questions": [
+    {"id": "2.5.1", "type": "mcq", "lesson": 1, "difficulty": 1, "competency": "COMMUNICATION", "objective": "Appraisal",
+     "prompt": "Two students fail the same exam. One feels angry, one feels ashamed. According to appraisal theory, what explains the difference?",
+     "options": ["Their marks were different", "They interpreted what the failure means differently", "One is more emotional by nature", "The exam was harder for one of them"],
+     "answer": 1, "explanation": "Emotions follow appraisals. 'The exam was unfair' produces anger; 'I'm not good enough' produces shame."},
+    {"id": "2.5.2", "type": "tf", "lesson": 1, "difficulty": 2, "competency": "PROBLEM_SOLVING", "objective": "Replication status",
+     "prompt": "The 1983 finding that people rate life satisfaction higher on sunny days has replicated consistently in large later studies.",
+     "answer": false, "explanation": "The general idea that feelings influence judgements is well supported, but the specific weather effect has not replicated consistently. Use it as an illustration, not a law."},
+    {"id": "2.5.3", "type": "scenario", "lesson": 1, "difficulty": 2, "competency": "DECISION_MAKING", "objective": "Affective forecasting",
+     "prompt": "A creator fears that publishing a vulnerable personal video will make her feel humiliated 'forever'. What does research on affective forecasting suggest?",
+     "options": ["She is probably right", "People usually overestimate how intense and long-lasting future bad feelings will be", "Feelings cannot be predicted at all", "She should never publish personal content"],
+     "answer": 1, "explanation": "Gilbert, Wilson and colleagues found people underestimate their ability to adapt. The fear is real information, but probably exaggerated."},
+    {"id": "2.5.4", "type": "match", "lesson": 1, "difficulty": 2, "competency": "COMMUNICATION", "objective": "Match need to emotion",
+     "prompt": "Match the emotion your audience brings to what content should mainly offer.",
+     "pairs": [["Confusion", "Clarity and structure"], ["Fear", "Safety and a doable action"], ["Shame", "Normalisation: you are not alone"]],
+     "explanation": "Different emotions need different responses; treating all distress as 'needs motivation' misreads it."},
+    {"id": "2.5.5", "type": "mcq", "lesson": 1, "difficulty": 2, "competency": "MARKETING", "objective": "Sharing and arousal",
+     "prompt": "According to Berger and Milkman's study of news articles, which emotion was associated with LESS sharing?",
+     "options": ["Awe", "Anger", "Anxiety", "Sadness"],
+     "answer": 3, "explanation": "High-arousal emotions (awe, anger, anxiety) increased sharing; low-arousal sadness reduced it. Awe shows that spreading content does not require outrage."},
+    {"id": "2.5.6", "type": "mcq", "lesson": 2, "difficulty": 2, "competency": "MARKETING", "objective": "Fear appeals",
+     "prompt": "According to the Extended Parallel Process Model, when is a frightening message most likely to cause avoidance or denial?",
+     "options": ["Threat high, efficacy high", "Threat high, efficacy low", "Threat low, efficacy high", "Whenever statistics are used"],
+     "answer": 1, "explanation": "If people feel threatened but helpless, they manage the feeling (deny, avoid) rather than the threat."},
+    {"id": "2.5.7", "type": "tf", "lesson": 2, "difficulty": 2, "competency": "PROBLEM_SOLVING", "objective": "Contested evidence",
+     "prompt": "Researchers broadly agree that social media is proven to be the main cause of rising youth anxiety.",
+     "answer": false, "explanation": "Some researchers argue it is a major cause; others find small average associations and weak causal evidence. It is not settled."},
+    {"id": "2.5.8", "type": "fill", "lesson": 2, "difficulty": 1, "competency": "COMMUNICATION", "objective": "Social comparison",
+     "prompt": "Leon Festinger's theory that people evaluate themselves by comparing with others is called social ______ theory.",
+     "accept": ["comparison"], "explanation": "Social comparison theory (1954). Upward comparison can motivate or deflate depending on whether the gap feels closable."},
+    {"id": "2.5.9", "type": "scenario", "lesson": 2, "difficulty": 3, "competency": "LEADERSHIP", "objective": "Ethical fear use",
+     "prompt": "You want to promote your ₹1,999 course on handling career anxiety. Which message is most ethical AND likely to work?",
+     "options": ["'93% of graduates will be unemployable — join before it's too late!'", "'Career fear is understandable. No single skill decides your future. Here are three free steps; my course is one option for structured help.'", "'If you don't act now, you'll regret it forever.'", "'Everyone else in your batch has already joined.'"],
+     "answer": 1, "explanation": "It names the fear accurately, gives efficacy without requiring a purchase, and leaves the choice free. The others use invented statistics, exaggerated loss or false social proof."},
+    {"id": "2.5.10", "type": "written", "lesson": 2, "difficulty": 3, "competency": "STRATEGY", "objective": "Fear policy",
+     "prompt": "Write a five-rule 'fear policy' for your brand and explain the reason behind each rule using this chapter.",
+     "keywords": ["efficacy", "accurate", "statistic", "comparison", "insecurity", "free"],
+     "rubric": ["Rules are specific and checkable", "Includes accuracy of threats and sourcing of statistics", "Includes always pairing threat with efficacy", "Addresses comparison and insecurity", "Each rule has a reason grounded in the chapter"],
+     "model": "1) Every statistic is sourced, or it is not used (prevents invented threats). 2) Every risk I describe comes with one free, doable step (EPPM: threat needs efficacy). 3) I never say a viewer is 'behind' or 'broken' (avoids insecurity marketing). 4) I show typical results, not only exceptional ones (healthier comparison sets). 5) No countdowns or 'last chance' unless genuinely true (avoids exploiting anxiety)."}
+  ],
+  "socratic": {
+    "title": "Is fear ever a fair tool?",
+    "start": "s1",
+    "nodes": {
+      "s1": {"question": "Think of a time a fearful message changed your behaviour for the better. What made it work?", "hints": ["A health warning, a parent, a friend?"], "perspectives": "Fear can protect. The question is not whether fear is used but how and for whom.", "next": [{"label": "Continue", "to": "s2"}]},
+      "s2": {"question": "Now think of a fearful message that made you buy something you regret. What was different?", "hints": ["Was the threat accurate? Did you have other options?"], "perspectives": "Exploitative fear usually exaggerates the threat and offers the purchase as the only way out.", "next": [{"label": "The threat was exaggerated", "to": "s3"}, {"label": "The threat was real but the product didn't help", "to": "s4"}]},
+      "s3": {"question": "Who benefited from the exaggeration? How could you have checked the threat at the time?", "hints": ["Sources, base rates, a second opinion"], "perspectives": "Exaggerated threats survive because checking takes effort and fear shortens patience.", "next": [{"label": "Continue", "to": "s5"}]},
+      "s4": {"question": "Is it wrong to sell a solution to a real fear if the solution is weak? What did the seller owe you?", "hints": ["Honest expectations, refunds"], "perspectives": "Honesty about likely outcomes matters as much as honesty about threats.", "next": [{"label": "Continue", "to": "s5"}]},
+      "s5": {"question": "Your audience is young and often anxious. Which line will you never cross, even if it would double your sales?", "hints": ["Write it as a rule"], "perspectives": "A line decided in advance protects you from rationalising under pressure later.", "next": []}
+    }
+  },
+  "inquiry": [
+    {"q": "What is the difference between fear and anxiety, and why might the difference matter for content?", "angle": "clarifying concepts", "hint": "Specific present threat versus uncertain future threat."},
+    {"q": "If emotions depend on interpretation, are some emotions 'wrong'?", "angle": "challenging assumptions", "hint": "An appraisal can be inaccurate; the feeling is still real."},
+    {"q": "Is 'people buy with emotion' a reason to use emotion in marketing, or a reason to be careful with it?", "angle": "examining beliefs", "hint": "Power and responsibility."},
+    {"q": "'Social media causes anxiety in young people.' Is that a fact, an interpretation or a contested hypothesis?", "angle": "fact vs opinion", "hint": "Compare Haidt and Twenge with Orben and Przybylski."},
+    {"q": "You feel certain your next launch will fail. What would make that feeling evidence, and what would make it just a feeling?", "angle": "evidence", "hint": "Past data, base rates, affective forecasting."},
+    {"q": "A brand fights insecurity in its ads while selling products that depend on insecurity. Is that hypocrisy, progress, or both?", "angle": "exposing contradictions", "hint": "The Dove case."},
+    {"q": "Your content is about reducing suffering, but sad content gets fewer shares. Does your mission conflict with the algorithm?", "angle": "exposing contradictions", "hint": "Awe and hope are high-arousal too."},
+    {"q": "Is it ever kind to make someone more afraid?", "angle": "challenging assumptions", "hint": "Accurate warnings with real options."},
+    {"q": "How would you know if your videos leave viewers more capable or more dependent on you?", "angle": "independent reasoning", "hint": "What do they do after watching?"},
+    {"q": "Write your own definition of 'exploiting fear' precise enough that you could apply it to your own posts.", "angle": "independent reasoning", "hint": "Include accuracy, efficacy and who benefits."}
+  ],
+  "cases": [
+    {
+      "title": "Dove's 'Real Beauty': fighting insecurity while selling beauty",
+      "company": "Dove (Unilever)",
+      "body": "## Background\nIn 2004 Unilever's Dove brand, working with the agency Ogilvy & Mather, launched the 'Campaign for Real Beauty'. It was based on a Unilever-commissioned global survey, 'The Real Truth About Beauty', which reported that only about 2% of women surveyed described themselves as beautiful.\n\n## The strategy\nInstead of showing professional models and implying viewers were not good enough, Dove's advertising showed women of different ages, sizes and skin tones and questioned narrow beauty standards. Later work included 'Evolution' (2006), showing how a model's image is transformed by make-up and photo editing, and 'Real Beauty Sketches' (2013), in which a forensic artist drew women from their own descriptions and from strangers' descriptions; the strangers' versions were typically kinder. Dove also funded self-esteem education programmes for young people.\n\n## Results\nThe campaign won major advertising awards and is widely credited with building Dove's brand. 'Real Beauty Sketches' was reported to be among the most-watched online advertisements of its time. Exact sales effects are hard to separate from other factors.\n\n## Criticism\n- Unilever simultaneously owned brands whose marketing relied on the insecurities Dove criticised, such as Axe/Lynx advertising and the skin-lightening brand Fair & Lovely, renamed Glow & Lovely in 2020.\n- Dove still sells products partly by addressing appearance.\n- Some critics argued that 'Real Beauty Sketches' still placed beauty at the centre of women's self-worth.\n\n## Interpretations\n1. A genuine step towards healthier marketing that changed industry norms.\n2. A clever positioning strategy that used anti-insecurity messages to sell.\n3. Both: a business can do real good for commercial reasons, and both should be judged by effects and consistency.",
+      "questions": [
+        {"q": "How did Dove's approach differ from classic insecurity marketing in terms of the emotion it evoked?", "model": "Classic insecurity marketing deepens a sense of inadequacy and offers a product as relief. Dove evoked recognition and relief by challenging the standard itself, aiming to reduce insecurity rather than amplify it."},
+        {"q": "Does Unilever's ownership of Fair & Lovely and Axe make the Dove campaign hypocritical? Argue both sides.", "model": "For: the parent company profited from the insecurity Dove criticised, so the message looks like positioning. Against: brands are judged by their own conduct, and Dove's campaign and education programmes may have had real positive effects. The tension shows that consistency across a whole business matters for trust."},
+        {"q": "What would a consistent 'Real Beauty' approach look like for a creator who teaches about overthinking and self-worth?", "model": "Never use 'you're broken' hooks, show ordinary progress and setbacks, avoid comparison-driven thumbnails, and apply the same standard to sponsors and products, declining those that sell on insecurity."}
+      ],
+      "sources": "Based on Unilever/Dove public campaign materials and widely published coverage of the Campaign for Real Beauty (2004 onward) and the 2020 Glow & Lovely rename; survey figure as reported by Unilever."
+    },
+    {
+      "title": "India's graphic tobacco warnings: a fear appeal by the state",
+      "company": "Government of India (Ministry of Health and Family Welfare)",
+      "body": "## Background\nTobacco use is a leading preventable cause of disease in India. Under amended packaging and labelling rules, from 1 April 2016 tobacco packs in India had to carry pictorial health warnings covering 85% of the principal display area, among the largest warnings in the world at the time. The tobacco industry challenged the rules in court; the warnings were nevertheless implemented.\n\n## The fear appeal\nThe warnings show graphic images of disease, such as mouth cancer, with text messages, and later versions included a quit-line number. In terms of the Extended Parallel Process Model, the images communicate a severe threat; the quit-line number provides a path to action (efficacy).\n\n## Evidence\nThe Global Adult Tobacco Survey reported that tobacco use among adults in India fell from about 34.6% (2009–10) to about 28.6% (2016–17). Surveys also reported that many tobacco users noticed the warnings and that a substantial share said the warnings made them think about quitting. However, many measures changed in the same period, including taxes, public smoking bans, awareness campaigns and changing social norms, so the decline cannot be attributed to warnings alone.\n\n## Different interpretations\n- Strong graphic warnings, combined with a quit-line, are an effective, evidence-based public-health tool.\n- Graphic images can cause some users to avoid or cover the pack, as EPPM predicts when efficacy is low.\n- Using fear is ethically different when the threat is accurate and the goal is the person's own health, compared with selling a product.\n\n## Evidence to examine\nFigures are from published survey reports and are approximate. Self-reported intentions to quit are weaker evidence than actual quitting (Chapter 2).",
+      "questions": [
+        {"q": "Analyse the warning design using threat and efficacy. Why does adding a quit-line number matter?", "model": "The images signal a severe, personally relevant threat. Without a path to act, many users would avoid or deny the message. The quit-line provides response and self-efficacy, which makes action rather than avoidance more likely."},
+        {"q": "Why can't we conclude that the warnings caused the fall from about 34.6% to 28.6%?", "model": "Several policies and social changes happened at the same time (taxes, bans, campaigns, norms). Without a comparison group, the decline has multiple possible causes, and self-reported quit intentions are weaker evidence than behaviour."},
+        {"q": "What makes this fear appeal ethically different from 'Only 2 seats left — your future depends on it'?", "model": "The threat is accurate and well-evidenced, the goal is the person's own health, efficacy is offered for free, and the messenger does not profit from the person's fear. The sales message exaggerates, offers only a purchase and benefits the seller."}
+      ],
+      "sources": "Based on India's Cigarettes and Other Tobacco Products (Packaging and Labelling) Amendment Rules (effective 1 April 2016) and Global Adult Tobacco Survey reports (GATS-1 2009–10, GATS-2 2016–17); figures approximate."
+    }
+  ],
+  "assignments": [
+    {
+      "title": "Threat and efficacy audit of your content",
+      "task": "Review your last ten titles, thumbnails or posts (or ten from a creator in your niche). Score each 0–2 for threat and 0–2 for efficacy, mark any unsourced statistic, and identify the emotion each evokes. Rewrite the two weakest so the threat is accurate and the efficacy is concrete. Explain which emotion you are now aiming for and why.",
+      "rubric": ["Scores all ten items with brief reasons", "Flags unsourced or exaggerated claims", "Identifies the emotion evoked", "Rewrites two items with accurate threat and concrete efficacy", "Explains the emotional choice using the chapter"],
+      "model": "Example: 'Why you'll never be happy' (threat 2, efficacy 0, hopelessness). Rewritten: 'Why happiness keeps slipping away, and one habit that helps' (threat 1, efficacy 2, aiming for hopeful curiosity). Unsourced claim removed: '90% of people are unhappy'."
+    },
+    {
+      "title": "Write and test your brand's fear policy",
+      "task": "Write a fear and insecurity policy of five to seven rules for your brand. For each rule give the reason from this chapter. Then apply the policy to one sponsor offer or product idea (real or realistic) and decide whether to accept, change or decline it.",
+      "rubric": ["Rules are specific enough to apply", "Each rule is justified by evidence or ethical reasoning", "Covers statistics, efficacy, comparison and urgency", "Applies the policy to a concrete offer", "Decision follows from the rules, not from convenience"],
+      "model": "Rules include: source every statistic; pair every risk with a free step; never call viewers broken or behind; no fake urgency; decline sponsors who sell on insecurity. Applied to a sponsor selling 'anxiety-curing' supplements with claims I cannot verify: decline, because it breaks rules 1 and 5."
+    }
+  ],
+  "practice": [
+    {"title": "Observe an emotional reaction in yourself", "skills": ["observation", "questioning"], "task": "Next time a comment, message or news item upsets you, write down the exact words, your immediate appraisal, and the emotion. Then ask three questions: What else could this mean? What do I actually know? What would I tell a friend?", "model": "Words: 'This is basic stuff.' Appraisal: 'I'm a fraud.' Emotion: shame. Alternatives: this person already knows the topic; the video was meant for beginners. What I know: one comment among 90 positive ones. Advice to a friend: it is a sign the audience includes advanced viewers; maybe make an advanced video."},
+    {"title": "Evaluate the evidence in a viral claim", "skills": ["evidence", "biases"], "task": "Find a viral post claiming a dramatic fact about young people's mental health. Trace its source, identify what kind of evidence it is (survey, correlation, experiment, opinion), and name a bias that helps it spread.", "model": "Claim: 'Phones have destroyed a generation.' Source: an opinion article citing correlations in survey data. Evidence type: correlational, with researchers disagreeing about causation. Spreading bias: availability and negativity, since alarming claims are vivid and shared."},
+    {"title": "Find the assumption in a fear message", "skills": ["assumptions", "contradictions"], "task": "Analyse: 'If you don't learn this skill in 2026 you'll be left behind forever. Enrol now.' List its assumptions and any internal contradictions.", "model": "Assumptions: one skill decides a career; 'now' is the only time to learn it; the course is the best way. Contradiction: if skills change so fast that 2026 is critical, this skill will also be outdated soon, which undercuts 'forever'."},
+    {"title": "Reason to a responsible video", "skills": ["reasoning", "conclusions"], "task": "Plan a 5-minute video on 'Is social media making you anxious?' Reason from the evidence in this chapter to the main message, what you will say about the debate, and one action viewers can take.", "model": "Evidence is mixed, and effects differ by person and type of use, so I won't claim proof either way. Message: notice how specific uses make you feel. Action: for one week, record mood after each app session and adjust use based on your own data. Conclusion: this respects the evidence and gives viewers agency."}
+  ]
+}

@@ -1,0 +1,120 @@
+{
+  "concepts": ["framing", "default_effect", "nudge", "mental_accounting", "present_bias", "loss_aversion"],
+  "simulation": "sim_launch_page_ethics",
+  "intro": "Behavioural economics began when economists tested the classical model of a perfectly rational chooser against real behaviour and found predictable gaps. This chapter covers the most practically important ones: framing effects, the power of defaults, choice architecture and nudges, mental accounting, and present bias. These ideas explain why the same facts described differently lead to different choices, why pre-selected options win, why people treat a bonus differently from a salary, and why so many courses are bought and never finished. You will also look critically at the evidence, including findings that nudge effects at scale are much smaller than early studies suggested, and the more careful modern reading of the marshmallow test.",
+  "objectives": [
+    "Explain how behavioural economics departs from the rational-agent model",
+    "Identify framing effects and defaults in real choices and explain why they work",
+    "Summarise the evidence on how large nudge effects are in practice",
+    "Explain mental accounting and present bias with research examples",
+    "Evaluate the marshmallow test and its 2018 replication fairly",
+    "Design a choice or commitment that serves the chooser's own goals transparently",
+    "Distinguish a helpful nudge from sludge or a hidden trick"
+  ],
+  "questions": [
+    {"id": "2.4.1", "type": "mcq", "lesson": 1, "difficulty": 1, "competency": "DECISION_MAKING", "objective": "Framing",
+     "prompt": "In the 'Asian disease' problem, why did most people switch from the sure option to the gamble?",
+     "options": ["The death toll changed", "The same outcomes were described as deaths instead of lives saved", "The probabilities changed", "Different people had different maths skills"],
+     "answer": 1, "explanation": "The outcomes were identical. Framing as gains produced risk aversion; framing as losses produced risk seeking."},
+    {"id": "2.4.2", "type": "numeric", "lesson": 1, "difficulty": 2, "competency": "PROBLEM_SOLVING", "objective": "Default effect size",
+     "prompt": "In the Madrian and Shea study, participation among new employees rose from about 37% to about 86% after automatic enrolment. By how many percentage points did it rise?",
+     "answer": 49, "tolerance": 0, "explanation": "86 − 37 = 49 percentage points, with no change in the plan's financial benefits."},
+    {"id": "2.4.3", "type": "match", "lesson": 1, "difficulty": 2, "competency": "DECISION_MAKING", "objective": "Why defaults work",
+     "prompt": "Match each explanation of default power to its description.",
+     "pairs": [["Effort", "Changing the setting takes work, so people don't"], ["Implied endorsement", "People assume the default is the recommended option"], ["Reference point", "The default feels like 'what I have', so leaving it feels like a loss"]],
+     "explanation": "Defaults work through inertia, perceived recommendation and loss aversion relative to a reference point."},
+    {"id": "2.4.4", "type": "tf", "lesson": 1, "difficulty": 2, "competency": "PROBLEM_SOLVING", "objective": "Nudge evidence",
+     "prompt": "DellaVigna and Linos found that nudge units' trials at scale produced effects about as large as those reported in academic journals.",
+     "answer": false, "explanation": "Academic papers averaged about 8.7 percentage points; nudge-unit trials about 1.4. Publication bias probably explains much of the gap."},
+    {"id": "2.4.5", "type": "fill", "lesson": 1, "difficulty": 1, "competency": "COMMUNICATION", "objective": "Sludge",
+     "prompt": "Friction deliberately added to make a beneficial action harder, such as a cancellation that requires a phone call, is called ______.",
+     "accept": ["sludge"], "explanation": "Sludge is the opposite of a helpful nudge: it uses choice architecture against the chooser."},
+    {"id": "2.4.6", "type": "mcq", "lesson": 2, "difficulty": 2, "competency": "FINANCE", "objective": "Mental accounting",
+     "prompt": "Why were people less willing to buy a new theatre ticket after losing a ticket than after losing the same amount of cash?",
+     "options": ["Tickets are more valuable than cash", "The lost ticket was charged to the 'theatre' mental account, making the show feel twice as expensive", "They no longer wanted to see the show", "Cash is easier to replace"],
+     "answer": 1, "explanation": "Mental accounting: the loss was booked to the same account as the show, though money is fungible."},
+    {"id": "2.4.7", "type": "scenario", "lesson": 2, "difficulty": 2, "competency": "DECISION_MAKING", "objective": "Present bias",
+     "prompt": "Someone prefers ₹1,100 in 53 weeks over ₹1,000 in 52 weeks, but prefers ₹1,000 today over ₹1,100 in one week. What does this show?",
+     "options": ["Consistent patience", "Present bias: preferences reverse when the earlier reward is immediate", "Loss aversion", "Mental accounting"],
+     "answer": 1, "explanation": "The delay and the amount are identical; only immediacy changed. That reversal is the signature of present bias."},
+    {"id": "2.4.8", "type": "tf", "lesson": 2, "difficulty": 2, "competency": "PROBLEM_SOLVING", "objective": "Marshmallow replication",
+     "prompt": "The 2018 replication of the marshmallow test found an even stronger link between waiting and later achievement than the original studies.",
+     "answer": false, "explanation": "The association was about half as strong and largely disappeared after accounting for family background and early ability."},
+    {"id": "2.4.9", "type": "scenario", "lesson": 2, "difficulty": 3, "competency": "STRATEGY", "objective": "Design for present bias",
+     "prompt": "70% of buyers never start module 2 of your course. Which change best works WITH present bias?",
+     "options": ["Send daily guilt messages about wasted money", "Make module 1 a 12-minute win, let buyers choose study evenings, and send a reminder with the next 15-minute step", "Add more content to module 2", "Raise the price so people value it more"],
+     "answer": 1, "explanation": "Small immediate rewards and self-chosen commitments help the present self act. Guilt and more content do not."},
+    {"id": "2.4.10", "type": "written", "lesson": 1, "difficulty": 3, "competency": "MARKETING", "objective": "Ethical choice design",
+     "prompt": "Redesign a product page that pre-selects an expensive add-on so that it uses choice architecture in the buyer's interest. Explain your choices and the test you would use to check they are fair.",
+     "keywords": ["default", "add-on", "recommend", "transparent", "publicity", "buyer"],
+     "rubric": ["Removes or justifies the pre-selected add-on", "Uses a helpful structure (question, recommendation) based on the buyer's situation", "Makes total cost and cancellation clear", "Applies a fairness test such as the publicity test"],
+     "model": "Remove the pre-ticked ₹1,500 call. Add one question: 'Where are you starting from?' and recommend the free guide, workbook or programme accordingly. Show total price and refund terms beside the button. Publicity test: I would be comfortable posting a video explaining exactly why the page is designed this way."}
+  ],
+  "socratic": {
+    "title": "Who designs your choices?",
+    "start": "s1",
+    "nodes": {
+      "s1": {"question": "Think of an app you used today. Name one choice it made for you by default.", "hints": ["Notifications, autoplay, subscriptions, privacy settings"], "perspectives": "Most defaults go unnoticed, which is exactly why they work.", "next": [{"label": "Continue", "to": "s2"}]},
+      "s2": {"question": "Did that default serve you, the company, or both? How can you tell?", "hints": ["What does the company earn if you keep it?"], "perspectives": "Defaults that serve both are good design; defaults that serve only the designer are a quiet form of extraction.", "next": [{"label": "Mostly the company", "to": "s3"}, {"label": "Mostly me", "to": "s4"}]},
+      "s3": {"question": "Would the company be comfortable explaining that default to you openly? What does that suggest?", "hints": ["The publicity test"], "perspectives": "If a design depends on people not noticing, it is closer to manipulation than to help.", "next": [{"label": "Continue", "to": "s5"}]},
+      "s4": {"question": "Even if it serves you, did you choose it? Does that matter?", "hints": ["Autonomy from Chapter 1"], "perspectives": "A beneficial default can still reduce autonomy if people cannot easily see or change it.", "next": [{"label": "Continue", "to": "s5"}]},
+      "s5": {"question": "Now look at your own content or product. What defaults and frames are you choosing for your audience, and who do they serve?", "hints": ["The order of your videos, your pricing page, your course schedule"], "perspectives": "You cannot avoid designing choices. You can choose whose interest the design serves.", "next": []}
+    }
+  },
+  "inquiry": [
+    {"q": "If people's choices depend on framing, do they have 'true' preferences at all?", "angle": "examining beliefs", "hint": "Strong preferences resist framing; weak ones are filled in by context."},
+    {"q": "Is a default that benefits people still a form of control?", "angle": "challenging assumptions", "hint": "Consider transparency and ease of opting out."},
+    {"q": "Behavioural economics is said to show people are 'irrational'. Irrational compared with what standard?", "angle": "clarifying concepts", "hint": "The rational-agent model is one standard among several."},
+    {"q": "'Nudges work' — is that a fact or a slogan? What does the scale evidence say?", "angle": "fact vs opinion", "hint": "8.7 versus 1.4 percentage points."},
+    {"q": "Why might published studies systematically overstate effects? What does that mean for how you read research?", "angle": "evidence", "hint": "Publication bias and the 'file drawer'."},
+    {"q": "You keep separate mental accounts for 'business money' and 'personal money'. Is that a bias or wisdom?", "angle": "challenging assumptions", "hint": "Mental accounting can be used deliberately for good."},
+    {"q": "You say your future self will study tomorrow. What evidence from your past supports that prediction?", "angle": "examining beliefs", "hint": "Reference-class forecasting from Chapter 3."},
+    {"q": "Selling a course that most buyers never finish is profitable. Is it a good business? Is there a contradiction between profit and value here?", "angle": "exposing contradictions", "hint": "Short-term revenue versus trust, referrals and repeat purchases."},
+    {"q": "Who should decide what a 'good' choice is for someone else: the person, the designer or the government?", "angle": "independent reasoning", "hint": "Libertarian paternalism and its critics."},
+    {"q": "Design a commitment device for yourself that you would actually accept. What makes it acceptable rather than oppressive?", "angle": "independent reasoning", "hint": "Self-chosen, proportionate, reversible."}
+  ],
+  "cases": [
+    {
+      "title": "Organ donation defaults: the power and limits of one statistic",
+      "company": "European national organ-donor registries (Johnson & Goldstein study)",
+      "body": "## Background\nIn 2003, Eric Johnson and Daniel Goldstein published a short paper in *Science* titled 'Do Defaults Save Lives?'. They compared European countries where people must actively register as organ donors (opt-in) with countries where people are presumed to consent unless they register an objection (opt-out).\n\n## The striking statistic\nEffective consent rates were dramatically different. In opt-in countries they ranged from roughly 4% to 28%; in opt-out countries, from about 86% to nearly 100%. The most cited comparison was between neighbouring countries with similar cultures: Germany (opt-in) at about 12% and Austria (opt-out) at about 99.98%. In an online experiment, the authors also found that consent was much higher when the default was 'donor'.\n\n## What the statistic does not show\nConsent registered on paper is not the same as organs actually donated. Actual donation rates depend on hospital systems, trained coordinators, intensive-care capacity and, in practice, whether families agree at the time of death. Later research found that opt-out countries do tend to have somewhat higher donation rates, but the difference is much smaller than the consent figures suggest. Spain, often cited as a world leader in donation, attributes much of its success to its national transplant organisation and hospital coordinators, not only to its law.\n\n## Different interpretations\n- Defaults are one of the strongest tools in behavioural policy.\n- Defaults change registrations far more than they change real-world outcomes, which depend on systems and people.\n- Presumed consent raises ethical questions: does silence really mean agreement?\n\n## Evidence to examine\nThe consent figures come from the 2003 paper and are approximate. Donation outcomes vary by year and country.",
+      "questions": [
+        {"q": "Why does the Germany–Austria comparison make a strong argument for the power of defaults?", "model": "They are neighbours with similar cultures and values, so the large difference in consent (about 12% versus about 99.98%) is hard to explain by attitudes alone; the default is the most obvious difference."},
+        {"q": "Why should you be careful about concluding that switching to opt-out would multiply organ donations?", "model": "Registered consent is not actual donation. Real donations depend on hospital systems, coordinators and family consent, and the difference in actual donation rates is much smaller."},
+        {"q": "What is the equivalent in your business of a metric that changes on paper but not in reality?", "model": "Examples: email sign-ups versus people who read; course purchases versus completions; followers versus engaged viewers. Measure the real outcome you care about, not just the default-driven number."}
+      ],
+      "sources": "Johnson, E. J. and Goldstein, D. (2003), 'Do Defaults Save Lives?', Science 302. Figures approximate as reported in the paper; later discussion summarised from published research and Spain's ONT public materials."
+    },
+    {
+      "title": "Save More Tomorrow: designing a commitment that works with human nature",
+      "company": "A US manufacturing company's retirement plan (Thaler & Benartzi programme)",
+      "body": "## Background\nMany employees say they should save more for retirement but do not. Economists Richard Thaler and Shlomo Benartzi identified three obstacles: present bias (saving hurts now, benefits arrive later), loss aversion (a smaller take-home pay feels like a loss), and inertia (people rarely change their settings).\n\n## The design\nTheir programme, Save More Tomorrow, first implemented in 1998 and published in 2004, asked employees to commit *now* to increase their savings rate *later*, timed to coincide with future pay rises. Each time pay increased, part of the raise went into savings, so take-home pay never fell. Employees could leave the programme at any time.\n\n## Results reported\nIn the first company where it was used, most employees offered the plan (about 78%) joined, and the large majority stayed through several pay rises. Their average savings rate rose from about 3.5% to about 13.6% over roughly 40 months. Similar features (automatic increases) were later adopted widely in US retirement plans.\n\n## Why it worked\n- **Present bias:** the commitment concerned the future, when present bias is weak.\n- **Loss aversion:** increases came from raises, so pay never visibly fell.\n- **Inertia:** once joined, staying in was the default.\n- **Autonomy:** people could leave at any time, which made joining feel safe.\n\n## Evidence to examine\nThe first implementation was in one company with an adviser involved; results in other firms were positive but varied. Figures here are as reported by the authors.",
+      "questions": [
+        {"q": "Map each design feature to the bias it addresses.", "model": "Committing to a future increase addresses present bias; tying increases to raises avoids loss aversion; continuing automatically uses inertia; the right to leave anytime protects autonomy and makes the commitment acceptable."},
+        {"q": "Why does the freedom to leave matter, even though it makes the programme weaker on paper?", "model": "It makes the commitment voluntary and trusted, which increases joining, and it respects people's autonomy. A trap would produce resentment and distrust."},
+        {"q": "Design a 'Learn More Tomorrow' commitment for your course buyers using the same four principles.", "model": "Buyers choose now to begin in a chosen week (future commitment), start with 15-minute sessions that rise gradually (no sudden 'loss' of evenings), sessions are scheduled by default once chosen (inertia), and they can pause or change anytime (autonomy)."}
+      ],
+      "sources": "Thaler, R. H. and Benartzi, S. (2004), 'Save More Tomorrow: Using Behavioral Economics to Increase Employee Saving', Journal of Political Economy 112. Figures as reported by the authors; approximate."
+    }
+  ],
+  "assignments": [
+    {
+      "title": "Choice-architecture audit of your audience journey",
+      "task": "List every choice a new visitor makes from first discovering you to buying (or not). For each, record the current default, framing and order. Classify each as helpful nudge, neutral, or sludge/trick. Redesign the two weakest points and state how you would measure whether the redesign helped the visitor (not just you).",
+      "rubric": ["Covers the whole journey with at least six choices", "Identifies defaults and framing accurately", "Classifies with reasons, including the publicity test", "Redesigns two points in the visitor's interest", "Defines a visitor-centred measure (completion, satisfaction, refunds)"],
+      "model": "Choices: which video to watch first (default: latest upload, neutral), subscribe prompt (helpful), free guide sign-up (pre-ticked newsletter: sludge), course page (anchor price: questionable), checkout (add-on pre-selected: trick), refund (email only: mild sludge). Redesigns: untick the newsletter and explain it; remove the pre-selected add-on. Measures: unsubscribe rate after 30 days and refund requests."
+    },
+    {
+      "title": "Build your own commitment device",
+      "task": "Choose one long-term goal you keep postponing (a script per week, saving 10% of income, finishing a course). Design a commitment device using present bias, loss aversion, defaults and autonomy. Run it for 14 days and report what happened and what you would change.",
+      "rubric": ["Goal is specific and measurable", "Device uses at least three behavioural principles explicitly", "Keeps autonomy (you could change it, but it is not frictionless to break)", "Runs for 14 days with an honest record", "Draws a lesson that could apply to your audience"],
+      "model": "Goal: one script per week. Device: a calendar default (Tuesday and Thursday 9–10 pm are 'script time'), first 10 minutes only outlining (a small, immediate win), and ₹500 handed to a friend, returned only if I send her a script by Sunday. Result: 2 of 2 weeks done; Thursday slipped once. Lesson for my audience: small default time slots beat motivation."
+    }
+  ],
+  "practice": [
+    {"title": "Observe defaults for a day", "skills": ["observation", "questioning"], "task": "For one day, note every default you meet (autoplay, pre-ticked boxes, suggested amounts, notification settings). For each, ask: who chose it, and who benefits?", "model": "Autoplay on video apps (benefits the platform's watch time; mixed for me), a suggested 18% tip on a delivery app (benefits workers and the platform; anchors my choice), pre-ticked marketing consent (benefits the company only). Most defaults were chosen by the company with its own goals in mind."},
+    {"title": "Weigh the nudge evidence", "skills": ["evidence", "biases"], "task": "Explain why academic nudge papers report bigger effects than nudge units at scale. Name the bias involved and say what it teaches you about reading any success story online.", "model": "Publication bias: striking positive results are more likely to be published or shared, while null results stay in the file drawer. Online success stories have the same problem (survivorship): we see the creators whose tactic worked, not the many for whom it didn't."},
+    {"title": "Spot assumptions and contradictions in a 'rational' story", "skills": ["assumptions", "contradictions"], "task": "A friend says: 'I'm rational with money. I keep ₹50,000 in savings at 3% while paying 36% on my credit card because savings are for emergencies.' Identify the assumption and the contradiction.", "model": "Assumption: the savings and the debt belong to separate accounts. Contradiction: money is fungible, so paying 36% while earning 3% costs about 33% a year on that amount. Using savings to clear the debt while keeping the card available for emergencies is usually better. That is mental accounting."},
+    {"title": "Reason to a fair design", "skills": ["reasoning", "conclusions"], "task": "You want more buyers to finish your course. Reason from present bias and the Save More Tomorrow principles to a specific design, and state the evidence that would show it works.", "model": "Present bias means future effort is overestimated, so ask for a small commitment now about a future start; tie increases to small wins; keep the schedule as a default but easy to change. Evidence: compare the share reaching module 4 within 30 days before and after, with similar buyers."}
+  ]
+}

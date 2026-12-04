@@ -309,11 +309,13 @@ fun SocraticScreen(nav: NavHostController, level: Int, chapter: Int) {
 // ================================================================= Case study
 
 @Composable
-fun CaseScreen(nav: NavHostController, level: Int, chapter: Int) {
+fun CaseScreen(nav: NavHostController, level: Int, chapter: Int, index: Int = 0) {
     val app = app()
     val scope = rememberCoroutineScope()
     val ch = remember { app.content.chapter(level, chapter) } ?: return Page("Case study", nav) { Muted("Not available.") }
-    val case = ch.case
+    val idx = index.coerceIn(0, ch.cases.size - 1)
+    val case = ch.cases[idx]
+    val refBase = if (idx == 0) "$level.$chapter" else "$level.$chapter.c${idx + 1}"
     val answers = remember { mutableStateMapOf<Int, String>() }
     val revealed = remember { mutableStateMapOf<Int, Boolean>() }
 
@@ -329,7 +331,7 @@ fun CaseScreen(nav: NavHostController, level: Int, chapter: Int) {
             OutlinedTextField(answers[i] ?: "", { answers[i] = it }, Modifier.fillMaxWidth().height(120.dp).padding(top = 4.dp), enabled = revealed[i] != true)
             if (revealed[i] != true) TextButton(enabled = !answers[i].isNullOrBlank(), onClick = {
                 revealed[i] = true
-                scope.launch { app.db.offline().addReflection(Reflection(kind = "CASE", ref = "$level.$chapter:q${i + 1}", prompt = cq.q, text = answers[i] ?: "")) }
+                scope.launch { app.db.offline().addReflection(Reflection(kind = "CASE", ref = "$refBase:q${i + 1}", prompt = cq.q, text = answers[i] ?: "")) }
             }) { Text("Compare with model answer") }
             else InfoCard(Modifier.padding(vertical = 6.dp)) {
                 Text("Model answer", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.secondary)
@@ -341,18 +343,82 @@ fun CaseScreen(nav: NavHostController, level: Int, chapter: Int) {
     }
 }
 
+// ================================================================= Socratic questions & critical thinking
+
+@Composable
+fun InquiryScreen(nav: NavHostController, level: Int, chapter: Int) {
+    val app = app()
+    val scope = rememberCoroutineScope()
+    val ch = remember { app.content.chapter(level, chapter) } ?: return Page("Socratic questions", nav) { Muted("Not available.") }
+    val answers = remember { mutableStateMapOf<String, String>() }
+    val shown = remember { mutableStateMapOf<String, Boolean>() }
+    val past by app.db.offline().reflectionsFor("$level.$chapter:inquiry").collectAsState(emptyList())
+
+    ScrollPage("Think it through", nav) {
+        Text(app.curriculum.chapter(level, chapter).title, style = MaterialTheme.typography.headlineSmall)
+        Muted("Questions get harder as you go. There are no answers to memorise: write what you actually think, then open the hint. Saved answers stay on this phone.")
+        if (ch.inquiry.isNotEmpty()) SectionTitle("Socratic questions")
+        ch.inquiry.forEachIndexed { i, iq ->
+            val k = "q$i"
+            Text("${i + 1}. ${iq.angle.replaceFirstChar { it.uppercase() }}", style = MaterialTheme.typography.labelMedium,
+                color = MaterialTheme.colorScheme.secondary, modifier = Modifier.padding(top = 10.dp))
+            Rich(iq.q, MaterialTheme.typography.titleSmall)
+            OutlinedTextField(answers[k] ?: "", { answers[k] = it }, Modifier.fillMaxWidth().height(100.dp).padding(top = 4.dp))
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                TextButton(onClick = { shown[k] = !(shown[k] ?: false) }) { Text(if (shown[k] == true) "Hide hint" else "Hint") }
+                TextButton(enabled = !answers[k].isNullOrBlank(), onClick = {
+                    val text = answers[k] ?: ""
+                    scope.launch { app.db.offline().addReflection(Reflection(kind = "SOCRATIC", ref = "$level.$chapter:inquiry", prompt = iq.q, text = text)) }
+                    answers[k] = ""
+                }) { Text("Save answer") }
+            }
+            if (shown[k] == true) Muted(iq.hint)
+        }
+        if (ch.practice.isNotEmpty()) SectionTitle("Critical-thinking practice")
+        ch.practice.forEachIndexed { i, p ->
+            val k = "p$i"
+            InfoCard(Modifier.padding(vertical = 6.dp)) {
+                Text(p.title, style = MaterialTheme.typography.titleSmall)
+                Muted("Skills: " + p.skills.joinToString(", "))
+                Spacer(Modifier.height(4.dp))
+                Rich(p.task, MaterialTheme.typography.bodyMedium)
+                OutlinedTextField(answers[k] ?: "", { answers[k] = it }, Modifier.fillMaxWidth().height(140.dp).padding(top = 6.dp), enabled = shown[k] != true)
+                if (shown[k] != true) TextButton(enabled = !answers[k].isNullOrBlank(), onClick = {
+                    shown[k] = true
+                    val text = answers[k] ?: ""
+                    scope.launch { app.db.offline().addReflection(Reflection(kind = "PRACTICE", ref = "$level.$chapter:inquiry", prompt = p.title, text = text)) }
+                }) { Text("Compare with model reasoning") }
+                else {
+                    Text("Model reasoning", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.secondary, modifier = Modifier.padding(top = 6.dp))
+                    Rich(p.model, MaterialTheme.typography.bodyMedium)
+                }
+            }
+        }
+        Button(onClick = { scope.launch { app.learn.completeStepIfOpen(SessionStep.SOCRATIC); nav.popBackStack() } }, modifier = Modifier.padding(top = 10.dp)) { Text("Done for now") }
+        if (past.isNotEmpty()) {
+            SectionTitle("Your saved answers")
+            past.take(12).forEach { r ->
+                Text(shortDate(r.createdAt) + " · " + r.prompt.take(70), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.secondary)
+                Text(r.text, style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(bottom = 6.dp))
+            }
+        }
+    }
+}
+
 // ================================================================= Assignment
 
 @Composable
-fun AssignmentScreen(nav: NavHostController, level: Int, chapter: Int) {
+fun AssignmentScreen(nav: NavHostController, level: Int, chapter: Int, index: Int = 0) {
     val app = app()
     val scope = rememberCoroutineScope()
     val ch = remember { app.content.chapter(level, chapter) } ?: return Page("Assignment", nav) { Muted("Not available.") }
-    val a = ch.assignment
+    val idx = index.coerceIn(0, ch.assignments.size - 1)
+    val a = ch.assignments[idx]
+    val ref = if (idx == 0) "$level.$chapter:assignment" else "$level.$chapter:assignment${idx + 1}"
     var text by remember { mutableStateOf("") }
     var reveal by remember { mutableStateOf(false) }
     val scores = remember { mutableStateListOf(*Array(a.rubric.size) { -1 }) }
-    val past by app.db.offline().reflectionsFor("$level.$chapter:assignment").collectAsState(emptyList())
+    val past by app.db.offline().reflectionsFor(ref).collectAsState(emptyList())
 
     ScrollPage("Practical assignment", nav) {
         Text(a.title, style = MaterialTheme.typography.headlineSmall)
@@ -376,7 +442,7 @@ fun AssignmentScreen(nav: NavHostController, level: Int, chapter: Int) {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(top = 10.dp)) {
                 Button(enabled = scores.all { it >= 0 }, onClick = {
                     scope.launch {
-                        app.db.offline().addReflection(Reflection(kind = "ASSIGNMENT", ref = "$level.$chapter:assignment", prompt = a.title, text = text,
+                        app.db.offline().addReflection(Reflection(kind = "ASSIGNMENT", ref = ref, prompt = a.title, text = text,
                             selfScore = scores.sum(), maxScore = a.rubric.size * 2))
                         app.learn.completeStepIfOpen(SessionStep.ASSIGNMENT)
                         nav.popBackStack()

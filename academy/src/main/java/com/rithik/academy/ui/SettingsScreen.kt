@@ -101,7 +101,7 @@ fun SettingsScreen(nav: NavHostController) {
         Muted("No account, no analytics, no sync and no internet permission: the app cannot send anything anywhere. Links to resources open in your browser only when you tap them.")
 
         SectionTitle("About")
-        Muted("Offline Business Academy ${app.versionName}. Content: Level 1 complete; Levels 2–12 outlines (content packs in later updates). Spec, architecture and migration notes are in the GitHub repo under academy/.")
+        Muted("Offline Business Academy ${app.versionName}. Content: levels are released one at a time; each level's card shows how many chapters are complete. Spec, architecture and migration notes are in the GitHub repo under academy/.")
     }
 
     backupMsg?.let { msg ->

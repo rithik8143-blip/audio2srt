@@ -1,0 +1,121 @@
+{
+  "concepts": ["influence_principles", "elaboration_likelihood", "dark_pattern", "manipulation", "ethical_persuasion", "social_proof"],
+  "simulation": "sim_launch_page_ethics",
+  "intro": "Every creator and educator persuades. You ask people to watch, to try an exercise, to buy a course that could help them. This chapter brings together the psychology of the whole level to answer one practical question: how do you persuade honestly? You will study Cialdini's principles of influence and the research behind them, the Elaboration Likelihood Model's distinction between careful and cue-based persuasion, and then the line where influence becomes manipulation. You will learn the common dark patterns, including the 13 specified in India's 2023 consumer protection guidelines, see how regulators in the UK and US have acted, and finish with a five-question ethics test and a written persuasion policy for your own brand.",
+  "objectives": [
+    "Describe the seven principles of influence and the research behind each",
+    "Explain central and peripheral routes of persuasion and why durable change needs the central route",
+    "Identify influence principles and dark patterns in real messages and interfaces",
+    "Explain India's 2023 dark-pattern guidelines and the patterns most relevant to online educators",
+    "Apply a five-question ethics test (truth, transparency, interest, autonomy, vulnerability)",
+    "Rewrite a manipulative message or checkout into an honest, still-persuasive version",
+    "Write and publish an ethical persuasion policy"
+  ],
+  "questions": [
+    {"id": "2.9.1", "type": "match", "lesson": 1, "difficulty": 1, "competency": "MARKETING", "objective": "Influence principles",
+     "prompt": "Match each technique to the influence principle it uses.",
+     "pairs": [["A genuinely useful free workbook before an offer", "Reciprocity"], ["A free 5-day challenge before a paid course", "Commitment and consistency"], ["'A live cohort with 100 seats'", "Scarcity"], ["'For overthinkers like us'", "Unity"]],
+     "explanation": "Each is a normal decision shortcut; whether it is ethical depends on truth and the person's interest."},
+    {"id": "2.9.2", "type": "mcq", "lesson": 1, "difficulty": 2, "competency": "COMMUNICATION", "objective": "ELM",
+     "prompt": "According to the Elaboration Likelihood Model, which attitudes are most durable?",
+     "options": ["Those formed through peripheral cues like attractiveness", "Those formed through careful thought about strong arguments", "Those formed under time pressure", "Those formed by repetition alone"],
+     "answer": 1, "explanation": "Central-route persuasion produces attitudes that last longer and predict behaviour better."},
+    {"id": "2.9.3", "type": "tf", "lesson": 1, "difficulty": 2, "competency": "PROBLEM_SOLVING", "objective": "Milgram nuance",
+     "prompt": "Milgram's studies are undisputed proof that people always blindly obey authority.",
+     "answer": false, "explanation": "The studies showed strong effects of authority, but scholars question procedures and interpretation; many participants resisted, and conditions changed results."},
+    {"id": "2.9.4", "type": "numeric", "lesson": 1, "difficulty": 1, "competency": "PROBLEM_SOLVING", "objective": "Scarcity study",
+     "prompt": "In Worchel's study, cookies were rated more desirable from a jar holding how many cookies (compared with 10)?",
+     "answer": 2, "tolerance": 0, "explanation": "The same cookies were rated more desirable when scarce (2 in the jar) than when plentiful (10)."},
+    {"id": "2.9.5", "type": "scenario", "lesson": 1, "difficulty": 2, "competency": "COMMUNICATION", "objective": "Honest influence",
+     "prompt": "Which webinar promotion uses influence principles honestly?",
+     "options": ["'Dr. X reveals the ONE secret psychologists hide — 50 spots, ending in 10 minutes!'", "'A free 45-minute session: two research-backed reasons overthinking loops form, and one exercise to test. Live with 100 seats for Q&A; recording shared after.'", "'Everyone is joining — don't be left out!'", "'Last chance ever!'"],
+     "answer": 1, "explanation": "It gives real value (reciprocity), cites research honestly (authority) and explains a real limit (scarcity) without fakes."},
+    {"id": "2.9.6", "type": "match", "lesson": 2, "difficulty": 2, "competency": "RISK", "objective": "Name the dark pattern",
+     "prompt": "Match each design to the dark pattern in India's 2023 guidelines.",
+     "pairs": [["A countdown timer that restarts on reload", "False urgency"], ["A pre-ticked '₹499 lifetime updates' add-on", "Basket sneaking"], ["'No thanks, I prefer to stay confused'", "Confirm shaming"], ["Cancelling only by email after many steps", "Subscription trap"], ["GST and fees shown only on the last screen", "Drip pricing"]],
+     "explanation": "These are among the 13 specified dark patterns in the CCPA's 2023 guidelines."},
+    {"id": "2.9.7", "type": "fill", "lesson": 2, "difficulty": 1, "competency": "RISK", "objective": "Regulator",
+     "prompt": "India's dark-pattern guidelines were issued in 2023 by the Central Consumer ______ Authority.",
+     "accept": ["protection", "protection authority"], "explanation": "The Central Consumer Protection Authority (CCPA), under the Consumer Protection Act, 2019."},
+    {"id": "2.9.8", "type": "mcq", "lesson": 2, "difficulty": 2, "competency": "STRATEGY", "objective": "Why dark patterns hurt",
+     "prompt": "Why are dark patterns especially damaging for an education creator's business?",
+     "options": ["They are expensive to build", "They inflate short-term numbers while destroying trust, the asset the business depends on, and add legal risk", "They make websites slower", "They only affect large companies"],
+     "answer": 1, "explanation": "Refunds, complaints, regulatory risk and distrust follow. Manipulation also contradicts a product about clear thinking."},
+    {"id": "2.9.9", "type": "scenario", "lesson": 2, "difficulty": 3, "competency": "DECISION_MAKING", "objective": "Ethics test",
+     "prompt": "You plan to email: 'Price doubles at midnight!' The price will actually stay the same for months. Which ethics-test question does it fail first?",
+     "options": ["Autonomy", "Truth", "Vulnerability", "None, it's standard marketing"],
+     "answer": 1, "explanation": "The claim is false: false urgency. It also fails transparency, since you could not explain it openly."},
+    {"id": "2.9.10", "type": "written", "lesson": 2, "difficulty": 3, "competency": "LEADERSHIP", "objective": "Persuasion policy",
+     "prompt": "Write a six-rule ethical persuasion policy for your brand, covering claims, urgency, pricing, subscriptions, disclosure and vulnerable audiences. For each rule, name the dark pattern or principle it addresses.",
+     "keywords": ["truth", "urgency", "price", "cancel", "disclose", "vulnerable"],
+     "rubric": ["Covers all six areas specifically", "Links each rule to a named dark pattern or principle", "Rules are checkable, not vague", "Reflects this level's psychology (fear, trust, defaults)"],
+     "model": "1) Every number and testimonial is real and verifiable (social proof and authority used honestly). 2) Urgency only for real deadlines announced in advance (no false urgency). 3) Full price with GST shown on the first page (no drip pricing). 4) One-click cancellation and a 14-day refund (no subscription trap). 5) Every sponsorship is labelled at the start (no disguised advertisement). 6) No fear, shame or 'you're broken' hooks for an anxious young audience (vulnerability rule)."}
+  ],
+  "socratic": {
+    "title": "Persuasion or manipulation?",
+    "start": "s1",
+    "nodes": {
+      "s1": {"question": "Think of a technique you plan to use in your next launch. Describe it in one sentence.", "hints": ["A deadline, a bonus, a testimonial, a free challenge"], "perspectives": "Every launch persuades; the question is how.", "next": [{"label": "Continue", "to": "s2"}]},
+      "s2": {"question": "If you explained exactly how and why this technique works in a video to your audience, would it still work? Would they feel respected?", "hints": ["The publicity test"], "perspectives": "Persuasion usually survives disclosure; manipulation depends on people not noticing.", "next": [{"label": "Yes, it survives disclosure", "to": "s3"}, {"label": "No, it depends on them not noticing", "to": "s4"}]},
+      "s3": {"question": "Is every claim in it true, and does it lead people towards something that serves their own goals?", "hints": ["Truth and interest"], "perspectives": "Passing the publicity test is necessary but not sufficient; truth and interest also matter.", "next": [{"label": "Continue", "to": "s5"}]},
+      "s4": {"question": "What honest version could achieve a similar goal? What would you lose, and what would you gain?", "hints": ["A real deadline, a real bonus, a real testimonial"], "perspectives": "Honest versions often convert a little less in the short term and much better over time.", "next": [{"label": "Continue", "to": "s5"}]},
+      "s5": {"question": "Your audience includes anxious young people. Does that change your answer? Why?", "hints": ["Vulnerability question"], "perspectives": "The more vulnerable the audience, the higher the duty of care.", "next": []}
+    }
+  },
+  "inquiry": [
+    {"q": "What exactly is the difference between persuading and manipulating? Write a definition you could apply.", "angle": "clarifying concepts", "hint": "Reasons versus exploitation; would they endorse it if they saw it clearly?"},
+    {"q": "Is all marketing manipulation? If not, what makes some of it honest?", "angle": "challenging assumptions", "hint": "Truth, transparency, interest, autonomy."},
+    {"q": "You give away free content partly to make people feel they owe you. Is that still generosity?", "angle": "examining beliefs", "hint": "Reciprocity can be honest if no trap is set."},
+    {"q": "'Dark patterns are just good conversion optimisation.' Fact, opinion or rationalisation?", "angle": "fact vs opinion", "hint": "Compare with regulators' definitions."},
+    {"q": "A/B tests show a fake timer increases sales by 20%. What does that evidence prove, and what doesn't it show?", "angle": "evidence", "hint": "Short-term conversion versus refunds, trust, law."},
+    {"q": "You teach clear thinking but use urgency in your launches. When is that consistent, and when is it a contradiction?", "angle": "exposing contradictions", "hint": "Real deadlines versus fake ones."},
+    {"q": "If something is legal, is it ethical? Give an example from marketing where they differ.", "angle": "challenging assumptions", "hint": "Law is a minimum."},
+    {"q": "Is it ever acceptable to use a peripheral cue, like an attractive thumbnail, for an important message?", "angle": "examining beliefs", "hint": "Opening the door versus making the decision."},
+    {"q": "Who is responsible when a dark pattern comes from third-party software you installed on your site?", "angle": "independent reasoning", "hint": "Mathur et al. found third-party providers supplying fake timers."},
+    {"q": "Design a persuasion technique that becomes MORE effective the more your audience understands it.", "angle": "independent reasoning", "hint": "Transparency as a strategy: showing your reasoning, real numbers, open refunds."}
+  ],
+  "cases": [
+    {
+      "title": "Pressure selling on hotel booking sites: the UK CMA's intervention",
+      "company": "Expedia, Booking.com, Agoda, Hotels.com, ebookers and trivago (UK Competition and Markets Authority action)",
+      "body": "## Background\nIn October 2017 the UK's Competition and Markets Authority (CMA) opened an investigation into online hotel booking sites, prompted by concerns about how they presented information to consumers.\n\n## Practices examined\n- **Pressure selling:** messages such as 'only 1 room left' or 'X people are looking at this hotel', which could create a false impression of availability or popularity, for example by not explaining that 'people looking' might be looking at different dates, or that other sites still had rooms.\n- **Misleading discount claims:** comparing prices with ones that were not relevant to the customer's search, such as higher prices from different dates.\n- **Hidden charges:** not showing taxes and fees in the headline price.\n- **Search rankings:** not making clear that commission levels could affect how hotels were ranked.\n\n## The outcome\nIn February 2019 the CMA announced that six major sites had given formal commitments to change these practices by 1 September 2019. They agreed to make clear when rankings were affected by commission, not to give false impressions of availability or popularity, to make discount claims only for genuine comparisons, and to show all compulsory charges in the headline price. The CMA said other sites should follow the same rules and that it could take enforcement action against firms that did not.\n\n## Concepts at work\nScarcity, social proof and anchoring, which are legitimate influence principles when honest, became dark patterns when misleading: false urgency, misleading social proof, bait-style discounts and drip pricing.\n\n## Evidence to examine\nThe CMA did not need to prove every message false; its concern was that presentation could mislead. Commitments were negotiated rather than fines imposed.",
+      "questions": [
+        {"q": "When is 'only 1 room left' honest persuasion and when is it a dark pattern?", "model": "It is honest if it is true, refers to the customer's dates and the whole inventory as stated, and is explained. It becomes a dark pattern when it is false, misleading in scope (only this site, or different dates) or designed to rush people without real scarcity."},
+        {"q": "Which items in India's 2023 dark-pattern list correspond to the CMA's concerns?", "model": "False urgency (pressure selling), drip pricing (hidden charges), and possibly disguised advertisement or interface interference (commission-influenced rankings presented as neutral)."},
+        {"q": "What would you change on your own course page to meet the CMA's four commitments?", "model": "Explain any ordering of recommended products; use real seat limits only; compare prices only with real past prices; show the full price including GST up front."}
+      ],
+      "sources": "Based on the UK Competition and Markets Authority's public announcements on its online hotel booking investigation (2017–2019); summarised."
+    },
+    {
+      "title": "Hard to leave: the FTC's case over Amazon Prime sign-up and cancellation",
+      "company": "Amazon (US Federal Trade Commission action)",
+      "body": "## Background\nAmazon Prime is a paid membership offering delivery benefits and streaming. In June 2023, the US Federal Trade Commission (FTC) sued Amazon, alleging that it had used manipulative designs to enrol consumers in Prime without clear consent and had made cancellation deliberately difficult.\n\n## The allegations\n- **Sign-up:** during checkout, the FTC alleged, the option to buy without Prime was harder to find than the button that enrolled customers, and some buttons did not make clear that they started a paid subscription.\n- **Cancellation:** the FTC alleged that the cancellation process required multiple pages of offers and warnings before customers could leave. According to the complaint, the process had an internal name, 'Iliad', a reference to Homer's long epic about a lengthy war.\n- The FTC relied on the Restore Online Shoppers' Confidence Act, a US law requiring clear disclosure, consent and simple cancellation for online subscriptions.\n\n## The outcome\nAmazon disputed the allegations. In September 2025, during the trial, Amazon and the FTC announced a settlement: Amazon agreed to pay about $2.5 billion, consisting of a $1 billion civil penalty and about $1.5 billion in refunds to eligible customers, and to change its sign-up and cancellation processes. Amazon did not admit wrongdoing.\n\n## Concepts at work\nDefaults and interface interference (Chapter 4), subscription traps, and the trust asymmetry of Chapter 8: a design that adds members in the short term can create legal costs and lasting distrust.\n\n## Evidence to examine\nThe facts above are the FTC's allegations and the settlement terms as publicly reported; allegations were not proven in a final judgment.",
+      "questions": [
+        {"q": "Which dark patterns from India's 2023 list correspond to the FTC's allegations?", "model": "Subscription trap (hard cancellation), interface interference (making the non-subscription option hard to see), and possibly forced action or trick question for unclear enrolment buttons."},
+        {"q": "Why might a company use such designs even though they risk trust and legal action?", "model": "Short-term metrics such as member numbers and retention improve visibly, while the costs of distrust, complaints and legal risk are delayed and harder to measure. Teams rewarded on retention face pressure, and rationalisation ('it's just a save offer') follows."},
+        {"q": "Design an ethical subscription for a ₹299/month learning community that would pass the FTC's and CCPA's standards.", "model": "Clear price and renewal terms before payment, an explicit checkbox for auto-renewal, a reminder before each renewal, one-click cancellation from the account page with at most one optional offer, and pro-rated refunds when appropriate."}
+      ],
+      "sources": "Based on the FTC's June 2023 complaint (FTC v. Amazon.com, Inc.) and public announcements of the September 2025 settlement; allegations were disputed by Amazon and not admitted."
+    }
+  ],
+  "assignments": [
+    {
+      "title": "Dark-pattern audit of your customer journey",
+      "task": "Walk through your entire journey (content, sign-up, checkout, emails, subscription, cancellation), or a realistic planned one. Check every step against India's 13 dark patterns and the five-question ethics test. List each issue with the pattern name, fix it, and estimate the short-term cost and long-term benefit of each fix.",
+      "rubric": ["Covers the whole journey, not just the sales page", "Correctly names patterns from the CCPA list", "Applies all five ethics questions", "Fixes are specific and honest while still persuasive", "Thinks through short-term versus long-term effects"],
+      "model": "Issues: pre-ticked add-on (basket sneaking, removed), restarting timer (false urgency, replaced with a real cohort date), GST at the last step (drip pricing, now in the headline price), email-only cancel (subscription trap, one-click button added), 'No, I'll stay stuck' pop-up (confirm shaming, now 'No thanks'). Short-term: perhaps 5–10% fewer conversions. Long-term: fewer refunds and complaints, more trust and legal safety."
+    },
+    {
+      "title": "Rewrite a manipulative launch honestly",
+      "task": "Find (or write) a manipulative launch message or sales page for a self-improvement product. Identify every principle and dark pattern used. Rewrite it so it uses influence principles truthfully, makes a strong central-route argument for a careful reader, and passes the ethics test. Explain why your version could outperform the original over six months.",
+      "rubric": ["Original is analysed accurately", "Rewrite keeps persuasive power with true claims", "Contains a clear central-route argument (problem, evidence, method, limits)", "Passes all five ethics-test questions", "Explains a realistic long-term advantage"],
+      "model": "Original: fake doctor title, 'secret', fake timer, '10,000 students', shame pop-up. Rewrite: real name and background, a clear explanation of the method and its research basis with limits, real student quotes with permission, an actual cohort start date, a 14-day refund. Long-term advantage: lower refunds, more referrals, stronger trust and no regulatory risk."
+    }
+  ],
+  "practice": [
+    {"title": "Spot influence in the wild", "skills": ["observation", "questioning"], "task": "Collect five promotional messages from apps or creators. For each, list the influence principles and any dark patterns, and ask: is each claim checkable?", "model": "Example: 'Only 3 left at this price! 4,213 people bought today.' Principles: scarcity and social proof. Checkable? No; there is no way to verify either number, which makes the scarcity at least questionable. Other examples might show honest reciprocity, such as a free useful chapter."},
+    {"title": "Weigh A/B-test evidence", "skills": ["evidence", "reasoning"], "task": "A marketer shows that a fake countdown increased conversions by 20% over two weeks. List what this evidence shows, what it does not, and what further evidence you would need before calling the timer 'effective'.", "model": "It shows short-term conversion rose. It does not show refunds, complaints, repeat purchases, trust or legal risk. Needed: 3–6 month cohort comparisons of refunds, retention and referrals, plus legal review. Conclusion: '20% more conversions' is not 'effective' in the full sense, and it is still dishonest."},
+    {"title": "Uncover assumptions and contradictions in a rationalisation", "skills": ["assumptions", "contradictions"], "task": "Analyse: 'Our cancellation flow just shows people what they'd lose; it's for their benefit.' List the assumptions and any contradiction with the company's behaviour.", "model": "Assumptions: customers lack this information; more steps help them decide. Contradiction: if it were for their benefit, it would be optional and quick, and the company would not measure success by fewer cancellations. The design's goal reveals whose interest it serves."},
+    {"title": "Conclude with a policy you can defend", "skills": ["biases", "conclusions"], "task": "Identify the bias most likely to tempt you to use a dark pattern during a weak launch (for example, loss aversion about revenue or present bias). Conclude with one rule that protects you, and explain why it is defensible in front of your audience.", "model": "Bias: loss aversion; a weak launch feels like losing money, so fake urgency tempts. Rule: 'I never change launch terms during a launch; any urgency must be announced before the launch starts.' Defensible because it is transparent, applies equally to all buyers and removes in-the-moment pressure."}
+  ]
+}

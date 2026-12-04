@@ -1,61 +1,231 @@
 {
-  "concepts": ["value", "perceived_value", "willingness_to_pay", "value_capture", "consumer_surplus", "monetisation"],
+  "concepts": [
+    "value",
+    "perceived_value",
+    "willingness_to_pay",
+    "value_capture",
+    "consumer_surplus",
+    "monetisation"
+  ],
   "questions": [
-    {"id": "1.2a.1", "type": "mcq", "lesson": 1, "difficulty": 1, "competency": "MARKETING", "objective": "Perceived value",
-     "prompt": "Why can the same tea be worth more at a railway platform at 6 a.m. than at a café on Sunday?",
-     "options": ["Tea is cheaper to make at stations", "Context changes the benefit and the alternatives, so perceived value changes", "Customers at stations are richer", "It cannot; value is fixed"],
-     "answer": 1, "explanation": "Value is judged in context: urgency, lack of alternatives and convenience raise perceived value."},
-    {"id": "1.2a.2", "type": "match", "lesson": 1, "difficulty": 2, "competency": "MARKETING", "objective": "Types of value",
-     "prompt": "Match each benefit of a mind-focused course to its type of value.",
-     "pairs": [["A 10-minute technique to interrupt a thought loop", "Functional"], ["Feeling less alone with anxiety", "Emotional"], ["Being part of a respected community of thinkers", "Social"], ["Living more consciously and intentionally", "Meaning"]],
-     "explanation": "Most buyers are moved by emotional and meaning value, not only functional value."},
-    {"id": "1.2a.3", "type": "mcq", "lesson": 1, "difficulty": 2, "competency": "MARKETING", "objective": "Raising perceived value",
-     "prompt": "Which change most increases perceived value without changing the product?",
-     "options": ["Adding 30 more hours of video", "Describing a specific outcome and showing an example of someone achieving it", "Lowering the price to ₹9", "Using more technical terms"],
-     "answer": 1, "explanation": "Specific outcomes and credible proof raise the believed chance of success. More content can raise effort and lower value."},
-    {"id": "1.2a.4", "type": "tf", "lesson": 1, "difficulty": 1, "competency": "MARKETING", "objective": "Cost includes effort",
-     "prompt": "The customer's 'cost' includes time, effort and risk, not just the price.",
-     "answer": true, "explanation": "Lowering effort and risk raises perceived value as much as lowering price does."},
-    {"id": "1.2b.1", "type": "numeric", "lesson": 2, "difficulty": 2, "competency": "FINANCE", "objective": "Consumer surplus",
-     "prompt": "A buyer would pay up to ₹6,000 for a course priced at ₹1,500. What is the consumer surplus in ₹?",
-     "answer": 4500, "tolerance": 0, "explanation": "Consumer surplus = willingness to pay − price = 6,000 − 1,500 = ₹4,500."},
-    {"id": "1.2b.2", "type": "mcq", "lesson": 2, "difficulty": 2, "competency": "STRATEGY", "objective": "Creation vs capture",
-     "prompt": "Wikipedia is an example of a project that…",
-     "options": ["Captures more value than it creates", "Creates huge value and deliberately captures little, mostly through donations", "Creates little value", "Captures value through ads"],
-     "answer": 1, "explanation": "It shows that creation and capture are separate choices."},
-    {"id": "1.2b.3", "type": "fill", "lesson": 2, "difficulty": 1, "competency": "FINANCE", "objective": "Monetisation",
-     "prompt": "The method a business uses to capture value (ads, sales, subscriptions, sponsorships) is called ______.",
-     "accept": ["monetisation", "monetization"], "explanation": "Monetisation is how value created turns into revenue."},
-    {"id": "1.2b.4", "type": "scenario", "lesson": 2, "difficulty": 3, "competency": "DECISION_MAKING", "objective": "Fair capture",
-     "prompt": "Your workbook helps buyers a lot. Sales are steady at ₹299. A friend suggests ₹2,999 with a fake 'only 10 left' timer. What is the best reasoning?",
-     "options": ["Do it — higher capture is always better", "Test a moderately higher price honestly and watch refunds and repeat buyers; never use fake scarcity", "Make it free", "Raise the price and remove the content to cut costs"],
-     "answer": 1, "explanation": "Price can be tested, but fake scarcity captures value by deceiving customers, destroying trust."},
-    {"id": "1.2b.5", "type": "written", "lesson": 2, "difficulty": 2, "competency": "STRATEGY", "objective": "Capture mechanisms",
-     "prompt": "Which value-capture mechanism fits your audience best right now, and why? Mention one trade-off.",
-     "keywords": ["audience", "trust", "price", "product", "sponsor", "membership", "trade-off"],
-     "rubric": ["Chooses one mechanism clearly", "Reasons from the audience's situation (size, needs, budget)", "Names a real trade-off", "Mentions how trust is protected"],
-     "model": "A low-priced digital workbook fits best: my audience is small (about 2,000) and mostly students with limited budgets, so a ₹299 product is affordable and tests real demand. Trade-off: low revenue per sale, so I need many buyers. Trust is protected because it is directly useful and has a refund promise."}
+    {
+      "id": "1.2a.1",
+      "type": "mcq",
+      "lesson": 1,
+      "difficulty": 1,
+      "competency": "MARKETING",
+      "objective": "Perceived value",
+      "prompt": "Why can the same tea be worth more at a railway platform at 6 a.m. than at a café on Sunday?",
+      "options": [
+        "Tea is cheaper to make at stations",
+        "Context changes the benefit and the alternatives, so perceived value changes",
+        "Customers at stations are richer",
+        "It cannot; value is fixed"
+      ],
+      "answer": 1,
+      "explanation": "Value is judged in context: urgency, lack of alternatives and convenience raise perceived value."
+    },
+    {
+      "id": "1.2a.2",
+      "type": "match",
+      "lesson": 1,
+      "difficulty": 2,
+      "competency": "MARKETING",
+      "objective": "Types of value",
+      "prompt": "Match each benefit of a mind-focused course to its type of value.",
+      "pairs": [
+        [
+          "A 10-minute technique to interrupt a thought loop",
+          "Functional"
+        ],
+        [
+          "Feeling less alone with anxiety",
+          "Emotional"
+        ],
+        [
+          "Being part of a respected community of thinkers",
+          "Social"
+        ],
+        [
+          "Living more consciously and intentionally",
+          "Meaning"
+        ]
+      ],
+      "explanation": "Most buyers are moved by emotional and meaning value, not only functional value."
+    },
+    {
+      "id": "1.2a.3",
+      "type": "mcq",
+      "lesson": 1,
+      "difficulty": 2,
+      "competency": "MARKETING",
+      "objective": "Raising perceived value",
+      "prompt": "Which change most increases perceived value without changing the product?",
+      "options": [
+        "Adding 30 more hours of video",
+        "Describing a specific outcome and showing an example of someone achieving it",
+        "Lowering the price to ₹9",
+        "Using more technical terms"
+      ],
+      "answer": 1,
+      "explanation": "Specific outcomes and credible proof raise the believed chance of success. More content can raise effort and lower value."
+    },
+    {
+      "id": "1.2a.4",
+      "type": "tf",
+      "lesson": 1,
+      "difficulty": 1,
+      "competency": "MARKETING",
+      "objective": "Cost includes effort",
+      "prompt": "The customer's 'cost' includes time, effort and risk, not just the price.",
+      "answer": true,
+      "explanation": "Lowering effort and risk raises perceived value as much as lowering price does."
+    },
+    {
+      "id": "1.2b.1",
+      "type": "numeric",
+      "lesson": 2,
+      "difficulty": 2,
+      "competency": "FINANCE",
+      "objective": "Consumer surplus",
+      "prompt": "A buyer would pay up to ₹6,000 for a course priced at ₹1,500. What is the consumer surplus in ₹?",
+      "answer": 4500,
+      "tolerance": 0,
+      "explanation": "Consumer surplus = willingness to pay − price = 6,000 − 1,500 = ₹4,500."
+    },
+    {
+      "id": "1.2b.2",
+      "type": "mcq",
+      "lesson": 2,
+      "difficulty": 2,
+      "competency": "STRATEGY",
+      "objective": "Creation vs capture",
+      "prompt": "Wikipedia is an example of a project that…",
+      "options": [
+        "Captures more value than it creates",
+        "Creates huge value and deliberately captures little, mostly through donations",
+        "Creates little value",
+        "Captures value through ads"
+      ],
+      "answer": 1,
+      "explanation": "It shows that creation and capture are separate choices."
+    },
+    {
+      "id": "1.2b.3",
+      "type": "fill",
+      "lesson": 2,
+      "difficulty": 1,
+      "competency": "FINANCE",
+      "objective": "Monetisation",
+      "prompt": "The method a business uses to capture value (ads, sales, subscriptions, sponsorships) is called ______.",
+      "accept": [
+        "monetisation",
+        "monetization"
+      ],
+      "explanation": "Monetisation is how value created turns into revenue."
+    },
+    {
+      "id": "1.2b.4",
+      "type": "scenario",
+      "lesson": 2,
+      "difficulty": 3,
+      "competency": "DECISION_MAKING",
+      "objective": "Fair capture",
+      "prompt": "Your workbook helps buyers a lot. Sales are steady at ₹299. A friend suggests ₹2,999 with a fake 'only 10 left' timer. What is the best reasoning?",
+      "options": [
+        "Do it — higher capture is always better",
+        "Test a moderately higher price honestly and watch refunds and repeat buyers; never use fake scarcity",
+        "Make it free",
+        "Raise the price and remove the content to cut costs"
+      ],
+      "answer": 1,
+      "explanation": "Price can be tested, but fake scarcity captures value by deceiving customers, destroying trust."
+    },
+    {
+      "id": "1.2b.5",
+      "type": "written",
+      "lesson": 2,
+      "difficulty": 2,
+      "competency": "STRATEGY",
+      "objective": "Capture mechanisms",
+      "prompt": "Which value-capture mechanism fits your audience best right now, and why? Mention one trade-off.",
+      "keywords": [
+        "audience",
+        "trust",
+        "price",
+        "product",
+        "sponsor",
+        "membership",
+        "trade-off"
+      ],
+      "rubric": [
+        "Chooses one mechanism clearly",
+        "Reasons from the audience's situation (size, needs, budget)",
+        "Names a real trade-off",
+        "Mentions how trust is protected"
+      ],
+      "model": "A low-priced digital workbook fits best: my audience is small (about 2,000) and mostly students with limited budgets, so a ₹299 product is affordable and tests real demand. Trade-off: low revenue per sale, so I need many buyers. Trust is protected because it is directly useful and has a refund promise."
+    }
   ],
   "socratic": {
     "title": "Is it fair to charge for help with suffering?",
     "start": "s1",
     "nodes": {
-      "s1": {"question": "Some people feel that charging money for help with emotional suffering is wrong. What do you think, and why?",
-             "hints": ["What happens to the helper if nobody pays?", "Do doctors and teachers charge?"],
-             "perspectives": "There is a real ethical tension. But unpaid help is often unsustainable, and charging can be fair when the value is real and the price leaves people better off.",
-             "next": [{"label": "Charging is fine", "to": "s2"}, {"label": "It should be free", "to": "s3"}]},
-      "s2": {"question": "What conditions would make charging unfair? Name at least two.",
-             "hints": ["False promises?", "Exploiting desperation?"],
-             "perspectives": "Unfair when the value is exaggerated, when pressure exploits vulnerable people, or when nobody can access any free help.",
-             "next": [{"label": "Continue", "to": "s4"}]},
-      "s3": {"question": "If everything is free, how will the work continue in five years? What assumptions are you making about your time and money?",
-             "hints": ["Who pays your costs?", "What if the day job ends?"],
-             "perspectives": "Free work is funded by someone — often the creator's own exhaustion. A mix of free and paid can keep help widely available.",
-             "next": [{"label": "Continue", "to": "s4"}]},
-      "s4": {"question": "Design a rule for your brand: what will always stay free, and what will be paid?",
-             "hints": ["Core ideas free, guided practice paid?", "Scholarships for those who cannot pay?"],
-             "perspectives": "Many educational brands keep core ideas free and charge for structure, depth, accountability or community — capturing value from those who want more without locking out those in need.",
-             "next": []}
+      "s1": {
+        "question": "Some people feel that charging money for help with emotional suffering is wrong. What do you think, and why?",
+        "hints": [
+          "What happens to the helper if nobody pays?",
+          "Do doctors and teachers charge?"
+        ],
+        "perspectives": "There is a real ethical tension. But unpaid help is often unsustainable, and charging can be fair when the value is real and the price leaves people better off.",
+        "next": [
+          {
+            "label": "Charging is fine",
+            "to": "s2"
+          },
+          {
+            "label": "It should be free",
+            "to": "s3"
+          }
+        ]
+      },
+      "s2": {
+        "question": "What conditions would make charging unfair? Name at least two.",
+        "hints": [
+          "False promises?",
+          "Exploiting desperation?"
+        ],
+        "perspectives": "Unfair when the value is exaggerated, when pressure exploits vulnerable people, or when nobody can access any free help.",
+        "next": [
+          {
+            "label": "Continue",
+            "to": "s4"
+          }
+        ]
+      },
+      "s3": {
+        "question": "If everything is free, how will the work continue in five years? What assumptions are you making about your time and money?",
+        "hints": [
+          "Who pays your costs?",
+          "What if the day job ends?"
+        ],
+        "perspectives": "Free work is funded by someone — often the creator's own exhaustion. A mix of free and paid can keep help widely available.",
+        "next": [
+          {
+            "label": "Continue",
+            "to": "s4"
+          }
+        ]
+      },
+      "s4": {
+        "question": "Design a rule for your brand: what will always stay free, and what will be paid?",
+        "hints": [
+          "Core ideas free, guided practice paid?",
+          "Scholarships for those who cannot pay?"
+        ],
+        "perspectives": "Many educational brands keep core ideas free and charge for structure, depth, accountability or community — capturing value from those who want more without locking out those in need.",
+        "next": []
+      }
     }
   },
   "case": {
@@ -63,16 +233,162 @@
     "company": "Gujarat Cooperative Milk Marketing Federation (Amul)",
     "body": "## Background\nIn 1946, dairy farmers in Kaira district, Gujarat, formed a cooperative after struggling with the prices paid by private middlemen. The cooperative grew under the leadership of Tribhuvandas Patel and later Dr. Verghese Kurien, and the model was expanded nationally through India's Operation Flood programme from 1970.\n\n## The value problem\nFarmers created the value (milk), but intermediaries controlled collection, processing and access to city markets, so a large share of the value was captured further down the chain.\n\n## The redesign\n- Farmers became **owners** of collection, processing and marketing through village cooperatives.\n- The brand **Amul** built consumer trust and allowed the cooperative to sell processed products (butter, milk powder, later many more).\n- Because farmers own the system, more of the consumer's rupee flows back to them than under the earlier middleman model.\n\n## Lessons\n1. Who owns the system decides who captures the value.\n2. A trusted brand lets producers capture value that would otherwise go to intermediaries.\n3. For creators: platforms are today's intermediaries. Owning direct channels (email list, your own products) increases the share of value you capture.",
     "questions": [
-      {"q": "Who created the value of milk, and who captured most of it before the cooperative?", "model": "Farmers created it; intermediaries who controlled collection and market access captured a large share."},
-      {"q": "Which 'intermediaries' sit between you and your audience, and how could you own more of the chain?", "model": "Platforms like YouTube and Instagram control distribution and ad revenue. Building an email list, selling your own products and a community you control lets you capture more value directly."}
+      {
+        "q": "Who created the value of milk, and who captured most of it before the cooperative?",
+        "model": "Farmers created it; intermediaries who controlled collection and market access captured a large share."
+      },
+      {
+        "q": "Which 'intermediaries' sit between you and your audience, and how could you own more of the chain?",
+        "model": "Platforms like YouTube and Instagram control distribution and ad revenue. Building an email list, selling your own products and a community you control lets you capture more value directly."
+      }
     ],
     "sources": "Based on the publicly documented history of the Kaira cooperative, Amul and Operation Flood. Dates are those commonly cited; figures intentionally omitted."
   },
   "assignment": {
     "title": "From → To → Because",
     "task": "Write a From → To → Because statement for one offer you might create. Then list (a) one way to raise belief, (b) one way to reduce effort for the customer, (c) one fair price range with your reasoning.",
-    "rubric": ["'From' uses the customer's own words and a specific pain", "'To' is a concrete, observable result", "'Because' explains a believable mechanism", "Belief, effort and price ideas are specific and honest"],
+    "rubric": [
+      "'From' uses the customer's own words and a specific pain",
+      "'To' is a concrete, observable result",
+      "'Because' explains a believable mechanism",
+      "Belief, effort and price ideas are specific and honest"
+    ],
     "model": "From: 'I replay conversations for hours and can't sleep.' To: 'Within 3 weeks I can catch a replay loop and return to the present in under 5 minutes.' Because: a short nightly journaling method based on noticing thoughts without fighting them. Belief: share two anonymised before/after reflections from beta readers. Effort: 10-minute daily prompts. Price: ₹299–₹499 — affordable for students and low risk for a first product."
   },
-  "simulation": "sim_pricing_first_product"
+  "simulation": "sim_pricing_first_product",
+  "intro": "Why do people pay for anything? This chapter answers by separating what something costs to make from what it is worth to the person who uses it. You will learn how perceived value and willingness to pay work, why the same product can be worth ₹50 to one person and ₹5,000 to another, and why creating value is not the same as capturing it. Many valuable things, such as Wikipedia, open-source software and free videos, capture little value for their creators. Others capture value through a model built around free value. Understanding this gap is essential for an education creator who gives away a lot and still needs revenue.",
+  "objectives": [
+    "Explain perceived value and willingness to pay with examples",
+    "Distinguish cost, price and value",
+    "Explain why creating value does not guarantee capturing it",
+    "Calculate consumer surplus in a simple example",
+    "Identify ways a creator can capture value without exploiting the audience",
+    "Write a 'from → to → because' value statement for an offer"
+  ],
+  "inquiry": [
+    {
+      "q": "What is the difference between the price of something and its value to you? Give an example where they differ a lot.",
+      "angle": "clarifying concepts",
+      "hint": "Water in a desert; a course that changed your career."
+    },
+    {
+      "q": "Is value a property of a product, or of the relationship between a product and a person?",
+      "angle": "clarifying concepts",
+      "hint": "Same product, different buyers."
+    },
+    {
+      "q": "You assume people will pay more for deeper content. What evidence do you have?",
+      "angle": "challenging assumptions",
+      "hint": "Willingness to pay is revealed by behaviour."
+    },
+    {
+      "q": "Why do you believe free content is 'not valued'? Where did that belief come from?",
+      "angle": "examining beliefs",
+      "hint": "Some free things are deeply valued; they just don't capture money."
+    },
+    {
+      "q": "'People don't pay for knowledge online' — fact or opinion? What examples contradict it?",
+      "angle": "fact vs opinion",
+      "hint": "Paid courses, books, memberships."
+    },
+    {
+      "q": "If you give away your best ideas free, are you destroying your ability to capture value, or building it?",
+      "angle": "challenging assumptions",
+      "hint": "Trust and audience as assets."
+    },
+    {
+      "q": "A product creates huge value and its creator earns nothing. Is that a failure? For whom?",
+      "angle": "exposing contradictions",
+      "hint": "Wikipedia, open-source software."
+    },
+    {
+      "q": "Is charging what people are willing to pay always fair? When might it not be?",
+      "angle": "examining beliefs",
+      "hint": "Vulnerability and necessity."
+    },
+    {
+      "q": "Which part of your audience gets the most value from you and pays you the least? What, if anything, should change?",
+      "angle": "independent reasoning",
+      "hint": "Not every value gap needs closing."
+    },
+    {
+      "q": "Design a way to capture value that makes your free content better, not worse.",
+      "angle": "independent reasoning",
+      "hint": "Paid depth, community or convenience on top of free ideas."
+    }
+  ],
+  "cases": [
+    {
+      "title": "Red Hat: capturing value from software anyone can copy for free",
+      "company": "Red Hat, Inc. (Linux and open-source software)",
+      "body": "## Background\nLinux is an open-source operating system started by Linus Torvalds in 1991. Anyone can download, use, copy and modify it for free under its licence. Thousands of volunteers and companies contributed to it, creating enormous value: today Linux runs a large share of the world's servers, cloud systems and Android phones.\n\n## The value-capture puzzle\nIf the software is free and legally copyable, how can anyone make money from it? Red Hat, founded in 1993, built a business around Linux without owning it.\n\n## The model\n- Red Hat packaged Linux into a tested, stable version for businesses (Red Hat Enterprise Linux).\n- Customers paid for **subscriptions** that gave them certified updates, security fixes, technical support and guarantees that the software would work with other business systems.\n- Red Hat contributed heavily to open-source projects, which kept its reputation and influence in the community.\n\nBusinesses were not paying for the code, which was free. They were paying for reliability, accountability and reduced risk.\n\n## Results\nRed Hat became the first open-source company to pass $1 billion in annual revenue (around 2012), and in 2019 IBM completed its acquisition of Red Hat for about $34 billion.\n\n## Evidence to examine\nRed Hat's model was also criticised at times by parts of the open-source community, especially in later years over changes to how source code was made available. Figures are as publicly reported.",
+      "questions": [
+        {
+          "q": "What did Red Hat's customers actually pay for, if the code was free?",
+          "model": "Reduced risk and convenience: tested and certified versions, security updates, support, and someone accountable if things went wrong. The value captured was in reliability, not the code."
+        },
+        {
+          "q": "How is this similar to a creator who gives ideas away free in videos?",
+          "model": "The ideas are freely available, as the code is. A creator can capture value through structure, guidance, accountability, community and convenience, such as a guided programme or cohort, rather than charging for the ideas themselves."
+        },
+        {
+          "q": "What risk does a business face when it captures value from something a community created for free?",
+          "model": "If the community feels exploited, trust and goodwill can collapse. Red Hat's contributions to open source protected that relationship; a creator must similarly keep giving genuine free value and avoid fencing off what was promised as free."
+        }
+      ],
+      "sources": "Based on public histories of Linux and Red Hat, Red Hat's financial announcements and IBM's 2019 acquisition announcement; figures as publicly reported."
+    }
+  ],
+  "assignments": [
+    {
+      "title": "Value ladder: free, low-cost and premium",
+      "task": "Design a value ladder for your business with three levels: free, low-cost (under ₹500) and premium. For each level, describe who it is for, the specific value they get, what you capture (money, trust, data, referrals), and why someone would move up. Then explain how the free level stays genuinely valuable on its own.",
+      "rubric": [
+        "Each level has a clear audience and specific value",
+        "Explains what is captured at each level",
+        "Movement between levels is driven by value, not pressure",
+        "The free level is genuinely useful on its own",
+        "Prices are reasoned from value, not copied"
+      ],
+      "model": "Free: weekly videos explaining why overthinking happens (for anyone curious; captures trust and audience). ₹299: a 21-day guided journal (for people who want structure; captures money and feedback). ₹2,499: an 8-week cohort with live sessions (for people who want accountability and community). The free videos stay complete on their own; paid levels add structure and support, not missing pieces."
+    }
+  ],
+  "practice": [
+    {
+      "title": "Observe willingness to pay",
+      "skills": [
+        "observation",
+        "evidence"
+      ],
+      "task": "Find three products in your niche at very different prices (for example ₹199, ₹1,999, ₹19,999). Record exactly what each offers. Using only that evidence, explain what extra value the higher prices claim to give.",
+      "model": "₹199 e-book: information. ₹1,999 course: structure and exercises. ₹19,999 programme: live coaching, community and accountability. Higher prices claim to add guidance, personal attention and commitment, not more information."
+    },
+    {
+      "title": "Question a pricing belief",
+      "skills": [
+        "questioning",
+        "assumptions"
+      ],
+      "task": "Write the belief 'My audience is young, so they can only pay ₹99.' List four questions that would test it and the assumptions inside it.",
+      "model": "Assumptions: age determines ability to pay; price is the main barrier; all young viewers are alike. Questions: what do they already pay for (apps, coaching)? Did anyone ask for a paid option? What would a ₹499 pilot show? Are there working professionals in the audience?"
+    },
+    {
+      "title": "Spot bias in value judgements",
+      "skills": [
+        "biases",
+        "contradictions"
+      ],
+      "task": "Recall a time you thought something was overpriced and later paid for it happily, or the reverse. Name the bias or shift in perception, and the contradiction in your earlier judgement.",
+      "model": "I thought a ₹2,000 microphone was overpriced, then bought one after hearing the difference. My earlier judgement anchored on my old ₹300 mic. The contradiction: I judged value without experiencing the benefit."
+    },
+    {
+      "title": "Reason to a fair price",
+      "skills": [
+        "reasoning",
+        "conclusions"
+      ],
+      "task": "For one planned offer, reason from the value delivered, alternatives your audience considers and your costs to a price range. State the conclusion and what evidence would change it.",
+      "model": "Value: saves people months of trial and error; alternatives: a ₹800 book plus their own effort, or a ₹1,500 workshop. Costs: about 40 hours to make. Conclusion: ₹499–₹999 for a self-paced journal, tested with a ₹699 pilot. Change it if fewer than 1% of engaged viewers buy, or if refunds exceed 10%."
+    }
+  ]
 }

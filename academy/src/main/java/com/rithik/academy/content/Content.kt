@@ -56,17 +56,30 @@ data class CaseStudy(val title: String, val company: String, val body: String, v
 
 data class Assignment(val title: String, val task: String, val rubric: List<String>, val model: String)
 
+/** One of the 10 standalone Socratic questions per chapter (progressively harder). */
+data class InquiryQuestion(val q: String, val angle: String, val hint: String)
+
+/** Critical-thinking exercise. `skills` are drawn from [ContentAudit.THINKING_SKILLS]. */
+data class Practice(val title: String, val skills: List<String>, val task: String, val model: String)
+
 data class ChapterContent(
     val level: Int,
     val chapter: Int,
     val lessons: List<Lesson>,
     val questions: List<Question>,
     val socratic: SocraticTree,
-    val case: CaseStudy,
-    val assignment: Assignment,
+    val cases: List<CaseStudy>,
+    val assignments: List<Assignment>,
     val simulationId: String,
     val conceptIds: List<String>,
-)
+    val intro: String = "",
+    val objectives: List<String> = emptyList(),
+    val inquiry: List<InquiryQuestion> = emptyList(),
+    val practice: List<Practice> = emptyList(),
+) {
+    val case: CaseStudy get() = cases.first()
+    val assignment: Assignment get() = assignments.first()
+}
 
 data class Concept(
     val id: String, val term: String, val ref: String?, val def: String, val explain: String,
@@ -137,16 +150,22 @@ object ContentParser {
             SocraticNode(k, n.getString("question"), n.strs("hints"), n.optString("perspectives"),
                 n.optJSONArray("next")?.let { a -> (0 until a.length()).map { a.getJSONObject(it).let { x -> x.getString("label") to x.getString("to") } } } ?: emptyList())
         }
-        val c = o.getJSONObject("case")
-        val a = o.getJSONObject("assignment")
+        fun case(c: JSONObject) = CaseStudy(c.getString("title"), c.optString("company"), c.getString("body"),
+            c.getJSONArray("questions").let { q -> (0 until q.length()).map { q.getJSONObject(it).let { x -> CaseQuestion(x.getString("q"), x.getString("model")) } } },
+            c.optString("sources"))
+        fun assignment(a: JSONObject) = Assignment(a.getString("title"), a.getString("task"), a.strs("rubric"), a.optString("model"))
+        fun objs(name: String): List<JSONObject> = o.optJSONArray(name)?.let { a -> (0 until a.length()).map { a.getJSONObject(it) } } ?: emptyList()
+        // "case"/"assignment" (single, original format) are read first, then any in "cases"/"assignments".
+        val cases = listOfNotNull(o.optJSONObject("case")?.let(::case)) + objs("cases").map(::case)
+        val assignments = listOfNotNull(o.optJSONObject("assignment")?.let(::assignment)) + objs("assignments").map(::assignment)
         return ChapterContent(
             level, chapter, lessons(level, chapter, md), qs,
             SocraticTree(s.optString("title"), s.getString("start"), nodes),
-            CaseStudy(c.getString("title"), c.optString("company"), c.getString("body"),
-                c.getJSONArray("questions").let { q -> (0 until q.length()).map { q.getJSONObject(it).let { x -> CaseQuestion(x.getString("q"), x.getString("model")) } } },
-                c.optString("sources")),
-            Assignment(a.getString("title"), a.getString("task"), a.strs("rubric"), a.optString("model")),
+            cases, assignments,
             o.optString("simulation"), o.strs("concepts"),
+            intro = o.optString("intro"), objectives = o.strs("objectives"),
+            inquiry = objs("inquiry").map { InquiryQuestion(it.getString("q"), it.optString("angle"), it.optString("hint")) },
+            practice = objs("practice").map { Practice(it.getString("title"), it.strs("skills"), it.getString("task"), it.optString("model")) },
         )
     }
 

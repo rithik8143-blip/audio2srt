@@ -1,0 +1,119 @@
+{
+  "concepts": ["cognitive_bias", "confirmation_bias", "overconfidence", "loss_aversion", "anchoring", "social_proof", "status_quo_bias", "sunk_cost"],
+  "simulation": "sim_validate_app",
+  "intro": "A cognitive bias is a mental shortcut that errs in a consistent direction. This chapter studies the biases most likely to mislead a founder and most often used on customers: confirmation bias, overconfidence, the planning fallacy and hindsight bias, which distort how we read evidence; and loss aversion, anchoring, social proof, status quo bias and sunk-cost thinking, which distort how we choose. You will see the classic experiments behind each one, learn where the evidence is strong and where it is contested, and build practical habits such as prediction logs and disconfirmation tests. Understanding these biases protects your own decisions and prepares you to influence your audience honestly rather than manipulatively.",
+  "objectives": [
+    "Define a cognitive bias and distinguish it from a random error",
+    "Explain confirmation bias, overconfidence, the planning fallacy and hindsight bias using research examples",
+    "Use reference-class forecasting and prediction logs to correct planning and hindsight errors",
+    "Explain loss aversion, anchoring, social proof and status quo bias, including debates about their strength",
+    "Identify biases inside a real marketing message and judge whether their use is honest",
+    "Apply a 'future value only' test to decide whether to continue a project"
+  ],
+  "questions": [
+    {"id": "2.3.1", "type": "mcq", "lesson": 1, "difficulty": 1, "competency": "PROBLEM_SOLVING", "objective": "Confirmation bias",
+     "prompt": "In the 2-4-6 task, why do most people fail to find the rule?",
+     "options": ["The rule is mathematically complex", "They only test sequences that fit their guess instead of sequences that could break it", "They are not given enough time", "They test too many sequences"],
+     "answer": 1, "explanation": "People test to confirm, not to disprove. Testing 1-2-3 would have revealed that the rule was simply 'any increasing numbers'."},
+    {"id": "2.3.2", "type": "tf", "lesson": 1, "difficulty": 2, "competency": "PROBLEM_SOLVING", "objective": "Biased assimilation",
+     "prompt": "In the 1979 death-penalty study, reading the same mixed evidence made both sides' views more moderate.",
+     "answer": false, "explanation": "Each side rated supporting studies as stronger, and both became more certain. The same evidence polarised them."},
+    {"id": "2.3.3", "type": "scenario", "lesson": 1, "difficulty": 2, "competency": "DECISION_MAKING", "objective": "Reference-class forecasting",
+     "prompt": "You feel sure your next course will take 3 weeks to build. Your last four projects took 6, 8, 5 and 7 weeks. What is the best planning estimate?",
+     "options": ["3 weeks — this time you know what you're doing", "About 6–7 weeks, based on past similar projects", "1 week if you work harder", "Don't estimate; just start"],
+     "answer": 1, "explanation": "Reference-class forecasting uses actual outcomes of similar projects (average 6.5 weeks) rather than the inside feeling, which suffers from the planning fallacy."},
+    {"id": "2.3.4", "type": "fill", "lesson": 1, "difficulty": 1, "competency": "PROBLEM_SOLVING", "objective": "Hindsight bias",
+     "prompt": "The 'I knew it all along' effect is called ______ bias.",
+     "accept": ["hindsight", "hindsight bias"], "explanation": "After learning an outcome, people believe it was more predictable than it was, which makes learning from the past harder."},
+    {"id": "2.3.5", "type": "mcq", "lesson": 1, "difficulty": 3, "competency": "PROBLEM_SOLVING", "objective": "Evaluate a popular claim",
+     "prompt": "Which statement about the Dunning–Kruger effect is most accurate?",
+     "options": ["It proves that unskilled people believe they are experts", "Low performers often overestimate themselves, but part of the famous pattern may be a statistical artefact and the popular version exaggerates the data", "It has been completely disproven", "It only applies to IQ tests"],
+     "answer": 1, "explanation": "The original finding is real in a narrower form; critics point to regression to the mean and general above-average self-ratings. The meme goes beyond the studies."},
+    {"id": "2.3.6", "type": "match", "lesson": 2, "difficulty": 2, "competency": "MARKETING", "objective": "Name the bias",
+     "prompt": "Match each message to the main bias it uses.",
+     "pairs": [["'Was ₹4,999, now ₹1,499'", "Anchoring"], ["'Don't lose your progress — renew today'", "Loss aversion"], ["'Join 10,000 students'", "Social proof"], ["Trial converts to paid automatically", "Status quo bias"]],
+     "explanation": "A reference price anchors, threatened loss uses loss aversion, others' behaviour is social proof, and automatic continuation exploits the default."},
+    {"id": "2.3.7", "type": "tf", "lesson": 2, "difficulty": 2, "competency": "RISK", "objective": "Loss aversion debate",
+     "prompt": "Researchers agree that losses always weigh exactly twice as much as gains in every situation.",
+     "answer": false, "explanation": "Early estimates suggested about 2×, but the size varies and critics such as Gal and Rucker (2018) argue many effects have other explanations. It is weaker for small, routine amounts."},
+    {"id": "2.3.8", "type": "numeric", "lesson": 2, "difficulty": 2, "competency": "DECISION_MAKING", "objective": "Expected value vs loss aversion",
+     "prompt": "A coin flip wins ₹1,500 or loses ₹1,000 with equal chance. What is its expected value in rupees?",
+     "answer": 250, "tolerance": 0, "explanation": "0.5 × 1,500 − 0.5 × 1,000 = ₹250. Many people still refuse because the possible loss feels larger than the gain."},
+    {"id": "2.3.9", "type": "scenario", "lesson": 2, "difficulty": 3, "competency": "DECISION_MAKING", "objective": "Sunk cost",
+     "prompt": "You've spent 6 months and ₹30,000 on a course that has sold 4 copies despite two relaunches. A new, validated idea has 20 pre-orders. What reasoning is best?",
+     "options": ["Continue: you've already invested too much to stop", "Judge only future costs and benefits; pause the old course and move effort to the validated idea", "Spend more on ads to recover the ₹30,000", "Delete everything and quit"],
+     "answer": 1, "explanation": "The ₹30,000 and 6 months are sunk whatever you choose. Future evidence (20 pre-orders vs 4 sales) should decide where effort goes."},
+    {"id": "2.3.10", "type": "written", "lesson": 2, "difficulty": 3, "competency": "COMMUNICATION", "objective": "Honest vs manipulative",
+     "prompt": "Write a launch message for a ₹2,499 programme that uses social proof and a reference price honestly. Then explain what would make each element manipulative.",
+     "keywords": ["testimonial", "real", "price", "compare", "refund", "honest"],
+     "rubric": ["Uses true, specific social proof", "Uses a reference comparison that is real and relevant", "Explains what would make each manipulative (fake numbers, invented prices, false scarcity)", "Respects the buyer's ability to decide"],
+     "model": "'47 people completed the pilot; here are three of their reflections (shared with permission). The programme costs ₹2,499 — less than two typical ₹1,500 workshops — with a 7-day refund.' It becomes manipulative if the 47 is inflated, testimonials are invented or cherry-picked to mislead, the comparison is to a price no one pays, or fake deadlines pressure the buyer."}
+  ],
+  "socratic": {
+    "title": "Which of your beliefs is protected by bias?",
+    "start": "s1",
+    "nodes": {
+      "s1": {"question": "Write one belief about your business you feel very sure of.", "hints": ["About your audience, your content or your future income"], "perspectives": "Strong certainty is where bias does its best work, because we stop checking.", "next": [{"label": "Continue", "to": "s2"}]},
+      "s2": {"question": "What evidence first gave you this belief? Did you go looking for it, or did it find you?", "hints": ["Comments, one success, someone's advice?"], "perspectives": "Evidence we sought to confirm a hope is weaker than evidence that surprised us.", "next": [{"label": "I sought it", "to": "s3"}, {"label": "It surprised me", "to": "s4"}]},
+      "s3": {"question": "What result would prove this belief wrong? Have you ever looked for that result?", "hints": ["Think of the 2-4-6 task: test 1-2-3"], "perspectives": "If you cannot name a disconfirming result, the belief is not yet testable.", "next": [{"label": "Continue", "to": "s5"}]},
+      "s4": {"question": "Surprising evidence is valuable. Has anything since then contradicted it? How did you react?", "hints": ["Did you explain it away?"], "perspectives": "Even beliefs born from good evidence can become protected over time.", "next": [{"label": "Continue", "to": "s5"}]},
+      "s5": {"question": "What is the smallest, cheapest test you could run this week that might prove you wrong?", "hints": ["A post, a question, a look at analytics"], "perspectives": "The habit of seeking disconfirmation is more valuable than being right about any single belief.", "next": []}
+    }
+  },
+  "inquiry": [
+    {"q": "What is the difference between a bias and simply being wrong?", "angle": "clarifying concepts", "hint": "Random versus systematic error."},
+    {"q": "Is having strong opinions a problem? When does conviction become confirmation bias?", "angle": "clarifying concepts", "hint": "Look at how you treat contrary evidence."},
+    {"q": "You learned about biases in this chapter. Does that make you less biased? What would show it?", "angle": "challenging assumptions", "hint": "Knowledge versus changed behaviour."},
+    {"q": "Which of your beliefs about yourself have you never tested?", "angle": "examining beliefs", "hint": "'I'm bad with money', 'I'm not a salesperson'…"},
+    {"q": "Someone says 'People always follow the crowd.' Is that an observation, a statistic or an opinion?", "angle": "fact vs opinion", "hint": "Asch's participants answered independently most of the time."},
+    {"q": "Loss aversion is described as a bias. But isn't being careful about losses sensible when you have little money?", "angle": "challenging assumptions", "hint": "Distinguish rational caution from distorted weighting."},
+    {"q": "You warn your audience about manipulation, yet you use social proof in your launch. Is that a contradiction?", "angle": "exposing contradictions", "hint": "True information versus deceptive pressure."},
+    {"q": "When you explain why a past video failed, how much of your explanation existed before you saw the numbers?", "angle": "examining beliefs", "hint": "Hindsight bias; check your prediction log."},
+    {"q": "If biases are everywhere, can anyone be objective? What would 'objective' mean in practice?", "angle": "independent reasoning", "hint": "Processes like peer review and pre-registration."},
+    {"q": "Design one rule for your business that would protect you from your two most likely biases, even on a tired day.", "angle": "independent reasoning", "hint": "Rules work better than willpower."}
+  ],
+  "cases": [
+    {
+      "title": "New Coke (1985): research that answered the wrong question",
+      "company": "The Coca-Cola Company",
+      "body": "## Background\nBy the early 1980s, Coca-Cola's US market share had been slipping for years, while Pepsi promoted the 'Pepsi Challenge', blind taste tests in which many participants preferred Pepsi's sweeter taste. Coca-Cola's leadership concluded that taste was the problem.\n\n## The research\nThe company developed a sweeter formula and ran very large taste tests; the figure commonly cited is around 200,000 consumers. In blind tests, the new formula beat both the original Coke and Pepsi. Some focus groups showed strong negative reactions to the idea of *replacing* Coke, but the taste-test results dominated the decision.\n\n## The decision and the reaction\nOn 23 April 1985 the company launched 'New Coke' and stopped producing the original formula. The backlash was intense: tens of thousands of complaint calls and letters, protest groups and heavy media coverage. People were not mainly complaining about taste; they felt something that belonged to them had been taken away. On 11 July 1985, 79 days after the launch, the company brought back the original formula as 'Coca-Cola Classic'.\n\n## Biases at work\n- **Confirmation bias and narrow framing:** the research tested sips of taste, the question leadership already believed mattered, rather than attachment and identity.\n- **Discounting disconfirming evidence:** negative reactions in some focus groups were treated as noise.\n- **Loss aversion among customers:** removing the original made it a loss, not a choice.\n\n## Different interpretations\nSome later commentators claimed it was a deliberate marketing stunt; the company has denied this, and there is no good evidence for it. Sales of Coca-Cola did rise after Classic returned, which shows how surprising the outcome was.",
+      "questions": [
+        {"q": "What question did the research answer, and what question did it fail to ask?", "model": "It answered 'Which formula do people prefer in a blind sip?' It failed to ask 'How will people feel if the original is taken away?', which concerned identity, attachment and loss, not taste."},
+        {"q": "Which bias explains how strong negative focus-group reactions were overlooked?", "model": "Confirmation bias and biased assimilation: evidence fitting leadership's belief (taste wins) was weighted heavily; contrary signals were dismissed as unrepresentative."},
+        {"q": "If you planned to replace a much-loved free resource of yours with a 'better' version, what would you test first?", "model": "Test attachment as well as quality: ask people what the original means to them, keep the old version available during a transition, and watch behaviour rather than ratings of the new version alone."}
+      ],
+      "sources": "Based on widely published accounts of the 1985 New Coke launch, including Coca-Cola's own historical statements; research figures are as commonly reported and approximate."
+    },
+    {
+      "title": "Kodak and digital photography: status quo bias inside a company",
+      "company": "Eastman Kodak Company",
+      "body": "## Background\nFor most of the twentieth century Kodak dominated photography in the United States, earning much of its profit from film, chemicals and photo processing, which were high-margin products that customers bought again and again.\n\n## The early invention\nIn 1975 Steven Sasson, an engineer at Kodak, built one of the first digital camera prototypes. It was about the size of a toaster, recorded 0.01-megapixel black-and-white images to cassette tape, and took around 23 seconds to save each picture. Sasson has described management's reaction as interested but cautious, since the technology threatened the film business.\n\n## What happened next\nThe popular story says Kodak 'ignored digital'. The truth is more complicated. Kodak invested heavily in digital technology, held important patents and for a period in the mid-2000s was among the top sellers of digital cameras in the US. But digital cameras earned thin margins compared with film, and the real shift was towards sharing photos on phones and the internet, where printing mattered far less. Kodak's revenue and profits fell, and the company filed for bankruptcy protection in January 2012, emerging in 2013 as a much smaller firm.\n\n## Biases at work\n- **Status quo bias:** the existing film model felt safer than an uncertain new one.\n- **Loss aversion:** moving to digital meant giving up very profitable film revenue, a certain loss now for an uncertain gain later.\n- **Sunk costs:** huge investments in film factories and processing networks.\n- **Confirmation bias:** evidence that consumers still loved prints was easier to accept than evidence that habits were changing.\n\n## Evidence to examine\nKodak's story is often oversimplified in business talks. Other film companies such as Fujifilm survived partly by moving into very different industries, suggesting the problem was the business model, not just the camera.",
+      "questions": [
+        {"q": "Why is 'Kodak ignored digital' an inaccurate summary, and what is a better one?", "model": "Kodak invented early digital technology and sold many digital cameras. A better summary: Kodak struggled to replace a highly profitable film business model, and the value moved to phones and online sharing, where Kodak had little advantage."},
+        {"q": "Which biases make a profitable existing business slow to change? Give one sign of each.", "model": "Status quo bias (new projects must prove far more than old ones), loss aversion (focus on revenue lost rather than future gains), and sunk cost (pointing to past investment as a reason to continue)."},
+        {"q": "What is the 'film business' in your own plans, something comfortable you might protect too long?", "model": "A good answer names a specific comfortable format or income source (for example, long videos or a single platform), shows evidence that habits may be shifting, and proposes a small experiment in the new direction."}
+      ],
+      "sources": "Based on widely published accounts, including Steven Sasson's interviews about the 1975 prototype and public reporting of Kodak's 2012 Chapter 11 filing; details are summarised and approximate."
+    }
+  ],
+  "assignments": [
+    {
+      "title": "Disconfirm your favourite business belief",
+      "task": "Choose your strongest belief about your audience or business. Write: (1) the belief, (2) the evidence that created it, (3) the result that would prove it wrong, (4) a test you can run within 14 days, decided before you look at any data, and (5) after running it, what you found and how your belief changed (or why it did not).",
+      "rubric": ["Belief is specific and testable", "Original evidence is honestly described, including how it was found", "A disconfirming result is defined in advance", "Test is practical and fair (not designed to confirm)", "Reports results honestly, including uncomfortable ones"],
+      "model": "Belief: my audience prefers long essays. Evidence: praise in comments. Disconfirming result: practical videos have higher retention and subscriber gain. Test: compare the last 20 videos' average view duration and subscribers gained per 1,000 views. Result: practical videos gained 2× subscribers; essays had more comments. Revised belief: essays build engagement among a core group; practical videos grow the audience."
+    },
+    {
+      "title": "Bias audit of a real launch page",
+      "task": "Find a real course or product launch page in your niche. List every psychological lever it uses (anchors, scarcity, social proof, loss framing, defaults). For each, state what would make it honest and whether you can verify it. Then rewrite the three most questionable elements in an honest form.",
+      "rubric": ["Identifies at least five levers correctly", "Applies a clear honesty test to each (true, relevant, not pressuring)", "Distinguishes what can be verified from what cannot", "Rewrites three elements honestly while still persuasive"],
+      "model": "Levers: strike-through price ₹9,999 (cannot verify anyone paid it, so questionable), countdown timer (reset on reload, so false urgency), '12,000 students' (unverifiable), testimonials with full names (probably genuine), auto-renewing membership (default). Rewrites: show the actual price only; state a real enrolment deadline tied to a live cohort start date; replace '12,000 students' with 'students from the last cohort said…' with real quotes."
+    }
+  ],
+  "practice": [
+    {"title": "Observe confirmation in a discussion", "skills": ["observation", "biases"], "task": "Read a comment thread where people disagree about a psychology or self-help topic. Note three moments where someone treats weak supporting evidence as strong or dismisses strong contrary evidence. Quote the exact words.", "model": "One commenter cites 'my cousin tried it and it worked' as proof while dismissing a linked study as 'paid research'. That is biased assimilation: personal anecdote for, systematic evidence against."},
+    {"title": "Interrogate a statistic", "skills": ["questioning", "evidence"], "task": "Take the claim 'losses hurt twice as much as gains'. Write five questions you would ask before using it in a video, and answer the ones you can from this chapter.", "model": "Questions: twice according to which study? For what amounts? In which populations? Has it been challenged? Does it apply to routine purchases? Answers: early prospect-theory estimates; debated by Gal and Rucker (2018); weaker for small, routine amounts. Conclusion: say 'losses often feel bigger than equal gains', not 'exactly twice'."},
+    {"title": "Find the contradiction and the assumption", "skills": ["contradictions", "assumptions"], "task": "A creator says, 'I never follow trends — I just make what my audience asks for in the comments.' Identify the contradiction and the hidden assumption.", "model": "Contradiction: following comment requests is a form of social proof, following a local crowd. Assumption: commenters represent the whole audience. Silent viewers may want different things."},
+    {"title": "Decide using future value only", "skills": ["reasoning", "conclusions"], "task": "List one ongoing project of yours. Write what you have spent on it (time, money), then cover that list. Using only future costs and benefits, reason to a decision: continue, change or stop. State what evidence would reverse your decision.", "model": "Project: weekly podcast. Spent: 40 hours, ₹8,000. Future: 4 hours a week, 60 listeners, no growth in 10 weeks, while Shorts take 2 hours and add 100 subscribers a week. Conclusion: pause the podcast for 8 weeks and redirect the hours. Reverse if listeners ask for it in numbers or one episode grows past 300 plays."}
+  ]
+}

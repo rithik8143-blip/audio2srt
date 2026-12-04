@@ -150,7 +150,7 @@ fun LibraryScreen(nav: NavHostController) {
             app.curriculum.levels.forEach { lv -> (1..10).forEach { ch ->
                 c.chapter(lv.no, ch)?.let { cc ->
                     cc.lessons.forEach { l -> out += SearchDoc("Lessons", "${l.key} ${l.title}", "lesson/${l.key}", l.sections.joinToString("\n") { it.title + "\n" + it.body }, 2) }
-                    out += SearchDoc("Cases", cc.case.title, "case/${lv.no}/$ch", cc.case.body)
+                    cc.cases.forEachIndexed { i, k -> out += SearchDoc("Cases", k.title, "case/${lv.no}/$ch?i=$i", k.body) }
                 }
             } }
             c.glossary.forEach { k -> out += SearchDoc("Concepts", k.term, "concept/${k.id}", "${k.def}\n${k.explain}\n${k.example}", 5) }

@@ -1,58 +1,214 @@
 {
-  "concepts": ["incentive", "perverse_incentive", "goodharts_law", "intrinsic_motivation", "principal_agent", "manipulation"],
+  "concepts": [
+    "incentive",
+    "perverse_incentive",
+    "goodharts_law",
+    "intrinsic_motivation",
+    "principal_agent",
+    "manipulation"
+  ],
   "questions": [
-    {"id": "1.6a.1", "type": "mcq", "lesson": 1, "difficulty": 1, "competency": "LEADERSHIP", "objective": "Incentives",
-     "prompt": "Goodhart's law says…",
-     "options": ["Money is the only incentive", "When a measure becomes a target, it ceases to be a good measure", "People always act rationally", "Targets always improve performance"],
-     "answer": 1, "explanation": "People optimise the target, which can break its link with the real goal."},
-    {"id": "1.6a.2", "type": "scenario", "lesson": 1, "difficulty": 2, "competency": "STRATEGY", "objective": "Metrics shape behaviour",
-     "prompt": "You judge every video only by views. What is the most likely long-term risk?",
-     "options": ["Too much depth", "Drifting towards sensational titles that hurt trust and the mission", "Higher retention", "Lower costs"],
-     "answer": 1, "explanation": "A single attention metric rewards clickbait; balance it with value signals."},
-    {"id": "1.6a.3", "type": "match", "lesson": 1, "difficulty": 2, "competency": "LEADERSHIP", "objective": "Types of incentive",
-     "prompt": "Match the example to the incentive type.",
-     "pairs": [["A ₹2,000 bonus for the editor", "Financial"], ["Being featured as 'member of the month'", "Social"], ["Practising because it brings calm", "Intrinsic"], ["A late-payment fine", "Financial penalty"]],
-     "explanation": "Incentives are not only money."},
-    {"id": "1.6a.4", "type": "tf", "lesson": 1, "difficulty": 2, "competency": "STRATEGY", "objective": "Platform incentives",
-     "prompt": "An ad-funded video platform's incentives are always perfectly aligned with a creator whose mission is reducing overthinking.",
-     "answer": false, "explanation": "Platforms are rewarded for watch time; your mission may sometimes favour less screen time and more practice."},
-    {"id": "1.6b.1", "type": "mcq", "lesson": 2, "difficulty": 2, "competency": "LEADERSHIP", "objective": "Principal-agent",
-     "prompt": "You pay an editor a flat fee per video. Which addition best aligns their incentive with your goal of higher retention?",
-     "options": ["Pay less", "A small bonus when retention beats your average, plus a monthly review", "Pay per hour with no cap", "No feedback at all"],
-     "answer": 1, "explanation": "Reward the outcome you care about, and keep conversation open."},
-    {"id": "1.6b.2", "type": "mcq", "lesson": 2, "difficulty": 2, "competency": "RISK", "objective": "Manipulation",
-     "prompt": "Which is manipulation rather than a fair incentive?",
-     "options": ["A 7-day refund guarantee", "A cohort that genuinely starts on Monday", "A fake countdown timer that resets every visit", "A completion certificate"],
-     "answer": 2, "explanation": "It deceives buyers to create pressure."},
-    {"id": "1.6b.3", "type": "fill", "lesson": 2, "difficulty": 1, "competency": "LEADERSHIP", "objective": "Terms",
-     "prompt": "Someone acting on your behalf, whose interests may differ from yours, is called an ______.",
-     "accept": ["agent"], "explanation": "Principal = you; agent = the person acting for you."},
-    {"id": "1.6b.4", "type": "written", "lesson": 2, "difficulty": 3, "competency": "DECISION_MAKING", "objective": "Affiliate ethics",
-     "prompt": "An affiliate offers 30% commission on a ₹9,999 'remove all anxiety in 7 days' programme. Decide and justify using incentives and trust.",
-     "keywords": ["decline", "unrealistic", "trust", "vulnerable", "commission", "long-term"],
-     "rubric": ["Makes a clear decision", "Identifies the incentive conflict (commission vs audience welfare)", "Notes the unrealistic claim and vulnerable audience", "Considers long-term trust and offers an alternative"],
-     "model": "Decline. The commission rewards me for selling, not for viewers getting better, and the claim is unrealistic for a vulnerable audience. Short-term income would cost long-term trust, which all future revenue depends on. Alternative: explain to viewers how to spot unrealistic promises, and partner only with products I've tested."}
+    {
+      "id": "1.6a.1",
+      "type": "mcq",
+      "lesson": 1,
+      "difficulty": 1,
+      "competency": "LEADERSHIP",
+      "objective": "Incentives",
+      "prompt": "Goodhart's law says…",
+      "options": [
+        "Money is the only incentive",
+        "When a measure becomes a target, it ceases to be a good measure",
+        "People always act rationally",
+        "Targets always improve performance"
+      ],
+      "answer": 1,
+      "explanation": "People optimise the target, which can break its link with the real goal."
+    },
+    {
+      "id": "1.6a.2",
+      "type": "scenario",
+      "lesson": 1,
+      "difficulty": 2,
+      "competency": "STRATEGY",
+      "objective": "Metrics shape behaviour",
+      "prompt": "You judge every video only by views. What is the most likely long-term risk?",
+      "options": [
+        "Too much depth",
+        "Drifting towards sensational titles that hurt trust and the mission",
+        "Higher retention",
+        "Lower costs"
+      ],
+      "answer": 1,
+      "explanation": "A single attention metric rewards clickbait; balance it with value signals."
+    },
+    {
+      "id": "1.6a.3",
+      "type": "match",
+      "lesson": 1,
+      "difficulty": 2,
+      "competency": "LEADERSHIP",
+      "objective": "Types of incentive",
+      "prompt": "Match the example to the incentive type.",
+      "pairs": [
+        [
+          "A ₹2,000 bonus for the editor",
+          "Financial"
+        ],
+        [
+          "Being featured as 'member of the month'",
+          "Social"
+        ],
+        [
+          "Practising because it brings calm",
+          "Intrinsic"
+        ],
+        [
+          "A late-payment fine",
+          "Financial penalty"
+        ]
+      ],
+      "explanation": "Incentives are not only money."
+    },
+    {
+      "id": "1.6a.4",
+      "type": "tf",
+      "lesson": 1,
+      "difficulty": 2,
+      "competency": "STRATEGY",
+      "objective": "Platform incentives",
+      "prompt": "An ad-funded video platform's incentives are always perfectly aligned with a creator whose mission is reducing overthinking.",
+      "answer": false,
+      "explanation": "Platforms are rewarded for watch time; your mission may sometimes favour less screen time and more practice."
+    },
+    {
+      "id": "1.6b.1",
+      "type": "mcq",
+      "lesson": 2,
+      "difficulty": 2,
+      "competency": "LEADERSHIP",
+      "objective": "Principal-agent",
+      "prompt": "You pay an editor a flat fee per video. Which addition best aligns their incentive with your goal of higher retention?",
+      "options": [
+        "Pay less",
+        "A small bonus when retention beats your average, plus a monthly review",
+        "Pay per hour with no cap",
+        "No feedback at all"
+      ],
+      "answer": 1,
+      "explanation": "Reward the outcome you care about, and keep conversation open."
+    },
+    {
+      "id": "1.6b.2",
+      "type": "mcq",
+      "lesson": 2,
+      "difficulty": 2,
+      "competency": "RISK",
+      "objective": "Manipulation",
+      "prompt": "Which is manipulation rather than a fair incentive?",
+      "options": [
+        "A 7-day refund guarantee",
+        "A cohort that genuinely starts on Monday",
+        "A fake countdown timer that resets every visit",
+        "A completion certificate"
+      ],
+      "answer": 2,
+      "explanation": "It deceives buyers to create pressure."
+    },
+    {
+      "id": "1.6b.3",
+      "type": "fill",
+      "lesson": 2,
+      "difficulty": 1,
+      "competency": "LEADERSHIP",
+      "objective": "Terms",
+      "prompt": "Someone acting on your behalf, whose interests may differ from yours, is called an ______.",
+      "accept": [
+        "agent"
+      ],
+      "explanation": "Principal = you; agent = the person acting for you."
+    },
+    {
+      "id": "1.6b.4",
+      "type": "written",
+      "lesson": 2,
+      "difficulty": 3,
+      "competency": "DECISION_MAKING",
+      "objective": "Affiliate ethics",
+      "prompt": "An affiliate offers 30% commission on a ₹9,999 'remove all anxiety in 7 days' programme. Decide and justify using incentives and trust.",
+      "keywords": [
+        "decline",
+        "unrealistic",
+        "trust",
+        "vulnerable",
+        "commission",
+        "long-term"
+      ],
+      "rubric": [
+        "Makes a clear decision",
+        "Identifies the incentive conflict (commission vs audience welfare)",
+        "Notes the unrealistic claim and vulnerable audience",
+        "Considers long-term trust and offers an alternative"
+      ],
+      "model": "Decline. The commission rewards me for selling, not for viewers getting better, and the claim is unrealistic for a vulnerable audience. Short-term income would cost long-term trust, which all future revenue depends on. Alternative: explain to viewers how to spot unrealistic promises, and partner only with products I've tested."
+    }
   ],
   "socratic": {
     "title": "What are you really being rewarded for?",
     "start": "s1",
     "nodes": {
-      "s1": {"question": "When you check your analytics, which number makes you feel good or bad first?",
-             "hints": ["Views? Subscribers? Comments?"],
-             "perspectives": "The number that moves your mood is the incentive actually steering you.",
-             "next": [{"label": "Views or subscribers", "to": "s2"}, {"label": "Comments or messages", "to": "s3"}]},
-      "s2": {"question": "What is the cheapest way to raise that number next month? Would that help your audience?",
-             "hints": ["Shocking titles?", "Trend-chasing?"],
-             "perspectives": "If the cheapest route hurts your mission, add a balancing metric that only real value can move.",
-             "next": [{"label": "Continue", "to": "s4"}]},
-      "s3": {"question": "Which comments matter most to you? Could you count them deliberately?",
-             "hints": ["'This helped me…' comments?"],
-             "perspectives": "Counting value signals turns an intrinsic motive into a measurable goal.",
-             "next": [{"label": "Continue", "to": "s4"}]},
-      "s4": {"question": "What are the long-term consequences of the metric you choose today, three years from now?",
-             "hints": ["What kind of audience will you have built?"],
-             "perspectives": "Metrics compound: they decide what you make, which decides who stays, which decides what your business becomes.",
-             "next": []}
+      "s1": {
+        "question": "When you check your analytics, which number makes you feel good or bad first?",
+        "hints": [
+          "Views? Subscribers? Comments?"
+        ],
+        "perspectives": "The number that moves your mood is the incentive actually steering you.",
+        "next": [
+          {
+            "label": "Views or subscribers",
+            "to": "s2"
+          },
+          {
+            "label": "Comments or messages",
+            "to": "s3"
+          }
+        ]
+      },
+      "s2": {
+        "question": "What is the cheapest way to raise that number next month? Would that help your audience?",
+        "hints": [
+          "Shocking titles?",
+          "Trend-chasing?"
+        ],
+        "perspectives": "If the cheapest route hurts your mission, add a balancing metric that only real value can move.",
+        "next": [
+          {
+            "label": "Continue",
+            "to": "s4"
+          }
+        ]
+      },
+      "s3": {
+        "question": "Which comments matter most to you? Could you count them deliberately?",
+        "hints": [
+          "'This helped me…' comments?"
+        ],
+        "perspectives": "Counting value signals turns an intrinsic motive into a measurable goal.",
+        "next": [
+          {
+            "label": "Continue",
+            "to": "s4"
+          }
+        ]
+      },
+      "s4": {
+        "question": "What are the long-term consequences of the metric you choose today, three years from now?",
+        "hints": [
+          "What kind of audience will you have built?"
+        ],
+        "perspectives": "Metrics compound: they decide what you make, which decides who stays, which decides what your business becomes.",
+        "next": []
+      }
     }
   },
   "case": {
@@ -60,16 +216,162 @@
     "company": "Wells Fargo (United States)",
     "body": "## Background\nWells Fargo, a large US bank, promoted 'cross-selling' — selling more products to each customer — and set demanding sales goals for branch employees.\n\n## What happened\nIn September 2016, US regulators announced that employees had opened large numbers of deposit and credit-card accounts without customers' authorisation (initially reported as around two million accounts; later reviews raised the estimate). The bank agreed to pay $185 million in penalties to regulators and the City of Los Angeles. The chief executive resigned in October 2016, and the bank faced years of further investigations, settlements and restrictions.\n\n## Why it happened (incentive view)\n- Employees were measured and pressured on the **number** of products sold.\n- The cheapest way to hit the number was to open accounts customers didn't need or know about.\n- Senior management was slow to treat the pattern as a system problem rather than individual misconduct.\n\n## Lessons\n1. Measures tied to activity counts can be gamed.\n2. Pressure plus a gameable target produces misconduct, even among ordinary people.\n3. Repairing trust after a scandal costs far more than the short-term gains.",
     "questions": [
-      {"q": "Apply Goodhart's law: what was the measure, what was the real goal, and how did they diverge?", "model": "Measure: products per customer. Real goal: customers who genuinely benefit from more products. Employees hit the measure by opening unwanted accounts, destroying the link with the goal."},
-      {"q": "Which metric in your own business could be gamed in a similar way, and how will you prevent it?", "model": "Subscriber or 'sign-up' counts could be inflated with clickbait or giveaways. Prevent it by pairing them with retention, completion and 'helped me' feedback, and by reviewing quality, not just counts."}
+      {
+        "q": "Apply Goodhart's law: what was the measure, what was the real goal, and how did they diverge?",
+        "model": "Measure: products per customer. Real goal: customers who genuinely benefit from more products. Employees hit the measure by opening unwanted accounts, destroying the link with the goal."
+      },
+      {
+        "q": "Which metric in your own business could be gamed in a similar way, and how will you prevent it?",
+        "model": "Subscriber or 'sign-up' counts could be inflated with clickbait or giveaways. Prevent it by pairing them with retention, completion and 'helped me' feedback, and by reviewing quality, not just counts."
+      }
     ],
     "sources": "Based on public regulatory announcements and widely reported coverage from September–October 2016 onward. Figures are as initially reported."
   },
   "assignment": {
     "title": "Metric audit",
     "task": "List the three metrics you watch most. For each, write: the behaviour it rewards, the cheapest way to hit it, whether that helps or harms your mission, and a balancing metric. Then design one customer incentive that rewards practice, not just watching.",
-    "rubric": ["Metrics are the ones actually watched", "Cheapest route is honestly identified", "Balancing metrics are measurable", "Customer incentive is ethical and supports real progress"],
+    "rubric": [
+      "Metrics are the ones actually watched",
+      "Cheapest route is honestly identified",
+      "Balancing metrics are measurable",
+      "Customer incentive is ethical and supports real progress"
+    ],
     "model": "Views → rewards attention → sensational titles → harms → balance with returning viewers. Subscribers → rewards one-time interest → giveaways → neutral → balance with comments per video. Watch time → rewards length → padding → harms → balance with 'saved' count. Customer incentive: a free monthly live Q&A for people who submit 10 completed journal reflections."
   },
-  "simulation": "sim_sponsorship"
+  "simulation": "sim_sponsorship",
+  "intro": "People respond to incentives, though not always as the designer intended. This chapter shows how rewards, penalties, targets and prices shape behaviour in customers, employees, creators and platforms. You will learn why some incentives backfire (perverse incentives), why a measure stops being useful once it becomes a target (Goodhart's law), how the interests of a principal and an agent can diverge, and why money can sometimes weaken people's own motivation. The cases show incentive systems that produced the opposite of what was intended. You will finish able to audit the metrics you use in your own business and design incentives that reward the behaviour you actually want.",
+  "objectives": [
+    "Explain how incentives shape behaviour with everyday and business examples",
+    "Identify perverse incentives and predict how a target could be gamed",
+    "Explain Goodhart's law and apply it to creator metrics",
+    "Describe the principal–agent problem in sponsorships and teams",
+    "Distinguish intrinsic and extrinsic motivation and how incentives interact with them",
+    "Design an ethical incentive or metric system for your own business"
+  ],
+  "inquiry": [
+    {
+      "q": "What is an incentive? Is a deadline an incentive? Is shame?",
+      "angle": "clarifying concepts",
+      "hint": "Anything that changes the costs or benefits of a choice."
+    },
+    {
+      "q": "Why do well-meaning incentive schemes so often backfire?",
+      "angle": "challenging assumptions",
+      "hint": "People optimise the measure, not the goal."
+    },
+    {
+      "q": "Which metric do you check most often? What behaviour does it quietly reward in you?",
+      "angle": "examining beliefs",
+      "hint": "Views can reward clickbait."
+    },
+    {
+      "q": "'Higher pay always makes people work better' — fact or assumption? What evidence complicates it?",
+      "angle": "fact vs opinion",
+      "hint": "Crowding-out and task type."
+    },
+    {
+      "q": "If the platform pays for watch time, whose interest does an extra 10 minutes of your video serve?",
+      "angle": "challenging assumptions",
+      "hint": "Viewer, creator, platform."
+    },
+    {
+      "q": "You want honest sponsorships but you also want sponsor money. Where could these conflict?",
+      "angle": "exposing contradictions",
+      "hint": "Principal–agent: your audience is the principal."
+    },
+    {
+      "q": "Is it manipulation to design an incentive that changes people's behaviour for their own good?",
+      "angle": "examining beliefs",
+      "hint": "Transparency and consent."
+    },
+    {
+      "q": "When you are paid per video, what kind of videos does that incentive push you towards?",
+      "angle": "examining beliefs",
+      "hint": "Quantity over quality?"
+    },
+    {
+      "q": "Choose one metric for your business that would be hard to game and close to real value. Why that one?",
+      "angle": "independent reasoning",
+      "hint": "Returning viewers, completion, repeat purchases."
+    },
+    {
+      "q": "Design an incentive for a future editor that rewards quality, not just speed.",
+      "angle": "independent reasoning",
+      "hint": "Combine measures and judgement."
+    }
+  ],
+  "cases": [
+    {
+      "title": "The Hanoi rat bounty (1902): when a reward creates the problem it pays to solve",
+      "company": "French colonial administration of Hanoi (documented by historian Michael Vann)",
+      "body": "## Background\nIn 1902, Hanoi, then the capital of French Indochina, had recently built a modern sewer system in the French quarter. The sewers became a breeding ground for rats, and the administration feared plague, which was spreading in Asia at the time.\n\n## The incentive\nThe administration first hired rat catchers, who killed many thousands of rats. It then introduced a bounty for ordinary residents: a payment of one cent per rat. To avoid handling bodies, officials asked people to bring in only the rats' tails as proof.\n\n## What happened\nLarge numbers of tails were brought in. But officials soon began seeing rats without tails in the city. People were catching rats, cutting off their tails, and releasing them alive so they could breed and produce more rats, and more tails. There were also reports of people farming rats on the outskirts of the city for the bounty. The programme was abandoned.\n\n## Concepts at work\n- **Perverse incentive:** paying per tail rewarded producing tails, not reducing rats.\n- **Goodhart's law:** once 'tails delivered' became the target, it stopped measuring rat reduction.\n- **Principal–agent problem:** the administration (principal) wanted fewer rats; residents (agents) wanted payment.\n\n## Evidence to examine\nThis episode was documented from colonial archives by the historian Michael G. Vann (2003). The similar 'cobra effect' story about colonial Delhi is widely told but poorly documented, so the Hanoi case is the better-evidenced example.",
+      "questions": [
+        {
+          "q": "What did the bounty actually reward, and what did the administration want?",
+          "model": "It rewarded delivering rat tails. The administration wanted fewer living rats. Because the measure (tails) could be produced without reducing rats, people optimised the measure."
+        },
+        {
+          "q": "Design a better incentive for reducing rats. What would make it harder to game?",
+          "model": "Pay for outcomes that are harder to fake, such as reduced rat sightings in a district measured by independent inspectors, or pay teams for clearing specific sewers verified by inspection, combined with removing food sources."
+        },
+        {
+          "q": "What is the 'rat tail' in a creator business, a number that can rise while real value falls?",
+          "model": "Views from clickbait titles, subscribers from giveaways, course sales from fake urgency, or 'completed lessons' counted by clicks rather than learning. Each can rise while trust and real learning fall."
+        }
+      ],
+      "sources": "Michael G. Vann, 'Of Rats, Rice, and Race: The Great Hanoi Rat Massacre', French Colonial History 4 (2003); details as documented there."
+    }
+  ],
+  "assignments": [
+    {
+      "title": "Design an incentive system for a small team",
+      "task": "Imagine you hire a part-time editor and a community moderator. Design how you will pay and evaluate each: what you measure, what you reward, how you prevent gaming, and how you support intrinsic motivation. Then list two ways each system could still backfire and how you would detect it.",
+      "rubric": [
+        "Measures link to real value, not just easy counts",
+        "Combines numbers with judgement or quality checks",
+        "Explicitly anticipates gaming (Goodhart's law)",
+        "Supports autonomy, competence and fair pay",
+        "Identifies realistic failure modes with detection signals"
+      ],
+      "model": "Editor: fixed fair fee per video plus a quarterly bonus based on audience retention compared with my baseline and a quality checklist I review; deadlines agreed together. Gaming risk: over-fast cuts that raise retention but reduce clarity; detected by viewer comments about pacing. Moderator: monthly fee with responsibility for community guidelines; reviewed on member reports and tone, not number of deletions. Risk: deleting criticism to look 'clean'; detected by sampling removed comments monthly."
+    }
+  ],
+  "practice": [
+    {
+      "title": "Observe incentives around you",
+      "skills": [
+        "observation",
+        "questioning"
+      ],
+      "task": "List five incentives that shaped your behaviour this week (offers, deadlines, streaks, likes, salary rules). For each, ask what behaviour it rewards and whether that matches its stated goal.",
+      "model": "A food-delivery 'free delivery above ₹199' made me add items I didn't need; its goal is larger orders, which it achieved. Instagram likes reward posting what gets reactions, not what I think is most useful. A streak rewarded opening the app, not learning."
+    },
+    {
+      "title": "Evaluate an incentive with evidence",
+      "skills": [
+        "evidence",
+        "biases"
+      ],
+      "task": "A school pays teachers bonuses based on exam pass rates, and pass rates rise. List the evidence you would need before concluding that learning improved, and a bias that might make administrators accept the result too quickly.",
+      "model": "Evidence needed: independent test results, changes in difficulty or marking, exclusion of weaker students, and later performance. Bias: confirmation bias, since administrators want the scheme to succeed."
+    },
+    {
+      "title": "Uncover assumptions and contradictions in a target",
+      "skills": [
+        "assumptions",
+        "contradictions"
+      ],
+      "task": "Analyse a creator's goal: 'Post every single day to grow.' List assumptions and any contradiction with quality or wellbeing.",
+      "model": "Assumptions: posting frequency drives growth; quality stays constant; the creator has time. Contradiction: daily posting with 3–4 evening hours may lower quality and cause burnout, undermining growth, the stated goal."
+    },
+    {
+      "title": "Reason to a better metric",
+      "skills": [
+        "reasoning",
+        "conclusions"
+      ],
+      "task": "Choose your main business metric. Reason about how it could be gamed and conclude with a pair of metrics that balance each other.",
+      "model": "Main metric: views. Gaming: clickbait raises views while retention and trust fall. Conclusion: track views together with average view duration and returning viewers, so a gain in one at the cost of the others is visible."
+    }
+  ]
 }

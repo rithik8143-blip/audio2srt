@@ -1,63 +1,242 @@
 {
-  "concepts": ["revenue", "cogs", "gross_profit", "gross_margin", "operating_expenses", "net_profit", "net_margin", "cash_flow", "runway", "burn_rate", "personal_income", "accounts_receivable"],
+  "concepts": [
+    "revenue",
+    "cogs",
+    "gross_profit",
+    "gross_margin",
+    "operating_expenses",
+    "net_profit",
+    "net_margin",
+    "cash_flow",
+    "runway",
+    "burn_rate",
+    "personal_income",
+    "accounts_receivable"
+  ],
   "questions": [
-    {"id": "1.8a.1", "type": "numeric", "lesson": 1, "difficulty": 1, "competency": "FINANCE", "objective": "Gross profit",
-     "prompt": "Revenue ₹1,00,000; direct costs ₹8,000. Gross profit in ₹?",
-     "answer": 92000, "tolerance": 0, "explanation": "1,00,000 − 8,000 = ₹92,000."},
-    {"id": "1.8a.2", "type": "numeric", "lesson": 1, "difficulty": 2, "competency": "FINANCE", "objective": "Net margin",
-     "prompt": "Revenue ₹2,00,000; all costs and tax ₹1,50,000. Net margin in %?",
-     "answer": 25, "tolerance": 0.1, "explanation": "Net profit 50,000 ÷ 2,00,000 = 25%."},
-    {"id": "1.8a.3", "type": "order", "lesson": 1, "difficulty": 2, "competency": "FINANCE", "objective": "P&L order",
-     "prompt": "Order the lines of a simple profit-and-loss statement from top to bottom.",
-     "items": ["Revenue", "Direct costs", "Gross profit", "Operating expenses", "Operating profit", "Tax", "Net profit"],
-     "explanation": "Each line subtracts a type of cost from the line above."},
-    {"id": "1.8a.4", "type": "mcq", "lesson": 1, "difficulty": 2, "competency": "FINANCE", "objective": "Compare businesses",
-     "prompt": "Business A: ₹1 crore revenue, 5% net margin. Business B: ₹20 lakh revenue, 50% net margin. Which earns more net profit?",
-     "options": ["A", "B", "Equal", "Cannot tell"],
-     "answer": 1, "explanation": "A: ₹5 lakh. B: ₹10 lakh."},
-    {"id": "1.8a.5", "type": "tf", "lesson": 1, "difficulty": 1, "competency": "FINANCE", "objective": "Revenue ≠ profit",
-     "prompt": "₹15 lakh monthly revenue always means a successful business.",
-     "answer": false, "explanation": "Without knowing costs and margin you can't tell; it could even be loss-making."},
-    {"id": "1.8b.1", "type": "numeric", "lesson": 2, "difficulty": 2, "competency": "FINANCE", "objective": "Runway",
-     "prompt": "Cash in bank ₹1,20,000. Monthly costs ₹50,000, monthly income ₹20,000. Runway in months?",
-     "answer": 4, "tolerance": 0, "explanation": "Burn = 50,000 − 20,000 = 30,000/month. 1,20,000 ÷ 30,000 = 4 months."},
-    {"id": "1.8b.2", "type": "mcq", "lesson": 2, "difficulty": 2, "competency": "RISK", "objective": "Profit vs cash",
-     "prompt": "A sponsor signs ₹60,000 in March but pays in May. March costs are ₹40,000 and your buffer is ₹20,000. What is the main risk?",
-     "options": ["No risk; you are profitable", "A cash shortfall before the sponsor pays", "Too much profit", "Tax refund"],
-     "answer": 1, "explanation": "Profit on paper; cash arrives too late."},
-    {"id": "1.8b.3", "type": "match", "lesson": 2, "difficulty": 2, "competency": "FINANCE", "objective": "Terms",
-     "prompt": "Match the term to its meaning.",
-     "pairs": [["Burn rate", "Cash lost per month"], ["Runway", "Months until cash runs out"], ["Accounts receivable", "Money owed to you, not yet paid"], ["Owner's draw", "Money the founder takes for personal use"]],
-     "explanation": "These four control survival."},
-    {"id": "1.8b.4", "type": "fill", "lesson": 2, "difficulty": 1, "competency": "FINANCE", "objective": "Bills",
-     "prompt": "You pay bills with ______, not with profit.",
-     "accept": ["cash"], "explanation": "Cash timing decides survival."},
-    {"id": "1.8b.5", "type": "written", "lesson": 2, "difficulty": 3, "competency": "RISK", "objective": "Quit rule",
-     "prompt": "Write your rule for leaving your day job, using numbers for profit, consistency and buffer.",
-     "keywords": ["profit", "after tax", "months", "buffer", "expenses", "consecutive"],
-     "rubric": ["States required monthly personal income in ₹", "Uses profit after tax/reinvestment, not revenue", "Requires multiple consecutive months", "Includes a cash buffer in months of expenses"],
-     "model": "I will leave my job when the business has produced at least ₹60,000 a month in profit after tax and after 20% reinvestment, for 6 consecutive months, and the business account holds 6 months of business expenses plus 6 months of my personal expenses."}
+    {
+      "id": "1.8a.1",
+      "type": "numeric",
+      "lesson": 1,
+      "difficulty": 1,
+      "competency": "FINANCE",
+      "objective": "Gross profit",
+      "prompt": "Revenue ₹1,00,000; direct costs ₹8,000. Gross profit in ₹?",
+      "answer": 92000,
+      "tolerance": 0,
+      "explanation": "1,00,000 − 8,000 = ₹92,000."
+    },
+    {
+      "id": "1.8a.2",
+      "type": "numeric",
+      "lesson": 1,
+      "difficulty": 2,
+      "competency": "FINANCE",
+      "objective": "Net margin",
+      "prompt": "Revenue ₹2,00,000; all costs and tax ₹1,50,000. Net margin in %?",
+      "answer": 25,
+      "tolerance": 0.1,
+      "explanation": "Net profit 50,000 ÷ 2,00,000 = 25%."
+    },
+    {
+      "id": "1.8a.3",
+      "type": "order",
+      "lesson": 1,
+      "difficulty": 2,
+      "competency": "FINANCE",
+      "objective": "P&L order",
+      "prompt": "Order the lines of a simple profit-and-loss statement from top to bottom.",
+      "items": [
+        "Revenue",
+        "Direct costs",
+        "Gross profit",
+        "Operating expenses",
+        "Operating profit",
+        "Tax",
+        "Net profit"
+      ],
+      "explanation": "Each line subtracts a type of cost from the line above."
+    },
+    {
+      "id": "1.8a.4",
+      "type": "mcq",
+      "lesson": 1,
+      "difficulty": 2,
+      "competency": "FINANCE",
+      "objective": "Compare businesses",
+      "prompt": "Business A: ₹1 crore revenue, 5% net margin. Business B: ₹20 lakh revenue, 50% net margin. Which earns more net profit?",
+      "options": [
+        "A",
+        "B",
+        "Equal",
+        "Cannot tell"
+      ],
+      "answer": 1,
+      "explanation": "A: ₹5 lakh. B: ₹10 lakh."
+    },
+    {
+      "id": "1.8a.5",
+      "type": "tf",
+      "lesson": 1,
+      "difficulty": 1,
+      "competency": "FINANCE",
+      "objective": "Revenue ≠ profit",
+      "prompt": "₹15 lakh monthly revenue always means a successful business.",
+      "answer": false,
+      "explanation": "Without knowing costs and margin you can't tell; it could even be loss-making."
+    },
+    {
+      "id": "1.8b.1",
+      "type": "numeric",
+      "lesson": 2,
+      "difficulty": 2,
+      "competency": "FINANCE",
+      "objective": "Runway",
+      "prompt": "Cash in bank ₹1,20,000. Monthly costs ₹50,000, monthly income ₹20,000. Runway in months?",
+      "answer": 4,
+      "tolerance": 0,
+      "explanation": "Burn = 50,000 − 20,000 = 30,000/month. 1,20,000 ÷ 30,000 = 4 months."
+    },
+    {
+      "id": "1.8b.2",
+      "type": "mcq",
+      "lesson": 2,
+      "difficulty": 2,
+      "competency": "RISK",
+      "objective": "Profit vs cash",
+      "prompt": "A sponsor signs ₹60,000 in March but pays in May. March costs are ₹40,000 and your buffer is ₹20,000. What is the main risk?",
+      "options": [
+        "No risk; you are profitable",
+        "A cash shortfall before the sponsor pays",
+        "Too much profit",
+        "Tax refund"
+      ],
+      "answer": 1,
+      "explanation": "Profit on paper; cash arrives too late."
+    },
+    {
+      "id": "1.8b.3",
+      "type": "match",
+      "lesson": 2,
+      "difficulty": 2,
+      "competency": "FINANCE",
+      "objective": "Terms",
+      "prompt": "Match the term to its meaning.",
+      "pairs": [
+        [
+          "Burn rate",
+          "Cash lost per month"
+        ],
+        [
+          "Runway",
+          "Months until cash runs out"
+        ],
+        [
+          "Accounts receivable",
+          "Money owed to you, not yet paid"
+        ],
+        [
+          "Owner's draw",
+          "Money the founder takes for personal use"
+        ]
+      ],
+      "explanation": "These four control survival."
+    },
+    {
+      "id": "1.8b.4",
+      "type": "fill",
+      "lesson": 2,
+      "difficulty": 1,
+      "competency": "FINANCE",
+      "objective": "Bills",
+      "prompt": "You pay bills with ______, not with profit.",
+      "accept": [
+        "cash"
+      ],
+      "explanation": "Cash timing decides survival."
+    },
+    {
+      "id": "1.8b.5",
+      "type": "written",
+      "lesson": 2,
+      "difficulty": 3,
+      "competency": "RISK",
+      "objective": "Quit rule",
+      "prompt": "Write your rule for leaving your day job, using numbers for profit, consistency and buffer.",
+      "keywords": [
+        "profit",
+        "after tax",
+        "months",
+        "buffer",
+        "expenses",
+        "consecutive"
+      ],
+      "rubric": [
+        "States required monthly personal income in ₹",
+        "Uses profit after tax/reinvestment, not revenue",
+        "Requires multiple consecutive months",
+        "Includes a cash buffer in months of expenses"
+      ],
+      "model": "I will leave my job when the business has produced at least ₹60,000 a month in profit after tax and after 20% reinvestment, for 6 consecutive months, and the business account holds 6 months of business expenses plus 6 months of my personal expenses."
+    }
   ],
   "socratic": {
     "title": "What does ₹10 lakh a month really mean?",
     "start": "s1",
     "nodes": {
-      "s1": {"question": "Imagine the business hits ₹10 lakh revenue in a month. How much do you think you would personally take home?",
-             "hints": ["Costs?", "Taxes?", "Reinvestment?"],
-             "perspectives": "Most people's first guess is far too high. The answer depends on margin, tax and how much you reinvest.",
-             "next": [{"label": "Most of it", "to": "s2"}, {"label": "A fraction of it", "to": "s3"}]},
-      "s2": {"question": "List every cost that would exist at that scale: team, ads, software, fees, taxes. What remains?",
-             "hints": ["Would you still edit everything yourself?"],
-             "perspectives": "At ₹10 lakh revenue you would likely have a team and marketing costs. A 30–50% margin before tax is healthy for many digital education businesses, but not guaranteed.",
-             "next": [{"label": "Continue", "to": "s4"}]},
-      "s3": {"question": "What fraction, and what assumptions are you making about costs and margin?",
-             "hints": ["Gross margin? Operating costs?"],
-             "perspectives": "Writing your assumptions turns a dream into a model you can test and improve.",
-             "next": [{"label": "Continue", "to": "s4"}]},
-      "s4": {"question": "If your goal is really a personal income, what revenue and margin combination gets you there? Is a smaller, high-margin business enough?",
-             "hints": ["Use the Profit calculator"],
-             "perspectives": "Many founders discover they need less revenue than they imagined, if margins are good. The revenue goal should serve a life goal, not replace it.",
-             "next": []}
+      "s1": {
+        "question": "Imagine the business hits ₹10 lakh revenue in a month. How much do you think you would personally take home?",
+        "hints": [
+          "Costs?",
+          "Taxes?",
+          "Reinvestment?"
+        ],
+        "perspectives": "Most people's first guess is far too high. The answer depends on margin, tax and how much you reinvest.",
+        "next": [
+          {
+            "label": "Most of it",
+            "to": "s2"
+          },
+          {
+            "label": "A fraction of it",
+            "to": "s3"
+          }
+        ]
+      },
+      "s2": {
+        "question": "List every cost that would exist at that scale: team, ads, software, fees, taxes. What remains?",
+        "hints": [
+          "Would you still edit everything yourself?"
+        ],
+        "perspectives": "At ₹10 lakh revenue you would likely have a team and marketing costs. A 30–50% margin before tax is healthy for many digital education businesses, but not guaranteed.",
+        "next": [
+          {
+            "label": "Continue",
+            "to": "s4"
+          }
+        ]
+      },
+      "s3": {
+        "question": "What fraction, and what assumptions are you making about costs and margin?",
+        "hints": [
+          "Gross margin? Operating costs?"
+        ],
+        "perspectives": "Writing your assumptions turns a dream into a model you can test and improve.",
+        "next": [
+          {
+            "label": "Continue",
+            "to": "s4"
+          }
+        ]
+      },
+      "s4": {
+        "question": "If your goal is really a personal income, what revenue and margin combination gets you there? Is a smaller, high-margin business enough?",
+        "hints": [
+          "Use the Profit calculator"
+        ],
+        "perspectives": "Many founders discover they need less revenue than they imagined, if margins are good. The revenue goal should serve a life goal, not replace it.",
+        "next": []
+      }
     }
   },
   "case": {
@@ -65,16 +244,162 @@
     "company": "Amazon.com",
     "body": "## Background\nAmazon was founded in 1994 as an online bookseller and went public in 1997. In its early years revenue grew quickly while the company reported losses, as it invested heavily in warehouses, technology and expansion into new product categories.\n\n## The numbers story\n- Amazon reported its first full-year net profit for 2003, after years of losses — even as revenue had grown into billions of dollars.\n- Leadership repeatedly told shareholders it prioritised long-term growth and **free cash flow** over short-term reported profit.\n- A key feature: in its retail model, customers often paid Amazon before Amazon had to pay suppliers, which supported cash flow even when reported profit was thin.\n\n## Lessons\n1. Revenue, profit and cash flow are different stories about the same business.\n2. Losses can be a deliberate investment — but only if cash and financing allow survival.\n3. Many companies that copied 'growth first' without the cash or the model did not survive the dot-com crash of 2000–2001.\n\n## For you\nAs a part-time founder funded by a salary, you can reinvest early profits deliberately. But be honest: Amazon had access to large outside capital; you have your own savings. Your runway rules must reflect that.",
     "questions": [
-      {"q": "How could Amazon be growing quickly while reporting losses, yet keep operating?", "model": "It invested heavily (reducing profit) while generating cash from operations and raising capital; customers paying before suppliers were paid helped cash flow."},
-      {"q": "Why is 'grow first, profit later' riskier for you than for Amazon in the late 1990s?", "model": "You don't have large outside capital; your runway is your savings and salary. Losses must be small and deliberate, with clear limits."}
+      {
+        "q": "How could Amazon be growing quickly while reporting losses, yet keep operating?",
+        "model": "It invested heavily (reducing profit) while generating cash from operations and raising capital; customers paying before suppliers were paid helped cash flow."
+      },
+      {
+        "q": "Why is 'grow first, profit later' riskier for you than for Amazon in the late 1990s?",
+        "model": "You don't have large outside capital; your runway is your savings and salary. Losses must be small and deliberate, with clear limits."
+      }
     ],
     "sources": "Based on Amazon's publicly reported history (founding 1994, IPO 1997, first full-year profit for 2003) and its widely quoted shareholder-letter emphasis on free cash flow."
   },
   "assignment": {
     "title": "P&L, cash forecast and quit rule",
     "task": "Create a monthly P&L template with realistic cost lines, a 3-month cash forecast with dates, and your 'leave the day job' rule in numbers. Use the calculators to check margins and runway.",
-    "rubric": ["P&L separates direct costs from operating expenses", "Cash forecast has dated inflows/outflows and a running balance", "Quit rule uses profit after tax, consistency and buffer", "Numbers are labelled as estimates and assumptions are stated"],
+    "rubric": [
+      "P&L separates direct costs from operating expenses",
+      "Cash forecast has dated inflows/outflows and a running balance",
+      "Quit rule uses profit after tax, consistency and buffer",
+      "Numbers are labelled as estimates and assumptions are stated"
+    ],
     "model": "P&L lines: revenue by stream; payment fees 3%, platform fees 5%; editor ₹15,000; software ₹3,000; ads ₹5,000. Cash forecast: Jan +₹6,000/−₹18,000, Feb +₹12,000/−₹18,000, Mar +₹30,000 (sponsor, paid 30 days late)/−₹18,000; buffer ₹40,000; lowest balance ₹22,000. Quit rule: ₹60,000 profit after tax for 6 months + 6 months' buffer."
   },
-  "simulation": "sim_cash_crunch"
+  "simulation": "sim_cash_crunch",
+  "intro": "Revenue is the money that comes in; profit is what remains after costs; cash is what you actually have in the bank today. Confusing them destroys businesses, including fast-growing ones. This chapter teaches the core financial vocabulary every founder needs: revenue, cost of goods, gross and net profit, margins, operating expenses, cash flow, receivables, runway and burn rate. It also covers the practical side for someone building a business beside a job: separating business and personal money, forecasting cash, and setting a rule for when the business can replace a salary. The cases show a company that grew revenue for years before profit, and an airline whose growth hid fatal cash problems.",
+  "objectives": [
+    "Distinguish revenue, gross profit and net profit, and calculate margins",
+    "Explain why profitable businesses can run out of cash",
+    "Calculate runway and burn rate from simple figures",
+    "Build a simple monthly profit-and-loss statement and cash forecast",
+    "Separate business and personal finances and decide a sustainable founder income",
+    "Set an evidence-based rule for when to leave a job"
+  ],
+  "inquiry": [
+    {
+      "q": "What is the difference between revenue, profit and cash? Can a business have one without the others?",
+      "angle": "clarifying concepts",
+      "hint": "Timing and costs."
+    },
+    {
+      "q": "Is ₹10 lakh of monthly revenue a success? What else would you need to know?",
+      "angle": "clarifying concepts",
+      "hint": "Costs, margins, cash timing."
+    },
+    {
+      "q": "You assume growth will solve money problems. When can growth make them worse?",
+      "angle": "challenging assumptions",
+      "hint": "Growth often needs cash before it brings cash."
+    },
+    {
+      "q": "Why do many creators avoid looking at their numbers? What belief might be behind that?",
+      "angle": "examining beliefs",
+      "hint": "'I'm not a numbers person.'"
+    },
+    {
+      "q": "'Digital businesses have no costs' — fact or myth? List what it ignores.",
+      "angle": "fact vs opinion",
+      "hint": "Tools, fees, taxes, your time."
+    },
+    {
+      "q": "A friend's business shows big revenue on Instagram. What would convince you it is profitable?",
+      "angle": "challenging assumptions",
+      "hint": "Evidence of costs and cash."
+    },
+    {
+      "q": "You want to quit your job soon, and you want financial safety. How can both be true?",
+      "angle": "exposing contradictions",
+      "hint": "Runway and quit rules."
+    },
+    {
+      "q": "Is it wrong to pay yourself from the business early? When is it necessary?",
+      "angle": "examining beliefs",
+      "hint": "Personal income versus reinvestment."
+    },
+    {
+      "q": "What number, if you checked it monthly, would warn you earliest that your business is in trouble?",
+      "angle": "independent reasoning",
+      "hint": "Cash runway, not revenue."
+    },
+    {
+      "q": "Design a personal 'quit rule' based on evidence, not mood.",
+      "angle": "independent reasoning",
+      "hint": "Months of profit above expenses, plus savings."
+    }
+  ],
+  "cases": [
+    {
+      "title": "Kingfisher Airlines: glamorous growth, unsustainable cash",
+      "company": "Kingfisher Airlines (UB Group)",
+      "body": "## Background\nKingfisher Airlines was launched in May 2005 by businessman Vijay Mallya, chairman of the UB Group, known for Kingfisher beer. It positioned itself as a premium airline with new aircraft, in-flight entertainment and high-quality service, at a time when low-cost airlines were growing rapidly in India.\n\n## Growth\nKingfisher expanded quickly. In 2007–08 it took control of Air Deccan, India's pioneering low-cost carrier, and for a time had one of the largest domestic market shares. Revenue grew substantially.\n\n## The financial reality\n- The airline never reported an annual profit.\n- Fuel prices were high and volatile, airport charges and taxes were heavy, and a premium service was expensive to run in a price-sensitive market.\n- Combining a premium brand with a low-cost carrier created complexity rather than savings.\n- The company financed losses largely through borrowing from a consortium of banks.\n\n## Collapse\nBy 2011–12, employees reported months of unpaid salaries, flights were cancelled, and lessors took back aircraft. In October 2012 India's aviation regulator suspended the airline's licence, and it never flew again. Banks led by the State Bank of India sought to recover loans which, with interest, were reported at around ₹9,000 crore. Vijay Mallya left India in 2016 and has faced legal proceedings in India and the UK; he has disputed parts of the claims against him.\n\n## Evidence to examine\nLoan amounts and legal outcomes are as reported in court proceedings and press accounts and changed over time.",
+      "questions": [
+        {
+          "q": "Kingfisher's revenue grew strongly. Why did that not mean the business was healthy?",
+          "model": "Costs grew faster than revenue, so losses grew with scale, and losses were funded with debt. Revenue growth hid the fact that each flight lost money and cash depended on borrowing."
+        },
+        {
+          "q": "Which early warning signs in profit and cash would you have watched?",
+          "model": "Persistent net losses, rising debt and interest costs, falling cash runway, delayed payments to suppliers and staff, and a cost structure that did not fit the market's prices."
+        },
+        {
+          "q": "What is the small-business version of Kingfisher's mistake for a creator?",
+          "model": "Scaling spending (editors, ads, studio, paid tools) because revenue is growing, without checking that each rupee of spending produces more than a rupee of profit, and funding the gap with personal savings or credit cards."
+        }
+      ],
+      "sources": "Based on widely reported accounts of Kingfisher Airlines (2005–2012), regulatory announcements and press coverage of bank recovery proceedings; figures as reported and approximate."
+    }
+  ],
+  "assignments": [
+    {
+      "title": "Runway and founder income plan",
+      "task": "Using your real or realistic figures, calculate: monthly personal expenses, current savings, expected monthly business profit (not revenue) for the next six months, and your runway if you left your job today. Then write a founder-income plan: how much the business pays you, how much it keeps for reinvestment and taxes, and the specific conditions under which you would reduce job hours or leave.",
+      "rubric": [
+        "Uses profit and cash, not revenue",
+        "Runway calculation is correct and shown",
+        "Includes taxes, irregular income and an emergency buffer",
+        "Founder income and reinvestment split is reasoned",
+        "Quit conditions are specific, measurable and evidence-based"
+      ],
+      "model": "Personal expenses ₹35,000/month; savings ₹3.5 lakh. Expected business profit next six months: ₹8,000–₹20,000/month. Runway if I quit today with ₹15,000 profit: ₹3.5 lakh ÷ (₹35,000 − ₹15,000) = 17.5 months, but income is uncertain, so plan for 12. Founder income: 50% of profit to me, 30% reinvested, 20% reserved for tax. Quit condition: six consecutive months of profit above ₹45,000 and 12 months of expenses saved."
+    }
+  ],
+  "practice": [
+    {
+      "title": "Observe the numbers you avoid",
+      "skills": [
+        "observation",
+        "evidence"
+      ],
+      "task": "List every business cost you paid in the last three months (tools, internet share, equipment, fees). Compare the total with what you guessed before looking.",
+      "model": "Guess: ₹2,000. Actual: ₹6,800 (editing software, stock music, a microphone, payment fees, extra data). The evidence changes my profit picture."
+    },
+    {
+      "title": "Question a revenue claim",
+      "skills": [
+        "questioning",
+        "assumptions"
+      ],
+      "task": "A course seller posts '₹50 lakh in 30 days!' Write five questions you would ask before believing it shows a profitable business, and the assumption behind the headline.",
+      "model": "Questions: is it revenue or profit? Ad spend? Refunds? Platform fees and GST? Is it repeatable? Assumption: readers equate revenue with success and income."
+    },
+    {
+      "title": "Spot a bias and a contradiction in money decisions",
+      "skills": [
+        "biases",
+        "contradictions"
+      ],
+      "task": "Recall a spending decision for your business made after a good month. Identify the bias and any contradiction with your financial goals.",
+      "model": "After a ₹30,000 month I bought a ₹45,000 camera. Bias: recency and overconfidence, treating one good month as the new normal. Contradiction: my goal was building runway, and the purchase cut it by over a month."
+    },
+    {
+      "title": "Reason through cash timing and conclude",
+      "skills": [
+        "reasoning",
+        "conclusions"
+      ],
+      "task": "A sponsor will pay ₹60,000 within 90 days of a video, while you must pay an editor ₹20,000 now. Reason about cash flow and conclude what to do.",
+      "model": "Profit on paper is ₹40,000, but cash goes out now and comes in up to 90 days later. If savings cover ₹20,000 safely, proceed; otherwise negotiate 50% upfront or delay the editor's work. Conclusion: ask for partial advance payment and record the receivable."
+    }
+  ]
 }

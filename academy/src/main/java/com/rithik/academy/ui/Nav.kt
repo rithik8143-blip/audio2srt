@@ -109,11 +109,16 @@ fun AcademyRoot() {
             composable("socratic/{l}/{c}", listOf(navArgument("l") { type = NavType.IntType }, navArgument("c") { type = NavType.IntType })) {
                 SocraticScreen(nav, it.arguments!!.getInt("l"), it.arguments!!.getInt("c"))
             }
-            composable("case/{l}/{c}", listOf(navArgument("l") { type = NavType.IntType }, navArgument("c") { type = NavType.IntType })) {
-                CaseScreen(nav, it.arguments!!.getInt("l"), it.arguments!!.getInt("c"))
+            composable("case/{l}/{c}?i={i}", listOf(navArgument("l") { type = NavType.IntType }, navArgument("c") { type = NavType.IntType },
+                navArgument("i") { type = NavType.IntType; defaultValue = 0 })) {
+                CaseScreen(nav, it.arguments!!.getInt("l"), it.arguments!!.getInt("c"), it.arguments!!.getInt("i"))
             }
-            composable("assignment/{l}/{c}", listOf(navArgument("l") { type = NavType.IntType }, navArgument("c") { type = NavType.IntType })) {
-                AssignmentScreen(nav, it.arguments!!.getInt("l"), it.arguments!!.getInt("c"))
+            composable("assignment/{l}/{c}?i={i}", listOf(navArgument("l") { type = NavType.IntType }, navArgument("c") { type = NavType.IntType },
+                navArgument("i") { type = NavType.IntType; defaultValue = 0 })) {
+                AssignmentScreen(nav, it.arguments!!.getInt("l"), it.arguments!!.getInt("c"), it.arguments!!.getInt("i"))
+            }
+            composable("inquiry/{l}/{c}", listOf(navArgument("l") { type = NavType.IntType }, navArgument("c") { type = NavType.IntType })) {
+                InquiryScreen(nav, it.arguments!!.getInt("l"), it.arguments!!.getInt("c"))
             }
             composable("sim/{id}") { SimulationScreen(nav, it.arguments!!.getString("id")!!) }
             composable("concept/{id}") { ConceptScreen(nav, it.arguments!!.getString("id")!!) }

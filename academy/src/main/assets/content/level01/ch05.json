@@ -1,58 +1,232 @@
 {
-  "concepts": ["market", "segment", "competition", "substitute", "status_quo", "market_structure", "barrier_to_entry", "niche"],
+  "concepts": [
+    "market",
+    "segment",
+    "competition",
+    "substitute",
+    "status_quo",
+    "market_structure",
+    "barrier_to_entry",
+    "niche"
+  ],
   "questions": [
-    {"id": "1.5a.1", "type": "match", "lesson": 1, "difficulty": 2, "competency": "STRATEGY", "objective": "Rings of competition",
-     "prompt": "For a philosophy channel helping overthinkers, match each option to its type of competition.",
-     "pairs": [["Another psychology YouTube channel", "Direct competitor"], ["A therapist", "Indirect competitor"], ["A web series on a streaming app", "Attention substitute"], ["Deciding to just live with it", "Status quo"]],
-     "explanation": "Competition is everything the customer could choose instead."},
-    {"id": "1.5a.2", "type": "tf", "lesson": 1, "difficulty": 1, "competency": "STRATEGY", "objective": "Competition as signal",
-     "prompt": "Having some competition can be evidence that real demand exists.",
-     "answer": true, "explanation": "Zero competition may mean no demand. The question is whether you can serve a segment better."},
-    {"id": "1.5a.3", "type": "mcq", "lesson": 1, "difficulty": 2, "competency": "STRATEGY", "objective": "Customer view",
-     "prompt": "What is the best starting point for mapping competitors?",
-     "options": ["Your product's features", "The customer's job to be done and every way they could do it", "The biggest company in your industry", "Your favourite creators"],
-     "answer": 1, "explanation": "Start from the customer's need; then list every alternative."},
-    {"id": "1.5b.1", "type": "mcq", "lesson": 2, "difficulty": 2, "competency": "STRATEGY", "objective": "Market structures",
-     "prompt": "Most creator and online-education markets are best described as…",
-     "options": ["Perfect competition", "Monopolistic competition", "Oligopoly", "Monopoly"],
-     "answer": 1, "explanation": "Many sellers, low barriers, differentiated products."},
-    {"id": "1.5b.2", "type": "order", "lesson": 2, "difficulty": 2, "competency": "STRATEGY", "objective": "Spectrum",
-     "prompt": "Order the market structures from most sellers to fewest.",
-     "items": ["Perfect competition", "Monopolistic competition", "Oligopoly", "Monopoly"],
-     "explanation": "From many identical sellers to a single seller."},
-    {"id": "1.5b.3", "type": "mcq", "lesson": 2, "difficulty": 2, "competency": "STRATEGY", "objective": "Barriers small players can build",
-     "prompt": "Which barrier to entry can a small creator realistically build?",
-     "options": ["A government licence", "A billion-rupee factory", "Years of trust, a content library and an email list", "Exclusive control of the internet"],
-     "answer": 2, "explanation": "Trust, catalogue and owned audience take time to copy."},
-    {"id": "1.5b.4", "type": "fill", "lesson": 2, "difficulty": 1, "competency": "MARKETING", "objective": "Niche",
-     "prompt": "A narrowly defined segment with specific needs is called a ______.",
-     "accept": ["niche"], "explanation": "Niches let small players be the obvious best choice."},
-    {"id": "1.5b.5", "type": "written", "lesson": 2, "difficulty": 3, "competency": "STRATEGY", "objective": "Niche statement",
-     "prompt": "Write one niche statement for your business (audience × problem × style) and explain why existing competitors serve it poorly.",
-     "keywords": ["audience", "problem", "style", "competitors", "evidence", "specific"],
-     "rubric": ["Audience is specific", "Problem is specific and painful", "Style/approach is distinctive", "Gives evidence that alternatives fall short"],
-     "model": "Indian college students (audience) who overthink social situations and family expectations (problem), taught through simple explanations of Stoic and Buddhist ideas with 10-minute exercises (style). Generic motivation channels are shallow; therapy is costly and stigmatised for many students; academic philosophy content is hard to apply."}
+    {
+      "id": "1.5a.1",
+      "type": "match",
+      "lesson": 1,
+      "difficulty": 2,
+      "competency": "STRATEGY",
+      "objective": "Rings of competition",
+      "prompt": "For a philosophy channel helping overthinkers, match each option to its type of competition.",
+      "pairs": [
+        [
+          "Another psychology YouTube channel",
+          "Direct competitor"
+        ],
+        [
+          "A therapist",
+          "Indirect competitor"
+        ],
+        [
+          "A web series on a streaming app",
+          "Attention substitute"
+        ],
+        [
+          "Deciding to just live with it",
+          "Status quo"
+        ]
+      ],
+      "explanation": "Competition is everything the customer could choose instead."
+    },
+    {
+      "id": "1.5a.2",
+      "type": "tf",
+      "lesson": 1,
+      "difficulty": 1,
+      "competency": "STRATEGY",
+      "objective": "Competition as signal",
+      "prompt": "Having some competition can be evidence that real demand exists.",
+      "answer": true,
+      "explanation": "Zero competition may mean no demand. The question is whether you can serve a segment better."
+    },
+    {
+      "id": "1.5a.3",
+      "type": "mcq",
+      "lesson": 1,
+      "difficulty": 2,
+      "competency": "STRATEGY",
+      "objective": "Customer view",
+      "prompt": "What is the best starting point for mapping competitors?",
+      "options": [
+        "Your product's features",
+        "The customer's job to be done and every way they could do it",
+        "The biggest company in your industry",
+        "Your favourite creators"
+      ],
+      "answer": 1,
+      "explanation": "Start from the customer's need; then list every alternative."
+    },
+    {
+      "id": "1.5b.1",
+      "type": "mcq",
+      "lesson": 2,
+      "difficulty": 2,
+      "competency": "STRATEGY",
+      "objective": "Market structures",
+      "prompt": "Most creator and online-education markets are best described as…",
+      "options": [
+        "Perfect competition",
+        "Monopolistic competition",
+        "Oligopoly",
+        "Monopoly"
+      ],
+      "answer": 1,
+      "explanation": "Many sellers, low barriers, differentiated products."
+    },
+    {
+      "id": "1.5b.2",
+      "type": "order",
+      "lesson": 2,
+      "difficulty": 2,
+      "competency": "STRATEGY",
+      "objective": "Spectrum",
+      "prompt": "Order the market structures from most sellers to fewest.",
+      "items": [
+        "Perfect competition",
+        "Monopolistic competition",
+        "Oligopoly",
+        "Monopoly"
+      ],
+      "explanation": "From many identical sellers to a single seller."
+    },
+    {
+      "id": "1.5b.3",
+      "type": "mcq",
+      "lesson": 2,
+      "difficulty": 2,
+      "competency": "STRATEGY",
+      "objective": "Barriers small players can build",
+      "prompt": "Which barrier to entry can a small creator realistically build?",
+      "options": [
+        "A government licence",
+        "A billion-rupee factory",
+        "Years of trust, a content library and an email list",
+        "Exclusive control of the internet"
+      ],
+      "answer": 2,
+      "explanation": "Trust, catalogue and owned audience take time to copy."
+    },
+    {
+      "id": "1.5b.4",
+      "type": "fill",
+      "lesson": 2,
+      "difficulty": 1,
+      "competency": "MARKETING",
+      "objective": "Niche",
+      "prompt": "A narrowly defined segment with specific needs is called a ______.",
+      "accept": [
+        "niche"
+      ],
+      "explanation": "Niches let small players be the obvious best choice."
+    },
+    {
+      "id": "1.5b.5",
+      "type": "written",
+      "lesson": 2,
+      "difficulty": 3,
+      "competency": "STRATEGY",
+      "objective": "Niche statement",
+      "prompt": "Write one niche statement for your business (audience × problem × style) and explain why existing competitors serve it poorly.",
+      "keywords": [
+        "audience",
+        "problem",
+        "style",
+        "competitors",
+        "evidence",
+        "specific"
+      ],
+      "rubric": [
+        "Audience is specific",
+        "Problem is specific and painful",
+        "Style/approach is distinctive",
+        "Gives evidence that alternatives fall short"
+      ],
+      "model": "Indian college students (audience) who overthink social situations and family expectations (problem), taught through simple explanations of Stoic and Buddhist ideas with 10-minute exercises (style). Generic motivation channels are shallow; therapy is costly and stigmatised for many students; academic philosophy content is hard to apply."
+    },
+    {
+      "id": "1.5b.6",
+      "type": "scenario",
+      "lesson": 2,
+      "difficulty": 3,
+      "competency": "STRATEGY",
+      "objective": "Respond to a bigger competitor",
+      "prompt": "A large education company launches a polished English course on overthinking at ₹999, the same price as your planned Telugu course. What is the strongest response for a small creator?",
+      "options": [
+        "Cut your price to ₹199 to beat them",
+        "Copy their course structure exactly",
+        "Stay focused on your niche (Telugu-speaking students with limited time), emphasise what they don't offer, and keep trust high",
+        "Stop your launch; you can't compete"
+      ],
+      "answer": 2,
+      "explanation": "Small players win by being clearly better for a specific group, not by copying or cutting prices against a bigger rival. Language, format and trust are advantages the leader cannot easily match."
+    }
   ],
   "socratic": {
     "title": "Who is your real competitor?",
     "start": "s1",
     "nodes": {
-      "s1": {"question": "Name the one competitor you most worry about. Why that one?",
-             "hints": ["A bigger channel?", "Something outside your category?"],
-             "perspectives": "People usually name a similar creator. Often the real competitor is the status quo or entertainment.",
-             "next": [{"label": "A similar creator", "to": "s2"}, {"label": "Something else", "to": "s3"}]},
-      "s2": {"question": "If that creator disappeared tomorrow, would your audience come to you? What evidence do you have?",
-             "hints": ["Would they just watch other things?"],
-             "perspectives": "If not, that creator is not your main competition — attention and the status quo are.",
-             "next": [{"label": "Continue", "to": "s4"}]},
-      "s3": {"question": "What does that alternative give people that you don't?",
-             "hints": ["Ease? Fun? Social proof?"],
-             "perspectives": "Understanding why an alternative wins tells you what to add or how to position against it.",
-             "next": [{"label": "Continue", "to": "s4"}]},
-      "s4": {"question": "What can you do that the strongest alternative cannot, for a specific group of people?",
-             "hints": ["Depth? Language? Practice? Community?"],
-             "perspectives": "That answer is the seed of your positioning, studied fully in Level 4.",
-             "next": []}
+      "s1": {
+        "question": "Name the one competitor you most worry about. Why that one?",
+        "hints": [
+          "A bigger channel?",
+          "Something outside your category?"
+        ],
+        "perspectives": "People usually name a similar creator. Often the real competitor is the status quo or entertainment.",
+        "next": [
+          {
+            "label": "A similar creator",
+            "to": "s2"
+          },
+          {
+            "label": "Something else",
+            "to": "s3"
+          }
+        ]
+      },
+      "s2": {
+        "question": "If that creator disappeared tomorrow, would your audience come to you? What evidence do you have?",
+        "hints": [
+          "Would they just watch other things?"
+        ],
+        "perspectives": "If not, that creator is not your main competition — attention and the status quo are.",
+        "next": [
+          {
+            "label": "Continue",
+            "to": "s4"
+          }
+        ]
+      },
+      "s3": {
+        "question": "What does that alternative give people that you don't?",
+        "hints": [
+          "Ease? Fun? Social proof?"
+        ],
+        "perspectives": "Understanding why an alternative wins tells you what to add or how to position against it.",
+        "next": [
+          {
+            "label": "Continue",
+            "to": "s4"
+          }
+        ]
+      },
+      "s4": {
+        "question": "What can you do that the strongest alternative cannot, for a specific group of people?",
+        "hints": [
+          "Depth? Language? Practice? Community?"
+        ],
+        "perspectives": "That answer is the seed of your positioning, studied fully in Level 4.",
+        "next": []
+      }
     }
   },
   "case": {
@@ -60,16 +234,162 @@
     "company": "Zerodha",
     "body": "## Background\nZerodha was founded in 2010 by Nithin Kamath and Nikhil Kamath. At the time, Indian stock brokers typically charged a percentage of each trade's value.\n\n## The different model\n- **Flat, low fees** instead of percentage-based brokerage, and later (from around 2015) zero brokerage on equity delivery trades.\n- **Technology-first** trading platforms to keep costs low.\n- **Free education:** Zerodha Varsity, a free library of lessons on markets and trading, built trust and helped new investors understand the product.\n- **Bootstrapped:** the company is widely reported to have grown without venture capital funding.\n\n## Result\nZerodha grew into one of India's largest brokers by active clients (widely reported as the largest for several years around 2019–2021), forcing the industry to adapt to discount pricing.\n\n## Lessons\n1. You can win a crowded market by changing the model, not by copying incumbents.\n2. Free education can be marketing: it builds trust before any sale.\n3. A low-cost structure makes low prices sustainable.",
     "questions": [
-      {"q": "Which ring of competition did Zerodha's free education help it win?", "model": "It reduced the status quo ('investing is too complicated, I won't start') and built trust against direct competitors, turning learners into customers."},
-      {"q": "How could your free content play the role Varsity played for Zerodha?", "model": "A structured free learning path builds trust and teaches the audience why your paid product is useful, so paid offers feel like a natural next step rather than a hard sell."}
+      {
+        "q": "Which ring of competition did Zerodha's free education help it win?",
+        "model": "It reduced the status quo ('investing is too complicated, I won't start') and built trust against direct competitors, turning learners into customers."
+      },
+      {
+        "q": "How could your free content play the role Varsity played for Zerodha?",
+        "model": "A structured free learning path builds trust and teaches the audience why your paid product is useful, so paid offers feel like a natural next step rather than a hard sell."
+      }
     ],
     "sources": "Based on widely reported public information about Zerodha (founding 2010, pricing model, Varsity). Rankings are as commonly reported and may have changed."
   },
   "assignment": {
     "title": "Competitor map and niche choice",
     "task": "Build a competitor map with two options from each ring (direct, indirect, attention) plus the status quo. Then write three niche statements, score each 1–5 on passion, demand evidence, competitor weakness and ability to deliver, and pick one to test.",
-    "rubric": ["Map covers all three rings and the status quo", "Each option has a real strength and weakness", "Niche statements are specific (audience × problem × style)", "Scores are justified and a choice is made"],
+    "rubric": [
+      "Map covers all three rings and the status quo",
+      "Each option has a real strength and weakness",
+      "Niche statements are specific (audience × problem × style)",
+      "Scores are justified and a choice is made"
+    ],
     "model": "Direct: two philosophy channels (strong production; generic, no practice). Indirect: therapy (deep; costly), a self-help book (cheap; no guidance). Attention: reels, web series (fun; no growth). Status quo: 'it's just my nature'. Niches: (1) overthinking students — 5,4,4,4 = 17; (2) young professionals with career anxiety — 3,4,3,3 = 13; (3) philosophy for parents — 2,3,4,2 = 11. Test niche 1."
   },
-  "simulation": "sim_competitor_launch"
+  "simulation": "sim_competitor_launch",
+  "intro": "Every business competes, though not always with the rivals it notices. This chapter defines a market precisely, shows that your real competition includes substitutes, the status quo and doing nothing, and explains how market structure, from many small sellers to a few giants, shapes what a small player can do. You will learn why barriers to entry and moats protect some businesses, why attention itself is now a scarce market, and how small players win by choosing a niche where they can be clearly better for a specific group. The cases show challengers who succeeded by changing the rules of competition rather than copying the leaders.",
+  "objectives": [
+    "Define a market and segment with examples from your niche",
+    "Identify direct competitors, substitutes and the status quo",
+    "Describe the main market structures and their effect on pricing power",
+    "Explain barriers to entry and moats",
+    "Explain how small players win through niches and different business models",
+    "Map competitors and choose a defensible niche for your business"
+  ],
+  "inquiry": [
+    {
+      "q": "What is the difference between a market and an audience?",
+      "angle": "clarifying concepts",
+      "hint": "A market involves exchange; an audience may not."
+    },
+    {
+      "q": "Who is your biggest competitor: another creator, Netflix, sleep, or the viewer doing nothing?",
+      "angle": "clarifying concepts",
+      "hint": "Substitutes and the status quo."
+    },
+    {
+      "q": "You assume you must be better than big channels to succeed. Is that necessary?",
+      "angle": "challenging assumptions",
+      "hint": "Being different for a specific group."
+    },
+    {
+      "q": "Why might you believe a crowded niche is bad news? When is crowding a sign of demand?",
+      "angle": "examining beliefs",
+      "hint": "Competition reveals demand."
+    },
+    {
+      "q": "'The market is saturated' — fact or excuse? What evidence would decide it?",
+      "angle": "fact vs opinion",
+      "hint": "Unanswered questions and dissatisfied comments."
+    },
+    {
+      "q": "If a giant company entered your niche tomorrow, what would protect you? Be honest.",
+      "angle": "challenging assumptions",
+      "hint": "Trust, specificity, community."
+    },
+    {
+      "q": "You want a niche small enough to own and big enough to fund ₹10–20 lakh monthly revenue. Is that a contradiction?",
+      "angle": "exposing contradictions",
+      "hint": "Revenue per customer and expansion paths."
+    },
+    {
+      "q": "Is competition good for your audience even when it's bad for you?",
+      "angle": "examining beliefs",
+      "hint": "Prices, quality and choice."
+    },
+    {
+      "q": "What would a competitor have to copy to replace you? What can't they copy?",
+      "angle": "independent reasoning",
+      "hint": "Moats for creators."
+    },
+    {
+      "q": "Design a positioning sentence that makes you the obvious choice for one specific group.",
+      "angle": "independent reasoning",
+      "hint": "For [who], who [need], I offer [what], unlike [alternative]."
+    }
+  ],
+  "cases": [
+    {
+      "title": "Nirma versus Hindustan Unilever: winning the market the leader ignored",
+      "company": "Nirma and Hindustan Unilever (Indian detergent market)",
+      "body": "## Background\nIn the late 1960s, the Indian detergent-powder market was dominated by Hindustan Lever (now Hindustan Unilever) with its premium brand Surf, aimed at urban middle-class households. Most of India could not afford it and washed clothes with soap bars or older methods.\n\n## The challenger\nIn 1969, Karsanbhai Patel, a chemist working for the Gujarat government, began making a simple detergent powder at home in Ahmedabad and selling it door to door, initially alongside his job. He named it Nirma after his daughter. It sold at a fraction of Surf's price; commonly cited figures put it at around ₹3.50 per kilogram when Surf cost around ₹13.\n\n## How Nirma competed\n- **Different customer:** lower-middle-class and rural households that the leader did not serve.\n- **Different cost structure:** simple formulation, low overheads and lean distribution.\n- **Mass advertising later:** its 'Washing powder Nirma' jingle on radio and television became widely recognised in the 1980s.\n\nBy the 1980s Nirma had become one of the largest-selling detergents in India by volume.\n\n## The leader's response\nHindustan Lever eventually responded with a lower-priced brand of its own, Wheel, launched in the late 1980s, and rebuilt its distribution to reach lower-income markets. The case is taught in management schools, including in a well-known Harvard Business School case.\n\n## Evidence to examine\nPrices and market shares are approximate as reported in case studies and press accounts.",
+      "questions": [
+        {
+          "q": "Why didn't Nirma compete with Surf directly? What market did it target instead?",
+          "model": "Competing head-on with a powerful premium brand would have been costly. Nirma targeted households that could not afford Surf, a large segment that the leader did not serve, where Nirma's real competition was soap bars and doing without."
+        },
+        {
+          "q": "Which advantages did Nirma have that the leader could not easily copy at first?",
+          "model": "A low-cost structure and focus on a segment the leader considered unattractive. Copying would have meant cannibalising Surf's high margins, which is why the response took years."
+        },
+        {
+          "q": "What is the 'Nirma' strategy for a creator in a crowded self-improvement niche?",
+          "model": "Serve a segment the big players ignore, such as Telugu-speaking students or people with day jobs and limited time, with a format and price designed for them, instead of copying large English-language channels."
+        }
+      ],
+      "sources": "Based on widely published histories of Nirma and Hindustan Unilever and management case studies; prices and dates are approximate as commonly reported."
+    }
+  ],
+  "assignments": [
+    {
+      "title": "Positioning statement and test",
+      "task": "Write a positioning statement for your business: 'For [specific group] who [need or problem], [your offer] is the [category] that [key benefit], unlike [main alternative] which [limitation].' Support each part with evidence from your audience or competitors. Then design a small test, such as two channel descriptions or two titles, to check whether the positioning attracts the people you intend.",
+      "rubric": [
+        "Group is specific, not 'everyone interested in self-improvement'",
+        "Need and benefit are concrete and evidence-based",
+        "Names a real alternative and an honest limitation",
+        "Avoids false or exaggerated claims about competitors",
+        "Test can show whether the positioning attracts the intended group"
+      ],
+      "model": "For students and young professionals in Telugu states who overthink at night and have little time, my channel is the short, practical philosophy-and-psychology guide that gives one usable idea in under 10 minutes, unlike long English lectures that assume free time and academic background. Test: two channel banners for two weeks each, measuring the share of new subscribers who comment in Telugu or mention study and work."
+    }
+  ],
+  "practice": [
+    {
+      "title": "Observe your real competition",
+      "skills": [
+        "observation",
+        "evidence"
+      ],
+      "task": "For one evening, note every time you chose something instead of watching or making educational content (scrolling, a series, sleep). These are substitutes. Count them and describe what each offered that educational content did not.",
+      "model": "Scrolling (4 times, offered novelty with no effort), a web series episode (once, relaxation), sleep (once). My audience faces the same substitutes, so my content must feel worth effort when they are tired."
+    },
+    {
+      "title": "Question a 'saturated market' claim",
+      "skills": [
+        "questioning",
+        "assumptions"
+      ],
+      "task": "Write five questions to test the claim 'The motivation niche is saturated.' Identify the assumption behind 'saturated'.",
+      "model": "Questions: are viewers satisfied (comment complaints)? Which questions go unanswered? Which languages and groups are underserved? Are new channels still growing? Assumption: 'many creators' equals 'needs met', which ignores quality and specific segments."
+    },
+    {
+      "title": "Spot bias in competitor analysis",
+      "skills": [
+        "biases",
+        "contradictions"
+      ],
+      "task": "List three competitors you dislike. Write one thing each does better than you. Identify the bias that made it hard to see, and any contradiction in your criticism.",
+      "model": "Creator A: excellent thumbnails; creator B: consistent schedule; creator C: deeper research. Bias: motivated reasoning and in-group favouritism. Contradiction: I criticise A for 'clickbait' while my own titles are vaguer and get fewer clicks."
+    },
+    {
+      "title": "Reason to a niche decision",
+      "skills": [
+        "reasoning",
+        "conclusions"
+      ],
+      "task": "Compare two possible niches using demand, competition, your advantage and ability to pay. Conclude which to choose for six months and what result would make you switch.",
+      "model": "Niche A: general Stoicism in English (high demand, very high competition, weak advantage). Niche B: overthinking for Telugu-speaking students (medium demand, low competition, strong advantage). Conclusion: Niche B. Switch if subscriber growth stays under 300 a month after six months."
+    }
+  ]
 }

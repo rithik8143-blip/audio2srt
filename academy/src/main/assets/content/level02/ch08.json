@@ -1,0 +1,121 @@
+{
+  "concepts": ["trust", "credibility", "costly_signal", "parasocial", "trust_repair"],
+  "simulation": "sim_trust_crisis",
+  "intro": "Trust is the foundation of every exchange in an education business. Viewers trust you with attention and their inner struggles long before they trust you with money. This chapter defines trust precisely as a willingness to be vulnerable based on perceived ability, benevolence and integrity. It explains how credibility, consistency, proof, costly signals and honest vulnerability build trust, and why parasocial bonds with an audience create responsibility as well as loyalty. It then examines how trust breaks: why violations weigh more than good behaviour, why integrity failures are harder to repair than competence failures, what effective repair looks like, and how pressure, opportunity and rationalisation lead people into fraud. The cases of Tylenol and Satyam show both ends of this spectrum.",
+  "objectives": [
+    "Define trust and explain ability, benevolence and integrity with examples",
+    "Distinguish credibility from popularity and identify credible signals",
+    "Design costly signals and disclosure practices that build trust honestly",
+    "Explain parasocial relationships and the responsibilities they create",
+    "Distinguish competence from integrity violations and how repair differs",
+    "Apply the steps of trust repair to a realistic crisis",
+    "Use the fraud triangle to prevent integrity failures in your own business"
+  ],
+  "questions": [
+    {"id": "2.8.1", "type": "match", "lesson": 1, "difficulty": 1, "competency": "COMMUNICATION", "objective": "Trust components",
+     "prompt": "Match each viewer thought to the trust component it concerns.",
+     "pairs": [["'Does she actually understand psychology research?'", "Ability"], ["'Does he care about us, or just sales?'", "Benevolence"], ["'Will she tell us when a video is sponsored?'", "Integrity"]],
+     "explanation": "Trust rests on perceived ability, benevolence and integrity (Mayer, Davis & Schoorman, 1995)."},
+    {"id": "2.8.2", "type": "mcq", "lesson": 1, "difficulty": 2, "competency": "MARKETING", "objective": "Costly signals",
+     "prompt": "Which is the strongest (most costly) signal of trustworthiness?",
+     "options": ["Saying 'I really care about you' in every video", "Showing a large follower count", "Recommending a free resource over your own paid course when it suits the viewer better", "Using a professional logo"],
+     "answer": 2, "explanation": "It costs you a potential sale, so it would be expensive to fake, which makes it believable."},
+    {"id": "2.8.3", "type": "tf", "lesson": 1, "difficulty": 2, "competency": "COMMUNICATION", "objective": "Vulnerability",
+     "prompt": "Showing vulnerability always increases a creator's credibility, whatever their demonstrated competence.",
+     "answer": false, "explanation": "Pratfall research suggests small blunders help people already seen as competent; vulnerability works alongside ability, not instead of it."},
+    {"id": "2.8.4", "type": "fill", "lesson": 1, "difficulty": 1, "competency": "COMMUNICATION", "objective": "Parasocial",
+     "prompt": "A one-sided relationship in which a viewer feels they know a creator who does not know them is called a ______ relationship.",
+     "accept": ["parasocial"], "explanation": "Described by Horton and Wohl (1956). It builds trust and creates responsibility."},
+    {"id": "2.8.5", "type": "scenario", "lesson": 1, "difficulty": 2, "competency": "RISK", "objective": "Disclosure",
+     "prompt": "A brand pays you to mention its journaling app, and asks you not to say it's sponsored because 'it feels more authentic'. What should you do?",
+     "options": ["Agree — authenticity matters", "Disclose clearly, as ASCI influencer guidelines require, or decline the deal", "Mention it quickly without saying it's paid", "Disclose only in the description's last line"],
+     "answer": 1, "explanation": "Hidden paid promotion is an integrity violation and breaches India's influencer advertising guidelines. Disclosure lets viewers judge fairly."},
+    {"id": "2.8.6", "type": "mcq", "lesson": 2, "difficulty": 2, "competency": "RISK", "objective": "Violation types",
+     "prompt": "Why are integrity violations generally harder to repair than competence violations?",
+     "options": ["They are always more expensive", "They reveal a willingness to deceive, and people believe character changes slowly", "Customers forget competence violations instantly", "Laws only cover integrity violations"],
+     "answer": 1, "explanation": "A mistake shows a fixable limit; a lie changes predictions about everything else the party says."},
+    {"id": "2.8.7", "type": "order", "lesson": 2, "difficulty": 2, "competency": "LEADERSHIP", "objective": "Repair steps",
+     "prompt": "Put the steps of trust repair in a sensible order.",
+     "items": ["Acknowledge the problem specifically", "Take responsibility", "Apologise to those harmed", "Make amends", "Change the conditions that allowed it", "Prove the change over time"],
+     "explanation": "Words come first, but repair is completed only by amends, structural change and evidence over time."},
+    {"id": "2.8.8", "type": "tf", "lesson": 2, "difficulty": 2, "competency": "PROBLEM_SOLVING", "objective": "Recovery paradox",
+     "prompt": "Meta-analytic evidence shows that customers who experience a well-resolved failure reliably become more loyal and more likely to repurchase than customers who never had a problem.",
+     "answer": false, "explanation": "A 2007 meta-analysis found the effect for satisfaction in some studies but not for repurchase intentions or word of mouth."},
+    {"id": "2.8.9", "type": "match", "lesson": 2, "difficulty": 2, "competency": "RISK", "objective": "Fraud triangle",
+     "prompt": "Match each situation to the element of the fraud triangle.",
+     "pairs": [["Investors expect 30% growth every quarter", "Pressure"], ["One person controls the accounts with no audit", "Opportunity"], ["'It's only temporary until results improve'", "Rationalisation"]],
+     "explanation": "Cressey's fraud triangle: pressure, opportunity and rationalisation together make fraud more likely."},
+    {"id": "2.8.10", "type": "written", "lesson": 2, "difficulty": 3, "competency": "COMMUNICATION", "objective": "Write a correction",
+     "prompt": "Your video said 'studies prove this breathing technique cures anxiety'. A viewer shows the study was small and found only a short-term reduction in reported stress. Write the pinned correction and explain why it repairs trust.",
+     "keywords": ["correction", "overstated", "study", "thank", "change", "process"],
+     "rubric": ["Acknowledges the specific error without minimising", "States the accurate finding", "Thanks the viewer", "Describes a process change", "Explains why this is a competence repair and builds integrity"],
+     "model": "'Correction: I overstated this. The study was small and showed a short-term drop in reported stress, not a cure for anxiety. Thank you to the viewer who pointed it out. I've corrected the description, and from now on I'll include study sizes and limits.' It repairs trust because it treats the error as a competence failure, acknowledges it specifically and changes the process. Correcting publicly is itself evidence of integrity."}
+  ],
+  "socratic": {
+    "title": "What makes you trustworthy?",
+    "start": "s1",
+    "nodes": {
+      "s1": {"question": "Why should a stranger trust what you say about the mind and suffering?", "hints": ["Answer honestly, not as a pitch"], "perspectives": "Your honest answer shows which trust component you rely on most.", "next": [{"label": "Continue", "to": "s2"}]},
+      "s2": {"question": "Is your answer about ability, benevolence or integrity? Which of the three is weakest in your audience's eyes?", "hints": ["Credentials? Care? Honesty?"], "perspectives": "Most creators over-invest in one and neglect another.", "next": [{"label": "Ability is weakest", "to": "s3"}, {"label": "Benevolence or integrity is weakest", "to": "s4"}]},
+      "s3": {"question": "Without formal credentials, how can you show ability honestly?", "hints": ["Sources, reasoning, accuracy, admitting limits"], "perspectives": "Showing your reasoning and sources lets people judge your ability directly, which is often better than claiming authority.", "next": [{"label": "Continue", "to": "s5"}]},
+      "s4": {"question": "What costly signal could show that you care more about viewers than about one sale?", "hints": ["Refunds, free alternatives, declining sponsors"], "perspectives": "Costly signals are believed because they are expensive to fake.", "next": [{"label": "Continue", "to": "s5"}]},
+      "s5": {"question": "Which situation is most likely to tempt you to break trust in the next year? What rule will protect you?", "hints": ["Money pressure, a big sponsor, a launch that's failing"], "perspectives": "Integrity failures usually begin under pressure with a rationalisation. Rules decided in calm times protect you in stressful ones.", "next": []}
+    }
+  },
+  "inquiry": [
+    {"q": "Is trust a feeling, a belief, a decision or a relationship?", "angle": "clarifying concepts", "hint": "Consider 'willingness to be vulnerable'."},
+    {"q": "Can someone be trustworthy without being trusted, or trusted without being trustworthy? Give examples.", "angle": "clarifying concepts", "hint": "Onora O'Neill's distinction."},
+    {"q": "You trust some creators completely. What evidence is that trust based on?", "angle": "examining beliefs", "hint": "Parasocial familiarity versus verified track record."},
+    {"q": "'Audiences can always tell when someone is fake.' Fact or comforting belief?", "angle": "fact vs opinion", "hint": "Many frauds went undetected for years."},
+    {"q": "Is a large refund rate a sign of a bad product or of a trustworthy refund policy?", "angle": "evidence", "hint": "Compare with how many people buy because the refund exists."},
+    {"q": "If honest uncertainty builds credibility, why do confident gurus attract huge audiences?", "angle": "exposing contradictions", "hint": "Short-term attention versus long-term trust; different audiences."},
+    {"q": "Should a company that committed fraud ever be trusted again? What would it need to show?", "angle": "challenging assumptions", "hint": "Structural change and long proof."},
+    {"q": "You are warm and personal with your audience. Where does warmth become fostering dependence?", "angle": "examining beliefs", "hint": "Parasocial responsibility."},
+    {"q": "Under what pressure might you rationalise a small dishonesty? Be specific.", "angle": "independent reasoning", "hint": "The fraud triangle applied to yourself."},
+    {"q": "Design a system that would let your audience verify your integrity without having to take your word for it.", "angle": "independent reasoning", "hint": "Public promises, disclosed numbers, outside review."}
+  ],
+  "cases": [
+    {
+      "title": "Tylenol 1982: protecting customers at great cost",
+      "company": "Johnson & Johnson (McNeil Consumer Products)",
+      "body": "## Background\nIn 1982 Tylenol was the leading pain reliever in the US, sold by Johnson & Johnson's McNeil subsidiary and holding roughly a third of the over-the-counter pain-reliever market.\n\n## The crisis\nIn late September and early October 1982, seven people in the Chicago area died after taking Extra-Strength Tylenol capsules that had been laced with cyanide. Investigators concluded the bottles had been tampered with after reaching store shelves, not at the factory. The person responsible was never convicted of the murders.\n\n## The response\nJohnson & Johnson, guided by its long-standing credo that placed responsibility to customers first, acted quickly:\n- It warned the public not to use Tylenol capsules and stopped advertising.\n- It recalled roughly 31 million bottles nationwide, at an estimated cost of around $100 million, though the tampering was local.\n- It cooperated openly with authorities and the media.\n- It reintroduced the product within months in new triple-sealed, tamper-resistant packaging, and offered coupons to replace discarded products.\n\n## Results\nTylenol's market share fell sharply after the crisis, but it recovered much of its position within about a year. The response became a standard business-school example of crisis management. Tamper-resistant packaging became standard across the industry, and US federal tampering laws were strengthened.\n\n## Different interpretations\n- The response was a genuine expression of the company's values.\n- It was also good strategy: protecting the brand's long-term trust was worth the short-term cost.\n- Later crises at Johnson & Johnson, including product recalls in the 2000s and 2010s and litigation, show that one excellent response does not guarantee consistent trustworthiness.",
+      "questions": [
+        {"q": "Which trust components did the response demonstrate? Which actions were costly signals?", "model": "Benevolence (customer safety first) and integrity (openness, cooperation). The nationwide recall and the halt to advertising were costly signals, since the tampering was local and the company was not at fault."},
+        {"q": "Why might a nationwide recall have protected trust better than a local one, even though it cost more?", "model": "A local recall would have left customers uncertain about every bottle and suggested the company valued money over safety. The costly nationwide recall removed doubt and proved priorities."},
+        {"q": "What does J&J's later history suggest about judging trustworthiness from one famous event?", "model": "Trust depends on consistent behaviour over time. A single excellent response is strong evidence, but later failures show each new situation tests integrity again."}
+      ],
+      "sources": "Based on widely published accounts of the 1982 Chicago Tylenol murders and Johnson & Johnson's public statements; recall size and cost are commonly reported estimates."
+    },
+    {
+      "title": "Satyam 2009: an integrity failure at the top",
+      "company": "Satyam Computer Services Ltd (Hyderabad)",
+      "body": "## Background\nSatyam Computer Services, founded in 1987 by B. Ramalinga Raju, grew into one of India's largest IT services companies, listed in India and on the New York Stock Exchange, with tens of thousands of employees and global clients. It won corporate governance awards.\n\n## The confession\nOn 7 January 2009, Raju wrote to Satyam's board and stock exchanges admitting that the company's accounts had been falsified for several years. He stated that the balance sheet showed about ₹5,040 crore of cash and bank balances that did not exist, among other inflated figures. He described the gap as starting small and growing as each year's false profit had to be covered by more. His letter used the image of 'riding a tiger, not knowing how to get off without being eaten'.\n\n## Aftermath\n- Satyam's share price collapsed in a day.\n- The Government of India replaced the board, and the company was auctioned; Tech Mahindra acquired control in 2009, and the company later became Mahindra Satyam before merging into Tech Mahindra.\n- Raju and others were convicted in 2015 by a special court in Hyderabad; appeals and related proceedings continued afterwards.\n- The auditor's affiliates were penalised by regulators in India and the US.\n- The case led to tighter corporate governance and auditing rules in India, including provisions in the Companies Act, 2013.\n\n## The fraud triangle\n- **Pressure:** expectations of steady growth and the need to keep up appearances.\n- **Opportunity:** concentrated control and audit failures.\n- **Rationalisation:** by Raju's own account, a small gap to be fixed later that became impossible to close.\n\n## Evidence to examine\nFigures are as stated in the confession and later proceedings; legal outcomes evolved over several years.",
+      "questions": [
+        {"q": "Why was this an integrity violation and not a competence violation? Why could the company not simply apologise and recover?", "model": "The problem was deliberate falsification over years by the leadership, which revealed willingness to deceive investors, employees and clients. No statement could restore belief in any reported number; only new owners, new governance and years of clean audits could."},
+        {"q": "Apply the fraud triangle. What controls would have reduced each element?", "model": "Pressure: realistic guidance and less focus on quarterly growth. Opportunity: independent directors with real power, rotating auditors and verification of bank balances with banks. Rationalisation: a culture and rules that treat any misstatement as unacceptable, with whistle-blower protection."},
+        {"q": "What small version of 'riding a tiger' could happen to a creator business?", "model": "Inflating reported student numbers or results to look successful, then needing ever bigger claims; or a fake testimonial that must be defended. Prevention: never start the first small lie, and publish only verifiable numbers."}
+      ],
+      "sources": "Based on B. Ramalinga Raju's letter of 7 January 2009 as widely published, SEBI public orders, and press reporting of the 2015 conviction; figures as stated in those sources."
+    }
+  ],
+  "assignments": [
+    {
+      "title": "Write and publish a trust promise",
+      "task": "Write a one-page trust promise for your brand covering ability (how you check facts and cite sources), benevolence (how you put viewers first, including when you recommend others), integrity (disclosure of money, refunds, what you will never do), and how people can hold you to it. Identify three costly signals you will send in the next three months, and decide how you will measure whether trust is growing.",
+      "rubric": ["Covers all three trust components concretely", "Includes disclosure and refund commitments that follow ASCI-style norms", "Costly signals are genuinely costly and appropriate", "Includes a way for the audience to verify or hold you accountable", "Defines a trust measure (returning viewers, refund rate, replies)"],
+      "model": "Ability: every factual claim has a source in the description; corrections are pinned within 48 hours. Benevolence: I recommend free resources when they fit better than mine. Integrity: every paid mention is labelled at the start; 14-day refunds; I will never sell supplements or use fake deadlines. Accountability: a public corrections page. Costly signals: decline the current supplement sponsor; publish my course's completion rate; a free version of module 1. Measure: returning-viewer share and refund rate."
+    },
+    {
+      "title": "Crisis plan for three likely failures",
+      "task": "Identify the three trust failures most likely in your business. For each, classify it as competence or integrity, write the first public message, the amends, the process change and how you would prove the change. Then use the fraud triangle to identify one place in your own business where pressure, opportunity or rationalisation could lead to dishonesty, and add a safeguard.",
+      "rubric": ["Chooses realistic failures", "Classifies each correctly with reasons", "First messages are specific, quick and responsible", "Amends and process changes are concrete", "Fraud-triangle self-analysis is honest with a real safeguard"],
+      "model": "1) Factual error (competence): pinned correction, updated checklist. 2) Course disappoints buyers (competence): refunds plus a survey and revised module. 3) Sponsor complaint (possible integrity): disclose terms, end the deal if values conflict. Self-analysis: launch pressure plus no one checking my claims could tempt me to inflate results. Safeguard: only publish numbers a friend has verified from the dashboard."
+    }
+  ],
+  "practice": [
+    {"title": "Observe trust signals", "skills": ["observation", "evidence"], "task": "Study two creators you trust and one you don't. List the specific signals (sources, disclosures, corrections, consistency, refunds, tone) that each shows, and rate how costly each signal is to fake.", "model": "Trusted creator A: cites studies, pins corrections, discloses sponsors at the start (costly and verifiable). Creator C: big claims, follower counts, testimonials without names (cheap to fake). My trust tracks costly, verifiable signals more than charisma."},
+    {"title": "Question your trust in a familiar face", "skills": ["questioning", "biases"], "task": "Pick a creator you feel you 'know'. Ask: what have I actually verified about their ability, care and honesty? Which bias might inflate my trust?", "model": "I have verified little; most of my trust comes from familiarity and their personal stories (parasocial bond) and liking (affect heuristic). Verified: they correct mistakes and disclose sponsors. Unverified: claims about their own results."},
+    {"title": "Find the assumption and the contradiction in a crisis statement", "skills": ["assumptions", "contradictions"], "task": "Analyse a typical non-apology: 'We regret if anyone was offended. We have always put our customers first.' Identify the hidden assumption and the contradiction.", "model": "Assumption: the problem is offence (feelings), not the action. Contradiction: claiming to always put customers first while not acknowledging the harm customers experienced. A real repair would name the action and its effects."},
+    {"title": "Reason to a fair response", "skills": ["reasoning", "conclusions"], "task": "A sponsor you promoted last month turns out to make exaggerated claims. Reason through competence versus integrity, costs and audience harm to decide what you will do and say.", "model": "My failure was competence (insufficient checking), not deliberate deception, so acknowledge, apologise and improve. Harm: viewers may have bought on my word. Conclusion: pin a statement, remove the promotion, return or donate the fee if feasible, and adopt a vetting checklist. This costs money but protects integrity."}
+  ]
+}

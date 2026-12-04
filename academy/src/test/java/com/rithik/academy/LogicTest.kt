@@ -1,6 +1,7 @@
 package com.rithik.academy
 
 import com.rithik.academy.backup.BackupFormat
+import com.rithik.academy.content.ContentAudit
 import com.rithik.academy.content.ContentRepository
 import com.rithik.academy.content.QType
 import com.rithik.academy.curriculum.Curriculum
@@ -49,51 +50,55 @@ class ContentIntegrityTest {
         c.levels.forEach { l -> assertTrue(l.objectives.isNotEmpty() && l.assessment.isNotEmpty() && l.prerequisites.isNotBlank()) }
     }
 
-    @Test fun level1IsFullyWritten() {
-        for (ch in 1..10) {
-            val cc = repo.chapter(1, ch)
-            assertNotNull("chapter $ch missing", cc)
+    /** Levels whose content has been written. Every one of them must pass the full audit. */
+    private val released = (1..12).filter { lv -> (1..10).any { repo.hasContent(lv, it) } }
+
+    @Test fun releasedLevelsAreComplete() {
+        assertTrue("level 1 must be released", 1 in released)
+        for (lv in released) for (ch in 1..10) {
+            val cc = repo.chapter(lv, ch)
+            assertNotNull("level $lv chapter $ch missing (no partial levels)", cc)
             cc!!
-            assertTrue("ch $ch needs ≥2 lessons", cc.lessons.size >= 2)
+            assertEquals("audit $lv.$ch", emptyList<String>(), ContentAudit.missing(cc))
             cc.lessons.forEach { l ->
                 assertEquals("lesson ${l.key} sections", required, l.sections.map { it.title })
-                assertTrue("lesson ${l.key} too short (${l.words})", l.words >= 600)
                 l.sections.forEach { s -> assertTrue("${l.key} ${s.title} empty", s.body.isNotBlank()) }
             }
-            assertTrue("ch $ch needs ≥8 questions", cc.questions.size >= 8)
-            assertTrue("ch $ch needs a written question", cc.questions.any { it.type == QType.WRITTEN })
-            assertTrue("ch $ch needs ≥4 objective types", cc.questions.map { it.type }.toSet().size >= 4)
+            assertTrue("$lv.$ch needs ≥4 question types", cc.questions.map { it.type }.toSet().size >= 4)
+            assertTrue("$lv.$ch needs ≥3 objective questions for the level exam", cc.questions.count { it.isObjective } >= 3)
             cc.questions.forEach { q ->
-                assertTrue(q.lesson in cc.lessons.map { it.no })
-                assertTrue(q.competency in Competency.dimensions.map { it.first })
+                assertTrue("${q.id} lesson", q.lesson in cc.lessons.map { it.no })
+                assertTrue("${q.id} competency", q.competency in Competency.dimensions.map { it.first })
+                assertTrue("${q.id} id prefix", q.id.startsWith("$lv."))
                 when (q.type) {
-                    QType.MCQ, QType.SCENARIO -> assertTrue(q.answerIndex in q.options.indices)
-                    QType.MATCH -> assertTrue(q.pairs.size >= 3)
-                    QType.ORDER -> assertTrue(q.items.size >= 3)
-                    QType.FILL -> assertTrue(q.accept.isNotEmpty())
-                    QType.WRITTEN -> assertTrue(q.rubric.isNotEmpty() && q.model.isNotBlank())
+                    QType.MCQ, QType.SCENARIO -> assertTrue(q.id, q.answerIndex in q.options.indices && q.options.size >= 3)
+                    QType.MATCH -> assertTrue(q.id, q.pairs.size >= 3)
+                    QType.ORDER -> assertTrue(q.id, q.items.size >= 3)
+                    QType.FILL -> assertTrue(q.id, q.accept.isNotEmpty())
+                    QType.WRITTEN -> assertTrue(q.id, q.rubric.isNotEmpty() && q.model.isNotBlank())
                     else -> Unit
                 }
             }
             val tree = cc.socratic
             assertTrue(tree.start in tree.nodes)
-            tree.nodes.values.forEach { n -> n.next.forEach { (_, to) -> assertTrue("socratic $ch → $to", to in tree.nodes) } }
+            tree.nodes.values.forEach { n -> n.next.forEach { (_, to) -> assertTrue("socratic $lv.$ch → $to", to in tree.nodes) } }
             assertTrue(tree.nodes.values.any { it.next.isEmpty() })
-            assertTrue(cc.case.body.length > 500 && cc.case.questions.isNotEmpty() && cc.case.sources.isNotBlank())
-            assertTrue(cc.assignment.rubric.size >= 3)
+            cc.cases.forEach { k -> assertTrue("case ${k.title}", k.body.length > 500 && k.questions.size >= 2 && k.sources.isNotBlank()) }
+            cc.practice.forEach { p -> p.skills.forEach { assertTrue("skill $it", it in ContentAudit.THINKING_SKILLS) } }
             assertNotNull("sim ${cc.simulationId}", repo.simulation(cc.simulationId))
             cc.conceptIds.forEach { assertNotNull("concept $it", repo.glossaryById[it]) }
         }
     }
 
     @Test fun questionIdsUnique() {
-        val ids = repo.questionsOfLevel(1).map { it.id }
+        val ids = (1..12).flatMap { repo.questionsOfLevel(it) }.map { it.id }
         assertEquals(ids.size, ids.toSet().size)
     }
 
     @Test fun unwrittenChaptersAreHonestlyNull() {
-        assertNull(repo.chapter(2, 1))
         assertFalse(repo.hasContent(12, 10))
+        assertEquals(listOf("Nothing written yet"), ContentAudit.missing(null))
+        assertEquals(0, ContentAudit.levelComplete(repo, 12))
     }
 
     @Test fun glossaryCoversRequiredSearchTerms() {
@@ -171,9 +176,9 @@ class GraderTest {
 }
 
 class ExamsAndCompetencyTest {
-    @Test fun levelExamCoversEveryChapterTwice() {
+    @Test fun levelExamCoversEveryChapterThreeTimes() {
         val exam = Exams.levelExam(Assets.repo.questionsOfLevel(1), seed = 42)
-        assertEquals(20, exam.size)
+        assertEquals(30, exam.size)
         assertEquals((1..10).toList(), exam.map { it.chapter }.distinct().sorted())
         assertTrue(exam.all { it.isObjective })
         assertEquals(exam.map { it.id }, Exams.levelExam(Assets.repo.questionsOfLevel(1), seed = 42).map { it.id })

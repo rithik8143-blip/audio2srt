@@ -1,0 +1,121 @@
+{
+  "concepts": ["needs_desires_motives", "self_determination", "intrinsic_motivation", "extrinsic_motivation", "overjustification", "jtbd"],
+  "simulation": "sim_audience_research",
+  "intro": "Every business decision you will make about content, products and pricing rests on a guess about why people act. This chapter replaces vague guesses with precise tools. You will separate needs, desires and motives; examine Maslow's famous hierarchy and see why its strict order is weakly supported; learn Self-Determination Theory, one of the better-supported theories of motivation; and study how rewards can strengthen or quietly destroy people's own reasons for acting. These ideas help explain puzzles such as why a fine made parents more late, why streaks keep some learners going and make others quit, and why your own evening work feels effortless on some days and impossible on others.",
+  "objectives": [
+    "Distinguish needs, desires and motives with examples from your audience",
+    "Evaluate Maslow's hierarchy against the evidence, stating what is and is not supported",
+    "Apply Self-Determination Theory (autonomy, competence, relatedness) to a course or community design",
+    "Separate the functional, emotional and social layers of a customer's reason to act",
+    "Explain the overjustification effect and the conditions under which it appears",
+    "Predict whether a given reward, fine or streak will support or undermine motivation",
+    "Redesign an offer so it serves the real motive without exploiting it"
+  ],
+  "questions": [
+    {"id": "2.1.1", "type": "mcq", "lesson": 1, "difficulty": 1, "competency": "MARKETING", "objective": "Need vs desire vs motive",
+     "prompt": "A student buys a ₹599 productivity planner the night before exams. Which is the motive?",
+     "options": ["The planner itself", "A feeling of panic and a wish to regain control before the exam", "Paper and printing", "The brand's logo"],
+     "answer": 1, "explanation": "The planner is the desire (the specific thing wanted). The motive is the reason acting now: panic and wanting control. Products are chosen as means to close a felt gap."},
+    {"id": "2.1.2", "type": "tf", "lesson": 1, "difficulty": 1, "competency": "PROBLEM_SOLVING", "objective": "Evidence on Maslow",
+     "prompt": "Cross-cultural research strongly supports Maslow's claim that people only pursue belonging and esteem after their physical and safety needs are fully met.",
+     "answer": false, "explanation": "Large studies (e.g. Tay & Diener, 2011) found people gain well-being from social and respect needs even when basic needs are unmet. Maslow's categories are useful; his strict ordering is weakly supported."},
+    {"id": "2.1.3", "type": "match", "lesson": 1, "difficulty": 2, "competency": "MARKETING", "objective": "SDT needs",
+     "prompt": "Match each course feature to the Self-Determination need it mainly supports.",
+     "pairs": [["Learners choose which module to start with", "Autonomy"], ["A quick win in the first 15 minutes", "Competence"], ["A weekly small-group reflection call", "Relatedness"]],
+     "explanation": "Choice supports autonomy, visible progress supports competence, and being known by others supports relatedness."},
+    {"id": "2.1.4", "type": "fill", "lesson": 1, "difficulty": 1, "competency": "MARKETING", "objective": "Three layers",
+     "prompt": "'I want people to see me as someone who stays calm under pressure' is the ______ layer of a reason (functional, emotional or social).",
+     "accept": ["social", "social layer"], "explanation": "It is about how the person wants to be seen or to see themselves, which is the social layer."},
+    {"id": "2.1.5", "type": "scenario", "lesson": 1, "difficulty": 2, "competency": "COMMUNICATION", "objective": "Write to the motive",
+     "prompt": "Your survey shows buyers of your 'Stoicism 101' course are mostly 20-year-olds anxious about careers and comparison. Which title best fits their motive?",
+     "options": ["Stoicism 101: A Historical Survey", "Steady: Stoic tools for comparison and career anxiety", "The Ultimate Philosophy Masterclass", "Learn Marcus Aurelius in 7 Days"],
+     "answer": 1, "explanation": "It names the felt gap (comparison and career anxiety) and the preferred state (steady) without exaggerated promises."},
+    {"id": "2.1.6", "type": "mcq", "lesson": 2, "difficulty": 2, "competency": "DECISION_MAKING", "objective": "Crowding-out conditions",
+     "prompt": "Under which condition is an external reward MOST likely to reduce intrinsic motivation?",
+     "options": ["A boring data-entry task with a fair bonus", "An enjoyable task with an expected, tangible reward tied to doing it, delivered as control", "Unexpected praise after a creative task", "Salary for a full-time job"],
+     "answer": 1, "explanation": "The 1999 meta-analysis found expected, task-contingent tangible rewards reduce intrinsic motivation for interesting tasks. Boring tasks and informational praise behave differently."},
+    {"id": "2.1.7", "type": "tf", "lesson": 2, "difficulty": 2, "competency": "PROBLEM_SOLVING", "objective": "Contested evidence",
+     "prompt": "All researchers agree that any reward always reduces motivation.",
+     "answer": false, "explanation": "Researchers such as Cameron and Pierce argued the effects are narrower. The fair summary is that crowding-out is real under specific conditions, not universal."},
+    {"id": "2.1.8", "type": "order", "lesson": 2, "difficulty": 2, "competency": "PROBLEM_SOLVING", "objective": "Internalisation continuum",
+     "prompt": "Order these reasons for revising from least to most internalised.",
+     "items": ["'My parents will shout if I fail'", "'I'd feel ashamed if I failed'", "'I can see why this subject matters for my goals'", "'Understanding things deeply is part of who I am'"],
+     "explanation": "External → introjected → identified → integrated. The further right, the more durable the motivation."},
+    {"id": "2.1.9", "type": "scenario", "lesson": 2, "difficulty": 3, "competency": "LEADERSHIP", "objective": "Design a reward",
+     "prompt": "Your free community has 300 members who share thoughtful reflections. You consider paying ₹20 per post. What is the strongest prediction?",
+     "options": ["Quality will rise because money always motivates", "Post numbers may rise, but some members may start posting for money and stop when payment ends; recognition is a safer reward", "Nothing will change", "Members will leave immediately"],
+     "answer": 1, "explanation": "Paying for an activity people already do for its own sake risks reframing it as work for money. Recognition and responsibility support competence and relatedness without that risk."},
+    {"id": "2.1.10", "type": "written", "lesson": 2, "difficulty": 3, "competency": "CREATIVITY", "objective": "Redesign a streak",
+     "prompt": "A learning app's streak makes users anxious, and many quit after breaking it. Propose a redesign that keeps the benefit (visible progress) but reduces control. Explain your reasoning using SDT.",
+     "keywords": ["autonomy", "competence", "progress", "streak", "choice", "control"],
+     "rubric": ["Keeps visible progress (competence)", "Adds choice or flexibility (autonomy)", "Reduces punishment framing for breaking the streak", "Explains the change using SDT terms"],
+     "model": "Replace the daily streak with a weekly goal the learner sets (e.g. 4 sessions), show cumulative progress that never resets, and add a gentle 'welcome back' instead of a lost-streak warning. This keeps competence feedback, adds autonomy through self-set goals, and removes the controlling threat that turns learning into protecting a number."}
+  ],
+  "socratic": {
+    "title": "What does your audience really want?",
+    "start": "s1",
+    "nodes": {
+      "s1": {"question": "Pick one person in your audience (real or typical). What do they say they want from your content?", "hints": ["Look at a comment or message", "Write it in their words"], "perspectives": "What people say is evidence, but usually of the desire, not the motive.", "next": [{"label": "Continue", "to": "s2"}]},
+      "s2": {"question": "Why would they want that tonight rather than next month? What feeling are they trying to leave behind?", "hints": ["Think of the moment they searched", "Fear, loneliness, confusion, boredom?"], "perspectives": "Timing reveals motives. People search when a gap becomes painful.", "next": [{"label": "I can name the feeling", "to": "s3"}, {"label": "I'm not sure", "to": "s4"}]},
+      "s3": {"question": "How confident are you, and what evidence supports your guess? Could you be projecting your own past self onto them?", "hints": ["Have they said it, or did you infer it?"], "perspectives": "Creators who once had the same problem understand a lot, but also assume a lot. Mark guesses as guesses.", "next": [{"label": "Continue", "to": "s5"}]},
+      "s4": {"question": "What question could you ask them that would reveal the motive without leading them to the answer you want?", "hints": ["'What was happening when…'", "Avoid 'Would you like…'"], "perspectives": "Questions about past behaviour reveal more than questions about future wishes.", "next": [{"label": "Continue", "to": "s5"}]},
+      "s5": {"question": "If you understood their emotional gap perfectly, how could that knowledge be misused? What rule will you set for yourself?", "hints": ["Would you ever make them feel worse to sell more?"], "perspectives": "Understanding gives power. The ethical line is whether you use it to serve the person's interest or your own at their expense.", "next": []}
+    }
+  },
+  "inquiry": [
+    {"q": "What is the difference between what a person wants and why they want it? Give one example from your own week.", "angle": "clarifying concepts", "hint": "A thing (desire) versus the gap it is meant to close (motive)."},
+    {"q": "Is 'I want to be successful' a need, a desire or a motive? Can it be all three?", "angle": "clarifying concepts", "hint": "Ask what 'successful' is supposed to give the person."},
+    {"q": "Maslow's pyramid is taught everywhere. Why might a weakly supported idea become so popular?", "angle": "examining beliefs", "hint": "Simplicity, a memorable picture, and that it feels true."},
+    {"q": "When you say your audience 'wants clarity', is that a fact you observed or an interpretation you made? How would you tell?", "angle": "fact vs opinion", "hint": "Count actual words people used versus words you added."},
+    {"q": "If people cannot reliably report their own motives, why should we ask them at all?", "angle": "challenging assumptions", "hint": "Self-reports are imperfect evidence, not useless evidence. Compare them with behaviour."},
+    {"q": "You say you create content to help people. Would you continue if it never earned money? What does your answer reveal about your own motivation mix?", "angle": "examining beliefs", "hint": "Neither answer is shameful; it is information."},
+    {"q": "A reward increased effort in one study and reduced it in another. Is that a contradiction, or are the situations different? What differs?", "angle": "exposing contradictions", "hint": "Task interest, expectation, and whether it felt like control."},
+    {"q": "Is a learner who studies to avoid shame less motivated than one who studies out of curiosity, or just differently motivated? Which lasts longer, and why?", "angle": "challenging assumptions", "hint": "Think about the internalisation continuum."},
+    {"q": "Can a business ever give people what they need rather than what they want? Who decides which is which?", "angle": "independent reasoning", "hint": "Consider paternalism versus respect for autonomy."},
+    {"q": "Design a test that would show whether your community members participate for intrinsic or extrinsic reasons, without asking them directly.", "angle": "independent reasoning", "hint": "What happens to behaviour when the reward is removed or made unexpected?"}
+  ],
+  "cases": [
+    {
+      "title": "A fine is a price: late pick-ups at Israeli day-care centres",
+      "company": "Ten private day-care centres in Haifa, Israel (Gneezy & Rustichini study)",
+      "body": "## Background\nIn 1998 the economists Uri Gneezy and Aldo Rustichini ran a field experiment at ten private day-care centres in Haifa, Israel. Centres closed at 4 p.m., and some parents regularly arrived late, forcing a teacher to stay. The study was published in 2000 as \"A Fine Is a Price\" in the *Journal of Legal Studies*.\n\n## The situation\nFor the first four weeks, researchers simply recorded how many parents were late. Then six centres introduced a fine (about 10 new Israeli shekels per child, a small amount relative to monthly fees) for parents arriving more than ten minutes late. Four centres served as a comparison group with no fine.\n\n## What happened\nStandard economic reasoning predicts that a fine should reduce lateness. Instead, at the centres with fines, the number of late pick-ups rose and, according to the study, roughly doubled compared with before. When the fine was removed some weeks later, lateness did not fall back; it stayed at the higher level. The comparison centres showed no similar change.\n\n## Interpretations\n- **Crowding out:** before the fine, being late felt like imposing on a teacher's goodwill; parents felt guilt (a social and moral motive). The fine turned it into a market transaction: pay and you may be late.\n- **Information:** a small fine may have signalled that lateness was not a serious problem.\n- **Irreversibility:** once the norm had changed from 'favour' to 'service', removing the price did not restore the old meaning.\n\n## Evidence to examine\nThis is one study in one city with a small fine. Later research on fines and social norms shows mixed results, and a larger fine might have worked differently. The finding is widely cited because it clearly shows that incentives carry meaning, not because it proves fines never work.",
+      "questions": [
+        {"q": "Explain, using motives, why a fine increased lateness. Which layer (functional, emotional, social) changed?", "model": "Before the fine, parents avoided lateness partly from guilt and respect for teachers, a social and moral motive. The fine reframed lateness as a service with a price, so the social cost was replaced by a small money cost that many parents were happy to pay."},
+        {"q": "Why might lateness have stayed high after the fine was removed? What does that suggest about changing incentives in your own community?", "model": "Once a norm shifts from 'favour' to 'transaction', it is hard to restore. In your community, introducing payments or penalties for behaviour people do out of goodwill may permanently change how they understand it, so test carefully and prefer recognition."},
+        {"q": "What are two limits of this evidence before you generalise it?", "model": "It is a single study, in one city, with one small fine size. A larger fine, different culture or different framing might produce different results."}
+      ],
+      "sources": "Gneezy, U. and Rustichini, A. (2000), 'A Fine Is a Price', Journal of Legal Studies 29(1). Figures summarised from the published study; approximate."
+    },
+    {
+      "title": "Streaks: using extrinsic mechanics to build a learning habit",
+      "company": "Language-learning apps such as Duolingo (illustrative of streak design)",
+      "body": "## Background\nDuolingo, founded in 2011 by Luis von Ahn and Severin Hacker, became one of the most downloaded education apps in the world. A central feature is the **streak**: a counter of how many consecutive days you have completed at least one lesson. The company has described streaks in public blog posts and investor materials as one of its most important engagement features, and has added features such as the 'streak freeze', which protects a streak if you miss a day.\n\n## The situation\nStreaks are an extrinsic mechanic: the number has no value outside the app. Yet many learners report that the streak is what makes them open the app on tired days. Others report the opposite: they began opening the app only to protect the number, did the easiest possible lesson, and quit entirely after a broken streak.\n\n## Relevant concepts\n- **Competence:** a growing number is visible progress.\n- **Loss aversion** (Chapter 3): losing a 200-day streak feels worse than gaining day 201 feels good.\n- **Controlling versus informational rewards:** a streak can feel like a record of effort or like a threat.\n- **Habit formation** (Chapter 7): repetition in a stable context builds automatic behaviour.\n\n## Different interpretations\n1. Streaks are a helpful scaffold: they keep people practising until learning itself becomes rewarding.\n2. Streaks replace learning motivation with app-opening motivation, which serves the business's engagement numbers more than the learner.\n3. Both are true for different people, which is why designs such as streak freezes and flexible goals exist.\n\n## Evidence to examine\nPublic company statements focus on engagement (how often people open the app), not on proficiency gains. Whether streaks improve actual language learning is a separate question that engagement numbers alone cannot answer. Specific usage figures vary by source and are not given here.",
+      "questions": [
+        {"q": "Who benefits from a streak: the learner, the company, or both? What evidence would separate learning benefit from engagement benefit?", "model": "Both can benefit, but the incentives differ. Engagement is measured by app opens; learning by proficiency. You would need to compare test results of similar learners with and without streak features, not just usage."},
+        {"q": "Describe a learner for whom the streak is informational, and one for whom it is controlling.", "model": "Informational: a learner who enjoys seeing consistency and uses the number as a gentle reminder. Controlling: a learner who feels anxious, does the minimum to save the streak, and quits when it breaks."},
+        {"q": "How would you design a progress feature for your own course that keeps the benefit and reduces the risk?", "model": "Show cumulative progress that never resets, let learners set their own weekly target, and use reflection on what changed rather than a fragile daily counter."}
+      ],
+      "sources": "Based on Duolingo's publicly available product descriptions and widely reported accounts of its streak feature; no usage figures are claimed here."
+    }
+  ],
+  "assignments": [
+    {
+      "title": "Motive map of five real people",
+      "task": "Collect five real comments, messages or search phrases from your audience (or a similar creator's). For each, write: (1) the surface desire, (2) the functional, emotional and social layers, (3) which SDT need is most involved, and (4) your confidence and the evidence behind it. Finish with one sentence on what all five have in common.",
+      "rubric": ["Uses five real sources, quoted or closely paraphrased", "Separates desire from motive in each case", "Assigns layers and SDT needs with reasons", "States confidence honestly and distinguishes evidence from guesses", "Draws a common pattern that could guide content"],
+      "model": "Comment: 'How do I stop replaying conversations?' Desire: a technique. Functional: sleep and focus. Emotional: relief from shame. Social: wants to feel normal. SDT: competence (wants to handle it). Confidence: medium, because the comment mentions 'every night', which signals a recurring pain. Common pattern across five: people want to feel less alone with a repetitive thought, more than they want theory."
+    },
+    {
+      "title": "Redesign an offer around autonomy, competence and relatedness",
+      "task": "Take one existing or planned offer (a course, challenge, membership or free resource). Describe it as it is. Score it 0–2 on autonomy, competence and relatedness with reasons. Redesign it to raise the two lowest scores without adding money rewards, and explain how you would test whether the redesign improved continued participation.",
+      "rubric": ["Describes the current offer concretely", "Scores all three needs with evidence", "Redesign targets the weakest needs specifically", "Avoids controlling or exploitative mechanics", "Includes a measurable test (e.g. completion after 30 days)"],
+      "model": "Current: 8 recorded videos, ₹999. Autonomy 0 (fixed order), competence 1 (no feedback), relatedness 0. Redesign: learners choose a starting situation; each module ends with a 5-minute exercise and a before/after self-rating; a monthly live Q&A and a small peer group. Test: compare the share of buyers who complete module 4 within 30 days, before and after the redesign."
+    }
+  ],
+  "practice": [
+    {"title": "Observe before you interpret", "skills": ["observation", "evidence"], "task": "Open the comments on one of your videos (or a similar creator's). Write down 10 comments exactly, without interpretation. Then, separately, write what you think each person needs. Count how many of your interpretations are directly supported by words in the comment.", "model": "A good answer keeps raw observations and interpretations in separate lists, and finds that several interpretations go beyond the evidence (for example, reading 'loneliness' into a comment that only says 'relatable'). Those become hypotheses to test, not facts."},
+    {"title": "Question the famous pyramid", "skills": ["questioning", "assumptions"], "task": "List three assumptions built into Maslow's hierarchy (for example, that needs are ordered). For each, write a question that would test it and an everyday example that seems to contradict it.", "model": "Assumption: lower needs must be met first. Test: do people with unmet basic needs still pursue belonging? Counter-example: families spending heavily on weddings while in debt. Assumption: the order is universal. Test: does it hold across cultures? Assumption: self-actualisation is the top. Test: is that a cultural value of 1940s America?"},
+    {"title": "Spot the bias in your own audience story", "skills": ["biases", "contradictions"], "task": "Write the story you tell yourself about why your audience follows you. Then list any evidence that contradicts it (unsubscribes, ignored posts, unexpected popular videos). Name a bias that could explain why you believed the story.", "model": "Story: 'They come for deep philosophy.' Contradiction: my most-watched video is a practical 5-step routine; my long theory videos get lower retention. Bias: confirmation bias, because I remember positive comments on theory videos and forget the drop-off data."},
+    {"title": "Reason to a conclusion about rewards", "skills": ["reasoning", "conclusions"], "task": "You want more members to share reflections in your community. Reason step by step from the evidence in Lesson 2 to a decision: money, points, recognition or nothing? State your conclusion and what result would make you change it.", "model": "Sharing is an interesting, voluntary activity, so expected tangible rewards risk crowding out. Recognition is informational and supports competence and relatedness. Conclusion: feature thoughtful posts weekly with the author's permission. I would change my mind if, after 8 weeks, sharing falls or only the same few people post."}
+  ]
+}

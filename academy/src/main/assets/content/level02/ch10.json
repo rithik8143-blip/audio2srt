@@ -1,0 +1,120 @@
+{
+  "concepts": ["customer_interview", "empathy_map", "persona", "triangulation", "jtbd", "icp", "segment"],
+  "simulation": "sim_audience_research",
+  "intro": "This chapter turns the psychology of the whole level into a practical skill: understanding your real audience from evidence instead of assumptions. You will learn when to use interviews, observation, comment and search analysis, and surveys; how to ask about past behaviour without leading people; how to count instead of remember; and how to protect the privacy and dignity of people who share their struggles with you. The second lesson turns raw research into insight through empathy maps, evidence-based personas, needs-based segments and insight statements, and shows how to triangulate and test those insights before building on them. By the end, you should be able to describe your audience as real people with motives, decision patterns and emotions, and serve them ethically.",
+  "objectives": [
+    "Choose an appropriate research method for a given audience question",
+    "Conduct a non-leading interview about past behaviour and record exact language",
+    "Code and count comments and searches systematically to avoid confirmation bias",
+    "Identify sampling bias and leading questions in surveys",
+    "Build an empathy map and an evidence-based persona from research",
+    "Segment an audience by needs and write evidence-backed insight statements",
+    "Design a test that could disprove an audience insight, and conduct research ethically"
+  ],
+  "questions": [
+    {"id": "2.10.1", "type": "match", "lesson": 1, "difficulty": 1, "competency": "MARKETING", "objective": "Choose a method",
+     "prompt": "Match each research question to the best method.",
+     "pairs": [["What is their experience of the problem?", "Interviews about past episodes"], ["What do they actually do with my course?", "Observation and analytics"], ["What do they raise without being asked?", "Coded comments and searches"], ["How common is this theme across the audience?", "A neutral survey after interviews"]],
+     "explanation": "Each method answers different questions; combining them covers each one's blind spots."},
+    {"id": "2.10.2", "type": "mcq", "lesson": 1, "difficulty": 1, "competency": "COMMUNICATION", "objective": "Non-leading questions",
+     "prompt": "Which interview question is best?",
+     "options": ["Don't you think overthinking is ruining your life?", "Would you buy a course on overthinking?", "Tell me about the last night you couldn't stop overthinking. What did you try?", "What features should my app have?"],
+     "answer": 2, "explanation": "It asks about a specific past episode without leading or pitching."},
+    {"id": "2.10.3", "type": "tf", "lesson": 1, "difficulty": 2, "competency": "PROBLEM_SOLVING", "objective": "Sampling bias",
+     "prompt": "A community-tab poll answered by 800 viewers gives a reliable picture of your whole audience.",
+     "answer": false, "explanation": "Poll responders are your most engaged viewers, which is sampling bias. Size does not fix a biased sample."},
+    {"id": "2.10.4", "type": "numeric", "lesson": 1, "difficulty": 2, "competency": "PROBLEM_SOLVING", "objective": "Saturation",
+     "prompt": "In Guest, Bunce and Johnson's 2006 study, most themes appeared within roughly how many interviews?",
+     "answer": 12, "tolerance": 0, "explanation": "About 12 in a fairly similar group. It is a guide, not a universal rule; diverse groups need more."},
+    {"id": "2.10.5", "type": "scenario", "lesson": 1, "difficulty": 3, "competency": "RISK", "objective": "Research ethics",
+     "prompt": "During an interview, a viewer shares details about a family conflict and their anxiety. What is the right approach?",
+     "options": ["Use their story with their name in your next video", "Pitch your course, since they clearly need it", "Thank them, keep notes anonymised and secure, use quotes only with consent, and suggest professional support if they seem to need it", "Delete the interview immediately without telling them"],
+     "answer": 2, "explanation": "Consent, anonymity, secure storage and no selling during research. Care includes pointing to qualified help."},
+    {"id": "2.10.6", "type": "match", "lesson": 2, "difficulty": 1, "competency": "MARKETING", "objective": "Empathy map",
+     "prompt": "Place each piece of evidence in the correct empathy-map quadrant.",
+     "pairs": [["'My brain won't shut up'", "Says"], ["Scrolls until 2 a.m.", "Does"], ["Believes everyone else has it figured out", "Thinks"], ["Shame and exhaustion", "Feels"]],
+     "explanation": "Gaps between quadrants, such as saying 'I'm fine' while staying up every night, often reveal insights."},
+    {"id": "2.10.7", "type": "mcq", "lesson": 2, "difficulty": 2, "competency": "STRATEGY", "objective": "Needs-based segments",
+     "prompt": "Which segmentation is most useful for planning content?",
+     "options": ["Viewers aged 18–25", "Night overthinkers who want quick relief versus meaning seekers who want depth", "Viewers in Hyderabad versus Bengaluru", "Android versus iPhone users"],
+     "answer": 1, "explanation": "Needs and situations predict what content will help better than demographics alone."},
+    {"id": "2.10.8", "type": "tf", "lesson": 2, "difficulty": 2, "competency": "MARKETING", "objective": "Persona risks",
+     "prompt": "A persona invented from your imagination, with a name, age and hobbies, is as useful as one built from interviews.",
+     "answer": false, "explanation": "Fictional personas encourage stereotypes and false precision. Personas should summarise evidence and be updated."},
+    {"id": "2.10.9", "type": "fill", "lesson": 2, "difficulty": 1, "competency": "PROBLEM_SOLVING", "objective": "Triangulation",
+     "prompt": "Checking an insight against several different methods or data sources is called ______.",
+     "accept": ["triangulation", "triangulating"], "explanation": "Triangulation guards against the blind spots and biases of any single method."},
+    {"id": "2.10.10", "type": "written", "lesson": 2, "difficulty": 3, "competency": "STRATEGY", "objective": "Insight and test",
+     "prompt": "Write one insight statement about your audience in the form 'When…, they want…, but…, so…'. List three types of evidence that support it and design a test that could disprove it.",
+     "keywords": ["when", "want", "but", "evidence", "test", "disprove"],
+     "rubric": ["Insight follows the situation–motive–tension–implication form", "Cites three different types of evidence", "Test has a clear, pre-set success or failure criterion", "Test could genuinely disprove the insight"],
+     "model": "When young people replay embarrassing conversations at night, they want to feel their mind is normal and manageable, but most content dismisses or pathologises it, so short videos that explain the mechanism and give one bedtime practice will help and build trust. Evidence: 7 of 10 interviews described this moment; 'sleep' and 'replaying' are top comment themes; short practical videos have above-average retention. Test: three 6-minute 'at night' videos; if their average retention and saves are not above my channel average, the insight is weaker than I think."}
+  ],
+  "socratic": {
+    "title": "Do you really know your audience?",
+    "start": "s1",
+    "nodes": {
+      "s1": {"question": "Describe your typical viewer in three sentences.", "hints": ["Situation, struggle, what they want"], "perspectives": "Your description is a hypothesis. The question is how much of it is evidence.", "next": [{"label": "Continue", "to": "s2"}]},
+      "s2": {"question": "For each sentence, what is the source: interviews, comments, analytics, or your own past?", "hints": ["Be honest about which came from memory"], "perspectives": "Creators often describe their past selves. That is valuable but biased.", "next": [{"label": "Mostly my own past", "to": "s3"}, {"label": "Mostly real evidence", "to": "s4"}]},
+      "s3": {"question": "How might your current audience differ from who you were? Who might you be missing?", "hints": ["Different ages, cities, situations, people who never comment"], "perspectives": "Your past self is one data point; your audience is many.", "next": [{"label": "Continue", "to": "s5"}]},
+      "s4": {"question": "Which group does your evidence under-represent? Commenters? Engaged fans?", "hints": ["Sampling bias"], "perspectives": "Even real evidence is biased by who provides it.", "next": [{"label": "Continue", "to": "s5"}]},
+      "s5": {"question": "What is the smallest research step you could take this week that might surprise you?", "hints": ["Five interviews, coding 100 comments, 30 search queries"], "perspectives": "The goal of research is to be surprised, not reassured.", "next": []}
+    }
+  },
+  "inquiry": [
+    {"q": "What is the difference between knowing about your audience and understanding them?", "angle": "clarifying concepts", "hint": "Facts versus motives and tensions."},
+    {"q": "Is an insight discovered or created? What does your answer imply about how much to trust it?", "angle": "clarifying concepts", "hint": "It is an interpretation of evidence."},
+    {"q": "You were once your own target audience. Is that an advantage, a bias, or both?", "angle": "examining beliefs", "hint": "Empathy versus projection."},
+    {"q": "'My audience loves deep content' — what kind of statement is that: observation, interpretation or hope?", "angle": "fact vs opinion", "hint": "Check retention and saves, not just praise."},
+    {"q": "If commenters are unrepresentative, why read comments at all?", "angle": "challenging assumptions", "hint": "They reveal language and unprompted themes, if coded and counted."},
+    {"q": "Twelve interviews revealed most themes in one study. Why might your audience need more?", "angle": "evidence", "hint": "Diversity of situations and segments."},
+    {"q": "Interviewees say they want depth; analytics show they watch short practical videos. Which is right?", "angle": "exposing contradictions", "hint": "Both may be true for different segments or moments."},
+    {"q": "Is it ethical to study people's struggles in order to sell them something? Under what conditions?", "angle": "examining beliefs", "hint": "Consent, honesty, serving their interest."},
+    {"q": "Which segment of your audience would you serve if money were not a factor? What does that reveal?", "angle": "independent reasoning", "hint": "Values and mission."},
+    {"q": "Design an audience-research routine you could keep for a year with 3–4 evening hours a week.", "angle": "independent reasoning", "hint": "Small, regular, systematic."}
+  ],
+  "cases": [
+    {
+      "title": "Airbnb in New York: learning by going to the customer",
+      "company": "Airbnb (early stage, 2009)",
+      "body": "## Background\nAirbnb was founded in San Francisco in 2008 by Brian Chesky, Joe Gebbia and Nathan Blecharczyk. In early 2009, while in the Y Combinator start-up programme, the company was struggling: by the founders' own account, revenue was only a few hundred dollars a week.\n\n## The investigation\nLooking at their listings, the founders noticed a pattern in New York, one of their largest markets: many listing photos were poor, dark, small or unclear. Following advice from Y Combinator's Paul Graham to go to their users, the founders travelled to New York, stayed with hosts, rented a camera and photographed listings themselves. They also talked with hosts about their experiences and problems.\n\n## What they learned\n- Guests judged listings by photos, so poor photos made good homes look untrustworthy.\n- Hosts had problems the founders had not imagined from San Francisco, including pricing, describing their space and dealing with guests.\n- Meeting users built relationships and trust with early hosts.\n\n## Results\nThe founders have said that weekly revenue in New York roughly doubled soon after the photos were improved. Airbnb later created a professional photography programme for hosts. The practice of founders staying with hosts and talking to users became part of the company's culture.\n\n## Evidence to examine\nThis story is mainly told by the founders and investors, often in talks, so details and numbers are approximate and shaped by retelling. The general practice it illustrates, direct observation of users in their context, is widely supported in product research.",
+      "questions": [
+        {"q": "What could the founders not learn from their dashboard in San Francisco that they learned in New York?", "model": "The dashboard showed low bookings; it did not show why. In person they saw that poor photos made good homes look untrustworthy, and heard hosts' unspoken problems with pricing and descriptions."},
+        {"q": "Which research methods from Lesson 1 did they use, and what biases might affect how the story is told today?", "model": "Observation (seeing listings and homes) and informal interviews (talking with hosts). The story is told by successful founders, so hindsight and survivorship bias may simplify it, and other factors were also changing."},
+        {"q": "What is the equivalent of 'going to New York' for a creator with a full-time job and a phone?", "model": "Video calls with 5–10 viewers about their last struggle, watching a viewer use your course on their phone, or reading and coding comments and searches systematically each month."}
+      ],
+      "sources": "Based on public talks and interviews by Airbnb's founders and Paul Graham's essays and talks about the company's early days; figures approximate as told by them."
+    },
+    {
+      "title": "Intuit's 'Follow Me Home': observation reveals a hidden market",
+      "company": "Intuit (Quicken and QuickBooks)",
+      "body": "## Background\nIntuit was founded in 1983 by Scott Cook and Tom Proulx. Its first major product, Quicken, was personal finance software designed to help individuals manage household cheques and budgets.\n\n## The practice\nIntuit developed a practice it called 'Follow Me Home': with permission, employees would accompany customers who had just bought the software to their homes or offices and watch them install and use it, without helping, and note where they struggled or did something unexpected. Intuit has described this practice in its own materials, and Scott Cook has discussed it in interviews and talks.\n\n## The discovery\nObservation and customer research revealed something surprising: a large share of Quicken users were using personal-finance software to run small businesses. Many small-business owners found traditional accounting software too complex and full of accounting jargon. They were adapting a simpler product to their needs.\n\n## The result\nIntuit developed QuickBooks, launched in 1992: small-business accounting software designed for people who were not accountants. It became one of Intuit's most important products. The insight came not from asking customers what they wanted, since they hadn't asked for it, but from watching what they actually did.\n\n## Concepts at work\n- Revealed preference: behaviour showed a need that surveys did not.\n- Jobs-to-be-done: customers 'hired' Quicken for a job it wasn't designed for.\n- Empathy map gaps: users said it was personal software but used it for business.\n\n## Evidence to examine\nThe history is told largely by Intuit and its founders; exact proportions of business users reported vary between accounts and are not given here.",
+      "questions": [
+        {"q": "Why might customers never have told Intuit in a survey that they needed small-business software?", "model": "They had already solved the problem by adapting Quicken, did not see themselves as needing 'accounting software', and surveys tend to ask about the product's intended use. Their behaviour revealed the need; their words did not."},
+        {"q": "Which ideas from this level does the case demonstrate?", "model": "Revealed versus stated preference (Chapter 2), jobs-to-be-done, observation as a research method (Lesson 1), and gaps between what people say and do (empathy maps)."},
+        {"q": "How might your audience be 'hiring' your content for a job you didn't design it for? How would you find out?", "model": "Viewers may play calming videos to fall asleep, or use philosophy videos to argue with family, or to feel less alone. Find out by asking when and where they watch, observing comments about context, and checking watch-time patterns such as late-night viewing."}
+      ],
+      "sources": "Based on Intuit's public descriptions of its 'Follow Me Home' practice and widely published histories of Quicken and QuickBooks (launched 1992); details summarised."
+    }
+  ],
+  "assignments": [
+    {
+      "title": "Run a ten-person audience study",
+      "task": "Write a consent statement and an interview guide of eight past-behaviour questions about one problem your audience faces. Interview at least eight people (calls or messages). Separately, code at least 200 comments by theme and list 30 search-autocomplete queries. Report: top themes with counts, exact phrases, one surprise, and how each method agreed or disagreed.",
+      "rubric": ["Ethical consent and anonymisation are in place", "Questions are about past behaviour and non-leading", "At least eight interviews and 200 coded comments", "Themes are counted, not just remembered", "Compares methods and reports a genuine surprise"],
+      "model": "Consent: 'I'm researching how people experience overthinking to make better videos. I'll anonymise everything and won't sell anything during this call.' Themes: replaying conversations at night (7/10 interviews, 64 comments), comparison on social media (5/10, 41), career fear (4/10, 38). Exact phrase: 'my brain won't shut up'. Surprise: several watch my videos to fall asleep. Methods agreed on night-time; disagreed on career fear, which was frequent in searches but rare in comments."
+    },
+    {
+      "title": "From research to insight and test",
+      "task": "Using your study, build one empathy map, define two or three needs-based segments, write three insight statements in the 'When…, they want…, but…, so…' form with evidence from at least three sources each, and design and run one small test of your most important insight. Report the result and how it changes your plan for the next three months.",
+      "rubric": ["Empathy map uses real evidence in all four quadrants and notes gaps", "Segments are defined by needs and situations", "Insights are triangulated with three evidence types", "Test has a pre-set criterion and could disprove the insight", "Plan changes in response to the result"],
+      "model": "Segments: night overthinkers, meaning seekers, career-anxious students. Insight 1 (night overthinkers) tested with three short 'at night' videos: retention 35% above average and saves doubled, so supported. Plan: a weekly short 'at night' series for three months, a monthly long-form essay for meaning seekers, and a ₹299 pilot reading circle."
+    }
+  ],
+  "practice": [
+    {"title": "Observe a real user", "skills": ["observation", "assumptions"], "task": "Ask one person who doesn't know your work to use your channel or product on their phone while you watch silently for 10 minutes. Write down everything they do, then list the assumptions about users that you found to be wrong.", "model": "They never noticed the playlists, read titles but not thumbnails' small text, left the course page at the price because GST was unclear. Wrong assumptions: that playlists were visible, that thumbnail text was readable on phones, and that the price was clear."},
+    {"title": "Code before you conclude", "skills": ["evidence", "biases"], "task": "Before reading your last 100 comments, write your prediction of the top three themes. Then code and count. Compare and name the bias your prediction showed.", "model": "Predicted: philosophy depth, Stoicism, career. Actual: sleep and night-time (27), feeling less alone (22), requests for practical steps (19). Bias: availability and confirmation; I remembered the vivid philosophical comments."},
+    {"title": "Question the persona", "skills": ["questioning", "contradictions"], "task": "Take any persona you or another creator has written. For each line, ask what evidence supports it and whether any data contradicts it.", "model": "'Priya, 24, loves yoga' has no evidence. 'Watches at night' is supported by analytics showing peak watch time between 11 p.m. and 1 a.m. 'Prefers long videos' contradicts retention data. Keep the supported lines, delete the stereotypes and mark the contradictions as questions."},
+    {"title": "Reason to a three-month focus", "skills": ["reasoning", "conclusions"], "task": "Given your segments and limited evening hours, reason to one primary segment for the next three months, using evidence on size, need intensity, fit with your mission and ability to pay. State what evidence would make you switch.", "model": "Night overthinkers are the largest segment with intense, frequent need and fit my mission; willingness to pay is unknown. Meaning seekers are smaller but showed payment in the pilot. Conclusion: content focus on night overthinkers, revenue pilot with meaning seekers. Switch if the night series doesn't grow returning viewers by 20% in three months."}
+  ]
+}

@@ -1,0 +1,120 @@
+{
+  "concepts": ["dual_process", "heuristic", "availability_heuristic", "say_do_gap", "choice_overload", "cognitive_bias"],
+  "simulation": "sim_pricing_first_product",
+  "intro": "People rarely decide the way they believe they do. This chapter looks at the machinery underneath everyday choices: fast automatic judgements and slow deliberate reasoning, the mental shortcuts called heuristics, the narrow conditions in which intuition deserves trust, and the surprising limits of our ability to explain our own decisions. It matters because every audience survey, every pricing decision and every story you tell yourself about why a video worked depends on these processes. You will also practise treating famous research findings carefully, because some celebrated results, such as the jam study, look weaker after replication.",
+  "objectives": [
+    "Describe fast and slow thinking and explain why 'System 1 and System 2' is a model, not anatomy",
+    "Identify the availability, representativeness and affect heuristics in everyday and business examples",
+    "Judge whether intuition is trustworthy using the two conditions for expert intuition",
+    "Explain the limits of introspection and the say–do gap with research examples",
+    "Distinguish stated from revealed preferences and rank evidence by strength",
+    "Evaluate the choice-overload claim against its replication record",
+    "Design audience questions about past behaviour and a commitment test"
+  ],
+  "questions": [
+    {"id": "2.2.1", "type": "mcq", "lesson": 1, "difficulty": 1, "competency": "DECISION_MAKING", "objective": "Identify a heuristic",
+     "prompt": "After reading three angry comments, a creator concludes 'everyone hates this video', although 97% of viewers watched without commenting. Which heuristic is at work?",
+     "options": ["Representativeness", "Availability", "Anchoring", "Reciprocity"],
+     "answer": 1, "explanation": "Vivid, recent examples come easily to mind and are mistaken for how common something is. That is the availability heuristic."},
+    {"id": "2.2.2", "type": "tf", "lesson": 1, "difficulty": 1, "competency": "PROBLEM_SOLVING", "objective": "Model vs anatomy",
+     "prompt": "System 1 and System 2 are two physical regions of the brain.",
+     "answer": false, "explanation": "Kahneman described them as useful labels for kinds of processing. Researchers debate whether there are two systems or a continuum."},
+    {"id": "2.2.3", "type": "scenario", "lesson": 1, "difficulty": 2, "competency": "DECISION_MAKING", "objective": "When to trust intuition",
+     "prompt": "Whose fast intuition is MOST trustworthy?",
+     "options": ["A new creator predicting which video will go viral", "An experienced nurse noticing a patient looks seriously unwell", "An investor predicting tomorrow's share price", "A student guessing exam questions"],
+     "answer": 1, "explanation": "Expert intuition needs a regular environment and long practice with clear feedback. Nursing observation can meet both; virality and short-term prices are noisy with poor feedback."},
+    {"id": "2.2.4", "type": "match", "lesson": 1, "difficulty": 2, "competency": "PROBLEM_SOLVING", "objective": "Heuristics",
+     "prompt": "Match each judgement to the heuristic it shows.",
+     "pairs": [["Overestimating plane-crash risk after news coverage", "Availability"], ["Guessing 'librarian' for a quiet book lover, ignoring that salespeople are far more common", "Representativeness"], ["Judging a likeable founder's product as low risk", "Affect"]],
+     "explanation": "Availability uses ease of recall, representativeness uses resemblance to a stereotype while ignoring base rates, and affect uses a feeling of liking."},
+    {"id": "2.2.5", "type": "fill", "lesson": 1, "difficulty": 2, "competency": "PROBLEM_SOLVING", "objective": "Base rate",
+     "prompt": "How common something is in general, before looking at specific details, is called the ______ rate.",
+     "accept": ["base", "base rate"], "explanation": "Ignoring base rates is the typical error of the representativeness heuristic."},
+    {"id": "2.2.6", "type": "mcq", "lesson": 2, "difficulty": 2, "competency": "MARKETING", "objective": "Evidence strength",
+     "prompt": "Which is the strongest evidence that people will pay for your new programme?",
+     "options": ["89% answered 'yes' in a poll", "Many positive comments on the announcement", "12 people paid a ₹199 refundable pre-order", "Your friends said it's a great idea"],
+     "answer": 2, "explanation": "Money committed is revealed preference. Polls, comments and friends are stated preferences, which systematically overestimate action."},
+    {"id": "2.2.7", "type": "tf", "lesson": 2, "difficulty": 2, "competency": "PROBLEM_SOLVING", "objective": "Choice overload evidence",
+     "prompt": "Meta-analyses show that offering more options always reduces sales.",
+     "answer": false, "explanation": "A 2010 meta-analysis found an average effect near zero; a 2015 meta-analysis found overload under specific conditions such as complex options and unclear preferences."},
+    {"id": "2.2.8", "type": "mcq", "lesson": 2, "difficulty": 2, "competency": "COMMUNICATION", "objective": "Past-behaviour questions",
+     "prompt": "Which interview question will give the most reliable information?",
+     "options": ["Would you use an app that helps with overthinking?", "How much would you pay for a perfect solution?", "Tell me about the last time overthinking cost you something. What did you try?", "Don't you think overthinking is a big problem?"],
+     "answer": 2, "explanation": "It asks about specific past behaviour. The others ask for predictions, hypotheticals or lead the person to agree."},
+    {"id": "2.2.9", "type": "numeric", "lesson": 2, "difficulty": 2, "competency": "FINANCE", "objective": "Say–do gap",
+     "prompt": "Of 500 people who said 'yes, I'd buy', only 4% actually bought at launch. How many buyers is that?",
+     "answer": 20, "tolerance": 0, "explanation": "500 × 0.04 = 20. A large say–do gap like this is common, which is why commitments beat polls."},
+    {"id": "2.2.10", "type": "written", "lesson": 2, "difficulty": 3, "competency": "PROBLEM_SOLVING", "objective": "Self-explanation",
+     "prompt": "Your last video performed badly and you believe it was 'because the topic was too deep'. Using this chapter, explain why this explanation might be a plausible story rather than evidence, and describe how you would test it.",
+     "keywords": ["evidence", "story", "test", "retention", "thumbnail", "compare"],
+     "rubric": ["Recognises the explanation may be post-hoc", "Names alternative causes (title, thumbnail, timing, length)", "Uses behavioural data such as click-through or retention", "Proposes a fair comparison or test"],
+     "model": "The explanation is a theory produced after the result; I didn't observe the cause. Alternatives: a weak title or thumbnail (low click-through), a slow opening (early retention drop), or posting time. I would check click-through rate and the retention graph: if click-through was normal but viewers left at minute 2, depth may matter; if click-through was low, the packaging was the problem. Then I'd test a similar deep topic with a stronger title."}
+  ],
+  "socratic": {
+    "title": "Can you trust your own reasons?",
+    "start": "s1",
+    "nodes": {
+      "s1": {"question": "Think of a recent decision you're proud of. Why did you make it?", "hints": ["Write your reason in one sentence"], "perspectives": "Your answer is real data, but it is data about your explanation, which may differ from the cause.", "next": [{"label": "Continue", "to": "s2"}]},
+      "s2": {"question": "What could you actually observe at the time, and what is theory you added afterwards?", "hints": ["Feelings, mood, tiredness, who was around, how options were presented"], "perspectives": "Many influences, such as position, mood or a recent conversation, are invisible to introspection.", "next": [{"label": "I see some hidden influences", "to": "s3"}, {"label": "I think my reason is the real one", "to": "s4"}]},
+      "s3": {"question": "If those hidden influences mattered, does that make your decision wrong, or just less self-directed than you thought?", "hints": ["Can a decision be good for bad reasons?"], "perspectives": "A decision's quality and its causes are separate questions. Knowing the causes helps you repeat good decisions deliberately.", "next": [{"label": "Continue", "to": "s5"}]},
+      "s4": {"question": "What evidence would convince you that you were wrong about your own reason? If nothing could, is it still a belief about evidence?", "hints": ["Think about choice-blindness studies"], "perspectives": "Holding a belief that no evidence could change is a warning sign, even when the belief is about yourself.", "next": [{"label": "Continue", "to": "s5"}]},
+      "s5": {"question": "How will you treat your audience's explanations differently from now on?", "hints": ["Behaviour versus stories"], "perspectives": "Respect what people say, and verify it against what they do.", "next": []}
+    }
+  },
+  "inquiry": [
+    {"q": "What is the difference between a fast judgement and a careless one?", "angle": "clarifying concepts", "hint": "Speed is not the same as lack of skill; consider expert intuition."},
+    {"q": "Why would a mind evolve to be lazy about checking itself?", "angle": "challenging assumptions", "hint": "Think about the cost of attention."},
+    {"q": "When you say 'my gut tells me this topic will work', what experience is your gut drawing on? Is it enough?", "angle": "examining beliefs", "hint": "Count how many similar videos you have made and measured."},
+    {"q": "Is 'people buy on emotion and justify with logic' a fact or a slogan? What would make it a fact?", "angle": "fact vs opinion", "hint": "Look for studies, not quotes."},
+    {"q": "If people can't fully explain their choices, are interviews worthless? What are they good for?", "angle": "challenging assumptions", "hint": "Interviews reveal situations, language and past actions well."},
+    {"q": "A famous study and a meta-analysis disagree. Which should you trust more, and why?", "angle": "evidence", "hint": "One study versus many studies combined; also check study quality."},
+    {"q": "You trust your intuition about people but not about statistics. Is that consistent? When is each right?", "angle": "exposing contradictions", "hint": "Apply the two conditions for expert intuition."},
+    {"q": "Your friends all say your course idea is great. What exactly does that evidence show?", "angle": "fact vs opinion", "hint": "Who are they, what did it cost them to say it, and did they pay?"},
+    {"q": "Can you design your own environment so that your fast thinking makes better decisions automatically?", "angle": "independent reasoning", "hint": "Defaults, removing options, checklists."},
+    {"q": "If your explanations of your own past are partly stories, what does that mean for your sense of who you are?", "angle": "independent reasoning", "hint": "Identity built on narratives; this links to Level 2 Chapter 7."}
+  ],
+  "cases": [
+    {
+      "title": "The jam study and the replication question",
+      "company": "Draeger's supermarket, California (Iyengar & Lepper study) and later replications",
+      "body": "## Background\nIn a study published in 2000, psychologists Sheena Iyengar and Mark Lepper set up a tasting booth at an upscale supermarket in California. On some days the booth displayed 24 varieties of jam; on others, 6. Shoppers who stopped received a discount coupon.\n\n## The finding\nThe larger display attracted more shoppers to stop (about 60% of passers-by versus about 40%). But of those who stopped, about 3% at the 24-jam display used the coupon to buy, compared with about 30% at the 6-jam display. The conclusion seemed clear: too much choice can stop people from choosing at all. The result appeared in books, talks and business advice for years.\n\n## The replication record\nIn 2010, Benjamin Scheibehenne, Rainer Greifeneder and Peter Todd published a meta-analysis combining results from 50 experiments on choice overload. The average effect was close to zero: some studies found overload, others found more choice helped, and many found nothing. A 2015 meta-analysis by Alexander Chernev, Ulf Böckenholt and Joseph Goodman took a different approach and identified conditions under which overload appears more reliably: when options are complex, when people lack clear preferences, when the decision is difficult, and when the goal is to minimise effort.\n\n## Different interpretations\n- The original effect was real but depended on its specific setting.\n- The original result overstated a smaller, conditional effect, as early striking findings sometimes do.\n- 'More vs fewer options' is the wrong question; the structure of choices matters more.\n\n## Evidence to examine\nOriginal figures are approximate as commonly reported. The broader lesson is about how evidence accumulates: a single vivid study is a starting point, not a law.",
+      "questions": [
+        {"q": "Why did the original jam study spread so widely before the replication evidence was known?", "model": "It was simple, surprising, easy to retell, and seemed to give a clear rule for business. Vivid stories spread faster than meta-analyses, which is the availability heuristic working at the level of culture."},
+        {"q": "Under what conditions does the 2015 meta-analysis suggest choice overload is more likely? Apply them to someone choosing among your products.", "model": "Complex options, unclear preferences, hard comparisons and a desire to minimise effort. A new visitor facing five similar courses with no guidance meets those conditions, so recommend one clear starting point and explain who each course is for."},
+        {"q": "What general rule will you use when you meet a famous psychology finding in a book or video?", "model": "Check whether it has been replicated or included in a meta-analysis, look at the setting and sample, and treat single striking studies as hypotheses rather than laws."}
+      ],
+      "sources": "Iyengar & Lepper (2000), Journal of Personality and Social Psychology; Scheibehenne, Greifeneder & Todd (2010), Journal of Consumer Research; Chernev, Böckenholt & Goodman (2015), Journal of Consumer Psychology. Percentages approximate as commonly reported."
+    },
+    {
+      "title": "Firefighters and recognition-primed decisions",
+      "company": "Fireground commanders studied by Gary Klein's research team (1980s)",
+      "body": "## Background\nIn the 1980s, the psychologist Gary Klein and his colleagues studied how experienced fire commanders made decisions under extreme time pressure. Classical decision theory suggested people should list options, compare them and choose. Klein expected commanders to compare at least two options.\n\n## What the researchers found\nThe commanders mostly did not compare options at all. They recognised the situation as a familiar type, and the first workable action came to mind; they then mentally simulated it to check for problems and acted. Klein called this the **recognition-primed decision** model.\n\n## A widely told example\nIn Klein's book *Sources of Power* (1998), he recounts a lieutenant who led his crew into a house to fight what looked like a routine kitchen fire. Water had little effect, the room was unusually hot and unusually quiet. Uneasy without knowing why, he ordered everyone out. Moments later the floor collapsed: the main fire had been in the basement beneath them. The lieutenant initially credited a 'sixth sense'. On analysis, his intuition had detected that the cues did not match the pattern of a kitchen fire.\n\n## Relevant concepts\n- Expert intuition is fast pattern recognition built from many cases with feedback.\n- The fast mode often noticed the mismatch before the slow mode could explain it.\n- The same commanders would have no special intuition in an unfamiliar domain.\n\n## Evidence to examine\nThe example is reported by Klein from interviews; such accounts rely on memory and are shaped by retelling. The broader model is supported by research across several professions, and Kahneman and Klein later agreed on the conditions under which such intuition is valid.",
+      "questions": [
+        {"q": "Which two conditions for trustworthy intuition did the lieutenant meet?", "model": "Fire behaviour is regular enough to learn patterns, and firefighters get rapid, clear feedback over years of practice. Both conditions for expert intuition were present."},
+        {"q": "Why might the same commander's intuition be unreliable about stock investments or predicting viral videos?", "model": "Those environments are noisy with weak, delayed feedback, and expertise does not transfer across domains. The pattern library built in fires does not apply."},
+        {"q": "Where in your own work have you built genuine pattern recognition, and where are you relying on untrained intuition?", "model": "A good answer names a skill with many repetitions and feedback (e.g. editing pacing after 100 videos and retention graphs) and an area without them (predicting product sales, pricing), and proposes tests for the second."}
+      ],
+      "sources": "Gary Klein, Sources of Power: How People Make Decisions (MIT Press, 1998); Kahneman & Klein (2009), American Psychologist. The anecdote is as reported by Klein."
+    }
+  ],
+  "assignments": [
+    {
+      "title": "Decision diary: when is your fast mode right?",
+      "task": "For seven days, record three decisions per day related to your work (what to post, what to buy, how to spend an evening). For each write: the decision, fast or slow, your confidence (1–5), and, at the end of the week, the outcome. Then analyse: in which kinds of decisions was your fast mode reliable? Which heuristics appeared? Which conditions for expert intuition did you meet or not?",
+      "rubric": ["At least 15 decisions recorded with confidence and outcome", "Classifies decisions as fast or slow honestly", "Identifies at least two heuristics with examples", "Links reliability to practice and feedback", "Ends with one concrete rule for future decisions"],
+      "model": "21 decisions recorded. Fast decisions about editing pace were right 6 of 7 times (I have edited 80 videos and watch retention). Fast decisions about which topics would perform were right 2 of 6 (availability heuristic: I overweighted one recent viral video). Rule: for topics, I will test two titles as community posts before recording."
+    },
+    {
+      "title": "Rebuild an audience survey into a behaviour-based study",
+      "task": "Write the survey you would naturally send to test a product idea. Then rewrite it: replace every prediction question with a past-behaviour question, remove leading wording, and add one commitment test with a clear success threshold decided in advance. Explain each change using this chapter.",
+      "rubric": ["Shows the original survey", "Replaces predictions with past-behaviour questions", "Removes leading or hypothetical wording", "Adds a commitment test with a pre-set threshold", "Justifies changes using say–do gap and revealed preference"],
+      "model": "Original: 'Would you buy a ₹1,499 programme on overthinking?' Rewritten: 'When did overthinking last cost you sleep or a decision? What did you try? Did you pay for anything?' Commitment test: ₹199 refundable pilot; success if at least 1% of the 4,000 people who see the post pre-order within 7 days. Reason: stated intentions overestimate behaviour; money is revealed preference."
+    }
+  ],
+  "practice": [
+    {"title": "Catch a heuristic in the wild", "skills": ["observation", "biases"], "task": "Over one day, notice three moments when you made a quick judgement about a person, a video or a product. Write what you observed, the judgement, and which heuristic (availability, representativeness, affect) might have produced it.", "model": "Saw a thumbnail with a famous philosopher's face and judged the video 'serious and good' (affect and representativeness: it looked like quality channels). On watching, it was mostly repetition. Observation and judgement were different things."},
+    {"title": "Weigh conflicting evidence", "skills": ["evidence", "contradictions"], "task": "The jam study says fewer choices sell more; the 2010 meta-analysis says the average effect is about zero. Explain how both can be true, and what evidence would settle the question for your own product page.", "model": "Both are true if the effect depends on conditions: a real effect in one setting can average out to zero across many settings. For my page, an A/B comparison of a 2-product versus 5-product layout, with a pre-set metric (purchases per 1,000 visitors) and enough visitors, would give evidence for my situation."},
+    {"title": "Find the assumption in a confident claim", "skills": ["assumptions", "questioning"], "task": "Take the claim 'My audience wants long, deep videos because they keep asking for more depth.' List the hidden assumptions and write one question to test each.", "model": "Assumption 1: commenters represent all viewers (test: compare commenters' behaviour with retention data). Assumption 2: 'more depth' means 'longer' (test: ask what depth means to them). Assumption 3: what they ask for is what they watch (test: compare requests with actual watch time on deep versus short videos)."},
+    {"title": "Reason from evidence to a decision rule", "skills": ["reasoning", "conclusions"], "task": "Using this chapter, write a three-step rule you will follow before making any decision costing more than ₹5,000 or 20 hours. Explain why each step addresses a specific weakness of fast thinking.", "model": "1) Write the decision and my confidence before deciding, which counters hindsight. 2) List the base rate or comparable cases, which counters representativeness. 3) Wait 24 hours and seek one piece of behavioural evidence, which counters affect and availability. Conclusion: this rule slows down only rare, costly decisions, where slow thinking pays off."}
+  ]
+}

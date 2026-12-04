@@ -1,61 +1,226 @@
 {
-  "concepts": ["risk_vs_uncertainty", "affordable_loss", "learning_loop", "deep_work", "impact_effort", "leading_indicator", "burnout"],
+  "concepts": [
+    "risk_vs_uncertainty",
+    "affordable_loss",
+    "learning_loop",
+    "deep_work",
+    "impact_effort",
+    "leading_indicator",
+    "burnout"
+  ],
   "questions": [
-    {"id": "1.10a.1", "type": "mcq", "lesson": 1, "difficulty": 2, "competency": "RISK", "objective": "Risk vs uncertainty",
-     "prompt": "Launching a brand-new kind of course for an audience you've never sold to is mostly…",
-     "options": ["Risk with known probabilities", "Uncertainty, where probabilities can't be reliably estimated", "Guaranteed success", "Insurance"],
-     "answer": 1, "explanation": "New ventures face uncertainty; experiments reduce it."},
-    {"id": "1.10a.2", "type": "mcq", "lesson": 1, "difficulty": 2, "competency": "RISK", "objective": "Affordable loss",
-     "prompt": "Which statement uses affordable-loss thinking?",
-     "options": ["This could make ₹10 lakh, so I'll invest all my savings", "I'll spend up to 20 hours and ₹5,000 testing this; if it fails I keep my job and savings", "I'll quit my job to focus", "I'll borrow to launch faster"],
-     "answer": 1, "explanation": "Decide what you can afford to lose before acting."},
-    {"id": "1.10a.3", "type": "order", "lesson": 1, "difficulty": 1, "competency": "PROBLEM_SOLVING", "objective": "Learning loop",
-     "prompt": "Order the learning loop.",
-     "items": ["Build something small", "Put it in front of real people", "Measure behaviour", "Learn", "Adjust"],
-     "explanation": "Repeat weekly; progress compounds."},
-    {"id": "1.10a.4", "type": "tf", "lesson": 1, "difficulty": 1, "competency": "LEADERSHIP", "objective": "Identity fusion",
-     "prompt": "A failed experiment proves you are not capable of being an entrepreneur.",
-     "answer": false, "explanation": "It is data about that experiment, not about your worth."},
-    {"id": "1.10b.1", "type": "match", "lesson": 2, "difficulty": 2, "competency": "LEADERSHIP", "objective": "Impact-effort",
-     "prompt": "Match each task to the right quadrant action.",
-     "pairs": [["Adding a product link to your top 5 videos", "Do now"], ["Building your first course", "Schedule deep work"], ["Replying to routine comments", "Batch"], ["Redesigning your logo for the fourth time", "Drop"]],
-     "explanation": "High impact first; drop low-impact/high-effort work."},
-    {"id": "1.10b.2", "type": "mcq", "lesson": 2, "difficulty": 2, "competency": "STRATEGY", "objective": "Leading indicators",
-     "prompt": "Which is a leading indicator for a future course business?",
-     "options": ["Last year's tax return", "Weekly email sign-ups from engaged viewers", "Total revenue last year", "Your equipment cost"],
-     "answer": 1, "explanation": "Sign-ups predict future sales; revenue lags."},
-    {"id": "1.10b.3", "type": "numeric", "lesson": 2, "difficulty": 1, "competency": "PROBLEM_SOLVING", "objective": "Sustainable hours",
-     "prompt": "You work 3 hours on 5 evenings and 5 hours on Saturday. Weekly business hours?",
-     "answer": 20, "tolerance": 0, "explanation": "3×5 + 5 = 20 hours."},
-    {"id": "1.10b.4", "type": "fill", "lesson": 2, "difficulty": 1, "competency": "LEADERSHIP", "objective": "Consistency",
-     "prompt": "Complete the principle: ______ beats intensity.",
-     "accept": ["consistency"], "explanation": "A sustainable rhythm compounds."},
-    {"id": "1.10b.5", "type": "written", "lesson": 2, "difficulty": 3, "competency": "LEADERSHIP", "objective": "Operating rhythm",
-     "prompt": "Describe your weekly operating rhythm, your deep-work blocks, one rest commitment, and five leading indicators you'll track.",
-     "keywords": ["weekly", "deep work", "rest", "indicators", "review", "sign-ups"],
-     "rubric": ["Rhythm fits the real available hours", "Deep work is scheduled in best-energy times", "Includes rest and a weekly review", "Five leading indicators are measurable"],
-     "model": "Mon plan + research, Tue script (deep), Wed record, Thu edit, Fri light tasks, Sat academy + course building (deep, 4 h), Sun rest + 30-min review. Rest: no work Sunday daytime. Indicators: videos published, email sign-ups, saves, 'helped me' comments, academy sessions completed."}
+    {
+      "id": "1.10a.1",
+      "type": "mcq",
+      "lesson": 1,
+      "difficulty": 2,
+      "competency": "RISK",
+      "objective": "Risk vs uncertainty",
+      "prompt": "Launching a brand-new kind of course for an audience you've never sold to is mostly…",
+      "options": [
+        "Risk with known probabilities",
+        "Uncertainty, where probabilities can't be reliably estimated",
+        "Guaranteed success",
+        "Insurance"
+      ],
+      "answer": 1,
+      "explanation": "New ventures face uncertainty; experiments reduce it."
+    },
+    {
+      "id": "1.10a.2",
+      "type": "mcq",
+      "lesson": 1,
+      "difficulty": 2,
+      "competency": "RISK",
+      "objective": "Affordable loss",
+      "prompt": "Which statement uses affordable-loss thinking?",
+      "options": [
+        "This could make ₹10 lakh, so I'll invest all my savings",
+        "I'll spend up to 20 hours and ₹5,000 testing this; if it fails I keep my job and savings",
+        "I'll quit my job to focus",
+        "I'll borrow to launch faster"
+      ],
+      "answer": 1,
+      "explanation": "Decide what you can afford to lose before acting."
+    },
+    {
+      "id": "1.10a.3",
+      "type": "order",
+      "lesson": 1,
+      "difficulty": 1,
+      "competency": "PROBLEM_SOLVING",
+      "objective": "Learning loop",
+      "prompt": "Order the learning loop.",
+      "items": [
+        "Build something small",
+        "Put it in front of real people",
+        "Measure behaviour",
+        "Learn",
+        "Adjust"
+      ],
+      "explanation": "Repeat weekly; progress compounds."
+    },
+    {
+      "id": "1.10a.4",
+      "type": "tf",
+      "lesson": 1,
+      "difficulty": 1,
+      "competency": "LEADERSHIP",
+      "objective": "Identity fusion",
+      "prompt": "A failed experiment proves you are not capable of being an entrepreneur.",
+      "answer": false,
+      "explanation": "It is data about that experiment, not about your worth."
+    },
+    {
+      "id": "1.10b.1",
+      "type": "match",
+      "lesson": 2,
+      "difficulty": 2,
+      "competency": "LEADERSHIP",
+      "objective": "Impact-effort",
+      "prompt": "Match each task to the right quadrant action.",
+      "pairs": [
+        [
+          "Adding a product link to your top 5 videos",
+          "Do now"
+        ],
+        [
+          "Building your first course",
+          "Schedule deep work"
+        ],
+        [
+          "Replying to routine comments",
+          "Batch"
+        ],
+        [
+          "Redesigning your logo for the fourth time",
+          "Drop"
+        ]
+      ],
+      "explanation": "High impact first; drop low-impact/high-effort work."
+    },
+    {
+      "id": "1.10b.2",
+      "type": "mcq",
+      "lesson": 2,
+      "difficulty": 2,
+      "competency": "STRATEGY",
+      "objective": "Leading indicators",
+      "prompt": "Which is a leading indicator for a future course business?",
+      "options": [
+        "Last year's tax return",
+        "Weekly email sign-ups from engaged viewers",
+        "Total revenue last year",
+        "Your equipment cost"
+      ],
+      "answer": 1,
+      "explanation": "Sign-ups predict future sales; revenue lags."
+    },
+    {
+      "id": "1.10b.3",
+      "type": "numeric",
+      "lesson": 2,
+      "difficulty": 1,
+      "competency": "PROBLEM_SOLVING",
+      "objective": "Sustainable hours",
+      "prompt": "You work 3 hours on 5 evenings and 5 hours on Saturday. Weekly business hours?",
+      "answer": 20,
+      "tolerance": 0,
+      "explanation": "3×5 + 5 = 20 hours."
+    },
+    {
+      "id": "1.10b.4",
+      "type": "fill",
+      "lesson": 2,
+      "difficulty": 1,
+      "competency": "LEADERSHIP",
+      "objective": "Consistency",
+      "prompt": "Complete the principle: ______ beats intensity.",
+      "accept": [
+        "consistency"
+      ],
+      "explanation": "A sustainable rhythm compounds."
+    },
+    {
+      "id": "1.10b.5",
+      "type": "written",
+      "lesson": 2,
+      "difficulty": 3,
+      "competency": "LEADERSHIP",
+      "objective": "Operating rhythm",
+      "prompt": "Describe your weekly operating rhythm, your deep-work blocks, one rest commitment, and five leading indicators you'll track.",
+      "keywords": [
+        "weekly",
+        "deep work",
+        "rest",
+        "indicators",
+        "review",
+        "sign-ups"
+      ],
+      "rubric": [
+        "Rhythm fits the real available hours",
+        "Deep work is scheduled in best-energy times",
+        "Includes rest and a weekly review",
+        "Five leading indicators are measurable"
+      ],
+      "model": "Mon plan + research, Tue script (deep), Wed record, Thu edit, Fri light tasks, Sat academy + course building (deep, 4 h), Sun rest + 30-min review. Rest: no work Sunday daytime. Indicators: videos published, email sign-ups, saves, 'helped me' comments, academy sessions completed."
+    }
   ],
   "socratic": {
     "title": "What would make this sustainable for ten years?",
     "start": "s1",
     "nodes": {
-      "s1": {"question": "How do you feel at the end of a typical evening of work on your business?",
-             "hints": ["Energised? Drained? Anxious?"],
-             "perspectives": "Your feeling is data about the sustainability of your current system.",
-             "next": [{"label": "Mostly energised", "to": "s2"}, {"label": "Mostly drained", "to": "s3"}]},
-      "s2": {"question": "What specifically energises you? How could you give it more of your best hours?",
-             "hints": ["Research? Writing? Talking to viewers?"],
-             "perspectives": "Building the business around energising work increases consistency.",
-             "next": [{"label": "Continue", "to": "s4"}]},
-      "s3": {"question": "Which task drains you most? Is it high-impact? Could it be simplified, batched or delegated?",
-             "hints": ["Editing? Posting everywhere?"],
-             "perspectives": "Draining low-impact tasks are the first to drop or delegate.",
-             "next": [{"label": "Continue", "to": "s4"}]},
-      "s4": {"question": "If you kept your current pace for ten years, what would your life look like? Is that the life your mission is about?",
-             "hints": ["Health? Relationships? Joy?"],
-             "perspectives": "A mission about reducing suffering should not be built on your own chronic suffering. Sustainable pace is part of integrity.",
-             "next": []}
+      "s1": {
+        "question": "How do you feel at the end of a typical evening of work on your business?",
+        "hints": [
+          "Energised? Drained? Anxious?"
+        ],
+        "perspectives": "Your feeling is data about the sustainability of your current system.",
+        "next": [
+          {
+            "label": "Mostly energised",
+            "to": "s2"
+          },
+          {
+            "label": "Mostly drained",
+            "to": "s3"
+          }
+        ]
+      },
+      "s2": {
+        "question": "What specifically energises you? How could you give it more of your best hours?",
+        "hints": [
+          "Research? Writing? Talking to viewers?"
+        ],
+        "perspectives": "Building the business around energising work increases consistency.",
+        "next": [
+          {
+            "label": "Continue",
+            "to": "s4"
+          }
+        ]
+      },
+      "s3": {
+        "question": "Which task drains you most? Is it high-impact? Could it be simplified, batched or delegated?",
+        "hints": [
+          "Editing? Posting everywhere?"
+        ],
+        "perspectives": "Draining low-impact tasks are the first to drop or delegate.",
+        "next": [
+          {
+            "label": "Continue",
+            "to": "s4"
+          }
+        ]
+      },
+      "s4": {
+        "question": "If you kept your current pace for ten years, what would your life look like? Is that the life your mission is about?",
+        "hints": [
+          "Health? Relationships? Joy?"
+        ],
+        "perspectives": "A mission about reducing suffering should not be built on your own chronic suffering. Sustainable pace is part of integrity.",
+        "next": []
+      }
     }
   },
   "case": {
@@ -63,16 +228,162 @@
     "company": "Spanx",
     "body": "## Background\nSara Blakely was selling fax machines door to door when she came up with the idea for a new kind of shapewear around 1998. She has said she started with about $5,000 of personal savings.\n\n## How she built it\n- She kept her sales job while developing the product, working on it in her spare time.\n- She researched patents herself and wrote much of her own patent application to save money.\n- She persuaded a hosiery mill to produce a prototype after several refused.\n- Early sales came through department stores; a mention by Oprah Winfrey in 2000 brought major attention.\n- She reportedly avoided outside investment for many years and retained ownership; in 2012 Forbes listed her as a billionaire.\n\n## Lessons\n1. Affordable loss: limited savings, kept her income while testing.\n2. Sales skills from her job transferred directly to selling her product.\n3. Doing things yourself early saves cash, but focus on what matters most.\n4. Rare outcomes like hers are not typical — the method (small bets, persistence) matters more than the headline result.",
     "questions": [
-      {"q": "Which skills from her day job helped Blakely's business? Which of your job skills could help yours?", "model": "Selling, handling rejection and persistence. For you: whatever your job trains (communication, discipline, analysis, technology) can transfer to content, sales or operations."},
-      {"q": "Why is it dangerous to use her outcome as your target?", "model": "It is survivorship bias: we hear about rare successes, not the many who tried similar things. Use the method — affordable loss and persistence — not the headline as your plan."}
+      {
+        "q": "Which skills from her day job helped Blakely's business? Which of your job skills could help yours?",
+        "model": "Selling, handling rejection and persistence. For you: whatever your job trains (communication, discipline, analysis, technology) can transfer to content, sales or operations."
+      },
+      {
+        "q": "Why is it dangerous to use her outcome as your target?",
+        "model": "It is survivorship bias: we hear about rare successes, not the many who tried similar things. Use the method — affordable loss and persistence — not the headline as your plan."
+      }
     ],
     "sources": "Based on widely published interviews and profiles of Sara Blakely and Spanx (Forbes billionaire listing 2012). Personal savings figure is her own commonly quoted statement."
   },
   "assignment": {
     "title": "Your part-time operating system",
     "task": "Write (1) your 90-day affordable-loss statement, (2) your weekly rhythm with deep-work blocks and rest, (3) five leading indicators, and (4) your personal burnout warning sign and response.",
-    "rubric": ["Affordable loss stated in hours and rupees", "Rhythm matches real available time and energy", "Indicators are measurable weekly", "Burnout plan is specific and kind"],
+    "rubric": [
+      "Affordable loss stated in hours and rupees",
+      "Rhythm matches real available time and energy",
+      "Indicators are measurable weekly",
+      "Burnout plan is specific and kind"
+    ],
     "model": "Affordable loss: 180 hours and ₹15,000 over 90 days; no borrowing. Rhythm: Tue/Sat deep work, Sun rest. Indicators: videos, sign-ups, saves, offers made, study sessions. Warning sign: dreading the evening for 3+ days. Response: drop to maintenance mode for a week (one video, no new projects) and talk to a friend."
   },
-  "simulation": "sim_first_year"
+  "simulation": "sim_first_year",
+  "intro": "Every business is built under uncertainty, and most founders in India start one while still holding a job. This final Level 1 chapter distinguishes measurable risk from genuine uncertainty, introduces the idea of affordable loss, and describes the entrepreneurial mindset as a set of learnable habits rather than a personality type. It then turns practical: how to build a business alongside a full-time job with limited evening hours, protect your health and relationships, use deep-work routines, track leading indicators and avoid burnout. The cases show founders who built substantial businesses beside their jobs before making the leap, which is the realistic path for someone with 3–4 hours a day.",
+  "objectives": [
+    "Distinguish risk from uncertainty and apply the affordable-loss principle",
+    "Describe the entrepreneurial mindset as learnable habits",
+    "Design a weekly operating system for a business beside a full-time job",
+    "Choose leading indicators that show progress before revenue arrives",
+    "Recognise early signs of burnout and plan to prevent it",
+    "Decide realistic milestones for reducing job dependence"
+  ],
+  "inquiry": [
+    {
+      "q": "What is the difference between risk and uncertainty? Which does your business mostly face?",
+      "angle": "clarifying concepts",
+      "hint": "Known probabilities versus unknown ones."
+    },
+    {
+      "q": "Is 'entrepreneur' a personality type or a set of behaviours? What evidence supports your view?",
+      "angle": "clarifying concepts",
+      "hint": "Habits can be learned."
+    },
+    {
+      "q": "You assume successful founders take huge risks. Is that true, or do many limit their downside?",
+      "angle": "challenging assumptions",
+      "hint": "Affordable loss; keeping jobs."
+    },
+    {
+      "q": "Where did your idea of what a 'real' entrepreneur looks like come from?",
+      "angle": "examining beliefs",
+      "hint": "Media stories of dramatic leaps."
+    },
+    {
+      "q": "'You can't build a serious business part-time' — fact or opinion? Find counter-examples.",
+      "angle": "fact vs opinion",
+      "hint": "Craigslist, Spanx, many creators."
+    },
+    {
+      "q": "What could you lose in the next year without serious harm? Have you ever written it down?",
+      "angle": "challenging assumptions",
+      "hint": "Affordable loss in money, time and health."
+    },
+    {
+      "q": "You want to grow fast and you want to stay healthy. Where do these goals conflict, and how will you decide?",
+      "angle": "exposing contradictions",
+      "hint": "Sustainable pace."
+    },
+    {
+      "q": "Is burnout a sign of commitment or a sign of a broken system?",
+      "angle": "examining beliefs",
+      "hint": "Systems versus willpower."
+    },
+    {
+      "q": "What would you need to see in six months to feel confident continuing? Write it now.",
+      "angle": "independent reasoning",
+      "hint": "Leading indicators."
+    },
+    {
+      "q": "Design a weekly schedule that would still work in your hardest month at the day job.",
+      "angle": "independent reasoning",
+      "hint": "A minimum viable week."
+    }
+  ],
+  "cases": [
+    {
+      "title": "Craigslist: a side project that became a durable business",
+      "company": "Craigslist (founded by Craig Newmark)",
+      "body": "## Background\nIn 1995, Craig Newmark was working as a software engineer at the financial company Charles Schwab in San Francisco. He started an email list to tell friends about local events in the city.\n\n## Growing beside a job\nThe list grew by word of mouth. People began posting jobs, apartments and items for sale. Newmark kept working his job while the list expanded, and moved it to the web. In 1999 he incorporated Craigslist as a company and began working on it full-time, years after starting it.\n\n## The business model\nMost postings on Craigslist have always been free. The company began charging for a small number of categories, such as job postings in certain cities and some apartment listings, meaning a minority of users pay. The site famously kept a very simple design, few staff and little advertising.\n\n## Results\nCraigslist became one of the most visited websites in the United States and dramatically reduced newspapers' classified-advertising revenue. As a private company it does not publish full financial statements, but it is widely reported to have been consistently profitable with a small team.\n\n## Lessons for a part-time founder\n- A small, useful service can grow while you keep a job.\n- Making the leap after real demand is proven reduces risk.\n- Simplicity can be a strategy, not just a limitation.\n- Charging a minority of users can sustain a largely free service.\n\n## Evidence to examine\nTimeline details are from Newmark's public accounts; revenue and profit figures are estimates by outside analysts, not official disclosures.",
+      "questions": [
+        {
+          "q": "How did Craigslist reduce the risk of starting a business?",
+          "model": "Newmark kept his job while the list grew through real use, incorporated only after demand was clear, and kept costs very low. Losses were affordable at every stage."
+        },
+        {
+          "q": "Which leading indicators might have shown Craigslist was becoming a business before it made money?",
+          "model": "Growth in subscribers and postings, people posting jobs and apartments on their own initiative, and spread to new cities through word of mouth, all signs of real value before revenue."
+        },
+        {
+          "q": "What would a 'Craigslist path' look like for your business over the next two years?",
+          "model": "Keep the job, build a free, genuinely useful resource for a specific group, watch leading indicators (returning viewers, email sign-ups, requests), add a paid option for a minority, and set clear conditions for reducing job hours."
+        }
+      ],
+      "sources": "Based on Craig Newmark's public interviews and Craigslist's published history; financial figures are outside estimates, not official disclosures, and are omitted here."
+    }
+  ],
+  "assignments": [
+    {
+      "title": "Affordable-loss and leading-indicator plan",
+      "task": "Write your affordable-loss limits for the next 12 months in money, hours per week and health (for example, minimum sleep). Choose three leading indicators that would show progress before revenue, with monthly targets. Define what you will do at the 6-month review if indicators are above, near or below target, and what early burnout signs will trigger a reduction in hours.",
+      "rubric": [
+        "Loss limits are specific in money, time and health",
+        "Leading indicators are measurable and linked to future revenue",
+        "Monthly targets are realistic for 3–4 evening hours",
+        "Six-month decisions are defined for each outcome",
+        "Burnout signs and responses are concrete"
+      ],
+      "model": "Affordable loss: ₹40,000 and 15 hours a week, with at least 7 hours of sleep. Indicators: returning viewers (+10% a month), email list (+150 a month), product requests (count). Six months: above target, launch a paid pilot; near target, keep going and refine; below, change segment or format. Burnout triggers: sleeping under 6 hours for 5 nights or dreading every session for two weeks leads to cutting to 8 hours for two weeks."
+    }
+  ],
+  "practice": [
+    {
+      "title": "Observe your energy, not just your hours",
+      "skills": [
+        "observation",
+        "evidence"
+      ],
+      "task": "For one week, rate your energy (1–5) at the start of each evening work session and record what you finished. Look for patterns.",
+      "model": "Energy was 4–5 on Saturday mornings and Tuesday evenings and 1–2 after long office days. Output per hour was roughly three times higher at high energy. Plan creative work for high-energy slots and admin for low ones."
+    },
+    {
+      "title": "Question the 'big leap' story",
+      "skills": [
+        "questioning",
+        "biases"
+      ],
+      "task": "List three founders you admire. For each, research or recall whether they kept a job at first. Name the bias that makes dramatic leaps seem typical.",
+      "model": "Sara Blakely kept her sales job; Craig Newmark kept his engineering job; Karsanbhai Patel of Nirma started while working for the government. Bias: survivorship and availability, since dramatic quit-and-win stories are retold more."
+    },
+    {
+      "title": "Find assumptions and contradictions in your schedule",
+      "skills": [
+        "assumptions",
+        "contradictions"
+      ],
+      "task": "Write your current plan for business hours. List its assumptions (no overtime, no illness, family time) and any contradiction with your other commitments.",
+      "model": "Plan: 4 hours every weeknight. Assumptions: no overtime, steady health, no family events. Contradiction: my job has month-end overtime and I committed to weekly family dinners. A realistic plan is 3 nights a week plus Saturday morning."
+    },
+    {
+      "title": "Reason under uncertainty and conclude",
+      "skills": [
+        "reasoning",
+        "conclusions"
+      ],
+      "task": "You have a chance to take a ₹1.5 lakh course on 'scaling creator businesses'. Reason using affordable loss, uncertainty and leading indicators, and conclude.",
+      "model": "Outcome is uncertain and unmeasurable in advance; ₹1.5 lakh exceeds my affordable loss of ₹40,000 for the year; my leading indicators don't yet show anything to scale. Conclusion: decline now, use free and low-cost resources, and revisit if a paid product is selling consistently."
+    }
+  ]
 }

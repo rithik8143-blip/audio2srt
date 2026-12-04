@@ -1,66 +1,251 @@
 {
-  "concepts": ["first_principles", "assumption", "fact_vs_belief", "five_whys", "hypothesis", "experiment", "confirmation_bias", "evidence_ladder"],
+  "concepts": [
+    "first_principles",
+    "assumption",
+    "fact_vs_belief",
+    "five_whys",
+    "hypothesis",
+    "experiment",
+    "confirmation_bias",
+    "evidence_ladder"
+  ],
   "questions": [
-    {"id": "1.9a.1", "type": "mcq", "lesson": 1, "difficulty": 1, "competency": "PROBLEM_SOLVING", "objective": "Analogy vs first principles",
-     "prompt": "'Other creators post daily, so I should too' is an example of…",
-     "options": ["First-principles reasoning", "Reasoning by analogy", "A verified fact", "A hypothesis test"],
-     "answer": 1, "explanation": "It copies a practice without checking its assumptions."},
-    {"id": "1.9a.2", "type": "match", "lesson": 1, "difficulty": 2, "competency": "PROBLEM_SOLVING", "objective": "Fact, assumption, belief, opinion",
-     "prompt": "Classify each statement.",
-     "pairs": [["My last video had 3,400 views", "Fact"], ["Viewers will pay for a journal", "Assumption"], ["Selling is always manipulative", "Belief"], ["Dark thumbnails look nicer", "Opinion"]],
-     "explanation": "Facts can be verified; assumptions need testing; beliefs and opinions should be examined."},
-    {"id": "1.9a.3", "type": "order", "lesson": 1, "difficulty": 2, "competency": "PROBLEM_SOLVING", "objective": "Process",
-     "prompt": "Order the steps of first-principles problem solving.",
-     "items": ["State the problem precisely", "List assumptions behind the usual solution", "Challenge each assumption", "Identify fundamental truths", "Rebuild a solution", "Test it cheaply"],
-     "explanation": "Break down, then rebuild, then test."},
-    {"id": "1.9a.4", "type": "tf", "lesson": 1, "difficulty": 1, "competency": "PROBLEM_SOLVING", "objective": "When to use",
-     "prompt": "You should use full first-principles reasoning for every small daily decision.",
-     "answer": false, "explanation": "It is slow; reserve it for important, uncertain decisions."},
-    {"id": "1.9b.1", "type": "order", "lesson": 2, "difficulty": 2, "competency": "DECISION_MAKING", "objective": "Evidence ladder",
-     "prompt": "Order the evidence from weakest to strongest.",
-     "items": ["Your own opinion", "Friends saying 'nice idea'", "Comments saying 'I'd buy that'", "Joining a waitlist", "Pre-paying", "Paying again and recommending"],
-     "explanation": "Behaviour and payment beat words."},
-    {"id": "1.9b.2", "type": "mcq", "lesson": 2, "difficulty": 2, "competency": "DECISION_MAKING", "objective": "Hypothesis",
-     "prompt": "Which is a good testable hypothesis?",
-     "options": ["People will love my course", "If I offer a ₹299 journal to 2,000 followers, at least 20 will pre-order within 14 days", "Philosophy is important", "My content is better than others"],
-     "answer": 1, "explanation": "It predicts a measurable outcome with a threshold and deadline."},
-    {"id": "1.9b.3", "type": "scenario", "lesson": 2, "difficulty": 3, "competency": "DECISION_MAKING", "objective": "Confirmation bias",
-     "prompt": "You set a threshold of 20 pre-orders and got 8. A friend says 'eight is great for a start, call it a success.' Best response?",
-     "options": ["Agree and build the full product", "Treat it as a miss, find out why by interviewing non-buyers, then change and retest", "Stop the business entirely", "Ignore the data"],
-     "answer": 1, "explanation": "Reinterpreting a missed threshold is confirmation bias; learn why, then change and retest."},
-    {"id": "1.9b.4", "type": "fill", "lesson": 2, "difficulty": 1, "competency": "PROBLEM_SOLVING", "objective": "Bias",
-     "prompt": "Noticing mainly the evidence that supports what you already believe is called ______ bias.",
-     "accept": ["confirmation"], "explanation": "Set thresholds in advance to protect against it."},
-    {"id": "1.9b.5", "type": "written", "lesson": 2, "difficulty": 3, "competency": "PROBLEM_SOLVING", "objective": "Experiment design",
-     "prompt": "Write one experiment for this month: belief, hypothesis, test, threshold, deadline, and what you'll do if it fails.",
-     "keywords": ["hypothesis", "threshold", "deadline", "test", "if", "fails"],
-     "rubric": ["Belief turned into a falsifiable hypothesis", "Test measures behaviour, not opinions", "Threshold and deadline set in advance", "Clear plan for both outcomes"],
-     "model": "Belief: my audience wants live sessions. Hypothesis: if I announce a free live reflection session a week ahead, 40 people attend live and 10 ask for another. Test: one session on Sunday 8 pm. Threshold: 40 live / 10 requests. Deadline: next Sunday. If it fails: survey attendees about timing and format, then test a recorded workshop instead."}
+    {
+      "id": "1.9a.1",
+      "type": "mcq",
+      "lesson": 1,
+      "difficulty": 1,
+      "competency": "PROBLEM_SOLVING",
+      "objective": "Analogy vs first principles",
+      "prompt": "'Other creators post daily, so I should too' is an example of…",
+      "options": [
+        "First-principles reasoning",
+        "Reasoning by analogy",
+        "A verified fact",
+        "A hypothesis test"
+      ],
+      "answer": 1,
+      "explanation": "It copies a practice without checking its assumptions."
+    },
+    {
+      "id": "1.9a.2",
+      "type": "match",
+      "lesson": 1,
+      "difficulty": 2,
+      "competency": "PROBLEM_SOLVING",
+      "objective": "Fact, assumption, belief, opinion",
+      "prompt": "Classify each statement.",
+      "pairs": [
+        [
+          "My last video had 3,400 views",
+          "Fact"
+        ],
+        [
+          "Viewers will pay for a journal",
+          "Assumption"
+        ],
+        [
+          "Selling is always manipulative",
+          "Belief"
+        ],
+        [
+          "Dark thumbnails look nicer",
+          "Opinion"
+        ]
+      ],
+      "explanation": "Facts can be verified; assumptions need testing; beliefs and opinions should be examined."
+    },
+    {
+      "id": "1.9a.3",
+      "type": "order",
+      "lesson": 1,
+      "difficulty": 2,
+      "competency": "PROBLEM_SOLVING",
+      "objective": "Process",
+      "prompt": "Order the steps of first-principles problem solving.",
+      "items": [
+        "State the problem precisely",
+        "List assumptions behind the usual solution",
+        "Challenge each assumption",
+        "Identify fundamental truths",
+        "Rebuild a solution",
+        "Test it cheaply"
+      ],
+      "explanation": "Break down, then rebuild, then test."
+    },
+    {
+      "id": "1.9a.4",
+      "type": "tf",
+      "lesson": 1,
+      "difficulty": 1,
+      "competency": "PROBLEM_SOLVING",
+      "objective": "When to use",
+      "prompt": "You should use full first-principles reasoning for every small daily decision.",
+      "answer": false,
+      "explanation": "It is slow; reserve it for important, uncertain decisions."
+    },
+    {
+      "id": "1.9b.1",
+      "type": "order",
+      "lesson": 2,
+      "difficulty": 2,
+      "competency": "DECISION_MAKING",
+      "objective": "Evidence ladder",
+      "prompt": "Order the evidence from weakest to strongest.",
+      "items": [
+        "Your own opinion",
+        "Friends saying 'nice idea'",
+        "Comments saying 'I'd buy that'",
+        "Joining a waitlist",
+        "Pre-paying",
+        "Paying again and recommending"
+      ],
+      "explanation": "Behaviour and payment beat words."
+    },
+    {
+      "id": "1.9b.2",
+      "type": "mcq",
+      "lesson": 2,
+      "difficulty": 2,
+      "competency": "DECISION_MAKING",
+      "objective": "Hypothesis",
+      "prompt": "Which is a good testable hypothesis?",
+      "options": [
+        "People will love my course",
+        "If I offer a ₹299 journal to 2,000 followers, at least 20 will pre-order within 14 days",
+        "Philosophy is important",
+        "My content is better than others"
+      ],
+      "answer": 1,
+      "explanation": "It predicts a measurable outcome with a threshold and deadline."
+    },
+    {
+      "id": "1.9b.3",
+      "type": "scenario",
+      "lesson": 2,
+      "difficulty": 3,
+      "competency": "DECISION_MAKING",
+      "objective": "Confirmation bias",
+      "prompt": "You set a threshold of 20 pre-orders and got 8. A friend says 'eight is great for a start, call it a success.' Best response?",
+      "options": [
+        "Agree and build the full product",
+        "Treat it as a miss, find out why by interviewing non-buyers, then change and retest",
+        "Stop the business entirely",
+        "Ignore the data"
+      ],
+      "answer": 1,
+      "explanation": "Reinterpreting a missed threshold is confirmation bias; learn why, then change and retest."
+    },
+    {
+      "id": "1.9b.4",
+      "type": "fill",
+      "lesson": 2,
+      "difficulty": 1,
+      "competency": "PROBLEM_SOLVING",
+      "objective": "Bias",
+      "prompt": "Noticing mainly the evidence that supports what you already believe is called ______ bias.",
+      "accept": [
+        "confirmation"
+      ],
+      "explanation": "Set thresholds in advance to protect against it."
+    },
+    {
+      "id": "1.9b.5",
+      "type": "written",
+      "lesson": 2,
+      "difficulty": 3,
+      "competency": "PROBLEM_SOLVING",
+      "objective": "Experiment design",
+      "prompt": "Write one experiment for this month: belief, hypothesis, test, threshold, deadline, and what you'll do if it fails.",
+      "keywords": [
+        "hypothesis",
+        "threshold",
+        "deadline",
+        "test",
+        "if",
+        "fails"
+      ],
+      "rubric": [
+        "Belief turned into a falsifiable hypothesis",
+        "Test measures behaviour, not opinions",
+        "Threshold and deadline set in advance",
+        "Clear plan for both outcomes"
+      ],
+      "model": "Belief: my audience wants live sessions. Hypothesis: if I announce a free live reflection session a week ahead, 40 people attend live and 10 ask for another. Test: one session on Sunday 8 pm. Threshold: 40 live / 10 requests. Deadline: next Sunday. If it fails: survey attendees about timing and format, then test a recorded workshop instead."
+    }
   ],
   "socratic": {
     "title": "Question one 'rule' you follow",
     "start": "s1",
     "nodes": {
-      "s1": {"question": "Name one rule about content or business you follow because 'everyone says so'.",
-             "hints": ["Posting frequency?", "Video length?", "Needing a big audience before selling?"],
-             "perspectives": "Common rules often began as someone's context-specific experience.",
-             "next": [{"label": "I have one", "to": "s2"}]},
-      "s2": {"question": "What evidence supports this rule for *your* audience — not in general?",
-             "hints": ["Your own analytics?", "A test you ran?"],
-             "perspectives": "If the only evidence is that others say it, it's an untested assumption.",
-             "next": [{"label": "I have evidence", "to": "s3"}, {"label": "Mostly others say it", "to": "s4"}]},
-      "s3": {"question": "Could the evidence have another explanation? Can you think of a counterexample?",
-             "hints": ["Was something else different that week?"],
-             "perspectives": "Alternative explanations keep you honest; correlation is not causation.",
-             "next": [{"label": "Continue", "to": "s5"}]},
-      "s4": {"question": "What would happen if the opposite of the rule were true for your audience?",
-             "hints": ["Fewer, deeper videos?", "Selling to a small audience?"],
-             "perspectives": "Imagining the opposite exposes the assumption and suggests a test.",
-             "next": [{"label": "Continue", "to": "s5"}]},
-      "s5": {"question": "Design the cheapest test that could prove the rule wrong within two weeks.",
-             "hints": ["One video, one post, one offer"],
-             "perspectives": "Write it as an experiment card. Whatever happens, you replace a belief with evidence.",
-             "next": []}
+      "s1": {
+        "question": "Name one rule about content or business you follow because 'everyone says so'.",
+        "hints": [
+          "Posting frequency?",
+          "Video length?",
+          "Needing a big audience before selling?"
+        ],
+        "perspectives": "Common rules often began as someone's context-specific experience.",
+        "next": [
+          {
+            "label": "I have one",
+            "to": "s2"
+          }
+        ]
+      },
+      "s2": {
+        "question": "What evidence supports this rule for *your* audience — not in general?",
+        "hints": [
+          "Your own analytics?",
+          "A test you ran?"
+        ],
+        "perspectives": "If the only evidence is that others say it, it's an untested assumption.",
+        "next": [
+          {
+            "label": "I have evidence",
+            "to": "s3"
+          },
+          {
+            "label": "Mostly others say it",
+            "to": "s4"
+          }
+        ]
+      },
+      "s3": {
+        "question": "Could the evidence have another explanation? Can you think of a counterexample?",
+        "hints": [
+          "Was something else different that week?"
+        ],
+        "perspectives": "Alternative explanations keep you honest; correlation is not causation.",
+        "next": [
+          {
+            "label": "Continue",
+            "to": "s5"
+          }
+        ]
+      },
+      "s4": {
+        "question": "What would happen if the opposite of the rule were true for your audience?",
+        "hints": [
+          "Fewer, deeper videos?",
+          "Selling to a small audience?"
+        ],
+        "perspectives": "Imagining the opposite exposes the assumption and suggests a test.",
+        "next": [
+          {
+            "label": "Continue",
+            "to": "s5"
+          }
+        ]
+      },
+      "s5": {
+        "question": "Design the cheapest test that could prove the rule wrong within two weeks.",
+        "hints": [
+          "One video, one post, one offer"
+        ],
+        "perspectives": "Write it as an experiment card. Whatever happens, you replace a belief with evidence.",
+        "next": []
+      }
     }
   },
   "case": {
@@ -68,16 +253,162 @@
     "company": "Space Exploration Technologies (SpaceX)",
     "body": "## Background\nSpaceX was founded in 2002 with the goal of dramatically reducing the cost of access to space. At the time, launches were very expensive and rockets were generally discarded after one use.\n\n## The first-principles argument\nIn a widely quoted 2012 interview, Elon Musk described asking what a rocket is made of (aluminium alloys, titanium, copper, carbon fibre and so on) and what those materials cost on the commodity market. He said the raw materials were only a small percentage — he cited around 2% — of a typical rocket's price. The gap suggested that cost came mostly from how rockets were designed, built and thrown away, not from physics.\n\n## The approach\n- More in-house manufacturing to control cost.\n- Iterative design with frequent testing, including public failures.\n- Pursuing reusability: in December 2015 a Falcon 9 first stage landed successfully after an orbital launch, and reflown boosters later became routine.\n\n## Lessons\n1. Asking 'what is this made of, and what must it cost?' exposes assumptions hidden in an industry's prices.\n2. First-principles insights still require years of testing and failure to become reality.\n3. Quoted figures from interviews are claims; treat them as illustrations of reasoning, not audited data.",
     "questions": [
-      {"q": "What assumption about rockets did the reasoning challenge?", "model": "That rockets must be expensive and single-use; cost was treated as fixed by the industry rather than by fundamental material and physics limits."},
-      {"q": "Apply the same question to your product: what is it 'made of' and what must it cost?", "model": "A course is made of ideas, recordings, worksheets and support time. The cost to produce copies is low; the real costs are creation time and support. That suggests investing in one high-quality version and reusing it, while pricing on value rather than on production cost."}
+      {
+        "q": "What assumption about rockets did the reasoning challenge?",
+        "model": "That rockets must be expensive and single-use; cost was treated as fixed by the industry rather than by fundamental material and physics limits."
+      },
+      {
+        "q": "Apply the same question to your product: what is it 'made of' and what must it cost?",
+        "model": "A course is made of ideas, recordings, worksheets and support time. The cost to produce copies is low; the real costs are creation time and support. That suggests investing in one high-quality version and reusing it, while pricing on value rather than on production cost."
+      }
     ],
     "sources": "Based on SpaceX's public history (founded 2002; first orbital-class booster landing December 2015) and Elon Musk's widely quoted 2012 interview remarks; the 2% figure is his claim."
   },
   "assignment": {
     "title": "Belief → test",
     "task": "Choose one important belief about your business. Write facts, assumptions and unknowns; run five whys on the related problem; turn the belief into a hypothesis with a threshold and deadline; and plan what you'll do for each outcome.",
-    "rubric": ["Facts, assumptions and unknowns are clearly separated", "Five whys reaches a deeper cause", "Hypothesis is falsifiable with threshold and deadline", "Decision plan covers continue / change / stop"],
+    "rubric": [
+      "Facts, assumptions and unknowns are clearly separated",
+      "Five whys reaches a deeper cause",
+      "Hypothesis is falsifiable with threshold and deadline",
+      "Decision plan covers continue / change / stop"
+    ],
     "model": "Belief: I need 1 lakh subscribers before selling. Facts: 2,300 subscribers, ~150 comments/month. Assumptions: small audiences don't buy. Unknown: willingness to pay. Five whys → root: fear that selling looks greedy. Hypothesis: 15 people pre-order a ₹299 journal in 10 days. Continue if ≥15, change offer if 5–14, rethink audience if <5."
   },
-  "simulation": "sim_validate_app"
+  "simulation": "sim_validate_app",
+  "intro": "Most business ideas rest on assumptions their founders have never tested. This chapter gives you two tools to change that. First-principles thinking breaks a problem down to what is definitely true and rebuilds from there, instead of copying what everyone else does. Evidence-based thinking turns beliefs into hypotheses, ranks evidence by strength and designs cheap tests before expensive commitments. Together they help you avoid building something nobody wants, and help you find solutions others have missed. The cases show a company that rethought why rockets were expensive, and a doctor whose evidence about handwashing was rejected for years.",
+  "objectives": [
+    "Explain first-principles reasoning and contrast it with reasoning by analogy",
+    "Separate facts, assumptions and beliefs in a business plan",
+    "Turn a belief into a testable hypothesis with a clear success criterion",
+    "Rank evidence from weak to strong using an evidence ladder",
+    "Design a cheap test before an expensive build",
+    "Explain why good evidence can still be rejected, and how to present evidence persuasively"
+  ],
+  "inquiry": [
+    {
+      "q": "What is the difference between a fact, an assumption and a belief?",
+      "angle": "clarifying concepts",
+      "hint": "Verified, taken for granted, held with confidence."
+    },
+    {
+      "q": "When is reasoning by analogy ('it worked for them, so it will work for me') useful, and when is it dangerous?",
+      "angle": "clarifying concepts",
+      "hint": "Similarity of situations."
+    },
+    {
+      "q": "Which part of your business plan have you never questioned? Why not?",
+      "angle": "challenging assumptions",
+      "hint": "Often the core assumption about demand."
+    },
+    {
+      "q": "Where did your belief about what your audience wants come from: evidence, intuition or other creators?",
+      "angle": "examining beliefs",
+      "hint": "Trace its source."
+    },
+    {
+      "q": "'You need a big audience before you can sell anything' — fact or belief? How would you test it?",
+      "angle": "fact vs opinion",
+      "hint": "Small pre-sale tests."
+    },
+    {
+      "q": "What would count as strong evidence that your next product will sell?",
+      "angle": "evidence",
+      "hint": "Money and time committed."
+    },
+    {
+      "q": "You say you follow evidence, but you also 'just know' some things will work. Is that a contradiction?",
+      "angle": "exposing contradictions",
+      "hint": "Intuition versus tested evidence."
+    },
+    {
+      "q": "Why might people reject good evidence, as Semmelweis's colleagues did?",
+      "angle": "examining beliefs",
+      "hint": "Identity, authority and explanation."
+    },
+    {
+      "q": "Break down the cost of making one video into its basic parts. Which part could be redesigned from first principles?",
+      "angle": "independent reasoning",
+      "hint": "Script, recording, editing, distribution."
+    },
+    {
+      "q": "Design the cheapest test that could prove your biggest business belief wrong.",
+      "angle": "independent reasoning",
+      "hint": "Pre-orders, a landing page, five interviews."
+    }
+  ],
+  "cases": [
+    {
+      "title": "Ignaz Semmelweis and handwashing: when good evidence is rejected",
+      "company": "Vienna General Hospital maternity clinics (1840s)",
+      "body": "## Background\nIn the 1840s, the Vienna General Hospital had two maternity clinics. In the First Clinic, staffed by doctors and medical students, the death rate of mothers from childbed (puerperal) fever was much higher than in the Second Clinic, staffed by midwives. Women reportedly begged not to be admitted to the First Clinic.\n\n## The investigation\nIgnaz Semmelweis, a Hungarian doctor working there, compared the clinics systematically, ruling out explanations such as crowding, climate and religious rituals. In 1847, after a colleague died from an infection following a cut during an autopsy, with symptoms like those of the mothers, Semmelweis hypothesised that doctors were carrying 'cadaverous particles' from autopsies to women in labour.\n\n## The test\nHe required doctors and students to wash their hands in a chlorinated lime solution before examining patients. Mortality in the First Clinic fell dramatically, from around 10% in some months to around 1–2%, comparable to the midwives' clinic.\n\n## The rejection\nMany senior doctors rejected his conclusions. His explanation conflicted with accepted theories of disease, implied that doctors themselves were causing deaths, and he published his full data only years later and often communicated combatively. He left Vienna and died in 1865. Only after Louis Pasteur's and Joseph Lister's work on germ theory in the following decades was his insight widely accepted.\n\n## Lessons\n- A clear hypothesis, a comparison and an intervention can produce strong evidence.\n- Evidence alone may not persuade if it threatens identity or lacks an accepted explanation.\n- How evidence is communicated matters.\n\n## Evidence to examine\nMortality figures are as reported in Semmelweis's later publication and historical accounts.",
+      "questions": [
+        {
+          "q": "Describe Semmelweis's method as hypothesis, test and evidence. Why was it strong?",
+          "model": "Hypothesis: doctors carried something from autopsies to patients. Test: compulsory chlorinated handwashing. Evidence: mortality in the doctors' clinic fell to the level of the midwives' clinic. It was strong because it used a comparison group, ruled out alternatives and showed a large change after a specific intervention."
+        },
+        {
+          "q": "Why was the evidence rejected? Which psychological factors were involved?",
+          "model": "It implied doctors were killing patients (identity threat), contradicted accepted theory, lacked an explanation of the mechanism, and was communicated combatively and published late. Confirmation bias and authority protected the old view."
+        },
+        {
+          "q": "What does this teach you about presenting evidence for a new idea to an audience or partner?",
+          "model": "Present data clearly and early, explain the mechanism, avoid blaming the audience, invite them to test it themselves, and be patient: strong evidence may need time and a respectful approach to be accepted."
+        }
+      ],
+      "sources": "Based on Semmelweis's 1861 work on the aetiology of childbed fever and standard histories of medicine; mortality figures approximate as reported."
+    }
+  ],
+  "assignments": [
+    {
+      "title": "First-principles cost breakdown of your content",
+      "task": "Break the process of making one piece of your content into its basic steps and costs (time and money). For each step, ask what is fundamentally required versus what is habit or copied from others. Redesign the process from first principles to halve the time without reducing value to viewers, then test the new process on two pieces and compare results.",
+      "rubric": [
+        "Process broken into concrete steps with real times",
+        "Separates fundamental requirements from habits",
+        "Redesign is specific and keeps viewer value in view",
+        "Tests the redesign on at least two pieces",
+        "Compares time and a quality or performance measure honestly"
+      ],
+      "model": "Old process: research 3 h, script 3 h, record 1.5 h (many retakes), edit 6 h, thumbnail 1 h, upload 0.5 h = 15 h. Fundamental: a clear idea, clear audio, a coherent structure. Habits: perfect retakes, complex animations. New process: outline instead of full script, record in sections, simple cuts with text emphasis, thumbnail template: 7.5 h. Test: two videos had similar retention (within 3%) and took 7–8 hours."
+    }
+  ],
+  "practice": [
+    {
+      "title": "Observe facts versus assumptions in a plan",
+      "skills": [
+        "observation",
+        "assumptions"
+      ],
+      "task": "Write your business plan in ten sentences. Mark each as fact (verified), assumption (untested) or belief (held strongly, untested).",
+      "model": "Facts: 9,000 subscribers; average 3,000 views. Assumptions: 2% will buy a ₹499 product; editing can be outsourced for ₹1,500. Beliefs: 'my audience wants depth'. Most of the plan is assumptions, so testing is the next step."
+    },
+    {
+      "title": "Climb the evidence ladder",
+      "skills": [
+        "evidence",
+        "questioning"
+      ],
+      "task": "For your biggest business belief, list the evidence you have and rank it from weakest (opinions) to strongest (repeat purchases). Ask what the next rung up would be.",
+      "model": "Belief: people will pay for a journal. Evidence: friends' opinions (weak), 120 comments asking for it (weak to moderate), no money yet. Next rung: a ₹199 refundable pre-order."
+    },
+    {
+      "title": "Spot bias in reasoning by analogy",
+      "skills": [
+        "biases",
+        "contradictions"
+      ],
+      "task": "Find a piece of business advice based on one famous success. Identify the bias and any contradiction with other cases you know.",
+      "model": "Advice: 'Quit your job like this famous founder did.' Bias: survivorship bias, since we hear only from those who succeeded. Contradiction: Spanx's founder built her business while keeping her job, and many who quit failed quietly."
+    },
+    {
+      "title": "Reason from first principles to a decision",
+      "skills": [
+        "reasoning",
+        "conclusions"
+      ],
+      "task": "Should you buy expensive equipment to grow? Reason from what viewers fundamentally need (clear audio, a clear idea, watchable visuals) to a decision and budget.",
+      "model": "Viewers need clear audio more than cinematic visuals; a ₹3,000–₹6,000 microphone and natural light meet the fundamental needs. Conclusion: buy the microphone, keep the phone camera, and re-evaluate after 20 videos using retention data."
+    }
+  ]
 }

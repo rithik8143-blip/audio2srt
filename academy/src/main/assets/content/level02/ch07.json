@@ -1,0 +1,121 @@
+{
+  "concepts": ["conditioning", "variable_reward", "habit", "illusory_truth", "cognitive_dissonance"],
+  "simulation": "sim_time_budget",
+  "intro": "Much of what people do and believe was learned before they ever chose it. This chapter explains how behaviour is conditioned by cues and consequences, why unpredictable rewards are so compelling, how habits become automatic in stable contexts, and how long that really takes. It then examines beliefs: how they are absorbed through family, culture and repetition, why they become tied to identity, how cognitive dissonance makes people adjust beliefs to fit their actions, and what research says about correcting false beliefs. These ideas matter for an audience trying to escape patterns of overthinking and inherited expectations, and for a creator whose repeated messages will shape what others believe.",
+  "objectives": [
+    "Explain classical and operant conditioning with everyday and digital examples",
+    "Describe why variable-ratio rewards produce persistent behaviour",
+    "Apply the cue–routine–reward loop and context change to build or weaken a habit",
+    "State what research says about how long habits take to form",
+    "Explain the illusory truth effect, identity-protective cognition and cognitive dissonance",
+    "Summarise the evidence on correcting misinformation, including the rarity of backfire",
+    "Use non-confrontational Socratic questioning to help someone examine a belief"
+  ],
+  "questions": [
+    {"id": "2.7.1", "type": "mcq", "lesson": 1, "difficulty": 1, "competency": "PROBLEM_SOLVING", "objective": "Classical vs operant",
+     "prompt": "Feeling a rush of excitement at a notification sound, before you know what the message is, is mainly an example of:",
+     "options": ["Operant conditioning", "Classical conditioning", "Cognitive dissonance", "Anchoring"],
+     "answer": 1, "explanation": "A neutral sound repeatedly paired with meaningful events comes to trigger a response by itself: classical conditioning."},
+    {"id": "2.7.2", "type": "mcq", "lesson": 1, "difficulty": 2, "competency": "MARKETING", "objective": "Reward schedules",
+     "prompt": "Why does refreshing a social feed tend to be more persistent than checking a page that always shows the same thing?",
+     "options": ["Feeds load faster", "Rewards arrive unpredictably (a variable-ratio schedule), which sustains behaviour", "People like scrolling motion", "Feeds have bigger images"],
+     "answer": 1, "explanation": "Each refresh might show something new. Unpredictable rewards produce high, persistent rates of behaviour."},
+    {"id": "2.7.3", "type": "tf", "lesson": 1, "difficulty": 1, "competency": "PROBLEM_SOLVING", "objective": "Habit timing",
+     "prompt": "Research shows that habits reliably form in 21 days.",
+     "answer": false, "explanation": "Lally and colleagues found times from about 18 to 254 days, with a median of about 66. The 21-day figure has no solid basis."},
+    {"id": "2.7.4", "type": "order", "lesson": 1, "difficulty": 1, "competency": "PROBLEM_SOLVING", "objective": "Habit loop",
+     "prompt": "Put the habit loop in order.",
+     "items": ["Cue", "Routine", "Reward"],
+     "explanation": "A cue triggers a routine, which is followed by a reward; repetition in the same context makes it automatic."},
+    {"id": "2.7.5", "type": "scenario", "lesson": 1, "difficulty": 2, "competency": "CREATIVITY", "objective": "Design a habit",
+     "prompt": "You want viewers to practise a 2-minute reflection exercise. Which instruction is most likely to become a habit?",
+     "options": ["'Do it whenever you feel anxious'", "'After you plug in your phone at night, write one sentence naming your loudest thought, then tick the day'", "'Do it 50 times a day'", "'Only do it when you're motivated'"],
+     "answer": 1, "explanation": "It attaches a small routine to a stable existing cue and adds a small reward. Emotional states and motivation are unreliable cues."},
+    {"id": "2.7.6", "type": "fill", "lesson": 2, "difficulty": 1, "competency": "COMMUNICATION", "objective": "Illusory truth",
+     "prompt": "The tendency to rate repeated statements as more likely true is called the illusory ______ effect.",
+     "accept": ["truth", "truth effect"], "explanation": "Repetition makes statements feel familiar, and familiarity feels like truth."},
+    {"id": "2.7.7", "type": "mcq", "lesson": 2, "difficulty": 2, "competency": "COMMUNICATION", "objective": "Debunking safely",
+     "prompt": "You want to debunk the myth 'we only use 10% of our brains'. Which video title is best?",
+     "options": ["'We only use 10% of our brains!'", "'You use all of your brain — here's where the 10% myth came from'", "'Is it true we only use 10% of our brains?!'", "'10% of your brain: the shocking truth'"],
+     "answer": 1, "explanation": "Lead with the accurate statement. Repeating the myth as the headline can strengthen it through the illusory truth effect."},
+    {"id": "2.7.8", "type": "tf", "lesson": 2, "difficulty": 2, "competency": "PROBLEM_SOLVING", "objective": "Backfire evidence",
+     "prompt": "Large studies show that correcting false beliefs usually makes people believe them more strongly.",
+     "answer": false, "explanation": "Wood and Porter (2019) and others found backfire to be rare; corrections usually move beliefs modestly towards accuracy."},
+    {"id": "2.7.9", "type": "scenario", "lesson": 2, "difficulty": 3, "competency": "COMMUNICATION", "objective": "Socratic response",
+     "prompt": "A viewer comments: 'Philosophy is useless, only money matters.' Which reply is most likely to open real examination?",
+     "options": ["'That's ignorant.'", "'What made you start thinking that? When you imagine having enough money, what do you hope it gives you?'", "Delete the comment", "'Watch my other videos and you'll see you're wrong.'"],
+     "answer": 1, "explanation": "Respectful questions lower identity threat and invite the person to examine their own reasons."},
+    {"id": "2.7.10", "type": "written", "lesson": 2, "difficulty": 3, "competency": "LEADERSHIP", "objective": "Dissonance in founders",
+     "prompt": "You announced publicly that you'd build a ₹10 lakh/month business from long videos alone. Six months of data suggest it's not working. Explain how cognitive dissonance may affect your judgement, and design a process to decide fairly.",
+     "keywords": ["dissonance", "public", "commitment", "evidence", "review", "criteria"],
+     "rubric": ["Explains dissonance from public commitment", "Identifies likely distortions (reinterpreting data, moving goalposts)", "Proposes pre-set criteria and a review date", "Includes outside input or reframing change as success"],
+     "model": "Having committed publicly, admitting it isn't working conflicts with my self-image, so I may reinterpret weak data ('the algorithm is unfair') or move goalposts. Process: write criteria now (e.g. if revenue is under ₹20,000/month by month 9, test a product line), set a review date, ask a mentor to review the data, and tell my audience I run experiments, so changing course is consistent with my identity."}
+  ],
+  "socratic": {
+    "title": "Where did this belief come from?",
+    "start": "s1",
+    "nodes": {
+      "s1": {"question": "Complete this sentence: 'A successful life means…' Write the first answer that comes.", "hints": ["Don't edit it"], "perspectives": "The first answer is often the most absorbed one.", "next": [{"label": "Continue", "to": "s2"}]},
+      "s2": {"question": "Where did you first hear this idea? How many times since?", "hints": ["Family, school, films, social media"], "perspectives": "Repetition and trusted sources make a belief feel obvious, which is not the same as true.", "next": [{"label": "I can trace it", "to": "s3"}, {"label": "It feels like my own idea", "to": "s4"}]},
+      "s3": {"question": "Now that you can see its origin, does it still fully match what you value? What part would you keep?", "hints": ["Absorbed beliefs can still be good ones"], "perspectives": "The goal is not to reject inherited beliefs but to choose them consciously.", "next": [{"label": "Continue", "to": "s5"}]},
+      "s4": {"question": "If it feels entirely your own, how would you know whether you reasoned your way to it or absorbed it?", "hints": ["Have you ever seriously considered the opposite?"], "perspectives": "Beliefs that have never met their best counter-argument are not yet fully examined.", "next": [{"label": "Continue", "to": "s5"}]},
+      "s5": {"question": "What would you lose, socially or in your sense of self, if you changed this belief? Does that affect how fairly you can examine it?", "hints": ["Identity-protective cognition"], "perspectives": "Naming what is at stake makes honest examination easier.", "next": []}
+    }
+  },
+  "inquiry": [
+    {"q": "What is the difference between a habit and a choice? Can something be both?", "angle": "clarifying concepts", "hint": "Habits start as choices and become cue-driven."},
+    {"q": "If much of your behaviour is conditioned, in what sense are you responsible for it?", "angle": "examining beliefs", "hint": "You can change cues and contexts, which is a form of responsibility."},
+    {"q": "Is it a fact or a cultural belief that 'discipline is about willpower'? What evidence speaks to it?", "angle": "fact vs opinion", "hint": "Habit research emphasises context and cues."},
+    {"q": "You call your phone use a 'bad habit'. Is the problem the habit, the cue, the reward, or the design of the app?", "angle": "challenging assumptions", "hint": "Responsibility can be shared."},
+    {"q": "How many of your beliefs about money and success did you hear first from family? Have you tested any of them?", "angle": "examining beliefs", "hint": "Trace and test one."},
+    {"q": "Repeating a myth in order to debunk it can spread it. Does that mean you should never mention myths?", "angle": "exposing contradictions", "hint": "Lead with the truth; mention the myth briefly and explain the technique."},
+    {"q": "If correction rarely backfires, why does it feel so hard to change anyone's mind?", "angle": "evidence", "hint": "Effects are modest and slow; identity is involved."},
+    {"q": "You criticise apps for variable rewards but want your audience to return to your channel. Where is the line?", "angle": "exposing contradictions", "hint": "Serving the user's goal versus capturing them against it."},
+    {"q": "Can a belief be useful and false at the same time? Should you keep it?", "angle": "independent reasoning", "hint": "Consider comforting beliefs and their costs."},
+    {"q": "Design a personal rule for changing your mind publicly without losing face.", "angle": "independent reasoning", "hint": "Make 'updating' part of your identity."}
+  ],
+  "cases": [
+    {
+      "title": "'A Diamond Is Forever': conditioning a culture",
+      "company": "De Beers and the N. W. Ayer advertising agency",
+      "body": "## Background\nIn the late 1930s, De Beers, which controlled most of the world's rough diamond supply, hired the US advertising agency N. W. Ayer to increase diamond sales in the United States, where diamonds were associated with wealth but engagement rings with diamonds were far from universal.\n\n## The strategy\nThe campaign aimed to link diamonds with romantic love and marriage. It used films, celebrity photographs, magazine stories and lectures in schools to associate diamonds with lasting commitment. In 1947 an Ayer copywriter, Frances Gerety, wrote the line 'A Diamond Is Forever', which became one of the best-known slogans of the century. Later advertising promoted the idea that an engagement ring should cost a certain number of months' salary.\n\n## Results\nThe diamond engagement ring became a near-default expectation in the US over the following decades and spread to many other countries, including growing markets in Asia. The slogan also discouraged people from reselling diamonds, which helped keep prices stable.\n\n## Concepts at work\n- **Classical conditioning:** repeated pairing of diamonds with love, beauty and celebrity.\n- **Illusory truth and socialisation:** repeated messages became 'how things are done'.\n- **Social proof and norms:** once many people followed the custom, it seemed natural and expected.\n\n## Evidence to examine\nHow much of the custom's spread was caused by advertising versus wider cultural changes is debated, and some popular accounts exaggerate details. The documented core is that De Beers and Ayer deliberately set out to create the association, and the custom grew substantially in the following decades.",
+      "questions": [
+        {"q": "Which conditioning and belief-formation mechanisms does this case show? Give an example of each.", "model": "Classical conditioning: diamonds repeatedly paired with romance and celebrities. Illusory truth: the slogan repeated for decades became common sense. Social proof: once rings became common, their absence seemed strange."},
+        {"q": "Choose one custom or 'normal' expectation in your own life. How could you tell whether it was learned from marketing, culture or reasoning?", "model": "Trace its history (when did it start, who promoted it?), compare cultures and generations, and ask what happens when people don't follow it. Examples: expensive weddings, specific career paths, owning the latest phone."},
+        {"q": "Is creating a cultural custom through advertising unethical in itself? Argue both sides.", "model": "Against: it shapes people's sense of what love requires and creates social pressure to spend, benefiting the seller. For: many customs have commercial origins and still carry real meaning; people can choose. A strong answer notes that pressure and false associations, such as linking spending to love, are the main ethical problem."}
+      ],
+      "sources": "Based on widely published histories of the De Beers–N. W. Ayer campaign and the 1947 'A Diamond Is Forever' slogan; some popular details are disputed, and figures are omitted."
+    },
+    {
+      "title": "When prophecy fails: dissonance in a small group",
+      "company": "Festinger, Riecken and Schachter's study of a 1954 UFO group",
+      "body": "## Background\nIn 1954 a woman in the Chicago area, called 'Marian Keech' in the study (her real name was Dorothy Martin), reported receiving messages from beings on another planet predicting a great flood on 21 December 1954. A small group of followers believed her; some quit jobs, gave away possessions or left families. They were told they would be rescued by a flying saucer before the flood.\n\n## The study\nPsychologists Leon Festinger, Henry Riecken and Stanley Schachter, interested in what happens when a firmly held belief is clearly disconfirmed, had observers join the group without revealing they were researchers. Their account was published in 1956 as *When Prophecy Fails*.\n\n## What happened\nThe saucer did not come, and the flood did not happen. According to the book, after hours of distress, the leader announced a new message: the group's faith had saved the world. Members who had committed most, especially those who had given up a great deal, did not abandon the belief. Several became more active in spreading it, seeking publicity they had previously avoided. Festinger interpreted this as dissonance reduction: when a belief is deeply tied to costly actions, people may reinterpret disconfirming evidence and seek social support by recruiting others.\n\n## Limits and ethical questions\n- The observers' presence was a significant share of a small group and may have influenced its beliefs.\n- Members were studied without their consent.\n- Not all members reacted the same way; some who were alone during the failure drifted away.\n- Later scholars have questioned parts of the account. It remains a vivid illustration rather than strong statistical evidence.",
+      "questions": [
+        {"q": "Explain the members' reaction using cognitive dissonance. Why did commitment level matter?", "model": "Having sacrificed jobs and relationships, admitting the belief was false would mean those sacrifices were for nothing, a painful inconsistency. Reinterpreting the event ('our faith saved the world') reduced dissonance. The more someone had invested, the greater the dissonance and the stronger the motive to reinterpret."},
+        {"q": "What methodological and ethical problems limit what this study can prove?", "model": "Observers were a large share of a small group and could have influenced it; there was no consent; it was a single case with no comparison group; and accounts may be shaped by the authors' theory. It illustrates dissonance but is weak evidence on its own."},
+        {"q": "Where might a smaller version of this pattern appear in business? How would you protect yourself?", "model": "A founder who has quit a job and told everyone about a product may reinterpret clear failure signals. Protection: set disconfirmation criteria in advance, have outsiders review the data, and avoid tying identity to one specific plan."}
+      ],
+      "sources": "Festinger, L., Riecken, H. W. and Schachter, S. (1956), When Prophecy Fails, University of Minnesota Press; later critiques summarised generally. Names and dates as reported in the book and later scholarship."
+    }
+  ],
+  "assignments": [
+    {
+      "title": "Rebuild one habit with cues, not willpower",
+      "task": "Choose one habit to build (for example, 30 minutes of scripting) and one to weaken (for example, scrolling in bed). Map the cue, routine and reward for each. Redesign cues, friction and rewards. Run the plan for 21 days and record each day whether it happened and how automatic it felt (1–5). Analyse the results honestly using this chapter.",
+      "rubric": ["Both habits mapped accurately as cue–routine–reward", "Redesign changes cues and friction, not just intentions", "Daily record kept for at least 21 days", "Analysis refers to context, misses and realistic timelines", "States one lesson useful for the audience"],
+      "model": "Build: cue = finishing dinner and making tea, routine = open script file and write 3 lines, reward = tick on wall calendar. Weaken: phone charges in the kitchen (cue removed from bed), book on pillow. Results: scripting done on 17 of 21 days; automaticity rose from 1 to 3. Scrolling in bed went from nightly to twice a week. Lesson: moving the cue mattered more than motivation."
+    },
+    {
+      "title": "Trace and examine one inherited belief",
+      "task": "Choose a belief about success, family or happiness that you absorbed early. Write its origin, how often you heard it, what it protects in your identity, evidence for and against, and what would change your mind. Then write a respectful five-question Socratic sequence for a viewer holding a similar belief, and explain why each question lowers threat.",
+      "rubric": ["Traces origin and repetition honestly", "Names the identity or belonging at stake", "Weighs evidence on both sides", "States what would change your mind", "Socratic sequence is non-confrontational and builds step by step"],
+      "model": "Belief: 'A government job is the only secure future.' Origin: parents and relatives, repeated for years. Protects: being a good son, avoiding family conflict. For: job security and pension. Against: limited growth, private and self-employed paths that also provide security. Would change my mind: realistic data on income stability across paths. Questions: 'What does security mean to you?', 'Where did you learn that?', 'Who do you know who found security another way?', 'What would you need to see to feel safe trying something else?', 'What part of this belief do you want to keep?'"
+    }
+  ],
+  "practice": [
+    {"title": "Observe your cues", "skills": ["observation", "questioning"], "task": "For two days, every time you pick up your phone without a clear purpose, note the time, place, feeling and what happened just before. Then ask what the cue and reward were.", "model": "Pattern: most unplanned pickups came after finishing a task or during waiting, especially when I felt bored or slightly anxious. Cue: a pause plus a feeling. Reward: novelty and relief. The reward is variable, which explains the pull."},
+    {"title": "Test a repeated claim", "skills": ["evidence", "biases"], "task": "Pick a claim you have heard many times (for example, 'habits take 21 days', 'we use 10% of our brain'). Rate how true it feels (1–10), then look for its source and evidence. Explain the bias that made it feel true.", "model": "'Habits take 21 days' felt 8/10 true. Source: traced to popular self-help, not research; Lally et al. found a median of about 66 days with wide variation. Bias: the illusory truth effect, because familiarity felt like evidence."},
+    {"title": "Spot dissonance and its assumptions", "skills": ["contradictions", "assumptions"], "task": "Write down one way your actions conflict with a belief you hold (for example, 'I value deep thinking' versus four hours of scrolling). Identify how you usually resolve the discomfort and the assumption that allows it.", "model": "Conflict: I value deep focus but scroll nightly. Usual resolution: 'I need to relax' or 'it's research'. Assumption: scrolling is restful. Test: rate how rested I feel after scrolling versus after reading."},
+    {"title": "Reason to a respectful correction", "skills": ["reasoning", "conclusions"], "task": "A follower shares a popular but false psychology claim in your comments. Using the research on correction, reason to the best reply, and state what outcome would count as success.", "model": "Corrections usually help modestly and rarely backfire, but shame increases defensiveness, and repeating the myth spreads it. Reply: thank them, state the accurate finding first, give one source, and explain why the myth is believable. Success: the person or readers engage with the source, not 'winning'."}
+  ]
+}

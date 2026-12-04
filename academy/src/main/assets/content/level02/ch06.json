@@ -1,0 +1,121 @@
+{
+  "concepts": ["selective_attention", "inattentional_blindness", "attention_economy", "constructed_perception", "deep_work"],
+  "simulation": "sim_audience_research",
+  "intro": "Attention is the scarce resource every creator competes for, and perception is the lens through which every product is experienced. This chapter explains how the mind filters information, why people miss things in plain sight, what task switching really costs, and why the popular 'goldfish attention span' figure has no scientific basis. It then shows that perception is an active construction: expectations, labels and price change not only what people say about a product but what they actually experience. You will learn to design content that earns attention honestly, to present your work clearly without creating false impressions, and to protect your own attention during limited evening hours.",
+  "objectives": [
+    "Explain selective attention, salience and the attention economy",
+    "Describe inattentional and change blindness with research examples",
+    "Evaluate claims about multitasking and attention spans against the evidence",
+    "Explain how top-down expectations shape perception, including taste and quality",
+    "Apply Gestalt grouping principles to a page, slide or thumbnail",
+    "Distinguish robust perception findings from fragile social-priming claims",
+    "Redesign content so it earns attention honestly in its first seconds"
+  ],
+  "questions": [
+    {"id": "2.6.1", "type": "mcq", "lesson": 1, "difficulty": 1, "competency": "PROBLEM_SOLVING", "objective": "Inattentional blindness",
+     "prompt": "In the 'invisible gorilla' study, why did about half the participants miss the gorilla?",
+     "options": ["The gorilla was hard to see", "Their attention was fully engaged in counting passes", "They had poor eyesight", "The video was too short"],
+     "answer": 1, "explanation": "Inattentional blindness: when attention is engaged on a task, visible but unexpected objects can go unnoticed."},
+    {"id": "2.6.2", "type": "tf", "lesson": 1, "difficulty": 1, "competency": "PROBLEM_SOLVING", "objective": "Attention span myth",
+     "prompt": "Scientific research has shown that human attention spans have fallen to 8 seconds, shorter than a goldfish's.",
+     "answer": false, "explanation": "The figure came from a marketing report citing a website; researchers found no scientific source. Competition for attention has changed, not a fixed span."},
+    {"id": "2.6.3", "type": "scenario", "lesson": 1, "difficulty": 2, "competency": "MARKETING", "objective": "Earn attention early",
+     "prompt": "Your video loses 45% of viewers in the first minute. The opening has a 40-second channel intro, music and pop-ups before the topic is named. What change is best supported by this chapter?",
+     "options": ["Add more effects to keep it exciting", "State the question and the promise in the first 10–15 seconds and remove competing elements", "Make the video longer", "Post at a different time"],
+     "answer": 1, "explanation": "Viewers decide quickly whether content is worth attention; competing elements split it. Name the value immediately."},
+    {"id": "2.6.4", "type": "mcq", "lesson": 1, "difficulty": 2, "competency": "DECISION_MAKING", "objective": "Switch costs",
+     "prompt": "Which statement about multitasking is best supported?",
+     "options": ["Heavy multitasking is proven to permanently damage attention", "Switching between tasks has well-documented time and error costs; claims of lasting damage are not established", "Multitasking makes people more productive", "Only young people pay switch costs"],
+     "answer": 1, "explanation": "Short-term switch costs are robust. The 2009 multitasking study had mixed replications, so lasting damage is not proven."},
+    {"id": "2.6.5", "type": "match", "lesson": 2, "difficulty": 2, "competency": "CREATIVITY", "objective": "Gestalt principles",
+     "prompt": "Match each design choice to the Gestalt principle it uses.",
+     "pairs": [["Placing a price right beside its product name", "Proximity"], ["Making all free resources the same colour", "Similarity"], ["A logo of an incomplete circle that still reads as a circle", "Closure"]],
+     "explanation": "Proximity groups nearby items, similarity groups alike items, closure completes incomplete shapes."},
+    {"id": "2.6.6", "type": "mcq", "lesson": 2, "difficulty": 2, "competency": "MARKETING", "objective": "Expectation effects",
+     "prompt": "In the 2008 wine study, what changed when the same wine was labelled with a higher price?",
+     "options": ["Only what people said, not what they experienced", "Reported enjoyment and brain activity linked to experienced pleasantness", "The chemical composition", "Nothing measurable"],
+     "answer": 1, "explanation": "Both reported pleasantness and brain responses changed, so expectations affected experience, not just answers."},
+    {"id": "2.6.7", "type": "tf", "lesson": 2, "difficulty": 2, "competency": "PROBLEM_SOLVING", "objective": "Priming replication",
+     "prompt": "All well-known social-priming effects, such as walking slower after reading words about old age, have replicated reliably.",
+     "answer": false, "explanation": "Several famous social-priming findings failed in larger replications. Robust perception findings should be kept separate from fragile ones."},
+    {"id": "2.6.8", "type": "fill", "lesson": 2, "difficulty": 1, "competency": "PROBLEM_SOLVING", "objective": "Top-down processing",
+     "prompt": "Perception guided by expectations, knowledge and context is called ______-down processing.",
+     "accept": ["top", "top-down", "top down"], "explanation": "Top-down processing combines with bottom-up sensory data to produce perception."},
+    {"id": "2.6.9", "type": "scenario", "lesson": 2, "difficulty": 3, "competency": "COMMUNICATION", "objective": "Presentation vs deception",
+     "prompt": "Which presentation change for your ₹999 workbook crosses into deception?",
+     "options": ["Clear headings and one exercise per page", "A calm, consistent design", "Adding 'Recommended by psychologists' when no psychologist reviewed it", "An honest note that it is not therapy"],
+     "answer": 2, "explanation": "Design that improves clarity is legitimate. Implying endorsement that doesn't exist creates a false belief."},
+    {"id": "2.6.10", "type": "written", "lesson": 2, "difficulty": 3, "competency": "CREATIVITY", "objective": "Constructed perception in practice",
+     "prompt": "Explain why you, as the creator, perceive your own video differently from a new viewer. Describe a practical method to see it as they do.",
+     "keywords": ["expectation", "context", "knowledge", "new viewer", "test", "first minute"],
+     "rubric": ["Explains top-down knowledge (you know what you meant)", "Recognises the viewer only has what is on screen", "Proposes a practical outside-view test", "Says how results would change the work"],
+     "model": "I perceive my video through what I intended, so my brain fills gaps with my knowledge. A new viewer has only what is on screen. Method: ask three people who don't know my channel to watch the first minute and describe what it's about and who it's for; where their description differs from my intention, change the opening, title or visuals."}
+  ],
+  "socratic": {
+    "title": "What are you not seeing?",
+    "start": "s1",
+    "nodes": {
+      "s1": {"question": "What do you pay most attention to when you check how your content is doing?", "hints": ["Views? Comments? Subscribers?"], "perspectives": "Whatever you focus on shapes what you notice and what you miss.", "next": [{"label": "Continue", "to": "s2"}]},
+      "s2": {"question": "If attention is a filter, what might be the 'gorilla' in your data, something important you have stopped seeing?", "hints": ["Retention? Silent viewers? Who unsubscribed?"], "perspectives": "Inattentional blindness applies to dashboards as much as to videos of basketball.", "next": [{"label": "I can name one", "to": "s3"}, {"label": "I can't think of any", "to": "s4"}]},
+      "s3": {"question": "Why did you stop looking at it? Was it uncomfortable, or simply not on your list?", "hints": ["Goals guide attention"], "perspectives": "We often stop attending to what we don't want to see.", "next": [{"label": "Continue", "to": "s5"}]},
+      "s4": {"question": "If you can't think of any, is that because none exist, or because missed things are by definition invisible? How could someone else help?", "hints": ["Outside view"], "perspectives": "People cannot list what they failed to notice. An outsider or a checklist can.", "next": [{"label": "Continue", "to": "s5"}]},
+      "s5": {"question": "What one routine would help you notice what your current focus hides?", "hints": ["A monthly review of a different metric, a friend's review"], "perspectives": "Changing what you deliberately look at is the practical cure for attention's blind spots.", "next": []}
+    }
+  },
+  "inquiry": [
+    {"q": "What is the difference between paying attention and being aware?", "angle": "clarifying concepts", "hint": "Unattended information can still influence us."},
+    {"q": "If you cannot notice what you miss, how can you ever know your blind spots?", "angle": "challenging assumptions", "hint": "Other people, records, checklists."},
+    {"q": "Is your belief that you work well while switching between tasks based on evidence or on how it feels?", "angle": "examining beliefs", "hint": "Count what you finish in focused versus mixed sessions."},
+    {"q": "'Attention spans are shrinking.' Fact, opinion or myth? What would count as evidence?", "angle": "fact vs opinion", "hint": "The 8-second figure has no scientific source."},
+    {"q": "If a ₹5,000 label makes wine taste better, is the buyer being fooled or genuinely getting more pleasure?", "angle": "challenging assumptions", "hint": "Experience changes; information may still be misleading."},
+    {"q": "You say you want to help people focus, yet you design videos to keep them watching. Is that a contradiction?", "angle": "exposing contradictions", "hint": "Holding attention versus capturing it against their interest."},
+    {"q": "If perception is a construction, in what sense is anything 'really' there?", "angle": "examining beliefs", "hint": "Constructed is not imaginary; predictions are corrected by reality."},
+    {"q": "A study is famous and a replication failed. Which do you cite in a video, and how?", "angle": "evidence", "hint": "Cite both, and explain."},
+    {"q": "What would an attention-respecting business model look like for a creator?", "angle": "independent reasoning", "hint": "Clear endings, no manipulative hooks, value per minute."},
+    {"q": "Design a rule for your own evening hours that protects attention without needing willpower.", "angle": "independent reasoning", "hint": "Environment and defaults from Chapter 4."}
+  ],
+  "cases": [
+    {
+      "title": "The invisible gorilla: what focus hides",
+      "company": "Simons & Chabris experiment (Harvard University, 1999) and replications",
+      "body": "## Background\nIn 1999, psychologists Daniel Simons and Christopher Chabris published a study titled 'Gorillas in Our Midst'. It built on earlier work by Ulric Neisser in the 1970s on selective looking.\n\n## The experiment\nParticipants watched a short video of two teams, one in white shirts and one in black, passing basketballs. Their task was to count the passes made by the white team. Partway through, a person in a gorilla suit walked into the middle of the scene, faced the camera, thumped their chest and walked off, being visible for several seconds.\n\n## The result\nAround half of the participants did not notice the gorilla at all. When shown the video again, many were astonished and some insisted it must be a different video. The effect has been replicated many times in different forms. In a 2013 study by Trafton Drew and colleagues, a large majority of expert radiologists searching lung scans for nodules failed to notice an image of a gorilla, much larger than a typical nodule, inserted into the scans.\n\n## Interpretation\n- Attention is a filter: what is not attended to is often not consciously seen.\n- Experts are not immune; expertise directs attention to expected targets.\n- People are often unaware of their own blindness and overconfident about what they would notice.\n\n## Evidence to examine\nThe strength of the effect varies with task difficulty and how unexpected the object is. Noticing rates also rise when the unexpected object resembles what people are attending to.",
+      "questions": [
+        {"q": "Why do the radiologists' results make the finding more important, not less?", "model": "They show that expertise does not protect against inattentional blindness and can focus attention even more narrowly on expected targets. Experienced professionals can miss large anomalies outside their search."},
+        {"q": "What is a 'gorilla' a creator focused only on views might miss? Give two examples.", "model": "A falling share of returning viewers, a group of viewers asking for a product you don't offer, rising negative sentiment from a core audience, or burnout signs in yourself."},
+        {"q": "Design one routine that reduces inattentional blindness in your business reviews.", "model": "Once a month, review your work using a checklist of metrics you don't normally watch (returning viewers, unsubscribes, comments from long-time viewers, your own hours and energy), or ask someone else to look at your dashboard with fresh eyes."}
+      ],
+      "sources": "Simons, D. J. and Chabris, C. F. (1999), Perception 28; Drew, T., Võ, M. L.-H. and Wolfe, J. M. (2013), Psychological Science. Figures approximate as reported."
+    },
+    {
+      "title": "Coke, Pepsi and the brain: when a brand changes experience",
+      "company": "Coca-Cola and PepsiCo (McClure et al. study, Baylor College of Medicine, 2004)",
+      "body": "## Background\nFor decades, Pepsi's blind 'Pepsi Challenge' taste tests suggested that many people preferred Pepsi's taste, yet Coca-Cola remained the larger brand. In 2004, Samuel McClure, Read Montague and colleagues used brain imaging (fMRI) to study why.\n\n## The study\nParticipants tasted Coke and Pepsi in different conditions. In anonymous tasting, their stated preferences were roughly split, and preference was associated with activity in a brain region linked to reward evaluation. In a condition where some cups were labelled as Coke, participants preferred drinks labelled Coke more often, and brain activity also appeared in regions associated with memory and higher-level processing. Labelling cups as Pepsi did not produce a comparable effect.\n\n## Interpretation\n- The Coca-Cola brand, built through decades of advertising, memories and cultural associations, changed how the drink was experienced.\n- Taste is not just chemistry; it combines sensory data with expectation and memory.\n- This links to the New Coke case (Chapter 3): what people valued was not only taste.\n\n## Limits\nThe study was small, as early fMRI studies often were, and brain-imaging results should be interpreted cautiously; brain activity in a region does not map neatly onto a single mental process. Broader research on expectation effects, such as price and wine, supports the general point.\n\n## Lessons for small brands\nA small creator cannot build Coca-Cola's associations, but consistent quality, tone and values over time create expectations that shape how each new video or product is experienced.",
+      "questions": [
+        {"q": "What did the labelled condition add to what we learned from blind taste tests?", "model": "It showed that knowing the brand changed preference and brain responses, so brand associations shape experience itself, not just choices at the shelf."},
+        {"q": "Why should brain-imaging results like these be interpreted cautiously?", "model": "Small samples, the difficulty of mapping activity in a region onto a specific mental process, and the risk of over-interpreting colourful brain images as proof."},
+        {"q": "How can a small creator build legitimate positive expectations, and what would make them illegitimate?", "model": "Legitimate: consistent quality, honest tone, keeping promises and a recognisable style over time. Illegitimate: implying credentials, endorsements or results that don't exist, which creates false expectations."}
+      ],
+      "sources": "McClure, S. M. et al. (2004), 'Neural Correlates of Behavioral Preference for Culturally Familiar Drinks', Neuron 44. Summary simplified; see the paper for exact conditions."
+    }
+  ],
+  "assignments": [
+    {
+      "title": "Attention audit of one video or page",
+      "task": "Choose one video (or product page). Using your analytics or a test viewer, find where attention drops. List every element competing for attention in the first 30 seconds (or above the fold). Redesign the opening using this chapter, publish or test it, and compare one attention metric before and after.",
+      "rubric": ["Uses real data or real viewer observation", "Lists competing elements specifically", "Redesign applies salience, one-idea focus and early value", "Compares a defined metric before and after", "Draws an honest conclusion, including if nothing changed"],
+      "model": "Video: 'Why we overthink'. Drop: 38% by 0:30. Competing elements: logo animation, music, two pop-ups, slow story. Redesign: question at 0:03, promise at 0:08, no pop-ups. New video in the same series: 24% drop by 0:30. Conclusion: an improvement, though topic differences may contribute."
+    },
+    {
+      "title": "Perception test with newcomers",
+      "task": "Ask three people unfamiliar with your work to view your main channel page, product page or video thumbnail for 10 seconds. Ask: what is this, who is it for, and how much would you expect it to cost or be worth? Compare their perceptions with your intentions, and redesign one element using Gestalt principles and honest expectation-setting.",
+      "rubric": ["Tests at least three real newcomers", "Records their words accurately", "Identifies gaps between intention and perception", "Redesign uses grouping and salience principles", "Avoids creating false impressions"],
+      "model": "Two of three thought my page was a meditation channel. Intention: philosophy and psychology of suffering. Redesign: banner text 'Understand your mind: philosophy and psychology for overthinkers', grouped playlists by problem (proximity), one consistent colour for practical videos (similarity). Retested: two of three described it correctly."
+    }
+  ],
+  "practice": [
+    {"title": "Notice what you normally miss", "skills": ["observation", "biases"], "task": "Walk a route you take daily (or scroll a page you visit often) and list ten things you had never noticed before. Then explain which attention principle kept them invisible.", "model": "Found a shop sign, a crack in the stairs, a sidebar menu option and others. They were never relevant to my goal on that route, so selective attention filtered them out; familiarity also reduced their salience."},
+    {"title": "Trace a myth to its source", "skills": ["evidence", "questioning"], "task": "Pick a popular attention or productivity claim (for example, '8-second attention span', 'it takes 23 minutes to refocus'). Ask: where does the number come from, what was measured, and how could it be wrong?", "model": "'8-second attention span': from a 2015 marketing report citing a statistics website with no study. Nothing defined 'attention span'. Conclusion: do not use it. Instead say that competition for attention and ease of switching have increased."},
+    {"title": "Find the assumption and the contradiction", "skills": ["assumptions", "contradictions"], "task": "A creator says: 'My thumbnails are honest because everything in them appears somewhere in the video.' Find the hidden assumption and the possible contradiction with constructed perception.", "model": "Assumption: honesty means each element exists somewhere. Contradiction: perception is constructed, so a thumbnail can create a false expectation (shocking, central, guaranteed) even if each element technically appears. Honesty concerns the impression created."},
+    {"title": "Reason to a focus plan", "skills": ["reasoning", "conclusions"], "task": "Using switch costs and attention limits, reason to a plan for your 3–4 evening hours that maximises finished work. State the conclusion and the evidence that would make you change it.", "model": "Switching costs time and causes errors, so I'll batch: Monday and Wednesday scripting, Tuesday and Thursday editing, Friday comments and planning, with notifications off. Change it if after 3 weeks I finish less, or if one task type keeps overflowing its block."}
+  ]
+}

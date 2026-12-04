@@ -1,5 +1,7 @@
 package com.rithik.academy.ui
 
+import com.rithik.academy.content.ContentAudit
+
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -145,13 +147,13 @@ fun LearnHome(nav: NavHostController) {
         app.curriculum.levels.forEach { lv ->
             val doneCh = chapters.count { it.levelNo == lv.no && it.completed }
             val locked = lv.no > s.unlockedLevel
-            val written = (1..10).count { app.content.hasContent(lv.no, it) }
+            val written = remember(lv.no) { ContentAudit.levelComplete(app.content, lv.no) }
             InfoCard(Modifier.padding(bottom = 8.dp), onClick = { nav.navigate("level/${lv.no}") }) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Column(Modifier.weight(1f)) {
                         Text("Level ${lv.no}", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.secondary)
                         Text(lv.title, style = MaterialTheme.typography.titleMedium)
-                        Muted(if (written == 10) "Full content" else if (written > 0) "$written/10 chapters written" else "Outline — content pack coming")
+                        Muted(if (written == 10) "Complete: all 10 chapters" else if (written > 0) "$written of 10 chapters complete" else "Not written yet: outline only")
                     }
                     if (locked) Icon(Icons.Filled.Lock, "Locked", tint = MaterialTheme.colorScheme.outline)
                     else if (doneCh == 10) Icon(Icons.Filled.CheckCircle, "Complete", tint = MaterialTheme.colorScheme.secondary)
@@ -170,7 +172,7 @@ fun LevelScreen(nav: NavHostController, levelNo: Int) {
     val attempts by app.db.offline().attempts().collectAsState(emptyList())
     val lv = app.curriculum.level(levelNo)
     val locked = levelNo > s.unlockedLevel
-    val written = (1..10).count { app.content.hasContent(levelNo, it) }
+    val written = remember(levelNo) { ContentAudit.levelComplete(app.content, levelNo) }
     val allDone = lv.chapters.all { c -> chapters.any { it.levelNo == levelNo && it.chapterNo == c.no && it.completed } }
 
     ScrollPage("Level $levelNo", nav) {
@@ -187,8 +189,8 @@ fun LevelScreen(nav: NavHostController, levelNo: Int) {
         if (written < 10) {
             Spacer(Modifier.height(12.dp))
             InfoCard {
-                Text("Content status: $written of 10 chapters written", style = MaterialTheme.typography.titleSmall)
-                Muted("Level 1 was written first, as the spec asks. Other levels arrive in later app updates; until then their chapters show the outline only.")
+                Text("Content status: $written of 10 chapters complete", style = MaterialTheme.typography.titleSmall)
+                Muted("Levels are written one at a time and released as each one is finished and checked. A chapter counts as complete only when every part (lessons, Socratic questions, two cases, two assignments, practice, assessment) is written. The level exam opens only for complete levels.")
             }
         }
         SectionTitle("Prerequisites")
@@ -221,7 +223,7 @@ fun LevelScreen(nav: NavHostController, levelNo: Int) {
             SectionTitle("Level examination")
             val results = attempts.filter { it.kind == "LEVEL" && it.levelNo == levelNo }
             InfoCard {
-                Muted("Two questions from every chapter, marked instantly on this phone. Pass mark 70%. If you don't pass, wrong answers become a revision plan — try again any time, no penalty.")
+                Muted("Three questions from every chapter, marked instantly on this phone. Pass mark 70%. If you don't pass, wrong answers become a revision plan — try again any time, no penalty.")
                 results.forEach { r ->
                     Text("${shortDate(r.createdAt)}: ${Math.round(r.score)}/${Math.round(r.maxScore)} — ${if (r.passed) "passed" else "not yet"}",
                         style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(top = 6.dp))
@@ -260,10 +262,23 @@ fun ChapterScreen(nav: NavHostController, levelNo: Int, chapterNo: Int) {
         if (content == null) {
             SectionTitle("Lessons")
             InfoCard {
-                Text("Outline only", style = MaterialTheme.typography.titleSmall)
-                Muted("This chapter's lessons, questions and case study are not written yet. They will arrive in a content update. Nothing here is generated or downloaded.")
+                Text("Not written yet", style = MaterialTheme.typography.titleSmall)
+                Muted("Only this outline exists for now. The full chapter arrives with its level's update. Nothing here is generated or downloaded.")
             }
             return@ScrollPage
+        }
+        val missing = remember(levelNo, chapterNo) { ContentAudit.missing(content) }
+        if (missing.isNotEmpty()) InfoCard(Modifier.padding(top = 8.dp)) {
+            Text("Content check: incomplete", style = MaterialTheme.typography.titleSmall)
+            Muted("Still missing: " + missing.joinToString("; "))
+        }
+        if (content.intro.isNotBlank()) {
+            SectionTitle("About this chapter")
+            Rich(content.intro, MaterialTheme.typography.bodyMedium)
+        }
+        if (content.objectives.isNotEmpty()) {
+            SectionTitle("By the end you will be able to")
+            content.objectives.forEach { Rich("• $it", MaterialTheme.typography.bodyMedium) }
         }
         if (locked) Muted("This level is locked — you can read ahead, but its exam opens after the previous level.", Modifier.padding(top = 6.dp))
 
@@ -283,11 +298,21 @@ fun ChapterScreen(nav: NavHostController, levelNo: Int, chapterNo: Int) {
         InfoCard(Modifier.padding(bottom = 8.dp), onClick = { nav.navigate("socratic/$levelNo/$chapterNo") }) {
             Text("Socratic discussion", style = MaterialTheme.typography.titleMedium); Muted(content.socratic.title)
         }
-        InfoCard(Modifier.padding(bottom = 8.dp), onClick = { nav.navigate("case/$levelNo/$chapterNo") }) {
-            Text("Case study", style = MaterialTheme.typography.titleMedium); Muted(content.case.title)
+        if (content.inquiry.isNotEmpty() || content.practice.isNotEmpty()) {
+            InfoCard(Modifier.padding(bottom = 8.dp), onClick = { nav.navigate("inquiry/$levelNo/$chapterNo") }) {
+                Text("Socratic questions & critical thinking", style = MaterialTheme.typography.titleMedium)
+                Muted("${content.inquiry.size} questions · ${content.practice.size} thinking exercises")
+            }
         }
-        InfoCard(Modifier.padding(bottom = 8.dp), onClick = { nav.navigate("assignment/$levelNo/$chapterNo") }) {
-            Text("Practical assignment", style = MaterialTheme.typography.titleMedium); Muted(content.assignment.title)
+        content.cases.forEachIndexed { i, k ->
+            InfoCard(Modifier.padding(bottom = 8.dp), onClick = { nav.navigate("case/$levelNo/$chapterNo?i=$i") }) {
+                Text("Case study ${i + 1}", style = MaterialTheme.typography.titleMedium); Muted(k.title)
+            }
+        }
+        content.assignments.forEachIndexed { i, a ->
+            InfoCard(Modifier.padding(bottom = 8.dp), onClick = { nav.navigate("assignment/$levelNo/$chapterNo?i=$i") }) {
+                Text("Practical assignment ${i + 1}", style = MaterialTheme.typography.titleMedium); Muted(a.title)
+            }
         }
         app.content.simulation(content.simulationId)?.let { sim ->
             InfoCard(Modifier.padding(bottom = 8.dp), onClick = { nav.navigate("sim/${sim.id}") }) {
@@ -430,8 +455,8 @@ fun SessionScreen(nav: NavHostController) {
                 nav.navigate(when (step) {
                     SessionStep.CONCEPT -> "lesson/${lesson.key}"
                     SessionStep.SOCRATIC -> "socratic/$l/$c"
-                    SessionStep.CASE -> "case/$l/$c"
-                    SessionStep.ASSIGNMENT -> "assignment/$l/$c"
+                    SessionStep.CASE -> "case/$l/$c?i=${lesson.no - 1}"
+                    SessionStep.ASSIGNMENT -> "assignment/$l/$c?i=${lesson.no - 1}"
                     SessionStep.SIMULATION -> app.content.chapter(l, c)?.simulationId?.let { "sim/$it" } ?: "simulations"
                     SessionStep.EVALUATION -> "quiz/SESSION/$l/$c?lesson=${lesson.no}"
                 })

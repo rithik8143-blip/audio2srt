@@ -1,65 +1,243 @@
 {
-  "concepts": ["business_model", "value_proposition", "revenue_stream", "cost_structure", "recurring_revenue", "minimum_viable_offer", "diversification"],
+  "concepts": [
+    "business_model",
+    "value_proposition",
+    "revenue_stream",
+    "cost_structure",
+    "recurring_revenue",
+    "minimum_viable_offer",
+    "diversification"
+  ],
   "questions": [
-    {"id": "1.7a.1", "type": "mcq", "lesson": 1, "difficulty": 1, "competency": "STRATEGY", "objective": "Definition",
-     "prompt": "A business model is best described as…",
-     "options": ["How a business makes money", "The logic of how a business creates, delivers and captures value", "A financial spreadsheet", "A company's logo and brand"],
-     "answer": 1, "explanation": "Revenue is only one of nine blocks."},
-    {"id": "1.7a.2", "type": "match", "lesson": 1, "difficulty": 2, "competency": "STRATEGY", "objective": "Building blocks",
-     "prompt": "Match each item to its business model block.",
-     "pairs": [["Overthinking college students", "Customer segments"], ["YouTube and an email list", "Channels"], ["A ₹299 guided journal", "Revenue streams"], ["Your research and scripting", "Key activities"]],
-     "explanation": "Each block answers a different question."},
-    {"id": "1.7a.3", "type": "mcq", "lesson": 1, "difficulty": 3, "competency": "STRATEGY", "objective": "Coherence",
-     "prompt": "Which model is incoherent?",
-     "options": ["Free videos → email list → ₹299 workbook for students", "₹25,000 luxury coaching sold mainly to school students with pocket money", "Membership for committed learners with monthly live sessions", "Sponsorship from a relevant journaling app for a large audience"],
-     "answer": 1, "explanation": "Price and segment contradict each other."},
-    {"id": "1.7a.4", "type": "tf", "lesson": 1, "difficulty": 1, "competency": "FINANCE", "objective": "Recurring revenue",
-     "prompt": "Recurring revenue is more predictable but requires delivering value every period.",
-     "answer": true, "explanation": "Members leave when the ongoing value drops."},
-    {"id": "1.7b.1", "type": "numeric", "lesson": 2, "difficulty": 2, "competency": "DECISION_MAKING", "objective": "Weighted score",
-     "prompt": "Weights: demand 0.3, effort 0.2, speed 0.2, trust 0.15, asset 0.15. A stream scores 4, 4, 4, 5, 4. What is its weighted score (two decimals)?",
-     "answer": 4.15, "tolerance": 0.01, "explanation": "0.3×4 + 0.2×4 + 0.2×4 + 0.15×5 + 0.15×4 = 1.2+0.8+0.8+0.75+0.6 = 4.15."},
-    {"id": "1.7b.2", "type": "order", "lesson": 2, "difficulty": 2, "competency": "STRATEGY", "objective": "Sequencing",
-     "prompt": "Order this common sequence for an educational creator.",
-     "items": ["Content builds trust", "Email list", "Low-priced digital product", "Course or cohort", "Membership"],
-     "explanation": "Each step builds the asset the next one needs. It's a common pattern, not a law."},
-    {"id": "1.7b.3", "type": "mcq", "lesson": 2, "difficulty": 2, "competency": "RISK", "objective": "Early diversification",
-     "prompt": "Why is launching six revenue streams at once usually a mistake for a part-time founder?",
-     "options": ["It is illegal", "Scarce time is spread so thin that none works well, and you can't tell what's working", "Customers hate choice", "Revenue becomes too high"],
-     "answer": 1, "explanation": "Sequence first; diversify after one stream works."},
-    {"id": "1.7b.4", "type": "numeric", "lesson": 2, "difficulty": 1, "competency": "FINANCE", "objective": "Small test revenue",
-     "prompt": "2,000 engaged followers, 1% buy a ₹299 journal. Revenue in ₹ (before fees)?",
-     "answer": 5980, "tolerance": 0, "explanation": "2,000 × 1% = 20 buyers × ₹299 = ₹5,980."},
-    {"id": "1.7b.5", "type": "written", "lesson": 2, "difficulty": 3, "competency": "STRATEGY", "objective": "Choose first stream",
-     "prompt": "Name your first revenue stream and write a 60-day test with one measurable success signal.",
-     "keywords": ["60", "days", "buyers", "price", "signal", "test"],
-     "rubric": ["One stream chosen with reasons from audience and capacity", "Success signal is measurable (number, date)", "Test is achievable with available time", "States what happens if the signal is missed"],
-     "model": "First stream: a ₹299 guided journal on noticing overthinking. Test: by day 60, 30 paid buyers from YouTube and Instagram traffic plus a waitlist. If fewer than 10 buy, I'll interview 5 viewers to learn why before changing the offer."}
+    {
+      "id": "1.7a.1",
+      "type": "mcq",
+      "lesson": 1,
+      "difficulty": 1,
+      "competency": "STRATEGY",
+      "objective": "Definition",
+      "prompt": "A business model is best described as…",
+      "options": [
+        "How a business makes money",
+        "The logic of how a business creates, delivers and captures value",
+        "A financial spreadsheet",
+        "A company's logo and brand"
+      ],
+      "answer": 1,
+      "explanation": "Revenue is only one of nine blocks."
+    },
+    {
+      "id": "1.7a.2",
+      "type": "match",
+      "lesson": 1,
+      "difficulty": 2,
+      "competency": "STRATEGY",
+      "objective": "Building blocks",
+      "prompt": "Match each item to its business model block.",
+      "pairs": [
+        [
+          "Overthinking college students",
+          "Customer segments"
+        ],
+        [
+          "YouTube and an email list",
+          "Channels"
+        ],
+        [
+          "A ₹299 guided journal",
+          "Revenue streams"
+        ],
+        [
+          "Your research and scripting",
+          "Key activities"
+        ]
+      ],
+      "explanation": "Each block answers a different question."
+    },
+    {
+      "id": "1.7a.3",
+      "type": "mcq",
+      "lesson": 1,
+      "difficulty": 3,
+      "competency": "STRATEGY",
+      "objective": "Coherence",
+      "prompt": "Which model is incoherent?",
+      "options": [
+        "Free videos → email list → ₹299 workbook for students",
+        "₹25,000 luxury coaching sold mainly to school students with pocket money",
+        "Membership for committed learners with monthly live sessions",
+        "Sponsorship from a relevant journaling app for a large audience"
+      ],
+      "answer": 1,
+      "explanation": "Price and segment contradict each other."
+    },
+    {
+      "id": "1.7a.4",
+      "type": "tf",
+      "lesson": 1,
+      "difficulty": 1,
+      "competency": "FINANCE",
+      "objective": "Recurring revenue",
+      "prompt": "Recurring revenue is more predictable but requires delivering value every period.",
+      "answer": true,
+      "explanation": "Members leave when the ongoing value drops."
+    },
+    {
+      "id": "1.7b.1",
+      "type": "numeric",
+      "lesson": 2,
+      "difficulty": 2,
+      "competency": "DECISION_MAKING",
+      "objective": "Weighted score",
+      "prompt": "Weights: demand 0.3, effort 0.2, speed 0.2, trust 0.15, asset 0.15. A stream scores 4, 4, 4, 5, 4. What is its weighted score (two decimals)?",
+      "answer": 4.15,
+      "tolerance": 0.01,
+      "explanation": "0.3×4 + 0.2×4 + 0.2×4 + 0.15×5 + 0.15×4 = 1.2+0.8+0.8+0.75+0.6 = 4.15."
+    },
+    {
+      "id": "1.7b.2",
+      "type": "order",
+      "lesson": 2,
+      "difficulty": 2,
+      "competency": "STRATEGY",
+      "objective": "Sequencing",
+      "prompt": "Order this common sequence for an educational creator.",
+      "items": [
+        "Content builds trust",
+        "Email list",
+        "Low-priced digital product",
+        "Course or cohort",
+        "Membership"
+      ],
+      "explanation": "Each step builds the asset the next one needs. It's a common pattern, not a law."
+    },
+    {
+      "id": "1.7b.3",
+      "type": "mcq",
+      "lesson": 2,
+      "difficulty": 2,
+      "competency": "RISK",
+      "objective": "Early diversification",
+      "prompt": "Why is launching six revenue streams at once usually a mistake for a part-time founder?",
+      "options": [
+        "It is illegal",
+        "Scarce time is spread so thin that none works well, and you can't tell what's working",
+        "Customers hate choice",
+        "Revenue becomes too high"
+      ],
+      "answer": 1,
+      "explanation": "Sequence first; diversify after one stream works."
+    },
+    {
+      "id": "1.7b.4",
+      "type": "numeric",
+      "lesson": 2,
+      "difficulty": 1,
+      "competency": "FINANCE",
+      "objective": "Small test revenue",
+      "prompt": "2,000 engaged followers, 1% buy a ₹299 journal. Revenue in ₹ (before fees)?",
+      "answer": 5980,
+      "tolerance": 0,
+      "explanation": "2,000 × 1% = 20 buyers × ₹299 = ₹5,980."
+    },
+    {
+      "id": "1.7b.5",
+      "type": "written",
+      "lesson": 2,
+      "difficulty": 3,
+      "competency": "STRATEGY",
+      "objective": "Choose first stream",
+      "prompt": "Name your first revenue stream and write a 60-day test with one measurable success signal.",
+      "keywords": [
+        "60",
+        "days",
+        "buyers",
+        "price",
+        "signal",
+        "test"
+      ],
+      "rubric": [
+        "One stream chosen with reasons from audience and capacity",
+        "Success signal is measurable (number, date)",
+        "Test is achievable with available time",
+        "States what happens if the signal is missed"
+      ],
+      "model": "First stream: a ₹299 guided journal on noticing overthinking. Test: by day 60, 30 paid buyers from YouTube and Instagram traffic plus a waitlist. If fewer than 10 buy, I'll interview 5 viewers to learn why before changing the offer."
+    }
   ],
   "socratic": {
     "title": "Which revenue stream first?",
     "start": "s1",
     "nodes": {
-      "s1": {"question": "Which of the six revenue streams would you launch first if you had to choose today? Why that one?",
-             "hints": ["Content, courses, apps, community, books, sponsorships"],
-             "perspectives": "Your instinct is data about your motivation, but it needs to be tested against demand and capacity.",
-             "next": [{"label": "Sponsorships", "to": "s2"}, {"label": "Course or product", "to": "s3"}, {"label": "App or book", "to": "s4"}]},
-      "s2": {"question": "How large and engaged is your audience today? What would a sponsor need to see?",
-             "hints": ["Views per video? Niche fit?"],
-             "perspectives": "Sponsorships usually require reach; early on, the income is small and trust risk is high. A product often teaches you more.",
-             "next": [{"label": "Continue", "to": "s5"}]},
-      "s3": {"question": "What evidence do you have that people want it? Has anyone asked?",
-             "hints": ["Comments? DMs?"],
-             "perspectives": "Direct requests are strong evidence. Without them, start with a smaller test offer.",
-             "next": [{"label": "Continue", "to": "s5"}]},
-      "s4": {"question": "How many hours would the first version take, and what happens if nobody buys?",
-             "hints": ["Months of work?", "Could you test demand before building?"],
-             "perspectives": "Apps and books are slow and costly to build. Validate the idea with a smaller offer first unless building them is already your strength.",
-             "next": [{"label": "Continue", "to": "s5"}]},
-      "s5": {"question": "What is the smallest version you could sell within 30 days to find out?",
-             "hints": ["A workbook? A 2-hour workshop?"],
-             "perspectives": "That minimum viable offer is your next experiment. Write it in Goals.",
-             "next": []}
+      "s1": {
+        "question": "Which of the six revenue streams would you launch first if you had to choose today? Why that one?",
+        "hints": [
+          "Content, courses, apps, community, books, sponsorships"
+        ],
+        "perspectives": "Your instinct is data about your motivation, but it needs to be tested against demand and capacity.",
+        "next": [
+          {
+            "label": "Sponsorships",
+            "to": "s2"
+          },
+          {
+            "label": "Course or product",
+            "to": "s3"
+          },
+          {
+            "label": "App or book",
+            "to": "s4"
+          }
+        ]
+      },
+      "s2": {
+        "question": "How large and engaged is your audience today? What would a sponsor need to see?",
+        "hints": [
+          "Views per video? Niche fit?"
+        ],
+        "perspectives": "Sponsorships usually require reach; early on, the income is small and trust risk is high. A product often teaches you more.",
+        "next": [
+          {
+            "label": "Continue",
+            "to": "s5"
+          }
+        ]
+      },
+      "s3": {
+        "question": "What evidence do you have that people want it? Has anyone asked?",
+        "hints": [
+          "Comments? DMs?"
+        ],
+        "perspectives": "Direct requests are strong evidence. Without them, start with a smaller test offer.",
+        "next": [
+          {
+            "label": "Continue",
+            "to": "s5"
+          }
+        ]
+      },
+      "s4": {
+        "question": "How many hours would the first version take, and what happens if nobody buys?",
+        "hints": [
+          "Months of work?",
+          "Could you test demand before building?"
+        ],
+        "perspectives": "Apps and books are slow and costly to build. Validate the idea with a smaller offer first unless building them is already your strength.",
+        "next": [
+          {
+            "label": "Continue",
+            "to": "s5"
+          }
+        ]
+      },
+      "s5": {
+        "question": "What is the smallest version you could sell within 30 days to find out?",
+        "hints": [
+          "A workbook? A 2-hour workshop?"
+        ],
+        "perspectives": "That minimum viable offer is your next experiment. Write it in Goals.",
+        "next": []
+      }
     }
   },
   "case": {
@@ -67,16 +245,162 @@
     "company": "Encyclopaedia Britannica; Wikipedia (Wikimedia Foundation)",
     "body": "## Background\nFor generations, Encyclopaedia Britannica sold expensive multi-volume printed sets, often through door-to-door salespeople. Its model: expert authors, high prices, prestige.\n\n## Disruption\n- In the 1990s, CD-ROM encyclopedias such as Microsoft's Encarta were sold cheaply or bundled with computers (Encarta was discontinued in 2009).\n- Wikipedia launched in 2001: written by volunteers, free to read, funded mainly by donations to the non-profit Wikimedia Foundation.\n- In 2012 Britannica announced it would stop printing its encyclopedia and focus on digital products and educational services.\n\n## Model comparison\n| | Britannica (print era) | Wikipedia |\n|---|---|---|\n| Value | Authoritative, curated | Vast, free, constantly updated |\n| Revenue | High-price sales | Donations |\n| Key resource | Paid experts, salesforce | Volunteer community, software |\n| Cost structure | High | Comparatively low per article |\n\n## Lessons\n1. A new model can beat a better-quality product on access and cost.\n2. Incumbents survive by rebuilding their model (Britannica moved to digital and education services).\n3. For educators: free access is now the default; paid value must come from structure, guidance, depth and trust.",
     "questions": [
-      {"q": "Which business model blocks did Wikipedia change compared with Britannica?", "model": "Key resources (volunteers instead of paid experts), revenue streams (donations instead of sales), channels (internet instead of salesforce), and price (free)."},
-      {"q": "If free information is everywhere, what can you charge for?", "model": "Structure, guided practice, personal application, accountability, community and a trusted perspective — things free information doesn't provide by itself."}
+      {
+        "q": "Which business model blocks did Wikipedia change compared with Britannica?",
+        "model": "Key resources (volunteers instead of paid experts), revenue streams (donations instead of sales), channels (internet instead of salesforce), and price (free)."
+      },
+      {
+        "q": "If free information is everywhere, what can you charge for?",
+        "model": "Structure, guided practice, personal application, accountability, community and a trusted perspective — things free information doesn't provide by itself."
+      }
     ],
     "sources": "Based on widely documented public history (Wikipedia launch 2001, Encarta discontinued 2009, Britannica's 2012 announcement ending print editions)."
   },
   "assignment": {
     "title": "Your business model: today and in 12 months",
     "task": "Fill all nine blocks for your business today and for 12 months from now. Circle the most uncertain block and write a cheap test for it. Then score the six revenue streams and choose your first, with a 60-day success signal.",
-    "rubric": ["All nine blocks filled specifically for both dates", "Model is coherent (no contradictions)", "Most uncertain block has a concrete test", "Revenue stream choice uses the scoring and has a measurable signal"],
+    "rubric": [
+      "All nine blocks filled specifically for both dates",
+      "Model is coherent (no contradictions)",
+      "Most uncertain block has a concrete test",
+      "Revenue stream choice uses the scoring and has a measurable signal"
+    ],
     "model": "Today: segment = overthinking students; value = clear explanations; channels = YouTube; revenue = none; costs = time + mic. In 12 months: add email list, ₹299 journal, small cohort course. Most uncertain: willingness to pay. Test: pre-sell 20 journals before writing them fully. First stream: journal (score 4.15)."
   },
-  "simulation": "sim_first_year"
+  "simulation": "sim_first_year",
+  "intro": "A business model is the logic of how a business creates value, delivers it and captures enough of it to survive. This chapter breaks a model into its parts: who you serve, what value you offer, how you reach people, how money comes in and what it costs to operate. It then helps you choose a first revenue stream that fits your audience, your time and your values, whether advertising, sponsorships, products, services, memberships or a combination. The cases show what happens when a new model arrives in an industry, and how a business model can make a cheap product and a profitable business at the same time.",
+  "objectives": [
+    "Identify the main components of a business model",
+    "Write a clear value proposition for a specific customer",
+    "Compare revenue streams by fit, risk, time required and dependence on platforms",
+    "Explain recurring revenue and diversification",
+    "Explain how a 'razor and blades' or freemium model works and its limits",
+    "Choose and justify a first revenue stream and a minimum viable offer"
+  ],
+  "inquiry": [
+    {
+      "q": "What is the difference between a product and a business model?",
+      "angle": "clarifying concepts",
+      "hint": "A product is what you sell; a model is how the whole system creates and captures value."
+    },
+    {
+      "q": "Can two businesses sell the same product with different business models? Give an example.",
+      "angle": "clarifying concepts",
+      "hint": "Books sold, lent, or subscribed to."
+    },
+    {
+      "q": "You assume ad revenue is the natural first income for a creator. Is it the best fit for an education business?",
+      "angle": "challenging assumptions",
+      "hint": "Compare ad income per viewer with product income."
+    },
+    {
+      "q": "Why might you resist selling anything directly to your audience? Where did that feeling come from?",
+      "angle": "examining beliefs",
+      "hint": "Beliefs about money and teaching."
+    },
+    {
+      "q": "'Memberships are the best model for creators' — fact or fashion? What would you need to know?",
+      "angle": "fact vs opinion",
+      "hint": "Churn, time required, audience size."
+    },
+    {
+      "q": "Diversification reduces risk, but focus builds strength. Which do you need now, and why?",
+      "angle": "exposing contradictions",
+      "hint": "Stage of business and available hours."
+    },
+    {
+      "q": "If one platform changed its rules tomorrow, how much of your income would disappear?",
+      "angle": "challenging assumptions",
+      "hint": "Platform dependence."
+    },
+    {
+      "q": "Is it ethical to make a product cheap and charge more for what people must keep buying? When is it fair?",
+      "angle": "examining beliefs",
+      "hint": "Transparency and genuine value."
+    },
+    {
+      "q": "What is the smallest offer you could sell in the next 30 days that tests your business model?",
+      "angle": "independent reasoning",
+      "hint": "Minimum viable offer."
+    },
+    {
+      "q": "Design a business model for your mission that would still work if your videos stopped growing.",
+      "angle": "independent reasoning",
+      "hint": "Direct relationships, email, community."
+    }
+  ],
+  "cases": [
+    {
+      "title": "Gillette and the 'razor and blades' model: myth and reality",
+      "company": "Gillette Safety Razor Company",
+      "body": "## Background\nIn 1901, King C. Gillette co-founded a company to sell a safety razor with thin, disposable steel blades, an idea he developed with engineer William Nickerson. Previously, men used straight razors that had to be sharpened. Gillette's patents were granted in 1904.\n\n## The famous story\nBusiness books often say Gillette invented the 'razor and blades' model: give away or heavily discount the razor (the handle) and make profits from the blades customers must keep buying. The model became a standard term for any business that sells a durable item cheaply and profits from consumables, such as printers and ink or game consoles and games.\n\n## What historians found\nThe legal scholar Randal Picker studied Gillette's actual pricing and found that, while Gillette's patents were in force, the razor was not cheap: it sold at a premium price of around $5, a substantial sum at the time. Gillette did use promotions and bundles, but deep discounting of razors became common mainly after the patents expired in 1921, when competitors could make compatible razors and Gillette needed to keep customers using its blades.\n\n## Lessons\n- The recurring revenue from blades was central to Gillette's success.\n- The 'give away the razor' story is a simplification of a more complex history.\n- Razor-and-blades models depend on the consumable being protected (patents, compatibility, brand) or customers will buy cheaper blades elsewhere.\n\n## Evidence to examine\nThe summary follows Picker's research (2010 and later); popular retellings vary.",
+      "questions": [
+        {
+          "q": "What makes a razor-and-blades model work, and what can break it?",
+          "model": "It works when customers must keep buying a consumable that the company controls through patents, compatibility or brand trust. It breaks when competitors can sell compatible consumables cheaply or customers feel exploited."
+        },
+        {
+          "q": "Why might the simplified 'Gillette gave razors away' story have spread, and what does that teach about business examples?",
+          "model": "It is a memorable, tidy story that fits the model's name. Business examples are often simplified in retelling, so check original research before building strategy on them."
+        },
+        {
+          "q": "What would an ethical 'razor and blades' structure look like for an education creator?",
+          "model": "A low-cost or free core resource (a journal or starter course) and optional recurring value people choose because it is genuinely useful, such as monthly prompts, live sessions or a community, with transparent pricing and easy cancellation, not forced repurchase."
+        }
+      ],
+      "sources": "Based on Randal C. Picker, 'The Razors-and-Blades Myth(s)', University of Chicago Law Review (2011), and published histories of Gillette; figures approximate."
+    }
+  ],
+  "assignments": [
+    {
+      "title": "Minimum viable offer launch plan",
+      "task": "Design a minimum viable offer (MVO) you could sell within 30 days to test your business model. Describe who it is for, the value proposition, the price and why, how people will hear about it, how it will be delivered, what it costs you in time and money, and the success threshold decided in advance. Explain what you will do if it succeeds, partly succeeds or fails.",
+      "rubric": [
+        "MVO is small enough to make within 30 days alongside a job",
+        "Value proposition names a specific group and outcome",
+        "Price is reasoned, not copied",
+        "Success threshold is defined before launch",
+        "Includes a clear next step for each outcome"
+      ],
+      "model": "MVO: a ₹299, 14-day 'Night Thoughts' guided journal (PDF plus daily audio) for students who overthink at night. Reach: two videos and a community post. Delivery: PDF and private audio links. Cost: about 20 hours, ₹1,000. Success: 50 buyers from about 10,000 viewers in 14 days, with refunds under 5%. If it succeeds, build an 8-week version; if partly, interview buyers and revise; if it fails, test a different segment."
+    }
+  ],
+  "practice": [
+    {
+      "title": "Observe business models in your feed",
+      "skills": [
+        "observation",
+        "questioning"
+      ],
+      "task": "Look at five creators or apps you use. For each, write how it makes money and ask: who is the real customer?",
+      "model": "YouTube: ads (advertisers are paying customers, viewers are users). A meditation app: subscriptions (users pay). A free newsletter: sponsors. A creator with courses: direct sales. A free game: in-app purchases from a minority of players."
+    },
+    {
+      "title": "Weigh evidence on a revenue stream",
+      "skills": [
+        "evidence",
+        "reasoning"
+      ],
+      "task": "Estimate the income from 100,000 monthly views through ads versus selling a ₹499 product to 0.5% of viewers. Reason about which is more attractive for your stage, stating assumptions.",
+      "model": "Ads: assume roughly ₹50–₹150 per 1,000 views in India for this niche, so about ₹5,000–₹15,000. Product: 500 buyers × ₹499 ≈ ₹2.5 lakh before fees. Assumptions are uncertain, but even pessimistic product numbers suggest direct offers matter more for an education business."
+    },
+    {
+      "title": "Find assumptions and contradictions in a model",
+      "skills": [
+        "assumptions",
+        "contradictions"
+      ],
+      "task": "Analyse: 'I'll offer everything free forever and earn from donations.' List assumptions and any contradiction with your revenue goal.",
+      "model": "Assumptions: enough viewers will donate regularly; donations scale with audience; your time is sustainable. Contradiction: ₹10–20 lakh monthly revenue from donations would need an enormous, unusually generous audience; the model conflicts with the goal unless combined with other streams."
+    },
+    {
+      "title": "Check bias and conclude on a first stream",
+      "skills": [
+        "biases",
+        "conclusions"
+      ],
+      "task": "Name a bias that might push you towards one revenue stream (social proof: 'everyone does memberships'). Conclude with the first stream you will test and why.",
+      "model": "Bias: social proof and availability, from seeing successful membership creators. Conclusion: test a one-time ₹299 product first, because it needs less ongoing time than a membership and tests willingness to pay quickly."
+    }
+  ]
 }

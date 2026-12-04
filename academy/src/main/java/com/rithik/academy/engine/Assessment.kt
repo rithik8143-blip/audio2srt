@@ -103,11 +103,11 @@ object Exams {
     /** Chapter test: every question in the chapter, objective first. */
     fun chapterTest(chapterQs: List<Question>): List<Question> = chapterQs.sortedBy { if (it.isObjective) 0 else 1 }
 
-    /** Level exam: two objective questions per chapter (harder first), so every chapter is examined. */
+    /** Level exam: three objective questions per chapter (harder first), so every chapter is examined. */
     fun levelExam(levelQs: List<Question>, seed: Long): List<Question> {
         val r = Random(seed)
         return levelQs.filter { it.isObjective }.groupBy { it.chapter }.toSortedMap().values.flatMap { qs ->
-            qs.shuffled(r).sortedByDescending { it.difficulty }.take(2)
+            qs.shuffled(r).sortedByDescending { it.difficulty }.take(3)
         }
     }
 
