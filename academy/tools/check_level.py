@@ -18,7 +18,7 @@ for ch in range(1, 11):
     for l in lessons:
         secs = re.findall(r'^## (.+)$', l, flags=re.M)
         body = l.split('\n', 1)[1]
-        w = len(body.split()); words.append(w); tw += w
+        w = sum(len(x.split()) for x in re.split(r'^## .+$', body, flags=re.M)[1:]); words.append(w); tw += w  # same count as Lesson.words
         if secs != REQ: err(ch, "sections", [s for s in REQ if s not in secs], [s for s in secs if s not in REQ])
         if w < 700: err(ch, "lesson short", w)
         for part in re.split(r'^## .+$', body, flags=re.M)[1:]:
