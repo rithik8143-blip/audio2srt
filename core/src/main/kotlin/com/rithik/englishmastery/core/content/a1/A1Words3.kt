@@ -30,7 +30,7 @@ pen|noun|a thing you use to write with ink|Can I borrow your pen?|blue pen; writ
 paper|noun|thin material for writing on|Write your name on the paper.|piece of paper; sheet of paper; newspaper|—|—|—|"A piece of paper", not "a paper".
 page|noun|one side of a sheet in a book|Open your books at page ten.|page ten; first page; next page|—|—|—|—
 learn|verb|to get new knowledge or skill|I want to learn English.|learn English; learn to swim; learn from|study|forget|learner|"Learn to + verb".
-study|verb|to spend time learning|She studies medicine at college.|study for an exam; study hard; study English|learn|—|student|"Studies": y → ies.
+study|verb|to spend time learning|I study English every evening.|study for an exam; study hard; study English|learn|—|student|"Studies": y → ies.
 teach|verb|to help someone learn|He teaches maths at a school.|teach English; teach someone to; teach children|—|learn|teacher|Past: taught.
 write|verb|to make letters or words with a pen or keyboard|Please write your address here.|write a letter; write down; write to someone|—|—|writer, writing|Past: wrote.
 read|verb|to look at words and understand them|I read the news every morning.|read a book; read aloud; read about|—|—|reader|Past: read (pronounced "red").
