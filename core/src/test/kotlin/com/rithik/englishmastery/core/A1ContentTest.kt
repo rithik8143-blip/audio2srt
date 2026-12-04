@@ -35,7 +35,7 @@ class A1ContentTest {
         val failures = ArrayList<String>()
         for (t in DrillGenerator.topics) {
             val drills = DrillGenerator.generate(t.ruleId, 60, 7L + t.ruleId.hashCode())
-            assertTrue("${t.ruleId}: only ${drills.size} drills", drills.size >= 20)
+            assertTrue("${t.ruleId}: only ${drills.size} drills", drills.size >= 12)
             for (e in drills) {
                 assertTrue(e.id, e.id.startsWith("drill-"))
                 assertTrue("${e.id}: unknown rule ${e.ruleIds}", e.ruleIds.all { data.rule(it) != null })

@@ -100,7 +100,10 @@ object DrillGenerator {
         "are you sad? — Because I lost my phone." to "Why", "do you go to work? — By bus." to "How", "time is it? — It's three o'clock." to "What",
         "is your name? — Meena." to "What", "does the film start? — At eight." to "When", "is the bank? — Next to the post office." to "Where",
         "teaches you English? — Mrs Shah." to "Who", "old is your son? — He's six." to "How", "are you late? — The bus didn't come." to "Why",
-        "is your job? — I'm a nurse." to "What", "much is this shirt? — 500 rupees." to "How")
+        "is your job? — I'm a nurse." to "What", "much is this shirt? — 500 rupees." to "How",
+        "do you get up? — At six." to "When", "does your brother work? — In a bank." to "Where", "is calling? — It's Ravi." to "Who",
+        "colour is your car? — Blue." to "What", "does she study at night? — Because she works in the day." to "Why",
+        "many people live here? — About fifty." to "How", "do you spell your name? — R-A-V-I." to "How")
 
     // ------------------------------------------------------------------ builders
 

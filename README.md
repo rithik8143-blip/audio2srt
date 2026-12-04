@@ -32,19 +32,24 @@ already build on CI.
 ## Curriculum (built-in, original content)
 
 * **3 learning levels × 6 CEFR stages (A1–C2).** Every module has lessons at every stage.
+* **Deep A1 stage (1–2 months of study):** about 505 A1 words in 28 everyday topics, 21 A1 grammar
+  topics, 11 sentence-construction and 6 thought-organization steps, 46 A1 reading texts (stories,
+  messages, notices, emails, timetables, adverts), well over 1,000 hand-checked A1 exercises,
+  unlimited generated grammar drills (Learn → Grammar drills) and a separate A1 examination bank
+  (about 110 items and 4 texts that never appear in lessons) used by the A1 stage examination.
 * **Module A, Sentence Construction:** the 10-step progression. Basic sentence → subject/predicate →
   agreement → objects/complements → expansion → transformation → compound → complex → advanced →
   natural expression.
 * **Module B, Organizing Thoughts:** main idea, reasons, sequencing, details, PEEC, cause/effect,
   comparison, problem→solution, argument, summary, the investigation framework, abstract ideas,
   introductions/conclusions, qualification and synthesis.
-* **Module C, Grammar in Practice:** 36 concept lessons. Each one has a simple explanation, the rule,
+* **Module C, Grammar in Practice:** 49 concept lessons. Each one has a simple explanation, the rule,
   correct and incorrect examples, an explanation of each mistake, real-life use, practice and
   revision.
-* **Module D, Vocabulary:** 70 words, each with meaning, part of speech, example, usage, synonyms,
+* **Module D, Vocabulary:** about 560 words (505 of them A1, grouped by topic), each with meaning, part of speech, example, usage, synonyms,
   antonyms, collocations, related words and how to apply it. Exercises include matching, gap-fill,
   usage, writing your own sentences, rewriting, and spaced repetition.
-* **Module E, Reading:** 12 original passages, from short stories to philosophical essays. Questions
+* **Module E, Reading:** 56 original passages, from short stories to philosophical essays. Questions
   cover the main idea, evidence, inference, assumptions, fact vs opinion, summary and evaluation.
 * **Module F, Listening:** there are **no built-in audio lessons**. You import your own audio. The
   app gives you a player (pause, replay, ±10 s, seek), notes, a transcript, a summary that the
