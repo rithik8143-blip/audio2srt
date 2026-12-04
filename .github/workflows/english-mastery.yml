@@ -41,13 +41,14 @@ jobs:
           cp app/build/outputs/apk/release/app-release.apk out/EnglishMastery-release.apk || true
           ls -la out
 
-      - name: Privacy check (APK must not request network access)
+      - name: Privacy check (APK must not request network or microphone access)
         if: hashFiles('out/EnglishMastery-release.apk') != ''
         run: |
           AAPT2="$(ls -d $ANDROID_HOME/build-tools/*/ | sort -V | tail -1)aapt2"
           "$AAPT2" dump permissions out/EnglishMastery-release.apk | tee perms.txt
           if grep -q "android.permission.INTERNET" perms.txt; then echo "INTERNET permission found"; exit 1; fi
-          echo "OK: no INTERNET permission"
+          if grep -q "android.permission.RECORD_AUDIO" perms.txt; then echo "RECORD_AUDIO permission found"; exit 1; fi
+          echo "OK: no INTERNET or RECORD_AUDIO permission"
 
       - name: Upload test reports
         if: always()

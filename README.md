@@ -18,7 +18,7 @@ APKs are built by GitHub Actions on the `english-mastery` branch. Get them from 
 | Module | What it contains |
 |---|---|
 | `core/` | Pure Kotlin, with unit tests: curriculum content, the correction engine, mastery, revision, placement, the daily planner, assessments and speech analysis. |
-| `app/` | Android app (Kotlin, Jetpack Compose, Material 3): Room, DataStore, WorkManager, audio recording, on-device transcription, backup and the UI. |
+| `app/` | Android app (Kotlin, Jetpack Compose, Material 3): Room, DataStore, WorkManager, audio playback for imported listening files, backup and the UI. |
 
 **Architecture:** MVVM-style. Each screen gets its state from `LearningRepository`, either through
 flows or through a small ViewModel. Dependencies are passed by hand through `AppContainer`; Hilt
@@ -138,7 +138,7 @@ automatically make anyone C2.
 * `core`: 30 tests. They cover the correction engine (common errors detected, a false-alarm guard
   list, a corpus-wide false-alarm check), content consistency (every accepted answer is accepted,
   every rule exists, every module covers A1–C2), mastery, revision, placement, the planner,
-  assessments and pause detection.
+  assessments and the speaking self-assessment rubric.
 * `app` (Robolectric): a full repository journey (mistakes → revision → lesson → stage exam
   promotion → backup → reset → restore → export), a UI journey through onboarding, every tab, a
   lesson with a correction, speaking, the word bank, listening, assessments and settings, and the
