@@ -24,7 +24,7 @@ internal object B1Situations {
         }
     }
 
-    val all: List<A2Situation> = B1Situations1.all + B1Situations2.all + B1Situations3.all
+    val all: List<A2Situation> = B1Situations1.all + B1Situations2.all + B1Situations3.all + B1Situations4.all
 
     val lessons: List<Lesson> = all.mapIndexed { i, s -> build(s, 101 + i) }
 }
