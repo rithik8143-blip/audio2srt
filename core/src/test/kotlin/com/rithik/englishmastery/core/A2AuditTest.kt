@@ -30,6 +30,8 @@ class A2AuditTest {
         runCatching { planner() }.onFailure { out("planner ERROR $it") }
         runCatching { ruleLevels() }.onFailure { out("rules ERROR $it") }
         runCatching { examVsLessonText() }.onFailure { out("examtext ERROR $it") }
+        runCatching { choiceOrder() }.onFailure { out("choice ERROR $it") }
+        runCatching { openModels() }.onFailure { out("models ERROR $it") }
     }
 
     private fun counts() {
@@ -49,6 +51,7 @@ class A2AuditTest {
         var bad = 0; var distractorAccepted = 0; var promptAccepted = 0
         for (e in ex) {
             if (e.openEnded) continue
+            if (e.type == ExerciseType.ORDER_IDEAS) { if (!CorrectionEngine.check(e, e.answers.joinToString("\n")).verdict.countsAsCorrect) { bad++; if (bad <= 15) out("  ORDER-KEY-REJECTED ${e.id}") }; continue }
             for (a in e.answers) if (!CorrectionEngine.check(e, a).verdict.countsAsCorrect) { bad++; if (bad <= 15) out("  KEY-REJECTED ${e.id} '$a'") }
             if (e.type == ExerciseType.MULTIPLE_CHOICE) for (o in e.options - e.answers.toSet())
                 if (CorrectionEngine.check(e, o).verdict.countsAsCorrect) { distractorAccepted++; if (distractorAccepted <= 15) out("  DISTRACTOR-ACCEPTED ${e.id} '$o'") }
@@ -191,5 +194,30 @@ class A2AuditTest {
         val sameAnswer = exam.filter { e -> e.answers.any { norm(it) in lessonAnswers } }
         out("exam items whose prompt also appears in a lesson=${samePrompt.size}; exam items whose answer sentence appears in a lesson=${sameAnswer.size}")
         samePrompt.take(12).forEach { out("  SAME-PROMPT ${it.id}: ${it.prompt.take(70)}") }
+    }
+
+    private fun choiceOrder() {
+        val all = data.lessons.flatMap { l -> l.exercises.map { l to it } }.filter { it.second.type == ExerciseType.MULTIPLE_CHOICE }
+        all.groupBy { it.first.level to it.first.module }.toSortedMap(compareBy({ it.first }, { it.second })).forEach { (k, v) ->
+            if (k.first.ordinal <= 1) out("choices ${k.first} ${k.second}: mcq=${v.size} correctIsFirstOption=${v.count { it.second.options.firstOrNull() == it.second.answers.first() }}")
+        }
+        val exam = data.examBank.filter { it.type == ExerciseType.MULTIPLE_CHOICE } + data.examReadings.flatMap { it.questions }
+        out("choices examBank+examReadings: mcq=${exam.size} correctIsFirstOption=${exam.count { it.options.firstOrNull() == it.answers.first() }}")
+        val stage = AssessmentBuilder.stage(data, a2, emptyMap(), 0L, 3L).items.filter { it.type == ExerciseType.MULTIPLE_CHOICE }
+        out("choices A2 stage exam: mcq=${stage.size} correctIsFirstOption=${stage.count { it.options.firstOrNull() == it.answers.first() }}")
+        val p = data.placement.map { it.exercise }.filter { it.type == ExerciseType.MULTIPLE_CHOICE }
+        out("choices placement: mcq=${p.size} correctIsFirstOption=${p.count { it.options.firstOrNull() == it.answers.first() }}")
+    }
+
+    private fun openModels() {
+        val lessons = data.lessons.filter { it.level == a2 }
+        val open = lessons.flatMap { l -> l.exercises.filter { it.openEnded && it.reference != null }.map { l to it } }
+        val fails = open.filter { (_, e) -> !CorrectionEngine.check(e, e.reference!!).verdict.countsAsCorrect }
+        out("open A2 lesson tasks=${open.size} modelRejected=${fails.size}")
+        fails.groupBy { it.first.module to it.second.type }.forEach { (k, v) -> out("  modelRejected ${k.first} ${k.second}: ${v.size}") }
+        fails.take(12).forEach { (_, e) ->
+            val c = CorrectionEngine.check(e, e.reference!!)
+            out("  MODEL ${e.id} ${c.verdict} errors=${c.errors.map { it.why.take(50) }} unmet=${c.requirementChecks.filter { !it.met }.map { it.requirement.label }} ref='${e.reference!!.take(60)}'")
+        }
     }
 }
