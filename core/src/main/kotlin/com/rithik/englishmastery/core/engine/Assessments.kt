@@ -145,7 +145,7 @@ object AssessmentBuilder {
         else pick(pool(data, Skill.LISTENING, level).filter { it.audio != null }, 6, lastSeen, now, seed + 29, allowOpen = false)
         // Reading: a stage-only passage when the level has mocks (passages after the first MOCKS), never-seen first.
         val examPassages = data.examReadings.filter { it.level == level }
-        val stagePassages = if (reserved && examPassages.size > MOCKS) examPassages.drop(MOCKS) else examPassages
+        val stagePassages = if (reserved && examPassages.size > mockCount(level)) examPassages.drop(mockCount(level)) else examPassages
         items += if (stagePassages.isNotEmpty()) {
             val rnd = java.util.Random(seed + 3)
             stagePassages.shuffled(rnd).sortedBy { p -> if (p.questions.any { it.id in lastSeen }) 1 else 0 }.first().questions
@@ -156,17 +156,21 @@ object AssessmentBuilder {
     /** Number of fixed mock examinations per level. */
     const val MOCKS = 10
 
+    /** Number of mock examinations for [level]: 12 from B1 upward, 10 below. */
+    fun mockCount(level: CefrLevel): Int = if (level.ordinal >= CefrLevel.B1.ordinal) 12 else MOCKS
+
     /**
      * Mock examination [number] (1..MOCKS) for [level]: a fixed slice of the examination bank, so each
      * mock is different and the same mock is the same every time. Same format as the stage examination.
      */
     fun mock(data: CurriculumData, level: CefrLevel, number: Int): AssessmentPlan {
-        val n = (number - 1).coerceIn(0, MOCKS - 1)
+        val mocks = mockCount(level)
+        val n = (number - 1).coerceIn(0, mocks - 1)
         // Items n, n+10, n+20, ... (wrapping round): every mock gets a different spread of the bank.
         fun slice(list: List<Exercise>, count: Int): List<Exercise> {
             val sorted = list
             if (sorted.isEmpty()) return emptyList()
-            return (0 until minOf(count, sorted.size)).map { k -> sorted[(n + k * MOCKS) % sorted.size] }.distinct()
+            return (0 until minOf(count, sorted.size)).map { k -> sorted[(n + k * mocks) % sorted.size] }.distinct()
         }
         val items = ArrayList<Exercise>()
         val counts = mapOf(Skill.GRAMMAR to 10, Skill.SENTENCE to 7, Skill.ORGANIZING to 7, Skill.VOCABULARY to 7, Skill.LISTENING to 6)
@@ -175,15 +179,15 @@ object AssessmentBuilder {
             items += slice(bank.filter { !it.openEnded }, count)
             if (skill == Skill.SENTENCE || skill == Skill.ORGANIZING) items += slice(bank.filter { it.openEnded }, 1)
         }
-        val passages = data.examReadings.filter { it.level == level }.take(MOCKS)
+        val passages = data.examReadings.filter { it.level == level }.take(mocks)
         if (passages.isNotEmpty()) items += passages[n % passages.size].questions
         return AssessmentPlan(AssessmentType.MOCK, level, items)
     }
 
     /** True if the level's examination bank is big enough for the mock examinations. */
     fun hasMocks(data: CurriculumData, level: CefrLevel): Boolean =
-        data.examBank.count { it.level == level && it.skill == Skill.GRAMMAR } >= MOCKS * 5 &&
-            data.examReadings.count { it.level == level } >= MOCKS
+        data.examBank.count { it.level == level && it.skill == Skill.GRAMMAR } >= mockCount(level) * 5 &&
+            data.examReadings.count { it.level == level } >= mockCount(level)
 
     /** Vocabulary test: 20 questions from the level's vocabulary lessons, preferring items not seen recently. */
     fun vocabularyTest(data: CurriculumData, level: CefrLevel, lastSeen: Map<String, Long>, now: Long, seed: Long): AssessmentPlan {

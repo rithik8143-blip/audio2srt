@@ -28,8 +28,43 @@ object TextTools {
         .trim()
 
     /** Lower-case words without punctuation, with contractions expanded. Used for answer matching. */
-    fun normalize(s: String): String = words(s).joinToString(" ") { contractions[it] ?: numberWord(it) ?: it }
-        .replace("can not", "cannot")
+    fun normalize(s: String): String {
+        val w = words(s)
+        return w.mapIndexed { i, it -> auxiliary(it, w, i) ?: contractions[it] ?: numberWord(it) ?: it }.joinToString(" ")
+            .replace("can not", "cannot")
+    }
+
+    private val sPronouns = setOf("he's", "she's", "it's", "that's", "there's", "what's", "who's")
+    private val dPronouns = setOf("i'd", "you'd", "he'd", "she'd", "it'd", "we'd", "they'd")
+    private val adverbs = setOf("just", "already", "never", "ever", "always", "recently", "also", "not", "finally", "only", "still", "probably", "definitely", "nearly", "almost", "really")
+    private val irregularParticiples = setOf("been", "gone", "done", "got", "had", "made", "seen", "heard", "said", "told", "bought", "brought",
+        "thought", "taught", "caught", "found", "left", "lost", "met", "paid", "put", "read", "sent", "slept", "spent", "stood", "understood",
+        "won", "sold", "kept", "felt", "built", "become", "come", "run", "swum", "sung", "drunk", "begun", "flown", "grown", "known", "thrown",
+        "shown", "drawn", "worn", "torn", "hurt", "cut", "set", "let", "shut", "hit", "cost", "lent", "meant", "sat", "fed", "led", "held",
+        "hung", "stuck", "rung", "eaten", "taken", "given", "broken", "forgotten", "written", "chosen", "driven", "spoken", "stolen",
+        "fallen", "woken", "ridden", "hidden", "bitten", "risen", "beaten", "gotten", "lain", "shaken", "frozen", "swept", "wept", "dealt", "fought", "sought", "learnt", "burnt", "spelt")
+    /** -ed words that are usually adjectives after "he's" (He's tired = he is tired). */
+    private val edAdjectives = setOf("tired", "married", "interested", "excited", "bored", "worried", "scared", "closed", "surprised", "pleased",
+        "annoyed", "retired", "located", "based", "called", "supposed", "used", "allowed", "expected", "required", "involved", "confused",
+        "disappointed", "embarrassed", "frightened", "shocked", "satisfied", "amazed", "relaxed", "stressed", "injured", "engaged", "divorced",
+        "crowded", "qualified", "experienced", "organised", "organized", "dressed")
+
+    /**
+     * "he's" can be "he is" or "he has"; "I'd" can be "I would" or "I had". Before a past participle
+     * (He's left. I'd already eaten.) they mean has / had, so "She's worked here" matches "She has worked here".
+     */
+    private fun auxiliary(word: String, w: List<String>, i: Int): String? {
+        val isS = word in sPronouns; val isD = word in dPronouns
+        if (!isS && !isD) return null
+        var j = i + 1
+        while (j < w.size && w[j] in adverbs) j++
+        val next = w.getOrNull(j) ?: return null
+        val subject = word.substringBefore('\'')
+        val participle = next in irregularParticiples || (next.endsWith("ed") && next.length > 3)
+        if (isD) return if (participle || next == "better") "$subject had" else null
+        val adjectiveLike = next in edAdjectives && next != "been" && next != "got"
+        return if (next == "been" || next == "got" || (participle && !adjectiveLike)) "$subject has" else null
+    }
 
     private val units = listOf("zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten",
         "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen")

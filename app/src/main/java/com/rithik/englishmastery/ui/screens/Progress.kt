@@ -153,7 +153,7 @@ fun AssessmentsScreen(nav: (String) -> Unit, onBack: () -> Unit) {
         CefrLevel.entries.filter { AssessmentBuilder.hasMocks(repo.data, it) }.forEach { lvl ->
             SectionTitle("${lvl.code} mock examinations")
             Muted("Ten full practice exams in the stage-exam format: grammar, sentences, organizing, vocabulary, listening and reading. They never change your level.")
-            for (i in 1..AssessmentBuilder.MOCKS) {
+            for (i in 1..AssessmentBuilder.mockCount(lvl)) {
                 Panel(onClick = { nav("assessment/MOCK-${lvl.name}-$i") }, padding = 12.dp) {
                     Text("Mock examination $i", style = MaterialTheme.typography.titleSmall)
                 }

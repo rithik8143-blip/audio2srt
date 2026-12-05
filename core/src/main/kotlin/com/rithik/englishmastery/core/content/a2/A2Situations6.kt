@@ -42,14 +42,14 @@ internal object A2Situations6 {
             """,
             "Apologise first, give a short reason, and take responsibility ('I should have left earlier'). Offering something small is a nice touch.", """
             M|You arrive twenty minutes late. You say:|Sorry I'm late. The bus was very slow.|Late, sorry, bye.|You are early.|Apologise and give a reason.
-            M|You want to show it was your fault. You say:|I should have left earlier.|I must leave early yesterday.|Traffic's fault.|should have + past participle = it was a mistake.
+            M|You want to show it was your fault. You say:|I should have left earlier.|I must leave early yesterday.|Traffic's fault.|A fixed phrase that means 'it was my mistake'. (You learn should have properly at B1.)
             M|Your friend says 'Don't worry about it.' You answer:|Thanks for waiting. Let me buy you a coffee.|OK.|Yes, I don't worry.|Thank them and make up for it.
             F|Sorry I'm ___.|late|Sorry I'm late.
-            F|I ___ have called you.|should|should have + past participle.
+            F|I'm really ___ about this.|sorry|I'm really sorry about...
             F|It won't ___ again.|happen|It won't happen again.
             X|Sorry for late.|Sorry I'm late.;Sorry for being late.|Sorry I'm late / Sorry for being late.
             A|I hope you didn't wait too long.
-            T|Use 'should have' to show regret.|I didn't leave early. That was a mistake.|I should have left early.;I should have left earlier.|should have + past participle.
+            T|Apologise with 'Sorry for' + -ing.|I'm sorry that I kept you waiting.|Sorry for keeping you waiting.|Sorry for + -ing.
             O|Put the conversation in order.|Sorry I'm late!;Don't worry. What happened?;I missed the bus. I should have left earlier.;It's fine. Let's go in.|Apology, question, reason, reply.
             Q|I'm so sorry. My meeting finished late, and then I couldn't find a taxi.|Why was the speaker late?|The meeting finished late and no taxi.|Bad traffic|She forgot.|'My meeting finished late, and then I couldn't find a taxi.'
             Q|Don't worry. The film hasn't started yet. We've got five minutes.|Has the film started?|No|Yes|Ten minutes ago|'The film hasn't started yet.'
@@ -181,13 +181,13 @@ internal object A2Situations6 {
             "Ask 'What would you do?' to get an opinion. Give advice with 'If I were you, I'd...' or 'Have you thought about...?'", """
             M|You need help with a decision. You ask:|Can I ask your advice about something?|Help me now.|Advice you.|A polite opener.
             M|You want your friend's opinion. You ask:|What would you do?|What you do?|You know?|What would you do?
-            M|You give advice. You say:|If I were you, I'd talk to your manager.|If I am you, I talk manager.|Talk manager.|If I were you, I'd + verb.
-            F|If I ___ you, I'd buy the cheaper one.|were|If I were you...
+            M|You give advice. You say:|If I were you, I'd talk to your manager.|If I am you, I talk manager.|Talk manager.|'If I were you, I'd...' is a fixed phrase for advice. (The grammar behind it comes at B1.)
+            F|Why don't you ___ your teacher?|ask|Why don't you + verb?
             F|Have you thought ___ asking your teacher?|about|thought about + -ing.
             F|That's a good ___.|point;idea|That's a good point.
-            X|If I am you, I will call her.|If I were you, I'd call her.;If I were you, I would call her.|If I were you, I'd...
+            X|You should to call her.|You should call her.|should + verb, no 'to'.
             A|What would you do in my situation?
-            T|Give advice with 'If I were you'.|You should see a doctor.|If I were you, I'd see a doctor.;If I were you, I would see a doctor.|If I were you, I'd + verb.
+            T|Give advice with 'Why don't you...?'|You should see a doctor.|Why don't you see a doctor?|Why don't you + verb?
             O|Put the conversation in order.|Can I ask your advice?;Sure. What's wrong?;My landlord wants more rent.;If I were you, I'd look for another flat.|Opener, question, problem, advice.
             Q|If I were you, I wouldn't buy a new phone now. Wait for the sale next month.|What is the advice?|Wait for next month's sale|Buy a phone now|Never buy a phone|'Wait for the sale next month.'
             Q|Have you thought about talking to him directly? Maybe he doesn't know you're upset.|What does the friend suggest?|Talking to him directly|Ignoring him|Writing a letter|'talking to him directly'.

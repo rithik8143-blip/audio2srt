@@ -1,0 +1,23 @@
+package com.rithik.englishmastery.core.content.b1
+
+import com.rithik.englishmastery.core.content.a1.A1Bank
+import com.rithik.englishmastery.core.content.grammarLesson
+import com.rithik.englishmastery.core.model.CefrLevel
+import com.rithik.englishmastery.core.model.GrammarRule
+import com.rithik.englishmastery.core.model.Lesson
+
+/**
+ * One B1 grammar topic (syllabus number [number], 1–75): its rule (explanation) and its hand-written
+ * exercises in the A1Bank line format. The seven original B1 lessons stay in GrammarLessons as overviews.
+ */
+internal class B1Topic(val id: String, val number: Int, val rule: GrammarRule, val summary: String, val lines: String)
+
+internal fun b1Lesson(t: B1Topic): Lesson =
+    grammarLesson(t.id, CefrLevel.B1, 10 + t.number, t.rule, summary = t.summary) { A1Bank.parse(this, t.lines, t.id) }
+
+/** All B1 grammar topics written so far. */
+internal object B1Grammar {
+    private val groups = listOf(B1GrammarPerfect.topics)
+    val rules: List<GrammarRule> = B1GrammarPerfect.rules
+    val lessons: List<Lesson> = groups.flatten().sortedBy { it.number }.map { b1Lesson(it) }
+}

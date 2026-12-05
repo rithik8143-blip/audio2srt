@@ -12,9 +12,9 @@ import com.rithik.englishmastery.core.content.a1.A1Situations
 object Curriculum {
     val data: CurriculumData by lazy {
         CurriculumData(
-            lessons = (SentenceLessons.all + A1Lessons.sentence + OrganizingLessons.all + A1Lessons.organizing + GrammarLessons.all.map { A1Grammar.extend(it) } + A1Grammar.lessons + A2Grammar.lessons +
+            lessons = (SentenceLessons.all + A1Lessons.sentence + OrganizingLessons.all + A1Lessons.organizing + GrammarLessons.all.map { A1Grammar.extend(it) } + A1Grammar.lessons + A2Grammar.lessons + com.rithik.englishmastery.core.content.b1.B1Grammar.lessons +
                 VocabularyContent.lessons + ReadingContent.lessons + A1Listening.lessons + com.rithik.englishmastery.core.content.a2.A2Listening.lessons + A1Situations.lessons + com.rithik.englishmastery.core.content.a2.A2Situations.lessons + com.rithik.englishmastery.core.content.a2.A2Writing.lessons + com.rithik.englishmastery.core.content.a2.A2Steps.lessons).map { A1Bank.apply(it) },
-            rules = Rules.all + A1Grammar.rules + A2Grammar.rules,
+            rules = Rules.all + A1Grammar.rules + A2Grammar.rules + com.rithik.englishmastery.core.content.b1.B1Grammar.rules,
             vocabulary = VocabularyContent.words,
             readings = ReadingContent.passages,
             topics = Topics.all,
