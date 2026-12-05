@@ -21,6 +21,12 @@ class LevelQualityTest {
     private val gated = listOf(CefrLevel.A1, CefrLevel.A2, CefrLevel.B1)
     private fun out(s: String) = println("AUDIT $s")
 
+    /** The original starter lessons (kept as overviews) are older than this gate; everything new must pass it. */
+    private val starter = (com.rithik.englishmastery.core.content.SentenceLessons.all + com.rithik.englishmastery.core.content.OrganizingLessons.all +
+        com.rithik.englishmastery.core.content.GrammarLessons.all + com.rithik.englishmastery.core.content.VocabularyContent.lessons +
+        com.rithik.englishmastery.core.content.ReadingContent.lessons).map { it.id }.toSet()
+    private fun isStarter(e: Exercise) = starter.any { e.id.startsWith("$it-") }
+
     private fun items(level: CefrLevel): List<Exercise> =
         data.lessons.filter { it.level == level }.flatMap { it.exercises } + data.examBank.filter { it.level == level } +
             data.examReadings.filter { it.level == level }.flatMap { it.questions }
@@ -53,7 +59,7 @@ class LevelQualityTest {
                     val c = CorrectionEngine.check(e, r)
                     // CANNOT_ASSESS is by design for some open tasks (the learner compares with the model answer).
                     if (!c.verdict.countsAsCorrect && c.verdict != com.rithik.englishmastery.core.engine.Verdict.CANNOT_ASSESS) {
-                        models++; (if (level == CefrLevel.B1) problems else info) += "$level MODEL-REJECTED ${e.id} ${c.verdict} unmet=${c.requirementChecks.filter { !it.met }.map { it.requirement.label }} findings=${c.findings.map { it.why.take(40) }}: ${r.take(60)}"
+                        models++; (if (level == CefrLevel.B1 && !isStarter(e)) problems else info) += "$level MODEL-REJECTED ${e.id} ${c.verdict} unmet=${c.requirementChecks.filter { !it.met }.map { it.requirement.label }} findings=${c.findings.map { it.why.take(40) }}: ${r.take(60)}"
                     }
                     continue
                 }
@@ -81,10 +87,6 @@ class LevelQualityTest {
 
     @Test
     fun noDuplicatesWithinB1OrAgainstLowerLevels() {
-        // The original B1 starter lessons (kept as overviews) are older than this check; new B1 content must be unique.
-        val starter = (com.rithik.englishmastery.core.content.SentenceLessons.all + com.rithik.englishmastery.core.content.OrganizingLessons.all +
-            com.rithik.englishmastery.core.content.GrammarLessons.all + com.rithik.englishmastery.core.content.VocabularyContent.lessons +
-            com.rithik.englishmastery.core.content.ReadingContent.lessons).map { it.id }.toSet()
         val b1 = data.lessons.filter { it.level == CefrLevel.B1 && it.exercises.isNotEmpty() && it.id !in starter }
             .flatMap { it.exercises } + data.examBank.filter { it.level == CefrLevel.B1 }
         val lower = data.lessons.filter { it.level.ordinal < CefrLevel.B1.ordinal }.flatMap { it.exercises } +

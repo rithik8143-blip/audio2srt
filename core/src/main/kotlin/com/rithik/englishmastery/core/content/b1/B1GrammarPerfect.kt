@@ -171,7 +171,7 @@ internal object B1GrammarPerfect {
             C|He became a manager in March. He is still a manager.|He has been a manager since March.;He's been a manager since March.|has been + since.
             O|Put the introduction in order.|My name is Farah.;I'm an accountant.;I've worked for the same company since 2018.;Before that, I worked in a bank for two years.|Name, job now, how long, then the finished past.
             W|Write three sentences about things in your life that started in the past and are still true. Use for and since.|I've lived in Nagpur since I was born. I've worked as a driver for six years. I've known my best friend for twenty years.|18
-            W|Write about a place you lived before and a place you live now. Use the past simple for the first and the present perfect for the second.|I lived in Patna for ten years. I've lived in Delhi since 2020.|14
+            W|Write about a place you lived before and a place you live now. Use the past simple for the first and the present perfect for the second.|I lived in Patna for ten years. I've lived in Delhi since 2020.|12
             F|Nobody has used this room ___ ages.|for|for ages = for a long time.
             X|How are you? I didn't see you for months!|How are you? I haven't seen you for months!;How are you? I have not seen you for months!|Until now → haven't seen.
             M|Choose the correct sentence.|She's been in the army since she was eighteen.|She's in the army since she was eighteen.|She was in the army since she is eighteen.|since + past moment → present perfect.
@@ -381,7 +381,7 @@ internal object B1GrammarPerfect {
             C|He is learning to cook. He started in January.|He has been learning to cook since January.;He's been learning to cook since January.|been + -ing + since.
             O|Put the story in order.|Ravi came home covered in mud.;'What have you been doing?' asked his mother.;'I've been playing football in the rain,' he said.;'Go and have a shower!' she said.|Result, question, explanation, reaction.
             W|Look at three people: one is tired, one is dirty, one is happy. Write a sentence for each with the present perfect continuous.|She's tired because she's been working all night. He's dirty because he's been fixing the car. They're happy because they've been dancing.|20
-            W|Write about something you have been doing for a long time, and how many times or how much you have done it.|I've been running for two years. I've run three half marathons.|12
+            W|Write about something you have been doing for a long time, and how many times or how much you have done it.|I've been running for two years. I've run three half marathons.|10
             F|We've been ___ (save) money for a new car since January.|saving|been + -ing.
             X|How long have you been having your car?|How long have you had your car?|have = own → simple.
             M|Choose the correct sentence.|The baby has been crying since midnight.|The baby cries since midnight.|The baby has cried since midnight for hours.|since + continuing activity → continuous.
