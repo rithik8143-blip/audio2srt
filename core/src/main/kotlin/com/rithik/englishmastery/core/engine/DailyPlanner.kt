@@ -7,9 +7,11 @@ import com.rithik.englishmastery.core.model.Module
 import com.rithik.englishmastery.core.model.Skill
 
 enum class BlockKind(val title: String, val minutes: Int, val skill: Skill?) {
-    SENTENCE("Sentence Construction", 20, Skill.SENTENCE),
-    ORGANIZING("Organizing Thoughts", 20, Skill.ORGANIZING),
+    SENTENCE("Sentence Construction", 15, Skill.SENTENCE),
+    ORGANIZING("Organizing Thoughts", 10, Skill.ORGANIZING),
     GRAMMAR("Grammar in Practice", 15, Skill.GRAMMAR),
+    REAL_LIFE("Real-life English", 10, Skill.SENTENCE),
+    LISTENING("Listening", 5, Skill.LISTENING),
     MISTAKE_REVISION("Mistake Revision", 5, null),
 }
 
@@ -41,7 +43,7 @@ data class PlannerInput(
 )
 
 /**
- * Builds the 60-minute daily programme. Lessons come from each skill's current level, weak rules
+ * Builds the 60-minute daily programme (sentences, organizing, grammar, real-life English, listening, revision). Lessons come from each skill's current level, weak rules
  * from recent mistakes are prioritised, vocabulary is woven into sentence work and reading rotates
  * into the organizing block every third day.
  */
@@ -90,7 +92,13 @@ object DailyPlanner {
             lessonBlock(BlockKind.GRAMMAR, Module.GRAMMAR_IN_PRACTICE, levelOf(Skill.GRAMMAR), input, data)?.let { blocks += it }
         }
 
-        // D. Mistake revision
+        // D. Real-life English: phrases for everyday situations
+        lessonBlock(BlockKind.REAL_LIFE, Module.REAL_LIFE, levelOf(Skill.SENTENCE), input, data)?.let { blocks += it }
+
+        // E. Listening with the phone's offline voice
+        lessonBlock(BlockKind.LISTENING, Module.LISTENING, levelOf(Skill.LISTENING), input, data)?.let { blocks += it }
+
+        // F. Mistake revision
         blocks += PlanBlock(BlockKind.MISTAKE_REVISION, BlockKind.MISTAKE_REVISION.minutes, "Mistake revision",
             if (input.dueRevisionKeys.isEmpty()) "Nothing due — review one of your recent mistakes or today's words."
             else "${input.dueRevisionKeys.size.coerceAtMost(8)} item(s) due for review.",

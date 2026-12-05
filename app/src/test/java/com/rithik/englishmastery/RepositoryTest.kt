@@ -68,10 +68,10 @@ class RepositoryTest {
         repo.completeLesson(lesson, 0.9)
         assertNotNull(repo.lessonProgress.first()["gr-a1-be"]?.completedAt)
 
-        // The daily plan has the five blocks and 60 minutes
+        // The daily plan has six blocks (incl. real-life English and listening) and 60 minutes
         val plan = repo.dailyPlan()
         assertEquals(60, plan.totalMinutes)
-        assertEquals(4, plan.blocks.size)
+        assertEquals(6, plan.blocks.size)
         assertTrue("no speaking block", plan.blocks.none { it.kind.name == "SPEAKING" })
 
         // A failed stage exam does not promote; a passed one does

@@ -122,7 +122,7 @@ rules, words or exercises. Previously mastered items still come back now and the
 Speaking practice has been removed from the app entirely: no speaking prompts, no speaking lessons,
 no speaking timer or self-rating, and no speaking part in placement or exams. The app does not use
 the microphone. The primary skills are sentence construction, organizing thoughts and grammar; the
-daily plan is Sentence 20 · Organizing 20 · Grammar 15 · Mistake revision 5 minutes. Speaking data
+daily plan is Sentence 15 · Organizing 10 · Grammar 15 · Real-life English 10 · Listening 5 · Mistake revision 5 minutes. Speaking data
 saved by older versions is ignored; all other progress is kept.
 
 ## Data and privacy

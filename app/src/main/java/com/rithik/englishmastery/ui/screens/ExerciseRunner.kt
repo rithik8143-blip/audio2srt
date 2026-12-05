@@ -140,6 +140,7 @@ fun ExerciseRunner(
         }
         ExerciseView(ex, vm.index, vm.correction == null) { vm.submit(it) }
         val c = vm.correction
+        if (c != null) ReportProblem(ex, vm.answer)
         if (c != null) {
             if (vm.config.mode == RunMode.PRACTICE || c.needsSelfRating) {
                 CorrectionView(c, ex, showFindings = vm.config.mode == RunMode.PRACTICE, onPractice = onPractice)
@@ -150,6 +151,43 @@ fun ExerciseRunner(
                 PrimaryButton(if (vm.index < vm.items.size - 1) "Continue" else "Finish") { vm.next() }
             }
         }
+    }
+}
+
+/** A small "Report a problem" link under an answered exercise. Reports stay on the phone until exported. */
+@Composable
+fun ReportProblem(ex: Exercise, learnerAnswer: String) {
+    val reports = appContainer().problemReports
+    val scope = rememberCoroutineScope()
+    var open by remember(ex.id) { mutableStateOf(false) }
+    var sent by remember(ex.id) { mutableStateOf(false) }
+    var reason by remember(ex.id) { mutableStateOf(com.rithik.englishmastery.data.ProblemReports.reasons.first()) }
+    var note by remember(ex.id) { mutableStateOf("") }
+    if (sent) { Muted("Thanks — problem saved. Export your reports from Settings."); return }
+    TextButton(onClick = { open = true }) { Text("Report a problem with this exercise", color = Palette.TextMuted) }
+    if (open) {
+        AlertDialog(
+            onDismissRequest = { open = false },
+            title = { Text("What's wrong?") },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    com.rithik.englishmastery.data.ProblemReports.reasons.forEach { r ->
+                        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth().clickable { reason = r }) {
+                            RadioButton(selected = reason == r, onClick = { reason = r })
+                            Text(r, style = MaterialTheme.typography.bodyMedium)
+                        }
+                    }
+                    OutlinedTextField(note, { note = it }, label = { Text("Note (optional)") }, modifier = Modifier.fillMaxWidth())
+                }
+            },
+            confirmButton = {
+                TextButton(onClick = {
+                    open = false; sent = true
+                    scope.launch { reports.add(ex, reason, note, learnerAnswer) }
+                }) { Text("Save report") }
+            },
+            dismissButton = { TextButton(onClick = { open = false }) { Text("Cancel") } },
+        )
     }
 }
 

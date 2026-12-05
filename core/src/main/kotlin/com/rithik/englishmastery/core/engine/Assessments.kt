@@ -102,6 +102,10 @@ object AssessmentBuilder {
                 items += pick(open, 1, lastSeen, now, seed + 13 + skill.ordinal, allowOpen = true)
             }
         }
+        // Listening (phone voice): exam-bank items first, otherwise the level's listening lessons. Skipped if the level has none yet.
+        val listeningBank = data.examBank.filter { it.skill == Skill.LISTENING && it.level == level }
+        val listeningPool = listeningBank.ifEmpty { pool(data, Skill.LISTENING, level) }.filter { it.audio != null }
+        items += pick(listeningPool, 6, lastSeen, now, seed + 29, allowOpen = false)
         val examPassages = data.examReadings.filter { it.level == level }
         items += if (examPassages.isNotEmpty()) examPassages[((seed + 3) % examPassages.size).toInt().let { if (it < 0) -it else it }].questions
         else readingSet(data, level, seed + 3, 5)

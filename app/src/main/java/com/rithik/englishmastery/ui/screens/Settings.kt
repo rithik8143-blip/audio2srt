@@ -65,8 +65,26 @@ fun SettingsScreen(nav: (String) -> Unit, onBack: () -> Unit, onReset: () -> Uni
         if (!granted) message = "Notifications are off for this app, so reminders can't be shown."
     }
 
+    val problemReports by c.problemReports.reports.collectAsState()
+    val exportProblems = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("text/plain")) { uri ->
+        if (uri != null) scope.launch {
+            message = runCatching { ctx.contentResolver.openOutputStream(uri)!!.use { c.problemReports.export(it) }; "Problem reports exported." }
+                .getOrElse { "Export failed: ${it.message}" }
+        }
+    }
+
     Screen("Settings", onBack) {
         message?.let { Panel(highlight = true) { Text(it) } }
+
+        SectionTitle("Problem reports")
+        Panel {
+            Text("${problemReports.size} exercise problem(s) reported", style = MaterialTheme.typography.titleSmall)
+            Muted("Use 'Report a problem' under any answered exercise when an answer or question looks wrong. Export the list as a text file and send it, so the content can be fixed.")
+            if (problemReports.isNotEmpty()) {
+                PrimaryButton("Export problem reports") { exportProblems.launch("english-mastery-problems.txt") }
+                SecondaryButton("Clear reports") { scope.launch { c.problemReports.clear(); message = "Problem reports cleared." } }
+            }
+        }
 
         SectionTitle("Mastery")
         Panel {

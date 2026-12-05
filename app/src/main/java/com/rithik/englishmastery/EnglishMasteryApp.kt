@@ -19,6 +19,8 @@ class AppContainer(context: Context) {
     val backup = BackupManager(context, repository)
     /** Offline text-to-speech for listening exercises. */
     val speaker = com.rithik.englishmastery.audio.Speaker(context)
+    /** Learner reports about exercises that look wrong (stored on the phone, exported from Settings). */
+    val problemReports = com.rithik.englishmastery.data.ProblemReports(context)
     /** For short writes that must outlive a screen (e.g. logging study time when leaving it). */
     val appScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
 }

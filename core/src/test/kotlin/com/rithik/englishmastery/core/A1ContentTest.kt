@@ -81,6 +81,8 @@ class A1ContentTest {
         val outside = plan.items.filter { !it.id.startsWith("exam-a1-") }
         assertTrue("non-bank items in A1 stage exam: ${outside.map { it.id }}", outside.isEmpty())
         assertTrue(plan.items.all { data.exercise(it.id) != null })
+        val listening = plan.items.filter { it.skill == com.rithik.englishmastery.core.model.Skill.LISTENING }
+        assertTrue("A1 stage exam needs a listening section: ${listening.size}", listening.size >= 5 && listening.all { it.audio != null })
     }
 
     @Test

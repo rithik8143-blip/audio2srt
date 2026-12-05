@@ -175,8 +175,28 @@ internal object A1ExamBank2 {
         M|Which one do you use to tell the time?|a watch|a wallet|a window|watch → time.
     """
 
+    private val listening = """
+        D|My brother works in a hotel.
+        D|The bus stop is opposite the bank.
+        D|Can I have the bill, please?
+        D|We don't have any milk.;We do not have any milk.
+        L|The concert starts at half past eight.|The concert starts at half past ___.|eight;8|Listen for the time.
+        L|My aunt lives in Kolkata with her two daughters.|My aunt lives in ___.|Kolkata|Listen for the city.
+        L|These shoes are one thousand five hundred rupees.|The shoes are ___ rupees.|1500;1,500;one thousand five hundred|Listen for the price.
+        L|I'm sorry, Doctor Reddy isn't here on Wednesdays.|Doctor Reddy isn't here on ___.|Wednesdays;Wednesday|Listen for the day.
+        Q|Hi, it's Neha. I'm at the cinema, but the film is sold out. Let's go to a restaurant instead.|What is the problem?|There are no tickets for the film.|Neha is late.|The restaurant is closed.|'the film is sold out'.
+        Q|Excuse me, where's the library? — Take the second street on the right. It's next to the post office.|Where is the library?|Next to the post office|Opposite the post office|On the first street|'next to the post office'.
+        Q|The train to Hyderabad is now leaving from platform seven, not platform two.|Which platform does the train leave from?|7|2|11|'platform seven, not platform two'.
+        Q|I usually get up at six, but on Sundays I sleep until nine.|When does the speaker get up on Sundays?|At nine|At six|At seven|'on Sundays I sleep until nine'.
+        Q|Would you like tea or coffee? — Coffee, please, with milk but no sugar.|How does the person want the coffee?|With milk, no sugar|With sugar, no milk|Black|'with milk but no sugar'.
+        Q|My sister is a doctor. She works at night, so she sleeps in the day.|When does the sister sleep?|In the day|At night|In the evening only|'she sleeps in the day'.
+        Q|The museum is open every day except Monday, from ten to five.|When is the museum closed?|On Mondays|On Sundays|Every evening after three|'every day except Monday'.
+        Q|For your appointment, please bring your ID card and arrive ten minutes early.|What should you bring?|An ID card|A photo|Some money|'please bring your ID card'.
+    """
+
     val items: List<Exercise> =
         grammar.flatMap { (rule, cat, text) -> section("gr2-$rule", Skill.GRAMMAR, cat, listOf(rule), text) } +
             section("sc2", Skill.SENTENCE, MistakeCategory.SENTENCE_STRUCTURE, listOf("sentence-basics", "word-order"), sentence) +
-            section("vo2", Skill.VOCABULARY, MistakeCategory.VOCABULARY, emptyList(), vocabulary)
+            section("vo2", Skill.VOCABULARY, MistakeCategory.VOCABULARY, emptyList(), vocabulary) +
+            section("li", Skill.LISTENING, MistakeCategory.VOCABULARY, emptyList(), listening)
 }
