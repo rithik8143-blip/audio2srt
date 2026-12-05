@@ -186,4 +186,14 @@ class A1ContentTest {
             assertTrue(l.id, l.exercises.count { it.type == com.rithik.englishmastery.core.model.ExerciseType.PARAGRAPH } >= 2)
         }
     }
+
+    @Test
+    fun a2SentenceAndOrganizingSteps() {
+        val sc = data.lessons(Module.SENTENCE_CONSTRUCTION, CefrLevel.A2)
+        val ot = data.lessons(Module.ORGANIZING_THOUGHTS, CefrLevel.A2).filter { it.id.startsWith("ot-a2-") }
+        assertTrue("A2 sentence steps: ${sc.size}", sc.size >= 16)
+        assertTrue("A2 organizing steps: ${ot.size}", ot.size >= 14)
+        (sc + ot).forEach { assertTrue("${it.id}: ${it.exercises.size}", it.exercises.size >= 6) }
+        assertEquals((sc + ot).size, (sc + ot).map { it.order }.toSet().size)
+    }
 }
