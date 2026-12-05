@@ -21,8 +21,8 @@ object Curriculum {
             frameworks = OrganizingLessons.frameworks,
             placement = PlacementContent.all,
             placementPassages = PlacementContent.passages,
-            examBank = A1ExamBank.items + com.rithik.englishmastery.core.content.a2.A2ExamBank.items,
-            examReadings = A1ExamBank.readings + com.rithik.englishmastery.core.content.a2.A2ExamBank.readings,
+            examBank = A1ExamBank.items + com.rithik.englishmastery.core.content.a2.A2ExamBank.items + com.rithik.englishmastery.core.content.b1.B1ExamBank.items,
+            examReadings = A1ExamBank.readings + com.rithik.englishmastery.core.content.a2.A2ExamBank.readings + com.rithik.englishmastery.core.content.b1.B1ExamBank.readings,
         )
     }
 
