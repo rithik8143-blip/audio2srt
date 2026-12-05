@@ -429,6 +429,8 @@ object ErrorPatterns {
             if (noun.endsWith("s") || noun in COUNTABLE_IRREGULAR_PLURALS) return@Rule null
             // look at the next word: "one of my favourite books"
             if (noun in setOf("family", "team", "crowd", "group", "staff", "class", "public", "few")) return@Rule null
+            // "one of the city's most popular places": a possessive, the real noun comes later
+            if (text.getOrNull(m.range.last + 1) == '\'' || text.getOrNull(m.range.last + 1) == '\u2019') return@Rule null
             val after = text.substring(m.range.last + 1).trimStart()
             val next = Regex("^([A-Za-z]+)").find(after)?.value?.lowercase()
             // "one of my favourite books": the first word was an adjective, not the noun
