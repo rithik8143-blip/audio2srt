@@ -5,11 +5,10 @@ internal object A2GrammarBank4 {
     val all = listOf(
         "gr-a2-much-many" to """
             F|How ___ brothers and sisters do you have?|many|many + plural.
-            F|We don't have ___ time. Hurry up!|much|much + uncountable.
+            F|We don't have ___ time. Hurry up!|much;enough;any|much + uncountable.
             F|There were ___ people at the concert.|a lot of;lots of;many|a lot of in positive sentences.
-            F|I didn't eat ___ at lunch.|much|much in negatives.
-            F|Are there ___ shops near your house?|many|many + plural in questions.
-            X|I don't have many money.|I don't have much money.|much + uncountable.
+            F|I didn't eat ___ at lunch.|much;anything;a lot;enough|much in negatives.
+            F|Are there ___ shops near your house?|many;any|many + plural in questions.
             X|There isn't much chairs in the room.|There aren't many chairs in the room.|many + plural.
             X|She has a lot of friend.|She has a lot of friends.|a lot of + plural.
             M|Which is correct?|How much water do you drink a day?|How many water do you drink a day?|How much waters do you drink a day?|water is uncountable.
@@ -22,11 +21,11 @@ internal object A2GrammarBank4 {
             F|I've got so ___ work this week.|much|so much + uncountable.
             """,
         "gr-a2-few-little" to """
-            F|I have ___ friends in Mumbai, so I'm not alone there.|a few|a few + plural = some.
-            F|Can I have ___ sugar in my tea?|a little|a little + uncountable = some.
+            F|I have ___ friends in Mumbai, so I'm not alone there.|a few;some;many;lots of;a lot of|a few + plural = some.
+            F|Can I have ___ sugar in my tea?|a little;some|a little + uncountable = some.
             F|There's very ___ time left. We must hurry.|little|little = not much.
             F|Very ___ people came, so the room was almost empty.|few|few = not many.
-            F|I need ___ more minutes to finish.|a few|a few + plural.
+            F|I need ___ more minutes to finish.|a few;some|a few + plural.
             X|I have a little friends here.|I have a few friends here.|a few + plural.
             X|Could you give me a few water?|Could you give me a little water?|a little + uncountable.
             X|There is few milk left.|There is little milk left.;There is a little milk left.|little + uncountable.
@@ -44,11 +43,8 @@ internal object A2GrammarBank4 {
         "gr-a2-how-much-many" to """
             F|How ___ is this shirt? — Five hundred rupees.|much|How much = price.
             F|How ___ students are in your class?|many|How many + plural.
-            F|How ___ money do you need?|much|How much + uncountable.
-            F|How ___ times have you been to Delhi?|many|How many times.
             F|How ___ does it cost to go by taxi?|much|How much does it cost?
             X|How many sugar do you want?|How much sugar do you want?|sugar is uncountable.
-            X|How much people came?|How many people came?|people is plural.
             X|How much cost this bag?|How much does this bag cost?;How much is this bag?|How much does + subject + cost?
             M|Which question asks about price?|How much are these shoes?|How many are these shoes?|How many shoes?|How much = price.
             M|Which is correct?|How many hours do you sleep?|How much hours do you sleep?|How many hour do you sleep?|How many + plural.
@@ -65,7 +61,6 @@ internal object A2GrammarBank4 {
             F|I looked ___, but I couldn't find my keys.|everywhere|everywhere = in all places.
             F|There's ___ in the room. It's empty.|nobody;no one|nobody = no person.
             F|Did you go ___ at the weekend?|anywhere|anywhere in questions.
-            X|I didn't see nobody.|I didn't see anybody.;I didn't see anyone.;I saw nobody.|One negative only.
             X|Everybody are here.|Everybody is here.|everybody + singular verb.
             M|Which is correct?|I don't know anything about it.|I don't know nothing about it.|I don't know something about it.|not + anything.
             M|Which is correct?|Nobody knows the answer.|Nobody know the answer.|Nobody don't know the answer.|nobody + singular verb.
@@ -77,9 +72,9 @@ internal object A2GrammarBank4 {
             F|___ in my family likes cricket. We all watch it.|Everyone;Everybody|everyone = all people.
             """,
         "gr-a2-must" to """
-            F|You ___ wear a seatbelt in the car.|must|must = strong rule.
+            F|You ___ wear a seatbelt in the car.|must;have to|must = strong rule.
             F|You ___ use your phone in the exam room. It's not allowed.|mustn't;must not|mustn't = not allowed.
-            F|I ___ remember to call my mother tonight.|must|must = personal obligation.
+            F|I ___ remember to call my mother tonight.|must;have to;should|must = personal obligation.
             F|Visitors ___ touch the paintings.|mustn't;must not|mustn't = not allowed.
             X|You must to show your ticket.|You must show your ticket.|must + base verb.
             X|You mustn't smoking here.|You mustn't smoke here.;You must not smoke here.|mustn't + base verb.
@@ -111,12 +106,9 @@ internal object A2GrammarBank4 {
             F|___ she have to take an exam to get the job?|Does|Does + she + have to.
             """,
         "gr-a2-should" to """
-            F|You ___ drink more water. It's very hot.|should|should = advice.
+            F|You ___ drink more water. It's very hot.|should;must|should = advice.
             F|You ___ eat so much sugar.|shouldn't;should not|shouldn't = advice not to.
-            F|What ___ I wear to the interview?|should|What should I...?
-            F|___ I call him or send a message?|Should|Should I...?
             X|You should to see a doctor.|You should see a doctor.|should + base verb.
-            X|He shoulds study more.|He should study more.|should doesn't change.
             X|You don't should work so late.|You shouldn't work so late.;You should not work so late.|shouldn't.
             M|Your friend has a bad cough. You say:|You should see a doctor.|You should seeing a doctor.|You must to see a doctor.|should + base verb.
             M|Which is correct?|Where should we go for dinner?|Where we should go for dinner?|Where should we to go for dinner?|Question: should + subject + verb.
@@ -131,8 +123,6 @@ internal object A2GrammarBank4 {
             F|___ you pass me the salt, please?|Could;Can|Request.
             F|___ I use your phone? Mine is dead.|Can;Could;May|Asking permission.
             F|___ I come in? — Yes, of course.|May;Can;Could|Polite permission.
-            F|Could you ___ (speak) more slowly, please?|speak|Could you + base verb.
-            X|Could you to help me?|Could you help me?|could + base verb.
             X|Can I to borrow your pen?|Can I borrow your pen?|can + base verb.
             X|You can help me?|Can you help me?|Question: can before you.
             M|Which is the most polite request?|Could you open the door, please?|Open the door.|You open the door.|Could you...please?
@@ -140,7 +130,6 @@ internal object A2GrammarBank4 {
             T|Make a polite request with 'Could you'.|Turn down the music.|Could you turn down the music, please?;Could you turn down the music?;Could you turn the music down, please?|Could you + verb.
             T|Ask for permission with 'Can I'.|I want to open the window.|Can I open the window?|Can I + verb?
             A|Could you tell me the way to the station?
-            A|Can I pay by card?
             F|Sorry, you ___ park here. It's for staff only.|can't;cannot|No permission.
             F|___ you send me the photos, please?|Could;Can;Would|Request.
             M|Which is a request (not permission)?|Could you call me later?|Can I call you later?|May I go?|Request = asking someone to do something.
@@ -150,9 +139,9 @@ internal object A2GrammarBank4 {
             T|Make it polite with 'Could you'.|Wait a minute.|Could you wait a minute, please?;Could you wait a minute?|Could you + verb.
             """,
         "gr-a2-could-past" to """
-            F|When I was six, I ___ ride a bike.|could|could = past ability.
+            F|When I was six, I ___ ride a bike.|could;couldn't;could not|could = past ability.
             F|I ___ find my keys this morning, so I was late.|couldn't;could not|couldn't = not able.
-            F|She ___ speak three languages when she was ten.|could|past ability.
+            F|She ___ speak three languages when she was ten.|could;couldn't;could not|past ability.
             F|We ___ see the stage because of the tall man in front.|couldn't;could not|not able in the past.
             X|When I was young, I can swim very well.|When I was young, I could swim very well.|Past → could.
             X|I couldn't to sleep last night.|I couldn't sleep last night.;I could not sleep last night.|couldn't + base verb.
@@ -178,7 +167,6 @@ internal object A2GrammarBank4 {
             F|Don't wait for me. I ___ be late.|might;may|possibility.
             X|I might to visit my aunt.|I might visit my aunt.|might + base verb.
             X|He mights be at home.|He might be at home.|might doesn't change.
-            X|It might rains tomorrow.|It might rain tomorrow.|might + base verb.
             M|Which means 'maybe'?|We might go to Goa in December.|We're going to Goa in December.|We went to Goa in December.|might = possibility.
             M|Which is correct?|She might not like the present.|She might doesn't like the present.|She mightn't to like the present.|might not + base verb.
             T|Rewrite with 'might'.|Maybe I'll buy a new phone.|I might buy a new phone.|might + verb.
@@ -195,15 +183,12 @@ internal object A2GrammarBank4 {
             """,
         "gr-a2-would-like" to """
             F|I'd ___ a cup of tea, please.|like|I'd like + noun.
-            F|Would you like ___ (come) to dinner?|to come|would like + to + verb.
             F|What ___ you like to drink?|would|What would you like...?
             F|I'd like ___ (book) a table for two.|to book|would like + to + verb.
-            X|I would like go home.|I would like to go home.;I'd like to go home.|would like + to.
             X|Would you like some tea? — Yes, I like.|Would you like some tea? — Yes, please.|Answer: Yes, please.
             X|Do you like a coffee now?|Would you like a coffee now?|Offer → Would you like...?
             M|Which is a polite offer?|Would you like some cake?|Do you like some cake?|You want cake?|Would you like...? = offer.
             M|Which is correct?|I'd like to speak to the manager, please.|I like to speak to the manager now, please.|I'd like speak to the manager.|I'd like to + verb.
-            T|Make it polite with 'I'd like'.|I want the bill.|I'd like the bill, please.;I would like the bill, please.;I'd like the bill.|I'd like is polite.
             T|Make an offer with 'Would you like'.|(Offer your guest something to drink.)|Would you like something to drink?;Would you like a drink?|Would you like...?
             A|Would you like to join us for lunch?
             A|I'd like a room with a sea view.

@@ -4,10 +4,8 @@ package com.rithik.englishmastery.core.content.a2
 internal object A2GrammarBank5 {
     val all = listOf(
         "gr-a2-verb-to" to """
-            F|I hope ___ (see) you soon.|to see|hope + to + verb.
             F|She decided ___ (study) medicine.|to study|decide + to + verb.
             F|We need ___ (leave) now.|to leave|need + to + verb.
-            F|He promised ___ (call) me.|to call|promise + to + verb.
             F|They agreed ___ (help) us.|to help|agree + to + verb.
             X|I want go to the beach.|I want to go to the beach.|want + to.
             X|She refused helping me.|She refused to help me.|refuse + to + verb.
@@ -26,7 +24,6 @@ internal object A2GrammarBank5 {
             F|I enjoy ___ (read) detective stories.|reading|enjoy + -ing.
             F|She finished ___ (write) the report at midnight.|writing|finish + -ing.
             F|Do you mind ___ (wait) a few minutes?|waiting|mind + -ing.
-            F|He stopped ___ (smoke) last year.|smoking|stop + -ing = quit.
             F|I'm thinking of ___ (change) my job.|changing|preposition + -ing.
             X|I enjoy to cook for my family.|I enjoy cooking for my family.|enjoy + -ing.
             X|She finished to clean the kitchen.|She finished cleaning the kitchen.|finish + -ing.
@@ -43,12 +40,11 @@ internal object A2GrammarBank5 {
             """,
         "gr-a2-purpose" to """
             F|I came to India ___ visit my family.|to|to + verb = purpose.
-            F|She went to the pharmacy ___ some medicine.|for|for + noun.
+            F|She went to the pharmacy ___ some medicine.|for;to get;to buy|for + noun.
             F|We went out ___ dinner.|for|for + noun.
             F|I'm saving money ___ buy a bike.|to|to + verb.
             F|He called ___ say sorry.|to|to + verb.
             X|I went to the shop for buy bread.|I went to the shop to buy bread.;I went to the shop for bread.|to + verb, or for + noun.
-            X|She studies hard for to pass the exam.|She studies hard to pass the exam.|to + verb.
             X|We stopped for having lunch.|We stopped to have lunch.;We stopped for lunch.|to + verb, or for + noun.
             M|Which is correct?|I use my phone to check emails.|I use my phone for check emails.|I use my phone for to check emails.|to + verb.
             M|Which is correct?|Let's go to the café for a coffee.|Let's go to the café for to have a coffee.|Let's go to the café for drink a coffee.|for + noun.
@@ -89,7 +85,6 @@ internal object A2GrammarBank5 {
             F|That car isn't ours. It's ___. (they)|theirs|possessive pronoun.
             F|The red bag is ___. (she)|hers|possessive pronoun.
             X|This is my pen, not your.|This is my pen, not yours.|yours = your pen.
-            X|That house is their.|That house is theirs.|theirs = their house.
             X|Is this her's phone?|Is this her phone?;Is this hers?|No apostrophe.
             M|Which is correct?|The choice is yours.|The choice is your.|The choice is your's.|yours.
             M|Which is correct?|Our flat is smaller than theirs.|Our flat is smaller than their.|Our flat is smaller than theirs flat.|theirs = their flat.
@@ -102,10 +97,7 @@ internal object A2GrammarBank5 {
             M|Whose is this jacket? — It's ___.|Ravi's|of Ravi|Ravi|possessive 's.
             """,
         "gr-a2-reflexive" to """
-            F|She taught ___ to play the guitar.|herself|reflexive pronoun.
             F|Be careful! You'll hurt ___.|yourself|reflexive pronoun.
-            F|We enjoyed ___ at the party.|ourselves|enjoy yourself.
-            F|He lives by ___.|himself|by himself = alone.
             F|The children made breakfast ___.|themselves|themselves = without help.
             X|I cut me while I was cooking.|I cut myself while I was cooking.|myself = reflexive.
             X|They looked at theirselves in the mirror.|They looked at themselves in the mirror.|themselves.
@@ -124,7 +116,6 @@ internal object A2GrammarBank5 {
             F|These shoes are too small. Do you have bigger ___?|ones|ones = plural.
             F|Which ___ do you want, the red one or the blue one?|one|one = singular.
             F|The old chairs are broken, so we bought new ___.|ones|ones = plural.
-            F|My phone is old. I need a new ___.|one|a new one.
             X|I like the red car more than the blue ones.|I like the red car more than the blue one.|one = singular.
             X|These mangoes are better than the other one.|These mangoes are better than the other ones.|ones = plural.
             X|I want a new laptop because my old is slow.|I want a new laptop because my old one is slow.|adjective + one.
@@ -144,12 +135,8 @@ internal object A2GrammarBank5 {
             """,
         "gr-a2-subject-object-q" to """
             F|Who ___ (win) the match yesterday?|won|Subject question: no did.
-            F|Who ___ you meet at the party?|did|Object question: did.
             F|What ___ (happen) last night?|happened|Subject question.
-            F|What ___ you buy at the market?|did|Object question.
-            F|Who ___ (live) in that big house?|lives|Subject question, present.
             X|Who did eat my sandwich?|Who ate my sandwich?|Subject question: no did.
-            X|What did happen?|What happened?|Subject question.
             X|Who you called yesterday?|Who did you call yesterday?|Object question: did + you.
             M|Which question asks about the subject?|Who broke the window?|Who did you see?|What did you break?|Who + verb = subject question.
             M|Which question is correct?|Who teaches you English?|Who does teach you English?|Who teach you English?|Subject question: teaches.
@@ -162,11 +149,8 @@ internal object A2GrammarBank5 {
             """,
         "gr-a2-so-neither" to """
             F|I love mangoes. — So ___ I.|do|So + do + I.
-            F|I'm tired. — So ___ I.|am|So + am + I.
             F|I didn't like the film. — Neither ___ I.|did|Neither + did + I.
-            F|I can't drive. — Neither ___ I.|can|Neither + can + I.
             F|I've been to Delhi. — So ___ I.|have|So + have + I.
-            X|I'm hungry. — So do I.|I'm hungry. — So am I.|be → So am I.
             X|I don't eat meat. — So do I.|I don't eat meat. — Neither do I.|Negative → Neither.
             X|I can swim. — So I can.|I can swim. — So can I.|So + auxiliary + subject.
             M|'I went to the beach yesterday.' You did too. You say:|So did I.|So went I.|Neither did I.|Past → So did I.
@@ -181,8 +165,6 @@ internal object A2GrammarBank5 {
         "gr-a2-movement" to """
             F|The cat jumped ___ the window.|out of;through|out of = leaving.
             F|We walked ___ the river for an hour.|along|along = following a line.
-            F|She came ___ the room and sat down.|into|into = entering.
-            F|The train went ___ a long tunnel.|through|through = in one side and out the other.
             F|Walk ___ the bank and turn left.|past|past = go by.
             X|He ran in the house when it started to rain.|He ran into the house when it started to rain.|into = movement inside.
             X|We drove across the tunnel.|We drove through the tunnel.|through = inside something.
@@ -200,8 +182,8 @@ internal object A2GrammarBank5 {
             F|I've worked here ___ three years.|for|for + period.
             F|We've been friends ___ we were children.|since|since + point in time.
             F|The shop is open ___ ten o'clock at night.|until;till|until = up to a time.
-            F|Please don't talk ___ the exam.|during|during + noun.
-            F|I'll finish the report ___ Friday.|by|by = not later than.
+            F|Please don't talk ___ the exam.|during;in|during + noun.
+            F|I'll finish the report ___ Friday.|by;on;before|by = not later than.
             X|I've lived here since five years.|I've lived here for five years.;I have lived here for five years.|for + period.
             X|She fell asleep during she was watching TV.|She fell asleep while she was watching TV.;She fell asleep during the film.|during + noun; while + clause.
             X|I'll wait for you by six. (I'll stay here)|I'll wait for you until six.;I will wait for you until six.|until = continuing up to a time.
@@ -210,7 +192,7 @@ internal object A2GrammarBank5 {
             T|Rewrite with 'since'.|I started this job in 2020, and I still work here.|I've worked here since 2020.;I have worked here since 2020.|since + year.
             A|I've been awake since five o'clock.
             A|It rained during the night.
-            F|The library is closed ___ the holidays.|during|during + noun.
+            F|The library is closed ___ the holidays.|during;for;in;over|during + noun.
             F|He hasn't eaten ___ yesterday morning.|since|since + point in time.
             F|I'll be in Delhi ___ two weeks.|for|for + period.
             """,
@@ -219,16 +201,13 @@ internal object A2GrammarBank5 {
             F|I'm interested ___ learning French.|in|interested in.
             F|He's afraid ___ spiders.|of|afraid of.
             F|We're proud ___ our daughter.|of|proud of.
-            F|I'm tired ___ waiting.|of|tired of = bored with.
             X|She is good in maths.|She is good at maths.|good at.
-            X|I'm interested on history.|I'm interested in history.;I am interested in history.|interested in.
             X|He's angry on me.|He's angry with me.;He is angry with me.|angry with someone.
             M|Which is correct?|I'm worried about my exam.|I'm worried for my exam.|I'm worried on my exam.|worried about.
             M|Which is correct?|She's married to a doctor.|She's married with a doctor.|She's married a doctor to.|married to.
             T|Complete with the right preposition.|I'm excited / the trip.|I'm excited about the trip.;I am excited about the trip.|excited about.
             A|Are you good at cooking?
             A|My parents are very proud of me.
-            F|The town is famous ___ its temples.|for|famous for.
             F|Is this seat different ___ that one?|from;to|different from.
             """,
         "gr-a2-relative" to """

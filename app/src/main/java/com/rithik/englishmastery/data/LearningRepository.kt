@@ -17,6 +17,7 @@ import com.rithik.englishmastery.core.engine.PlacementProfile
 import com.rithik.englishmastery.core.engine.PlannerInput
 import com.rithik.englishmastery.core.engine.RevisionExercises
 import com.rithik.englishmastery.core.engine.RevisionScheduler
+import com.rithik.englishmastery.core.engine.LessonSets
 import com.rithik.englishmastery.core.engine.RevisionState
 import com.rithik.englishmastery.core.engine.RevisionType
 import com.rithik.englishmastery.core.engine.Verdict
@@ -195,6 +196,23 @@ class LearningRepository(private val context: Context, val db: AppDatabase, val 
         }
     }
 
+    /** Exercise ids of a lesson that have been answered at least once (used for lesson sets). */
+    suspend fun answeredInLesson(lessonId: String): Set<String> = dao.lessonAttempts(lessonId).map { it.exerciseId }.toSet()
+
+    /**
+     * One set of a long lesson is finished. The lesson is completed only when every exercise in it has been
+     * answered; the score is the average of the latest answer to each exercise. Returns true if the lesson is now complete.
+     */
+    suspend fun finishLessonSet(lesson: Lesson, justAnswered: Set<String>): Boolean {
+        val attempts = dao.lessonAttempts(lesson.id)
+        val answered = attempts.map { it.exerciseId }.toSet() + justAnswered
+        if (!lesson.exercises.all { it.id in answered }) return false
+        val latest = attempts.groupBy { it.exerciseId }.mapValues { (_, v) -> v.maxByOrNull { it.createdAt }?.score ?: 0.0 }
+        val scores = lesson.exercises.mapNotNull { latest[it.id] }
+        completeLesson(lesson, if (scores.isEmpty()) 0.0 else scores.average())
+        return true
+    }
+
     suspend fun startLesson(lessonId: String) {
         if (dao.lessonProgress(lessonId) == null) dao.upsertLessonProgress(LessonProgressEntity(lessonId, now(), null, 0.0, 0.0, 0))
     }
@@ -273,7 +291,13 @@ class LearningRepository(private val context: Context, val db: AppDatabase, val 
         val recentMistakes = dao.mistakes().first().filter { t - it.lastSeen < 14 * RevisionScheduler.DAY_MS }.mapNotNull { it.ruleId }.distinct()
         val knownVocab = revisions.filter { it.type == RevisionType.VOCAB }.map { it.refId }.toSet()
         val readingsDone = progress.filter { it.completedAt != null && it.lessonId.startsWith("lesson-rd-") }.map { it.lessonId.removePrefix("lesson-") }.toSet()
-        return DailyPlanner.plan(PlannerInput(today(), levels, progress.filter { it.completedAt != null }.map { it.lessonId }.toSet(),
+        val answered = dao.answeredPairs().groupBy({ it.lessonId }, { it.exerciseId }).mapValues { it.value.toSet() }
+        val completed = progress.filter { it.completedAt != null }.map { it.lessonId }.filter { id ->
+            val l = data.lesson(id) ?: return@filter true
+            // Long lessons (several sets): completed only when every exercise has been answered.
+            LessonSets.ranges(l.exercises.size).size <= 1 || l.exercises.all { it.id in (answered[id] ?: emptySet()) }
+        }.toSet()
+        return DailyPlanner.plan(PlannerInput(today(), levels, completed,
             progress.associate { it.lessonId to it.bestScore }, due, recentMistakes, knownVocab, readingsDone), data)
     }
 

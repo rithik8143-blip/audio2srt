@@ -79,6 +79,8 @@ interface AppDao {
 
     // ---- full snapshots for backup
     @Query("SELECT * FROM attempts") suspend fun allAttempts(): List<AttemptEntity>
+    @Query("SELECT * FROM attempts WHERE lessonId = :lessonId") suspend fun lessonAttempts(lessonId: String): List<AttemptEntity>
+    @Query("SELECT DISTINCT lessonId, exerciseId FROM attempts WHERE lessonId IS NOT NULL") suspend fun answeredPairs(): List<LessonExercise>
     @Query("SELECT * FROM mistakes") suspend fun allMistakes(): List<MistakeEntity>
     @Query("SELECT * FROM assessments") suspend fun allAssessments(): List<AssessmentEntity>
     @Query("SELECT * FROM placement_profiles") suspend fun allPlacements(): List<PlacementEntity>
@@ -111,6 +113,7 @@ interface AppDao {
 }
 
 data class LastSeen(val exerciseId: String, val createdAt: Long)
+data class LessonExercise(val lessonId: String, val exerciseId: String)
 
 @Database(
     entities = [

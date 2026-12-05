@@ -246,11 +246,11 @@ internal object A2GrammarNowFuture {
         """),
         A2Topic("gr-a2-will-decide", 43, willDecide, "I'll get it! I'll help you. I'll call you.", """
             F|The phone's ringing. — I ___ get it!|will;'ll|Decision now → will.
-            F|You look tired. I ___ make you some tea.|will;'ll|Offer → will.
+            F|You look tired. I ___ make you some tea.|will;'ll;can|Offer → will.
             F|I promise I ___ be late again. (negative)|won't;will not|Promise → won't.
-            F|Don't worry. I ___ help you with your bags.|will;'ll|Offer → will.
+            F|Don't worry. I ___ help you with your bags.|will;'ll;can|Offer → will.
             F|I ___ (call) you tonight, I promise.|will call;'ll call|Promise → will + base verb.
-            F|It's cold. I ___ close the window.|will;'ll|Decision now → will.
+            F|It's cold. I ___ close the window.|will;'ll;can|Decision now → will.
             F|I'll ___ (send) you the photos tomorrow.|send|will + base verb.
             F|'Tea or coffee?' — 'I ___ have tea, please.'|will;'ll|Choosing now → will.
             X|I will to call you later.|I will call you later.;I'll call you later.|No 'to' after will.
@@ -271,11 +271,11 @@ internal object A2GrammarNowFuture {
         """),
         A2Topic("gr-a2-will-vs-going", 44, willVsGoing, "Planned → going to. Now or opinion → will.", """
             F|I've booked the tickets. We ___ going to see the film on Friday.|are;'re|Planned → going to.
-            F|I think India ___ win the match.|will|Opinion → will.
-            F|Wait, I ___ carry that for you.|will;'ll|Offer now → will.
+            F|I think India ___ win the match.|will;can;might;could;may|Opinion → will.
+            F|Wait, I ___ carry that for you.|will;'ll;can|Offer now → will.
             F|Look at that car! It's going to ___ (crash).|crash|Evidence → going to.
             F|She has decided. She's ___ to study law.|going|Plan → going to.
-            F|'I'm hungry.' — 'OK, I ___ make some sandwiches.'|will;'ll|Decision now → will.
+            F|'I'm hungry.' — 'OK, I ___ make some sandwiches.'|will;'ll;can|Decision now → will.
             F|I'm sure you ___ love the book.|will;'ll|Opinion → will.
             F|We ___ going to paint the kitchen this weekend. We bought the paint yesterday.|are;'re|Planned → going to.
             X|I'll visit my aunt tomorrow. I booked the train last week.|I'm going to visit my aunt tomorrow. I booked the train last week.;I am going to visit my aunt tomorrow. I booked the train last week.|Planned → going to.

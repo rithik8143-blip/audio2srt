@@ -7,7 +7,6 @@ internal object A2GrammarBank1 {
             F|Look! The children ___ (play) in the rain.|are playing|Plural → are + -ing.
             F|I ___ (write) an email to my manager.|am writing|write → writing (drop e).
             F|My father ___ (lie) on the sofa.|is lying|lie → lying.
-            F|We ___ (sit) in the garden.|are sitting|sit → sitting (double t).
             F|She ___ (make) chapatis for dinner.|is making|make → making.
             X|He is runing to the bus stop.|He is running to the bus stop.|run → running.
             X|They are swiming in the pool.|They are swimming in the pool.|swim → swimming.
@@ -18,7 +17,6 @@ internal object A2GrammarBank1 {
             A|My brother is watching a cricket match.
             """,
         "gr-a2-pc-neg-q" to """
-            F|___ you listening to me?|Are|Are + you + -ing?
             F|She ___ (not / work) today. She's at home.|isn't working;is not working|isn't + -ing.
             F|What ___ you doing right now?|are|What are you doing?
             F|Why ___ the baby crying?|is|Why is + subject + -ing?
@@ -33,13 +31,9 @@ internal object A2GrammarBank1 {
             """,
         "gr-a2-pc-vs-simple" to """
             F|I usually ___ (drink) tea, but today I'm drinking coffee.|drink|Usual habit → present simple.
-            F|Be quiet! The baby ___ (sleep).|is sleeping|Happening now → present continuous.
             F|He ___ (work) in a bank. He's been there for years.|works|Permanent → present simple.
             F|This week I ___ (stay) with my cousin.|am staying|Temporary → present continuous.
-            F|Water ___ (boil) at 100 degrees.|boils|A fact → present simple.
-            X|I am knowing the answer.|I know the answer.|know is not usually continuous.
             X|She is go to the gym every day.|She goes to the gym every day.|Habit → present simple.
-            X|Look! It snows.|Look! It's snowing.;Look! It is snowing.|Happening now → continuous.
             M|Which sentence is correct?|I don't understand this question.|I'm not understanding this question.|I not understand this question.|understand is a state verb.
             M|Which sentence is correct?|What are you doing at the moment?|What do you do at the moment?|What you are doing at the moment?|at the moment → continuous.
             C|I usually take the bus. Today I'm walking.|I usually take the bus, but today I'm walking.;I usually take the bus but today I am walking.|but contrasts habit and now.
@@ -50,13 +44,11 @@ internal object A2GrammarBank1 {
             F|We ___ (fly) to Delhi on Friday. We've got the tickets.|are flying|Arrangement with tickets.
             F|What ___ you doing this evening?|are|Plans → present continuous.
             F|She ___ (not / come) to the party on Saturday.|isn't coming;is not coming|Negative arrangement.
-            F|My parents ___ (visit) us next week.|are visiting|Arrangement.
             X|I meet the doctor tomorrow at ten.|I'm meeting the doctor tomorrow at ten.;I am meeting the doctor tomorrow at ten.|Arranged appointment → present continuous.
             X|Are you do anything on Sunday?|Are you doing anything on Sunday?|are + -ing.
             M|Which sentence talks about a fixed arrangement?|We're getting married in June.|We get married in June every year.|We got married in June.|Present continuous for arrangements.
             M|'What are you doing tonight?' The best answer is:|I'm going to the cinema with Ravi.|I go to the cinema.|I went to the cinema.|Answer with an arrangement.
             T|Change to the present continuous for an arrangement.|I will see the dentist on Monday.|I'm seeing the dentist on Monday.;I am seeing the dentist on Monday.|Appointment → present continuous.
-            A|We're having a party next Saturday.
             A|Are you working this weekend?
             C|I have plans tomorrow. I'm meeting my cousin.|I can't come tomorrow because I'm meeting my cousin.;I have plans tomorrow: I'm meeting my cousin.;I have plans tomorrow because I'm meeting my cousin.|Give the arrangement as a reason.
             T|Make a question about tomorrow.|You are going to Pune tomorrow.|Are you going to Pune tomorrow?|Move are to the front.
@@ -108,10 +100,9 @@ internal object A2GrammarBank1 {
             T|Make a question.|It is going to rain.|Is it going to rain?|Is it going to...?
             """,
         "gr-a2-will-decide" to """
-            F|It's cold in here. I ___ close the window.|will|A decision now → will.
-            F|You look tired. I ___ make you some tea.|will|An offer → will.
+            F|It's cold in here. I ___ close the window.|will;can|A decision now → will.
             F|Don't worry, I ___ tell anyone. (promise, negative)|won't;will not|Promise → won't.
-            F|I forgot my wallet. — No problem, I ___ pay.|will|Offer → will.
+            F|I forgot my wallet. — No problem, I ___ pay.|will;can|Offer → will.
             X|I will to help you.|I will help you.;I'll help you.|will + base verb.
             X|The phone is ringing. I'm answering it.|The phone is ringing. I'll answer it.;The phone is ringing. I will answer it.|Quick decision → will.
             M|Your friend's bag looks heavy. You say:|I'll carry it for you.|I carry it for you.|I'm carrying it tomorrow.|Offer → will.
@@ -121,14 +112,12 @@ internal object A2GrammarBank1 {
             A|Don't worry. I won't forget.
             C|It's raining. I'll take an umbrella.|It's raining, so I'll take an umbrella.;It's raining so I'll take an umbrella.|so + decision.
             F|___ you help me with this box, please?|Will;Can;Could|Request.
-            F|I promise I ___ be late again. (negative)|won't;will not|Promise.
             M|In a restaurant, you decide what to order. You say:|I'll have the dosa, please.|I'm going to have dosa yesterday.|I have dosa.|Decision now → I'll have.
             X|Shall I to open the window?|Shall I open the window?|Shall I + base verb.
             """,
         "gr-a2-will-vs-going" to """
             F|I've bought the tickets. We ___ going to see the film tonight.|are|Plan → going to.
-            F|Oh no, I've spilled my tea! — Don't worry, I ___ get a cloth.|will|Decision now → will.
-            F|I think India ___ win the match.|will|Opinion about the future → will.
+            F|Oh no, I've spilled my tea! — Don't worry, I ___ get a cloth.|will;can|Decision now → will.
             F|Look at that car! It's going ___ hit the tree.|to|Evidence → going to.
             F|She's saved a lot of money. She's ___ to buy a flat.|going|Plan → going to.
             M|You've already decided to learn French. You say:|I'm going to learn French.|I'll learn French, I just decided.|I learn French.|Earlier decision → going to.
@@ -137,11 +126,11 @@ internal object A2GrammarBank1 {
             T|Rewrite with 'going to' (it's a plan).|I will study abroad next year. I've applied already.|I'm going to study abroad next year. I've applied already.;I am going to study abroad next year. I've applied already.|Plan → going to.
             A|I think you'll pass the exam easily.
             A|We're going to repaint the house this summer.
-            F|Maybe I ___ come with you. I'm not sure yet.|will|Maybe + will.
+            F|Maybe I ___ come with you. I'm not sure yet.|will;can;could|Maybe + will.
             M|'What are your plans for the holiday?' The best answer:|We're going to visit Kerala.|We'll visit Kerala, maybe, I just thought.|We visit Kerala.|Plans → going to.
-            F|The forecast says it ___ be sunny tomorrow.|will|Prediction from information → will.
+            F|The forecast says it ___ be sunny tomorrow.|will;might;may;should|Prediction from information → will.
             A|I'll probably be home by eight.
-            F|We're out of milk. — Really? I ___ buy some on my way home.|will|Decision now.
+            F|We're out of milk. — Really? I ___ buy some on my way home.|will;can|Decision now.
             T|Make a quick offer with 'I'll'.|(Your colleague can't open the file.) send it again|I'll send it again.;I'll send it to you again.|I'll = offer.
             """,
         "gr-a2-first-conditional" to """
@@ -179,7 +168,6 @@ internal object A2GrammarBank1 {
             A|Before you go to bed, brush your teeth.
             F|We'll wait ___ the bus arrives.|until;till|until = up to the time.
             M|Choose the correct word: '___ I arrive, I'll text you.'|As soon as|As soon|Soon as that|as soon as.
-            F|Wash your hands ___ you eat.|before|before = earlier than.
             T|Start with 'As soon as'.|I'll call you as soon as I hear the news.|As soon as I hear the news, I'll call you.;As soon as I hear the news, I will call you.|Comma after the time clause.
             A|I'll stay here until the shop opens.
             X|Before I will go to work, I'll have breakfast.|Before I go to work, I'll have breakfast.;Before I go to work, I will have breakfast.|Present after before.

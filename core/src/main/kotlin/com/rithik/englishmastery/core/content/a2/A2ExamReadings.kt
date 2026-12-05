@@ -61,16 +61,16 @@ internal object A2ExamReadings {
             When are beginners' lessons?|Weekend mornings|Every evening|Monday mornings|'on Saturday and Sunday mornings'.
         """),
         A1Text("solar-village", "A Village with Solar Power", "Article", SCIENCE, """
-            Five years ago, the village of Dharnai in Bihar had electricity for only a few hours a day. Students studied by the light of kerosene lamps, and shops closed when it got dark.
-            Then an environmental group helped the village build a small solar power plant. Now, solar panels provide electricity to homes, schools and shops day and night.
-            The changes have been big. Children can study in the evenings, and women feel safer because the streets have lights. Some families have started small businesses, like tailoring and mobile phone repairs.
-            However, the villagers had to learn how to look after the panels and not use too many machines at once. Today, other villages are visiting Dharnai to learn from its experience.
+            In 2014, the village of Dharnai in Bihar had electricity for only a few hours a day. Students studied by the light of kerosene lamps, and shops closed when it got dark.
+            That year, an environmental group helped the village build a small solar power plant. Solar panels provided electricity to homes, schools and shops day and night.
+            The changes were big. Children could study in the evenings, and women felt safer because the streets had lights. Some families started small businesses, like tailoring and mobile phone repairs.
+            However, the villagers had to learn how to look after the panels and not use too many machines at once. A few years later, the village was connected to the main electricity grid, and many families stopped using the solar plant because grid electricity was cheaper. Today experts use Dharnai's story to show that local projects need a long-term plan.
         """, """
-            What was the problem five years ago?|There was electricity for only a few hours a day.|There was no school.|The village had no shops.|'had electricity for only a few hours a day'.
+            What was the problem in 2014?|There was electricity for only a few hours a day.|There was no school.|The village had no shops.|'had electricity for only a few hours a day'.
             Who helped build the solar plant?|An environmental group|The students|A big company|'an environmental group helped'.
-            Why do women feel safer now?|The streets have lights.|There are more police.|They work at home.|'because the streets have lights'.
+            Why did women feel safer?|The streets had lights.|There were more police.|They worked at home.|'because the streets had lights'.
             What did villagers have to learn?|How to look after the panels|How to build roads|How to repair phones|'how to look after the panels'.
-            Why do other villages visit Dharnai?|To learn from its experience|To buy solar panels|To go shopping|'to learn from its experience'.
+            What happened after the village was connected to the main grid?|Many families stopped using the solar plant.|The solar plant became bigger.|The village lost electricity.|'many families stopped using the solar plant because grid electricity was cheaper'.
         """),
         A1Text("cooking-class-ad", "Weekend Cooking Classes", "Advert", EVERYDAY, """
             LEARN TO COOK WITH CHEF MEERA!
@@ -140,6 +140,60 @@ internal object A2ExamReadings {
             Why did they get up at four?|To watch the sunrise|To catch a train|To visit a tea garden|'to watch the sunrise from Tiger Hill'.
             What has Riya bought for Ananya?|Tea|A photo|A jacket|'I bought some for you!' (tea).
             What is the problem with the weather?|It's foggy every afternoon.|It's very hot.|It rains every morning.|'it's been foggy every afternoon'.
+        """),
+        // Passages after the first 10 are used only by the stage examination (never by mock exams).
+        A1Text("repair-cafe", "The Repair Café", "Article", SOCIAL, """
+            Once a month, a community hall in Pune turns into a 'repair café'. People bring broken things from home, and volunteers try to fix them for free.
+            On a typical Saturday, you can see a retired engineer repairing a fan, a college student fixing a laptop and a tailor sewing torn school bags. Visitors wait with a cup of tea and often learn how to do the repair themselves.
+            The idea started in the Netherlands, and there are now repair cafés in many countries. The organisers in Pune say they want to reduce waste. "Many things go into the rubbish because one small part is broken," says one volunteer. "Usually it takes ten minutes to fix them."
+            Last year the café repaired more than two thousand items. Not everything can be saved, but even then, the volunteers explain what went wrong, so people can choose a better product next time.
+        """, """
+            How often does the repair café open?|Once a month|Every Saturday|Every day|'Once a month...'
+            How much do people pay for repairs?|Nothing|A small fee|The cost of the parts|'volunteers try to fix them for free'.
+            What do visitors often do while they wait?|Learn how to do the repair|Buy new things|Go home|'often learn how to do the repair themselves'.
+            Why did the organisers start the café?|To reduce waste|To make money|To sell tea|'they want to reduce waste'.
+            What happens if something can't be repaired?|The volunteers explain what went wrong.|They give a new one.|They keep it.|'the volunteers explain what went wrong'.
+        """),
+        A1Text("night-shift", "Working Nights", "Personal story", PROFESSIONAL, """
+            For the last two years, I've worked night shifts as a nurse in a big hospital in Hyderabad. My shift starts at eight in the evening and finishes at eight in the morning.
+            At first it was very difficult. I couldn't sleep during the day because of the noise from the street, and I felt tired all the time. I also missed family dinners and my friends' weekend plans.
+            Slowly, I found ways to manage. I bought thick curtains and earplugs, and I always sleep at the same time, from ten until five. I eat a proper meal before work instead of snacks during the night.
+            There are good things too. The hospital is calmer at night, and I have more time to talk to patients. Next year, I'm going to move to day shifts, but I'll miss the quiet hours.
+        """, """
+            How long has the writer worked night shifts?|Two years|Two months|Eight years|'For the last two years...'
+            Why couldn't the writer sleep at first?|Noise from the street|Too much work|Hot weather|'because of the noise from the street'.
+            What did the writer buy?|Thick curtains and earplugs|A new bed|Sleeping tablets|'I bought thick curtains and earplugs'.
+            What is good about night shifts, according to the writer?|More time to talk to patients|Higher pay|Fewer patients|'I have more time to talk to patients'.
+            What is the writer going to do next year?|Move to day shifts|Leave the hospital|Become a doctor|'I'm going to move to day shifts'.
+        """),
+        A1Text("bus-notice", "Changes to Bus Route 42", "Notice", EVERYDAY, """
+            CITY TRANSPORT — CHANGES TO ROUTE 42 FROM 1 MARCH
+            Because of road repairs on Station Road, Route 42 buses will not stop at the Railway Station or the Old Market for about three months.
+            Instead, buses will go along Lake Road. There will be two new stops: Lake Road Park and the Public Library. Passengers for the railway station should get off at the Public Library and walk for about five minutes.
+            Buses will run every fifteen minutes from 6 am to 10 pm, not every ten minutes as before. The first bus on Sundays will leave at 7 am.
+            Fares will not change. Monthly passes can still be used on all city routes.
+            We are sorry for any problems this may cause. For more information, call 1800 42 4242 or ask at any bus station.
+        """, """
+            Why is Route 42 changing?|Road repairs on Station Road|A new bus station|Fewer passengers|'Because of road repairs on Station Road'.
+            Where should railway passengers get off now?|At the Public Library|At Lake Road Park|At the Old Market|'should get off at the Public Library'.
+            How often will the buses run?|Every fifteen minutes|Every ten minutes|Every hour|'every fifteen minutes... not every ten minutes as before'.
+            What will happen to fares?|They will stay the same.|They will go up.|They will go down.|'Fares will not change.'
+            How long will the changes probably last?|About three months|Three weeks|One year|'for about three months'.
+        """),
+        A1Text("cousin-message", "A Message from a Cousin", "Email", SOCIAL, """
+            Hi Rahul,
+            How are you? I've got some exciting news. I've passed my driving test! I failed the first time last month because I was too nervous, but this time I felt much calmer.
+            My dad says I can use his car at weekends if I'm careful and pay for the petrol. So I'm planning a trip to the beach with some friends next Sunday. It's only an hour from here.
+            Would you like to come? We're going to leave at seven to avoid the heat and come back before dark. Bring your swimming things and some snacks. My mum is making sandwiches for everyone!
+            Let me know by Thursday, because I need to know how many people are coming.
+            See you soon,
+            Priya
+        """, """
+            What is Priya's news?|She has passed her driving test.|She has bought a car.|She has a new job.|'I've passed my driving test!'
+            Why did she fail the first time?|She was too nervous.|She drove too fast.|She was late.|'because I was too nervous'.
+            What must Priya do to use her dad's car?|Be careful and pay for the petrol|Wash the car|Drive only at night|'if I'm careful and pay for the petrol'.
+            Why are they leaving at seven?|To avoid the heat|To see the sunrise|Because of traffic|'to avoid the heat'.
+            Why does Priya need an answer by Thursday?|She needs to know how many people are coming.|Her dad needs the car.|The beach closes.|'I need to know how many people are coming'.
         """),
     )
 }

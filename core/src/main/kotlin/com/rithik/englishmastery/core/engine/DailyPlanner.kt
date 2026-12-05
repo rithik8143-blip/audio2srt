@@ -7,7 +7,8 @@ import com.rithik.englishmastery.core.model.Module
 import com.rithik.englishmastery.core.model.Skill
 
 enum class BlockKind(val title: String, val minutes: Int, val skill: Skill?) {
-    SENTENCE("Sentence Construction", 15, Skill.SENTENCE),
+    SENTENCE("Sentence Construction", 10, Skill.SENTENCE),
+    VOCABULARY("Vocabulary", 5, Skill.VOCABULARY),
     ORGANIZING("Organizing Thoughts", 10, Skill.ORGANIZING),
     GRAMMAR("Grammar in Practice", 15, Skill.GRAMMAR),
     REAL_LIFE("Real-life English", 10, Skill.SENTENCE),
@@ -43,7 +44,7 @@ data class PlannerInput(
 )
 
 /**
- * Builds the 60-minute daily programme (sentences, organizing, grammar, real-life English, listening, revision). Lessons come from each skill's current level, weak rules
+ * Builds the 60-minute daily programme (sentences, vocabulary, organizing, grammar, real-life English, listening, revision). Lessons come from each skill's current level, weak rules
  * from recent mistakes are prioritised, vocabulary is woven into sentence work and reading rotates
  * into the organizing block every third day.
  */
@@ -66,6 +67,9 @@ object DailyPlanner {
             blocks += it.copy(vocabWords = words,
                 detail = it.detail + if (words.isNotEmpty()) " Today's words: ${words.joinToString(", ")}." else "")
         }
+
+        // A2. Vocabulary: the next word lesson at the learner's level (its words then enter spaced revision)
+        lessonBlock(BlockKind.VOCABULARY, Module.VOCABULARY, vocabLevel, input, data)?.let { blocks += it }
 
         // B. Organizing thoughts, with reading rotated in every third day
         val readingLevel = levelOf(Skill.READING)

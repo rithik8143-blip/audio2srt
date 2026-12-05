@@ -23,7 +23,7 @@ internal object A2OrganizingSteps {
             listOf(Sec("Point, reason, example", "After your main point, give a reason (because...) and an example (for example, ...). This makes your idea clear and believable.",
                 "Point: Public transport is useful.", "Reason: It's cheaper than driving.", "Example: For example, a metro ticket costs thirty rupees, but parking costs a hundred."),
                 Sec("such as", "Use such as to give examples inside a sentence.", "I like outdoor sports, such as cricket and football.")), """
-            F|Cycling is good for you ___ it makes your legs strong.|because|because + reason.
+            F|Cycling is good for you ___ it makes your legs strong.|because;as;since|because + reason.
             F|There are many things to do in Goa. ___ example, you can visit old churches.|For|For example.
             F|I enjoy spicy food, ___ as biryani and chaat.|such|such as + examples.
             M|Which sentence gives an example?|For example, my sister learned to swim in two weeks.|Swimming is useful.|I think everyone should swim.|For example + specific case.
@@ -86,8 +86,8 @@ internal object A2OrganizingSteps {
                 "Problem: Many students sleep too little.", "Effect: They can't concentrate in class.", "Solution: They should stop using phones an hour before bed."),
                 Sec("Solution language", "One solution is to... / ...should... / If..., ... will... / Another idea is to...", "One solution is to build more cycle lanes.")), """
             F|One ___ is to plant more trees.|solution;idea|One solution is to...
-            F|People ___ use public transport more.|should|should = advice.
-            F|If we save water, there ___ be enough for everyone.|will|If + present, will.
+            F|People ___ use public transport more.|should;must|should = advice.
+            F|If we save water, there ___ be enough for everyone.|will;may;might|If + present, will.
             M|Which sentence describes an effect?|As a result, many people are late for work.|Traffic is a big problem.|The city should build a metro.|As a result = effect.
             M|Which sentence offers a solution?|The government should build more cycle lanes.|Traffic is terrible.|Many people drive.|should + action.
             O|Put the paragraph in order.|Plastic waste is a big problem in our town.;It blocks drains and causes floods.;One solution is to use cloth bags.;Shops should also stop giving plastic bags.;If everyone helps, our town will be cleaner.|Problem, effect, solution, solution, final thought.

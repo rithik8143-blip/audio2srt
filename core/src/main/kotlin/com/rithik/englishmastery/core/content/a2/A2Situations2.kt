@@ -277,7 +277,7 @@ internal object A2Situations2 {
             M|You want to know when to collect. You ask:|When can I pick it up?|Ready?|Time when?|pick up = collect.
             F|There's a coffee ___ on my shirt.|stain|stain = a dirty mark.
             F|When can I ___ it up?|pick|pick up = collect.
-            F|I need it ___ Saturday.|by|by = not later than.
+            F|I need it ___ Saturday.|by;on;before|by = not later than.
             X|I need it until Friday.|I need it by Friday.|Use 'by' for a deadline.
             A|How much do you charge per piece?
             T|Make it a polite request.|Wash these shirts.|Could you wash these shirts?;Could you wash these shirts, please?|Could you...?

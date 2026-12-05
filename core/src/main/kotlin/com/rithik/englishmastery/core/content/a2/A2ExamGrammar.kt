@@ -18,7 +18,7 @@ internal object A2ExamGrammar {
         F|My brother has ___ to Dubai. He'll be back next month.|gone|gone = he is still there.
         F|I've ___ to Goa three times. I love it.|been|been = went and came back.
         F|Look at those clouds! It ___ rain.|is going to|going to for predictions with evidence.
-        F|The phone is ringing. — I ___ answer it.|will|will for a quick decision.
+        F|The phone is ringing. — I ___ answer it.|will;can|will for a quick decision.
         F|We ___ (meet) our friends at seven tonight. It's all arranged.|are meeting|Present continuous for arrangements.
         F|If it ___ (rain) tomorrow, the match will be cancelled.|rains|Present simple after if.
         F|I'll call you as soon as I ___ (get) home.|get|Present simple after as soon as.
@@ -27,27 +27,27 @@ internal object A2ExamGrammar {
         F|My sister is ___ tall as my mother.|as|as + adjective + as.
         F|The bag is too heavy. I can't carry ___.|it|Object pronoun.
         F|This book isn't mine. It's ___. (you)|yours|Possessive pronoun.
-        F|He cut ___ while he was cooking.|himself|Reflexive pronoun.
+        F|My little sister can tie her shoes by ___ now.|herself|by + reflexive = without help.
         F|How ___ sugar do you take in your tea?|much|much + uncountable.
         F|How ___ people came to the meeting?|many|many + plural.
-        F|There's ___ milk left. Can you buy some?|little;very little|little + uncountable = not much.
-        F|I have ___ friends here, so I'm not lonely.|a few|a few + plural = some.
+        F|There's ___ milk left. Can you buy some?|little;very little;no|little + uncountable = not much.
+        F|I have ___ friends here, so I'm not lonely.|a few;some;many;lots of;a lot of|a few + plural = some.
         F|Is there ___ in the fridge? I'm hungry.|anything|anything in questions.
         F|You ___ wear a helmet on a motorbike. It's the law.|must;have to|Strong obligation.
-        F|You ___ smoke in the hospital. It's not allowed.|mustn't;must not|mustn't = not allowed.
+        F|Passengers ___ open the doors while the train is moving. It's dangerous.|mustn't;must not|mustn't = not allowed.
         F|You ___ bring food. Lunch is provided.|don't have to;do not have to|don't have to = not necessary.
-        F|You look tired. You ___ go to bed early.|should|should = advice.
+        F|You look tired. You ___ go to bed early.|should;must|should = advice.
         F|When I was five, I ___ swim. I learned at the village river.|could|could = past ability.
-        F|Take an umbrella. It ___ rain later.|might;may|might = possible.
+        F|I'm not sure where my keys are. They ___ be in the car.|might;may;could|might = possible.
         F|___ you like a cup of tea?|Would|Would you like...? = offer.
-        F|___ you help me with this box, please?|Could;Can|Could you...? = request.
+        F|___ you lend me your charger for a minute, please?|Could;Can;Would|Could you...? = request.
         F|I enjoy ___ (cook) for my friends.|cooking|enjoy + -ing.
-        F|We decided ___ (stay) at home.|to stay|decide + to + verb.
-        F|I went to the bank ___ get some money.|to|to + verb = purpose.
-        F|The film was very ___. I nearly fell asleep. (bore)|boring|-ing = the thing.
+        F|My parents agreed ___ (pay) for the trip.|to pay|agree + to + verb.
+        F|She called the restaurant ___ book a table.|to|to + verb = purpose.
+        F|The long meeting was really ___. Everyone looked at their phones. (bore)|boring|-ing = the thing.
         F|I'm ___ in learning Spanish. (interest)|interested|-ed = the person's feeling.
         F|The man ___ lives next door is a pilot.|who;that|who for people.
-        F|This is the bus ___ goes to the airport.|that;which|that/which for things.
+        F|I lost the bag ___ my brother gave me.|that;which|that/which for things.
         F|I'm not very good ___ maths.|at|good at.
         F|She's afraid ___ dogs.|of|afraid of.
         F|The cat jumped ___ the wall into the garden.|over|over = across the top.
@@ -60,16 +60,16 @@ internal object A2ExamGrammar {
         F|Who ___ (break) the window?|broke|Subject question: no did.
         F|I'm not tall ___ to reach the top shelf.|enough|adjective + enough.
         F|He drives very ___. (careful)|carefully|Adverb of manner.
-        F|She speaks English very ___. (good)|well|good → well.
+        F|Our team played very ___ and won the match. (good)|well|good → well.
         F|I saw ___ elephant at the zoo.|an|an before a vowel sound.
         F|___ sun rises in the east.|The|the for unique things.
         F|Why don't we ___ (go) to the beach?|go|Why don't we + base verb.
         F|Let's ___ (have) a party on Saturday.|have|Let's + base verb.
-        X|I have seen him yesterday.|I saw him yesterday.|Past simple with 'yesterday'.
+        X|We have bought this sofa two years ago.|We bought this sofa two years ago.|ago → past simple.
         X|Did you went to the market?|Did you go to the market?|did + base verb.
         X|She don't like coffee.|She doesn't like coffee.;She does not like coffee.|she + doesn't.
         X|I am living here since five years.|I have lived here for five years.;I've lived here for five years.;I have been living here for five years.|Present perfect + for.
-        X|When I was child, I use to play cricket.|When I was a child, I used to play cricket.|a child; used to.
+        X|My grandfather use to work in a cotton mill.|My grandfather used to work in a cotton mill.|Past habit → used to.
         X|While I walked home, it started to rain.|While I was walking home, it started to rain.|Past continuous for the background.
         X|If it will rain, we will stay at home.|If it rains, we will stay at home.;If it rains, we'll stay at home.|No will after if.
         X|He is more taller than his brother.|He is taller than his brother.|No more with -er.
@@ -80,11 +80,11 @@ internal object A2ExamGrammar {
         X|I'm thinking to buy a new car.|I'm thinking of buying a new car.;I am thinking of buying a new car.;I'm thinking about buying a new car.|think of/about + -ing.
         X|There isn't many water in the bottle.|There isn't much water in the bottle.|much + uncountable.
         X|I have a few money.|I have a little money.;I have some money.|a little + uncountable.
-        X|You mustn't to park here.|You mustn't park here.;You must not park here.|must + base verb.
+        X|Visitors must to sign the book at reception.|Visitors must sign the book at reception.|must + base verb.
         X|You don't must shout.|You mustn't shout.;You must not shout.;You don't have to shout.|mustn't / don't have to.
         X|He can to speak three languages.|He can speak three languages.|can + base verb.
         X|The woman which works here is very kind.|The woman who works here is very kind.;The woman that works here is very kind.|who for people.
-        X|The film was very interested.|The film was very interesting.|interesting = the thing.
+        X|The museum tour was very bored.|The museum tour was very boring.|boring = the thing.
         X|I'm very boring today. There's nothing to do.|I'm very bored today. There's nothing to do.;I am very bored today. There is nothing to do.|bored = feeling.
         X|Who did break the glass?|Who broke the glass?|Subject question.
         X|She sings very good.|She sings very well.|Adverb: well.

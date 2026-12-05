@@ -212,6 +212,15 @@ class A1ContentTest {
             assertEquals(m.items.size, m.items.map { it.id }.toSet().size)
         }
         assertEquals(10, mocks.map { it.items.map { e -> e.id }.toSet() }.toSet().size)
+        // The stage exam never reuses mock items, even for a learner who has taken every mock.
+        val now = 100L * 86_400_000L
+        val mockIds = mocks.flatMap { it.items.map { e -> e.id } }.toSet()
+        for (ago in listOf(1L, 5L)) {
+            val seen = mockIds.associateWith { now - ago * 86_400_000L }
+            val stage = com.rithik.englishmastery.core.engine.AssessmentBuilder.stage(data, CefrLevel.A2, seen, now, 3L)
+            assertTrue("stage exam reuses mock items: ${stage.items.count { it.id in mockIds }}", stage.items.none { it.id in mockIds })
+            assertTrue(stage.items.any { it.skill == Skill.READING } && stage.items.any { it.skill == Skill.LISTENING })
+        }
         val g = com.rithik.englishmastery.core.engine.AssessmentBuilder.grammarTest(data, CefrLevel.A2, emptyMap(), 0L, 1L)
         assertEquals(20, g.items.size)
         val v = com.rithik.englishmastery.core.engine.AssessmentBuilder.vocabularyTest(data, CefrLevel.A2, emptyMap(), 0L, 1L)
@@ -223,5 +232,11 @@ class A1ContentTest {
         val topics = data.lessons(Module.GRAMMAR_IN_PRACTICE, CefrLevel.A2).filter { it.id.count { c -> c == '-' } > 2 }
         topics.forEach { assertTrue("${it.id}: ${it.exercises.size}", it.exercises.size >= 30) }
         assertEquals(topics.sumOf { it.exercises.size }, topics.flatMap { it.exercises }.map { it.id }.toSet().size)
+    }
+
+    @Test
+    fun dictationAcceptsDigitsForNumberWords() {
+        val e = data.exercise("li-a2-work-intro-1")!!
+        assertTrue(CorrectionEngine.check(e, e.answers.first().replace("three", "3")).verdict.countsAsCorrect)
     }
 }

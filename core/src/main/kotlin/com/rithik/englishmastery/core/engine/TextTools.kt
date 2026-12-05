@@ -28,8 +28,24 @@ object TextTools {
         .trim()
 
     /** Lower-case words without punctuation, with contractions expanded. Used for answer matching. */
-    fun normalize(s: String): String = words(s).joinToString(" ") { contractions[it] ?: it }
+    fun normalize(s: String): String = words(s).joinToString(" ") { contractions[it] ?: numberWord(it) ?: it }
         .replace("can not", "cannot")
+
+    private val units = listOf("zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten",
+        "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen")
+    private val tens = mapOf("twenty" to 20, "thirty" to 30, "forty" to 40, "fifty" to 50, "sixty" to 60, "seventy" to 70, "eighty" to 80, "ninety" to 90)
+
+    /** "twenty-five" → "25", "seven" → "7", so a learner may type numbers as words or digits. */
+    private fun numberWord(w: String): String? {
+        units.indexOf(w).takeIf { it >= 0 }?.let { return it.toString() }
+        tens[w]?.let { return it.toString() }
+        val parts = w.split("-")
+        if (parts.size == 2) {
+            val t = tens[parts[0]]; val u = units.indexOf(parts[1])
+            if (t != null && u in 1..9) return (t + u).toString()
+        }
+        return null
+    }
 
     /** Words in lower case, keeping internal apostrophes and hyphens. */
     fun words(s: String): List<String> =

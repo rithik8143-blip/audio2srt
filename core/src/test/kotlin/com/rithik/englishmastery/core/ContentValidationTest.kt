@@ -165,4 +165,13 @@ class ContentValidationTest {
         println("Lessons: ${data.lessons.size}; exercises: ${data.allExercises.size}; rules: ${data.rules.size}; words: ${data.vocabulary.size}; readings: ${data.readings.size}; placement items: ${data.placement.size}")
         for (m in Module.entries) println("  ${m.title}: " + CefrLevel.entries.joinToString { l -> "$l=${data.lessons(m, l).size}" })
     }
+
+    @Test
+    fun correctOptionIsNotAlwaysInTheSamePlace() {
+        val mcq = (data.allExercises + data.placement.map { it.exercise }).filter { it.type == ExerciseType.MULTIPLE_CHOICE && it.options.size >= 3 }
+        for (pos in 0..2) {
+            val share = mcq.count { it.options.indexOf(it.answers.first()) == pos }.toDouble() / mcq.size
+            assertTrue("correct option is at position ${pos + 1} in ${(share * 100).toInt()}% of questions", share < 0.45)
+        }
+    }
 }
