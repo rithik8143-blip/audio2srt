@@ -17,7 +17,7 @@ internal fun b1Lesson(t: B1Topic): Lesson =
 
 /** All B1 grammar topics written so far. */
 internal object B1Grammar {
-    private val groups = listOf(B1GrammarPerfect.topics, B1GrammarPast.topics, B1GrammarFuture.topics)
-    val rules: List<GrammarRule> = B1GrammarPerfect.rules + B1GrammarPast.rules + B1GrammarFuture.rules
+    private val groups = listOf(B1GrammarPerfect.topics, B1GrammarPast.topics, B1GrammarFuture.topics, B1GrammarConditionals.topics)
+    val rules: List<GrammarRule> = B1GrammarPerfect.rules + B1GrammarPast.rules + B1GrammarFuture.rules + B1GrammarConditionals.rules
     val lessons: List<Lesson> = groups.flatten().sortedBy { it.number }.map { b1Lesson(it) }
 }
