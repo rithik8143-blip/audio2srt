@@ -12,7 +12,7 @@ internal object B1Listening3 {
             D|Have you got a temperature or any other symptoms?
             D|It's probably just a virus, nothing serious.
             D|Take this medicine three times a day after meals.
-            D|Come back if you don't feel better in a week.
+            D|If the pain gets worse, make another appointment straight away.
             L|I've been coughing for about five days.|I've been coughing for about ___ days.|five;5|Listen for how long.
             L|My back hurts when I bend down.|My ___ hurts when I bend down.|back|Listen for the body part.
             L|You should drink plenty of water and get some rest.|You should drink plenty of water and get some ___.|rest|Listen for the advice.

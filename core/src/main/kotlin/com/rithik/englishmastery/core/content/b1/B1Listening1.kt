@@ -47,9 +47,9 @@ internal object B1Listening1 {
             "In interviews, listen for the question type: experience (Have you ever…?), skills, strengths and weaknesses, and future plans. Notice how candidates give examples.",
             listOf("I've worked in customer service for three years.", "One of my strengths is that I stay calm under pressure."), """
             D|Could you tell us a little about yourself?
-            D|Why do you want to work for our company?
+            D|What attracted you to this position in particular?
             D|I've been working as a sales assistant for two years.
-            D|I'm good at working in a team.
+            D|I enjoy solving problems together with other people.
             D|Do you have any questions for us?
             L|I graduated in computer science in twenty twenty-one.|I graduated in computer science in ___.|2021;twenty twenty-one|Listen for the year.
             L|In my last job, I was responsible for training new staff.|I was responsible for training new ___.|staff|Listen for the responsibility.
