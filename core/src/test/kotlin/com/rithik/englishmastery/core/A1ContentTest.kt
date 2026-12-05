@@ -127,7 +127,7 @@ class A1ContentTest {
     @Test
     fun a2GrammarIsDeepAndOrdered() {
         val a2 = data.lessons(Module.GRAMMAR_IN_PRACTICE, CefrLevel.A2)
-        assertTrue("A2 grammar topics: ${a2.size}", a2.size >= 27)
+        assertTrue("A2 grammar topics: ${a2.size}", a2.size >= 50)
         assertEquals("orders must be unique", a2.size, a2.map { it.order }.toSet().size)
         a2.filter { it.id.count { c -> c == '-' } > 2 }.forEach { assertTrue("${it.id}: ${it.exercises.size}", it.exercises.size >= 15) }
         assertEquals("gr-a2-past", a2.first().id)

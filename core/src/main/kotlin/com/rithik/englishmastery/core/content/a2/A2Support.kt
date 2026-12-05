@@ -14,7 +14,7 @@ internal fun a2Lesson(t: A2Topic): Lesson =
 
 /** All A2 grammar topics added so far (the six original A2 lessons stay in GrammarLessons as overviews). */
 internal object A2Grammar {
-    private val topics = A2GrammarPast.topics + A2GrammarNowFuture.topics
-    val rules = A2GrammarPast.rules + A2GrammarNowFuture.rules
+    private val topics = A2GrammarPast.topics + A2GrammarNowFuture.topics + A2GrammarPerfectCompare.topics + A2GrammarQuantityModals.topics
+    val rules = A2GrammarPast.rules + A2GrammarNowFuture.rules + A2GrammarPerfectCompare.rules + A2GrammarQuantityModals.rules
     val lessons: List<Lesson> = topics.map { a2Lesson(it) }
 }
