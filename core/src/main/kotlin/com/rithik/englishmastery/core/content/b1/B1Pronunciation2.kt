@@ -235,7 +235,7 @@ internal object B1Pronunciation2 {
             Q|I should have called you yesterday.|Which form did you hear?|should have called|should call|shouldn't call|Weak 'have' after 'should'.
             Q|We'd already left.|Does 'd mean would or had?|had|would|did|'d + past participle = had.
             Q|The photographer took some great photos.|Where is the stress in 'photographer'?|stress on TO|stress on PHO|stress on GRA|Stress before '-grapher'.
-            Q|The station isn't far away.|What did you hear?|far away|far way|a far way|Linking 'r'.
+            Q|My office isn't far away from here.|What did you hear?|far away|far way|a far way|Linking 'r'.
             Q|You're coming, aren't you?|Which question tag did you hear?|aren't you|are you|don't you|Tag for 'you're'.
             Q|She caught the bus.|Which word did you hear?|caught|coat|cut|Long 'or' sound.
             L|We need to make a decision.|We need to make a ___.|decision|deCIsion.
