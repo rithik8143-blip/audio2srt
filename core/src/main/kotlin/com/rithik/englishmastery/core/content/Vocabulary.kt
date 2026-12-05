@@ -245,7 +245,10 @@ internal object VocabularyContent {
         val syn = w.synonyms.first()
         val replaced = Regex("\\b" + Regex.escape(w.word) + "\\b", RegexOption.IGNORE_CASE).replaceFirst(sentence, syn)
         // Fix the article in front of the new word: "an essay" -> "a composition".
-        val article = if (syn.first().lowercaseChar() in "aeiou") "an" else "a"
+        val low = syn.lowercase()
+        val vowelSound = (low.first() in "aeiou" && listOf("uni", "use", "usu", "eu", "one", "once").none { low.startsWith(it) }) ||
+            listOf("hour", "honest", "honour", "heir").any { low.startsWith(it) }
+        val article = if (vowelSound) "an" else "a"
         return Regex("\\b([Aa]n?) (" + Regex.escape(syn) + ")\\b").replaceFirst(replaced) { m ->
             val a = if (m.groupValues[1].first().isUpperCase()) article.replaceFirstChar { it.uppercase() } else article
             "$a ${m.groupValues[2]}"
