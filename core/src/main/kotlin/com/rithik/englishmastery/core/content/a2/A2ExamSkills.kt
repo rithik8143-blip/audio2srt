@@ -46,6 +46,41 @@ internal object A2ExamSkills {
         M|Which sentence is the most polite?|Would you mind closing the door?|Close the door.|You close the door now.|Would you mind + -ing.
         M|Which sentence is correct?|He's the man with the grey beard.|He's the man with grey beard he.|He's the grey beard with man.|noun + with + feature.
         M|Which sentence is correct?|I was surprised by the news.|I was surprising by the news.|The news was surprised.|-ed for feelings.
+        C|I was hungry. I had a big lunch.|I was hungry, so I had a big lunch.;I had a big lunch because I was hungry.|so/because.
+        C|The film was long. It was very good.|The film was long, but it was very good.;The film was long but very good.|but = contrast.
+        C|I saw a man. He was selling flowers.|I saw a man who was selling flowers.;I saw a man selling flowers.|who replaces he.
+        C|We stayed at a hotel. It had a pool.|We stayed at a hotel which had a pool.;We stayed at a hotel that had a pool.;We stayed at a hotel with a pool.|which/that/with.
+        C|I'll finish this. Then I'll call you.|I'll call you when I finish this.;When I finish this, I'll call you.;After I finish this, I'll call you.;I'll call you after I finish this.|Time clause + present.
+        C|She saved money. She wanted to buy a laptop.|She saved money to buy a laptop.|to + verb = purpose.
+        C|You might need help. Call me.|If you need help, call me.;Call me if you need help.|if + condition.
+        C|I was walking home. It started to rain.|While I was walking home, it started to rain.;I was walking home when it started to rain.;It started to rain while I was walking home.|while/when.
+        X|I have been to Delhi last year.|I went to Delhi last year.|Past time → past simple.
+        X|She is enough old to drive.|She is old enough to drive.|adjective + enough.
+        X|Do you know where is the post office?|Do you know where the post office is?|Indirect question order.
+        X|The hotel was very comfortable but, it was expensive.|The hotel was very comfortable, but it was expensive.|Comma before but.
+        X|I didn't went to work yesterday.|I didn't go to work yesterday.;I did not go to work yesterday.|didn't + base verb.
+        X|My father and me cooked dinner.|My father and I cooked dinner.|Subject pronoun: I.
+        X|This is the most cheapest shop.|This is the cheapest shop.|No most with -est.
+        X|She speaks very good Hindi and English very good.|She speaks Hindi and English very well.;She speaks very good Hindi and English.|Adverb well after the verb.
+        X|I'm looking forward to meet you.|I'm looking forward to meeting you.;I am looking forward to meeting you.|look forward to + -ing.
+        X|We arrived to Chennai at night.|We arrived in Chennai at night.|arrive in + city.
+        A|I have lived in this city for ten years.
+        A|Would you like something to drink?
+        A|She didn't come because she was ill.
+        A|The museum that we visited was very old.
+        A|We're going to visit Jaipur next month.
+        A|It takes forty minutes to get to work.
+        T|Make it negative.|She has finished her homework.|She hasn't finished her homework.;She has not finished her homework.|has + not.
+        T|Make a question.|They were waiting for the bus.|Were they waiting for the bus?|Were + subject + -ing.
+        T|Rewrite with 'used to'.|When I was young, I played cricket every day.|When I was young, I used to play cricket every day.|used to + verb.
+        T|Change to the past simple.|I buy fruit at the market.|I bought fruit at the market.|buy → bought.
+        T|Rewrite with 'too'.|The bag isn't light enough for me to carry.|The bag is too heavy for me to carry.|too + opposite adjective.
+        T|Rewrite with 'the most'.|No room in the house is more comfortable than this one.|This is the most comfortable room in the house.|superlative.
+        M|Which sentence is correct?|I've just finished my lunch.|I've finished just my lunch.|I just have finished my lunch.|just before the participle.
+        M|Which sentence is correct?|If I see her, I'll give her the book.|If I will see her, I give her the book.|If I see her, I gave her the book.|First conditional.
+        M|Which sentence is correct?|The man who works here is my uncle.|The man which works here is my uncle.|The man who he works here is my uncle.|who; no extra pronoun.
+        M|Which sentence is correct?|I'm interested in history.|I'm interesting in history.|I'm interested on history.|interested in.
+        M|Which sentence is correct?|She doesn't like coffee, and I don't either.|She doesn't like coffee, and I don't too.|She doesn't like coffee, and either I don't.|either in negatives.
         W|Write one sentence about your plans for tomorrow with 'if'.|If I finish work early tomorrow, I'll go to the gym.|8
         W|Write one sentence about a person you know with 'who'.|My aunt is a woman who always helps other people.|8
         W|Write one sentence about yesterday with 'while'.|While I was walking to work, I met an old friend.|8
@@ -93,6 +128,41 @@ internal object A2ExamSkills {
         M|Which sentence asks for a reply in an invitation?|Please let me know by Friday if you can come.|The party is at seven.|There will be music.|let me know.
         M|Which is the clearest instruction?|First, press the green button.|The button is green and you might press.|Green button.|Imperative + sequence word.
         M|Which sentence describes a feeling in a story?|I was so nervous that my hands were shaking.|The room was big.|It was Tuesday.|Feelings make stories vivid.
+        O|Put the email in order.|Dear Mr Rao,;I would like to book a room for two nights.;We will arrive on Friday evening.;Could you tell me if breakfast is included?;Yours sincerely, Anil Kumar|Greeting, request, detail, question, ending.
+        O|Put the story in order.|Last year, I went to Delhi for an interview.;On the way, my train was very late.;I was worried that I would miss the interview.;Luckily, the company let me start an hour later.;In the end, I got the job!|Setting, problem, feeling, solution, ending.
+        O|Put the instructions in order.|First, turn off the power.;Next, open the back of the machine.;Then, change the battery.;Finally, close it and turn the power on.|Sequence.
+        O|Put the paragraph in order.|Living near the sea has many advantages.;The air is fresh and clean.;You can go swimming every day.;For example, my cousin in Vizag swims every morning.|Topic, reason, reason, example.
+        O|Put the message in order.|Hi Ravi,;I'm sorry, but I can't come to the meeting tomorrow.;My son is ill and I need to take him to the doctor.;Could we meet on Thursday instead?;Thanks, Kiran|Greeting, problem, reason, suggestion, ending.
+        O|Put the opinion in order.|In my opinion, children should play sports.;Sport keeps them healthy.;It also teaches them teamwork.;Some people say it takes time from studying.;However, I think it helps them study better.|Opinion, reasons, other side, final view.
+        O|Put the description in order.|My hometown is a small town in Andhra Pradesh.;It's famous for its mangoes.;The people are very friendly.;The only problem is that there are few jobs.|Where, famous for, people, problem.
+        O|Put the review in order.|Last week I watched a new Tamil film.;It's a thriller about a missing girl.;The story is exciting and the music is good.;However, the ending is a bit confusing.;Overall, I'd give it four stars.|Intro, about, positive, negative, overall.
+        O|Put the routine in order.|I wake up at six thirty.;First, I drink a glass of water.;Then I go for a short walk.;After breakfast, I take the metro to work.|Morning order.
+        O|Put the problem-solution text in order.|Many people in our building waste water.;As a result, the tank is often empty.;One solution is to fix the leaking taps.;We could also put up signs about saving water.|Problem, effect, solutions.
+        O|Put the invitation reply in order.|Hi Meena,;Thanks so much for inviting me to your party.;I'd love to come.;Can I bring anything?;See you on Saturday, Asha|Greeting, thanks, acceptance, offer, ending.
+        O|Put the biography in order.|Sunita Williams was born in 1965 in the USA.;Her father was from Gujarat.;She became an astronaut in 1998.;Later, she spent many months on the International Space Station.|Time order.
+        O|Put the comparison in order.|I'm choosing between two flats.;The first one is bigger.;The second one is closer to my office.;Both have a balcony.;I'll choose the second one because I hate long journeys.|Topic, A, B, both, choice.
+        O|Put the cause-effect chain in order.|I didn't charge my phone.;The battery died in the afternoon.;I couldn't call a taxi.;As a result, I walked home in the rain.|Cause → effects.
+        O|Put the complaint reply in order.|Dear Ms Das,;Thank you for your email.;I am very sorry that your order arrived late.;We have refunded the delivery charge.;Kind regards, Customer Service|Greeting, thanks, apology, solution, ending.
+        O|Put the summary steps in order.|Read the text carefully.;Underline the main idea.;Note two or three key facts.;Write a short summary in your own words.|Summary process.
+        O|Put the three-part answer in order.|Yes, I really like my city.;It's green and peaceful.;For example, there's a beautiful lake near my house.|Answer, reason, example.
+        O|Put the notice in order.|NOTICE: LIFT NOT WORKING;The lift in Block B will not work on Monday.;Engineers will repair it from 9 am to 5 pm.;Please use the stairs.;We are sorry for any inconvenience.|Title, what, when, action, apology.
+        M|Which is the best topic sentence for a paragraph about online learning?|Online learning has many advantages for busy people.|I watched a video yesterday.|My laptop is new.|Main idea.
+        M|Which sentence gives an example?|For example, I learned to cook from online videos.|Online learning is useful.|In conclusion, it's good.|For example.
+        M|Which linker adds a similar idea?|Also|However|So|Also = addition.
+        M|Which is the best way to end a complaint email?|I look forward to hearing from you.|See you soon!|Lots of love.|Formal ending.
+        M|Which sentence states a problem?|There aren't enough buses in the evening.|The council should add more buses.|If there are more buses, people will be happy.|A problem describes what's wrong.
+        M|Which phrase introduces a final opinion?|Overall,|For example,|First,|Overall = in general.
+        M|What comes first in a biography?|When and where the person was born|What they achieved last year|Your opinion|Time order.
+        M|Which sentence is a good opening for a story?|One rainy evening, I was walking home from work.|In the end, I was happy.|That's why I love rain.|Setting first.
+        M|Which sentence asks for a reply politely?|Please let me know if this date is OK.|Reply now.|You must answer.|let me know.
+        M|Which is the best order for instructions?|First, next, then, finally|Finally, first, then, next|Then, finally, first, next|Sequence words.
+        M|Which sentence shows a result?|It was raining, so we stayed inside.|It was raining.|Because it was raining.|so = result.
+        M|Which sentence shows the other side of an argument?|Some people say exams are stressful.|I think exams are useful.|Exams are in March.|Some people say...
+        M|Which detail does NOT support 'My grandmother is very generous'?|She has grey hair.|She gives food to her neighbours.|She helps poor students with their fees.|Appearance doesn't show generosity.
+        M|In an informal email, which opening is best?|Hi Sita,|Dear Sir or Madam,|To whom it may concern,|Informal opening.
+        M|Which sentence offers help in a message?|Let me know if I can help.|I'm busy.|Goodbye.|Offering help.
+        M|Which sentence is the best conclusion for a text about a trip?|It was a trip I'll never forget.|We left at six.|The hotel had a pool.|Final thought.
+        M|Which sentence makes a choice with a reason?|I'll take the train because it's more comfortable.|The train is fast.|Both are good.|Choice + because.
         P|Write an email to a friend inviting them to a weekend trip. Include where, when and what to bring.|Hi Ravi, we're going to Ananthagiri Hills on Saturday. We'll leave at six in the morning by car. Please bring comfortable shoes, water and a jacket. Let me know by Thursday if you can come!|30|when:saturday,sunday,morning,at
         P|Write a short story about a day when something went wrong. Use first, then and in the end.|Last Monday was terrible. First, I woke up late. Then I missed the bus and had to walk. When I arrived, the meeting had started. In the end, my manager laughed and said it was OK.|30|order:first,then,in the end
         P|Write a paragraph describing your favourite place in your town. Start with a topic sentence.|The lake near my house is my favourite place. It's quiet and green, and there are lots of birds. In the evenings, I walk around it with my family. It helps me relax after a busy day.|30
@@ -220,6 +290,12 @@ internal object A2ExamSkills {
         Q|The tour starts at nine. Please be at the main gate ten minutes early.|What time should people be at the gate?|8:50|9:00|9:10|Ten minutes before nine.
         Q|This laptop is lighter, but that one has a bigger screen and a longer battery life.|What is better about 'that one'?|Bigger screen and longer battery|It's lighter|It's cheaper|'a bigger screen and a longer battery life'.
         Q|We're out of sugar. — I'll get some. I'm going to the shop anyway.|What will the second speaker do?|Buy sugar|Make tea|Stay at home|'I'll get some.'
+        L|The restaurant opens at half past six in the evening.|The restaurant opens at half past ___.|six;6|Listen for the time.
+        L|My brother is studying engineering in Bengaluru.|My brother is studying ___ in Bengaluru.|engineering|Listen for the subject.
+        Q|Could you bring the bill, please? — Of course. Cash or card? — Card, please.|How will the customer pay?|By card|In cash|By UPI|'Card, please.'
+        Q|The sale ends on Sunday, so hurry! Everything is half price.|When does the sale end?|On Sunday|On Saturday|Next week|'The sale ends on Sunday'.
+        D|I'm afraid the air conditioner isn't working.
+        D|Have you ever been to Kerala?
         D|I've been waiting here for twenty minutes.
         D|Could you tell me where the nearest bank is?
         D|If it rains tomorrow, we'll stay at home.

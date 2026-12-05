@@ -37,6 +37,16 @@ already build on CI.
   messages, notices, emails, timetables, adverts), about 2,500 hand-written A1 exercises (plus about 1,600 template vocabulary exercises),
   unlimited generated grammar drills (Learn → Grammar drills) and a separate A1 examination bank
   (about 230 items and 4 texts that never appear in lessons) used by the A1 stage examination.
+* **Deep A2 stage (separate from A1, unlocked by passing the A1 stage examination):**
+  * Grammar: 65 topics (59 detailed topics plus 6 overviews), about 2,200 hand-written exercises (35–40 per topic), plus A2 grammar drills. A2 grammar only, no B1/B2 grammar.
+  * Vocabulary: about 1,300 words and 700 phrases in topics, with examples, collocations, synonyms, opposites and usage.
+  * Reading: 100 new texts (120–200 words) with 5 questions each.
+  * Listening: 60 lessons and 25 listening-only pronunciation lessons, read by the phone's offline voice.
+  * Real-life English: 60 situations (work, services, travel, health, home, social life).
+  * Writing: 50 assignments (messages, formal emails, descriptions, stories, reviews, opinions), each with a model, a plan, phrases and checked writing tasks.
+  * Sentence Construction: 16 A2 steps. Organizing Thoughts: 14 A2 steps.
+  * Exams: a separate A2 exam bank (about 330 items and 10 texts that never appear in lessons), 10 fixed mock examinations in the stage-exam format, a vocabulary test and a grammar mastery test (Progress → Assessments).
+  * In total, more than 5,000 hand-written A2 exercises. Finished A2 lessons feed spaced-repetition revision automatically (your mistakes, the grammar rules you studied and the words you learned).
 * **Module A, Sentence Construction:** the 10-step progression. Basic sentence → subject/predicate →
   agreement → objects/complements → expansion → transformation → compound → complex → advanced →
   natural expression.
@@ -55,7 +65,7 @@ already build on CI.
   directions, tickets, hotel, doctor, phone, not understanding, first day at work, invitations, bank
   and forms). Each has key phrases, a model dialogue, a politeness tip, listening, phrase choice,
   correction, ordering a dialogue and a short writing task (about 200 exercises).
-* **Module F, Listening:** 8 built-in A1 listening lessons (about 110 exercises: dictation, listen
+* **Module F, Listening:** 8 built-in A1 listening lessons (plus the A2 lessons above) (about 110 exercises: dictation, listen
   and fill the gap, listen and answer). They are read aloud by the phone's own **offline text-to-speech**
   voice — no recordings ship with the app, nothing is recorded and nothing goes online. If the phone
   has no English voice, the app links to the voice settings. You can also import your own audio: the
