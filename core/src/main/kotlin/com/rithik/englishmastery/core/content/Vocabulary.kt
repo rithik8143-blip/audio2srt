@@ -120,7 +120,7 @@ internal object VocabularyContent {
     }
 
     /** Every word: the original mixed sets plus the A1 topic sets. */
-    val words: List<VocabWord> = baseWords + com.rithik.englishmastery.core.content.a1.A1Vocabulary.words
+    val words: List<VocabWord> = baseWords + com.rithik.englishmastery.core.content.a1.A1Vocabulary.words + com.rithik.englishmastery.core.content.a2.A2Vocabulary.words
 
     /**
      * Lessons with context-based exercises generated from the entries. Mixed sets keep their original
@@ -224,6 +224,11 @@ internal object VocabularyContent {
     /** Common inflected forms, so 'decided' counts as using 'decide'. */
     fun forms(word: String): List<String> {
         val w = word.lowercase()
+        // Phrases ("look for", "make a mistake"): inflect the first word and keep the rest.
+        if (w.contains(' ')) {
+            val first = w.substringBefore(' '); val rest = w.substringAfter(' ')
+            return (forms(first).map { "$it $rest" } + w).distinct()
+        }
         val out = mutableSetOf(w, w + "s", w + "es", w + "ed", w + "d", w + "ing", w + "ly")
         if (w.endsWith("e")) { out += w.dropLast(1) + "ing"; out += w.dropLast(1) + "ion" }
         if (w.endsWith("y")) { out += w.dropLast(1) + "ies"; out += w.dropLast(1) + "ied"; out += w.dropLast(1) + "ily" }

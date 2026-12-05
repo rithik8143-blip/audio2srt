@@ -1,0 +1,11 @@
+package com.rithik.englishmastery.core.content.a2
+
+import com.rithik.englishmastery.core.content.a1.A1Vocabulary
+import com.rithik.englishmastery.core.model.CefrLevel
+import com.rithik.englishmastery.core.model.VocabWord
+
+/** The A2 word and phrase list, grouped into topics (same line format as A1). */
+internal object A2Vocabulary {
+    val topics = A2Words1.topics
+    val words: List<VocabWord> = A1Vocabulary.parse(topics, CefrLevel.A2)
+}

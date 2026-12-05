@@ -143,7 +143,9 @@ class ContentValidationTest {
     @Test
     fun vocabularyExamplesContainTheWord() {
         for (w in data.vocabulary) {
-            assertTrue("${w.word}: example lacks the word", TextTools.words(w.example).any { it.startsWith(w.word.lowercase()) })
+            val ok = if (w.word.contains(' ')) w.example.lowercase().contains(w.word.lowercase())
+                else TextTools.words(w.example).any { it.startsWith(w.word.lowercase()) }
+            assertTrue("${w.word}: example lacks the word", ok)
             assertTrue("${w.word}: no collocations", w.collocations.isNotEmpty())
         }
     }

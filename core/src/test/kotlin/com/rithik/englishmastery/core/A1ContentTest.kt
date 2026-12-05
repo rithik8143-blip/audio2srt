@@ -134,6 +134,14 @@ class A1ContentTest {
     }
 
     @Test
+    fun a2VocabularyIsUniqueAndTopical() {
+        val all = data.vocabulary.map { it.word.lowercase() }
+        assertEquals("duplicate words: ${all.groupBy { it }.filter { it.value.size > 1 }.keys}", all.size, all.toSet().size)
+        val a2 = data.vocabulary.filter { it.level == CefrLevel.A2 && it.topic.isNotEmpty() }
+        assertTrue("A2 topic words: ${a2.size}", a2.size >= 150)
+    }
+
+    @Test
     fun mixedDrillsAreFreshEachTime() {
         val a = DrillGenerator.generate(null, 10, 1L).map { it.prompt }
         val b = DrillGenerator.generate(null, 10, 2L).map { it.prompt }
