@@ -148,8 +148,10 @@ object ErrorPatterns {
             val art = m.groupValues[1]; val w = m.groupValues[2]; val lw = w.lowercase()
             if (w.length < 2 || w.all { it.isUpperCase() || !it.isLetter() } || lw.startsWith("x-")) return@Rule null
             if (lw in setOf("is", "and", "or", "of", "in", "on", "at", "to", "for", "as", "was", "are", "it", "if", "an", "the")) return@Rule null
-            val vowelSound = (lw[0] in "aeiou" && VOWEL_LETTER_CONSONANT_SOUND.none { lw.startsWith(it) }) ||
-                SILENT_H.any { lw.startsWith(it) }
+            // A single letter + hyphen is said as the letter's name: a U-turn, a T-shirt, an X-ray, an SMS-style...
+            val letterName = w.length > 2 && w[1] == '-' && w[0].isLetter()
+            val vowelSound = if (letterName) w[0].uppercaseChar() in "AEFHILMNORSX" else
+                (lw[0] in "aeiou" && VOWEL_LETTER_CONSONANT_SOUND.none { lw.startsWith(it) }) || SILENT_H.any { lw.startsWith(it) }
             when {
                 art.equals("a", true) && vowelSound -> keepCase(art, "an") + " " + w to
                     "Use 'an' before a word that starts with a vowel sound: 'an $lw'."
