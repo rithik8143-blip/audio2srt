@@ -90,6 +90,8 @@ internal object ReadingContent {
             mcq("Why were forty replies 'a surprise' to Ramesh?", listOf("He didn't expect so many people to share his problem.", "He didn't want any replies.", "The newspaper didn't print his letter."), 0, "Inference from 'to his surprise'.")
             order("Put the events in order.", listOf("The library announced earlier closing.", "Ramesh wrote to the newspaper.", "People proposed a volunteer plan.", "The council agreed to a trial.", "The evening opening became permanent."), "Follow the order of the story.")
             mcq("What is the message of the story?", listOf("People with a shared problem can solve it together.", "Libraries should close early.", "Factories are boring."), 0, "The solution came from collective action.")
+            mcq("What did the council agree to pay for?", listOf("The electricity", "The volunteers' wages", "New books"), 0, "'if the council paid for the electricity'.")
+            mcq("How long was the first trial?", listOf("Three months", "Two years", "Three evenings"), 0, "'The council agreed to a three-month trial.'")
         },
         passage("b2-misinfo", B2, "Why False News Travels Fast", "Informational article", CRITICAL_THINKING, """
             A widely cited analysis of social media found that false stories spread further and faster than true ones. Surprisingly, automated accounts were not the main reason; ordinary users were.
