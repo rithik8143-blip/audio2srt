@@ -319,7 +319,7 @@ internal object B1GrammarModals1 {
             C|It's raining. Take an umbrella.|It's raining, so you ought to take an umbrella.;You ought to take an umbrella because it's raining.|ought to.
             C|The food is cold. They should heat it.|The food is cold, so they ought to heat it.;They ought to heat the food because it's cold.|ought to.
             C|I left at five. I will probably arrive at seven.|I left at five, so I ought to arrive at seven.;I left at five, so I ought to be there at seven.|probability → ought to.
-            O|Put the advice in order.|You look exhausted.;You ought to take a few days off.;You ought not to check work emails at night.;And you really ought to get more sleep.|Problem, then three pieces of advice.
+            O|Put the advice in order.|You've been working too hard lately.;You ought to take a few days off.;You ought not to check work emails at night.;And you really ought to get more sleep.|Problem, then three pieces of advice.
             W|A friend wants to get fit. Give three pieces of advice with ought to and ought not to.|You ought to walk every morning. You ought to eat more vegetables. You ought not to drink so many fizzy drinks.|18
             W|Write two sentences about things people in your city ought to do.|People ought to use public transport more. They ought not to throw rubbish in the river.|14
             F|Everyone ___ to learn basic first aid.|ought|ought to.

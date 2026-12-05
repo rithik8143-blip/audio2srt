@@ -113,7 +113,7 @@ internal object B1GrammarModals2 {
             F|Would you mind if I ___ (leave) a bit early today?|left|Would you mind if I + past (more polite).
             F|Would you mind ___ (help) me with this box?|helping|mind + -ing.
             F|Do you mind if we ___ (start) the meeting now?|start|if + present.
-            X|Would you mind to close the door?|Would you mind closing the door?|mind + -ing.
+            X|Would you mind to switch off the light?|Would you mind switching off the light?|mind + -ing.
             X|Do you mind if I will use your phone?|Do you mind if I use your phone?|if + present.
             X|Would you mind open the window?|Would you mind opening the window?|mind + -ing.
             X|Do you mind if I borrowing your pen?|Do you mind if I borrow your pen?|if I + present.
@@ -222,7 +222,7 @@ internal object B1GrammarModals2 {
             C|You've lived here for ten years. I'm sure you aren't lost.|You can't be lost because you've lived here for ten years.;You've lived here for ten years, so you can't be lost.|can't.
             O|Put the conversation in order.|Is that Priya over there?;It can't be. She's in Mumbai.;But it looks just like her.;It must be her sister, then.|Question, can't, doubt, must.
             W|Write three deductions about a person you see in a photo with must and can't.|He must be a doctor — he's wearing a white coat. He can't be very old. He must be busy.|16
-            W|Your friend says the cinema ticket costs 2,000 rupees. Write two reactions with 'can't'.|That can't be right! It can't cost that much.|10
+            W|Your friend says the cinema ticket costs 2,000 rupees. Write two reactions with 'can't'.|That can't be right! It can't cost that much.|8
             F|You ___ be tired. You slept for ten hours!|can't;cannot|Sure not → can't.
             X|This mustn't be the right road. It isn't on the map.|This can't be the right road. It isn't on the map.;This cannot be the right road. It isn't on the map.|Sure not → can't.
             M|Choose the correct sentence.|It can't be lunchtime already!|It can't is lunchtime already!|It mustn't be lunchtime already!|can't + be.
@@ -235,7 +235,7 @@ internal object B1GrammarModals2 {
             F|The keys ___ be in your other bag. Have a look.|might;may;could|Possibility.
             F|I'm not sure, but this ___ be the answer.|might;may;could|Possibility.
             F|He ___ not know about the meeting. Tell him.|might;may|might not / may not.
-            F|Take an umbrella. It ___ rain later.|might;may;could|Possibility.
+            F|Bring a jacket. It ___ get cold tonight.|might;may;could|Possibility.
             F|She may ___ (be) at home now, or she may still be at work.|be|may + be.
             F|That noise ___ be the neighbours' TV.|might;may;could|Possibility.
             F|They ___ not be at home. The house looks dark.|might;may|might not / may not.
