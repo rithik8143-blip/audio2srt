@@ -157,8 +157,8 @@ internal object B1Writing2 {
             listOf("I owe you an apology.", "I shouldn't have…", "I can see now that…", "I'm really sorry that…", "Can I … to make it up to you?"), """
             M|Which sentence takes responsibility?|I shouldn't have made that joke in front of everyone.|You were too sensitive.|Everyone makes jokes.|Accept what you did wrong.
             M|Which sentence shows you understand their feelings?|I can see now that it was unkind, and I'm sorry I embarrassed you.|It wasn't a big deal.|You'll forget it.|Recognise their feelings.
-            F|I ___ you an apology.|owe|'owe someone an apology'.
-            F|I shouldn't ___ said that.|have|should/shouldn't have + past participle.
+            F|After what happened on Friday, I think I ___ you an apology.|owe|'owe someone an apology'.
+            F|I shouldn't ___ laughed at your haircut.|have|should/shouldn't have + past participle.
             X|I'm sorry that I have embarrassed you yesterday.|I'm sorry that I embarrassed you yesterday.|Past simple with 'yesterday'.
             O|Put the apology in order.|Hi Karan,;I'm really sorry I missed your match on Sunday.;I should have told you earlier that I couldn't come.;Can I come to the next one?;See you soon, Dev|Greeting, apology, responsibility, offer, ending.
             P|Write an apology message (5–7 sentences) to a friend after you forgot their birthday. Take responsibility and suggest a way to make it up.|Hi Neha, I owe you a big apology. I completely forgot your birthday yesterday, and I feel terrible. I should have put it in my calendar. I know how much birthdays mean to you, and I'm really sorry I let you down. Can I take you out for dinner this weekend to make it up to you? Love, Sara|50
