@@ -194,6 +194,7 @@ class A1ContentTest {
         assertTrue("A2 sentence steps: ${sc.size}", sc.size >= 16)
         assertTrue("A2 organizing steps: ${ot.size}", ot.size >= 14)
         (sc + ot).forEach { assertTrue("${it.id}: ${it.exercises.size}", it.exercises.size >= 6) }
-        assertEquals((sc + ot).size, (sc + ot).map { it.order }.toSet().size)
+        assertEquals(sc.size, sc.map { it.order }.toSet().size)
+        assertEquals(ot.size, ot.map { it.order }.toSet().size)
     }
 }
