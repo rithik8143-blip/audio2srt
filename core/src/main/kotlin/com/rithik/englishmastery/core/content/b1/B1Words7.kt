@@ -56,7 +56,7 @@ internal object B1Words7 {
             detective|noun|a police officer who finds out who committed crimes|The detective solved the case.|a private detective|investigator|—|detect|—
             investigate|verb|to try to find out the facts about something|The police will investigate the robbery.|investigate a crime; investigate a complaint|look into, examine|—|investigation|—
             investigation|noun|an official examination to find the facts|There will be an investigation into the accident.|an investigation into; under investigation|inquiry|—|investigate|—
-            suspect|noun|a person the police think may have done a crime|The police arrested two suspects.|a murder suspect; the main suspect|accused|—|suspect (verb), suspicious|Stress: SUS-pect (noun), sus-PECT (verb).
+            suspect|noun|a person the police think committed a crime|The police arrested two suspects.|a murder suspect; the main suspect|accused|—|suspect (verb), suspicious|Stress: SUS-pect (noun), sus-PECT (verb).
             jury|noun|a group of people who decide if someone is guilty|The jury found him not guilty.|serve on a jury|—|—|juror|—
             trial|noun|the process in court to decide if someone is guilty|The trial will start next month.|on trial; a fair trial|court case, hearing|—|try|Also: a test of something.
             sentence|noun|the punishment a judge gives|He received a sentence of five years.|a prison sentence; a life sentence|punishment|—|sentence (verb)|Also: a group of words.
