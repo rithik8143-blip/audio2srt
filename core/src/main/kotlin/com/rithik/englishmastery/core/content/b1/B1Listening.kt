@@ -36,7 +36,7 @@ internal object B1Listening {
             }
         }
 
-    val listening: List<A2Listen> = B1Listening1.all + B1Listening2.all + B1Listening3.all + B1Listening4.all + B1Listening5.all + B1Listening6.all
+    val listening: List<A2Listen> = B1Listening1.all + B1Listening2.all + B1Listening3.all + B1Listening4.all + B1Listening5.all + B1Listening6.all + B1Listening7.all
 
     val pronunciation: List<A2Listen> = emptyList()
 
