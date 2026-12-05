@@ -39,7 +39,7 @@ internal object A2Words7 {
             workplace|noun|the place where you work|Safety in the workplace is important.|workplace|office|—|—|—
             qualified|adjective|having passed the exams for a job|She is a qualified nurse.|highly qualified|trained|unqualified|qualification|—
             experienced|adjective|having a lot of experience|We need an experienced driver.|very experienced|—|inexperienced|experience|—
-            responsibility|noun|something you must take care of|Looking after the children is my responsibility.|take responsibility|duty|—|responsible|—
+            responsibility|noun|something you must take care of|It is my responsibility to look after the children.|take responsibility|duty|—|responsible|—
             successful|adjective|achieving what you wanted|He runs a successful business.|very successful|—|unsuccessful|success|—
             success|noun|achieving what you wanted|The party was a big success.|a great success|—|failure|succeed|—
         """.trimIndent()),
