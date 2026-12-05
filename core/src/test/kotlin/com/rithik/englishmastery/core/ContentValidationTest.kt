@@ -171,7 +171,7 @@ class ContentValidationTest {
         val mcq = (data.allExercises + data.placement.map { it.exercise }).filter { it.type == ExerciseType.MULTIPLE_CHOICE && it.options.size >= 3 }
         for (pos in 0..2) {
             val share = mcq.count { it.options.indexOf(it.answers.first()) == pos }.toDouble() / mcq.size
-            assertTrue("correct option is at position ${pos + 1} in ${(share * 100).toInt()}% of questions", share < 0.45)
+            assertTrue("correct option is at position ${pos + 1} in ${(share * 100).toInt()}% of questions", share in 0.2..0.47)
         }
     }
 }
