@@ -32,7 +32,7 @@ internal object B1Situations8 {
             Q|I see what you mean about cost, but if we don't invest in better buses, more people will drive, and traffic will get worse for everyone.|What is the speaker's main argument?|Without better buses, traffic will get worse.|Buses are too expensive.|People should stop driving.|'if we don't invest in better buses… traffic will get worse'.
             Q|We've talked a lot about the problems. Could we come back to the main question — what can we actually do this year?|What does the speaker want?|To return to the main question and find actions|To end the discussion|To talk more about problems|'Could we come back to the main question'.
             D|I'd like to add to what Riya said.
-            W|Write your opinion on the question 'Should students wear school uniforms?' Give two reasons.|In my opinion, students should wear uniforms. Firstly, uniforms make everyone equal, so nobody feels bad about their clothes. Secondly, they save time in the morning, because students don't have to choose what to wear.|35
+            W|Write your opinion on the question 'Should students wear school uniforms?' Give two reasons.|In my opinion, students should wear uniforms. Firstly, uniforms make everyone equal, so nobody feels bad about their clothes. Secondly, they save time in the morning, because students don't have to choose what to wear.|29
             """),
         A2Situation("polite-debate", "Arguing your point politely", "Disagree firmly but respectfully with evidence",
             listOf("I see your point, but the evidence suggests… | Using evidence", "That may be true in some cases, but… | Partly agreeing",
@@ -60,7 +60,7 @@ internal object B1Situations8 {
             Q|You say cars are necessary in villages, and I agree. But in big cities, we have buses and metros, so we should use them more.|What does the speaker agree with?|Cars are necessary in villages.|Cars should be banned everywhere.|Buses are bad.|'You say cars are necessary in villages, and I agree.'
             Q|I'm not sure that's completely fair. Not all young people spend all day on their phones. My brother volunteers every weekend.|Why does the speaker mention her brother?|As an example against a generalisation|To complain about him|To show he uses his phone a lot|'Not all young people spend all day on their phones.'
             D|That may be true in some cases, but not in all.
-            W|Write a polite reply disagreeing with this opinion: 'Online shopping is better than shopping in real shops.' Partly agree and give an example.|That may be true for some things, like books, but I don't completely agree. In real shops, you can try clothes on and get advice. For example, last month I bought shoes online, and they didn't fit, so I had to send them back.|40
+            W|Write a polite reply disagreeing with this opinion: 'Online shopping is better than shopping in real shops.' Partly agree and give an example.|That may be true for some things, like books, but I don't completely agree. In real shops, you can try clothes on and get advice. For example, last month I bought shoes online, and they didn't fit, so I had to send them back.|37
             """),
         A2Situation("clarifying", "Asking for clarification", "Check understanding when something isn't clear",
             listOf("Sorry, could you explain what you mean by…? | Asking about a word or idea", "Just to check, are you saying that…? | Checking your understanding",
@@ -91,7 +91,7 @@ internal object B1Situations8 {
             Q|Just to check: are you saying I should send the report to the client directly, not to you first? — No, sorry, send it to me first, and I'll forward it.|What should the speaker do with the report?|Send it to the manager first|Send it directly to the client|Not send it|'send it to me first, and I'll forward it'.
             Q|By 'flexible hours', I mean you can start any time between eight and ten, as long as you work eight hours.|What does 'flexible hours' mean here?|Starting between eight and ten and working eight hours|Working only four hours|Working at weekends|'you can start any time between eight and ten'.
             D|Just to check, are you saying that we need to finish by Friday?
-            W|Write a short email asking a teacher or manager to clarify an instruction you didn't understand.|Dear Ms Rao, thank you for the instructions for the project. I just wanted to check one thing: when you say the report should be 'brief', do you mean one page or two pages? Thank you, Neha|35
+            W|Write a short email asking a teacher or manager to clarify an instruction you didn't understand.|Dear Ms Rao, thank you for the instructions for the project. I just wanted to check one thing: when you say the report should be 'brief', do you mean one page or two pages? Thank you, Neha|31
             """),
         A2Situation("phone-checking", "Making sure a phone call is clear", "Spell, repeat and confirm details on the phone",
             listOf("Could you spell that for me, please? | Asking for spelling", "Was that fifteen or fifty? | Checking numbers",
@@ -122,7 +122,7 @@ internal object B1Situations8 {
             Q|Was that B for Bombay or P for Pune? — B for Bombay. My name is Bhatia.|Which letter does the name start with?|B|P|V|'B for Bombay. My name is Bhatia.'
             Q|The line's breaking up. I'll send you the address by message instead, so you have it in writing.|How will the address be sent?|By message|By post|By email only|'I'll send you the address by message'.
             D|Could you spell that for me, please?
-            W|Write a short confirmation message after a phone call. Include a name, a date, a time and a number of people.|Hi Mr Venkataraman, thank you for your call. This is to confirm your table booking for 15 people on Saturday 12 March at 8 p.m. Please let us know if anything changes. Spice Garden Restaurant|30
+            W|Write a short confirmation message after a phone call. Include a name, a date, a time and a number of people.|Hi Mr Venkataraman, thank you for your call. This is to confirm your table booking for 15 people on Saturday 12 March at 8 p.m. Please let us know if anything changes. Spice Garden Restaurant|29
             """),
         A2Situation("formal-complaint-call", "Making a formal complaint", "Explain a serious problem and what you expect",
             listOf("I'd like to make a formal complaint. | Starting", "On the… I experienced… | Describing the facts",
@@ -151,7 +151,7 @@ internal object B1Situations8 {
             Q|All formal complaints are sent to our customer relations department. They'll contact you within five working days, and we aim to solve every complaint within one month.|When will the customer be contacted?|Within five working days|Within one month|Tomorrow|'They'll contact you within five working days'.
             Q|If you're not happy with our response, you can take your complaint to the consumer court. We'll give you the details in our reply.|What can the customer do if she's not happy with the response?|Take the complaint to the consumer court|Call the police|Nothing|'you can take your complaint to the consumer court'.
             D|I'd like to make a formal complaint about my stay.
-            W|Write a short formal complaint email. Include the date, what happened, the effect and what you expect.|Dear Manager, I would like to make a formal complaint. On 5 March, water leaked into my hotel room and damaged my laptop. This has caused me a great deal of inconvenience, as I lost two days of work. I would expect the hotel to pay for the repair. Regards, Anil Kumar|45
+            W|Write a short formal complaint email. Include the date, what happened, the effect and what you expect.|Dear Manager, I would like to make a formal complaint. On 5 March, water leaked into my hotel room and damaged my laptop. This has caused me a great deal of inconvenience, as I lost two days of work. I would expect the hotel to pay for the repair. Regards, Anil Kumar|44
             """),
         A2Situation("telling-anecdote", "Telling a story to friends", "Tell a short story so people want to listen",
             listOf("You'll never guess what happened to me yesterday. | Starting the story", "So, I was… when suddenly… | Setting the scene",
@@ -182,7 +182,7 @@ internal object B1Situations8 {
             Q|I was so nervous before my driving test that I got into the examiner's car instead of the test car. He just laughed and said, 'Well, at least you're confident!'|What mistake did the speaker make?|She got into the examiner's own car.|She forgot her licence.|She drove into a wall.|'I got into the examiner's car instead of the test car'.
             Q|We were lost for two hours before we finally found a small café. The owner gave us free tea and drew us a map on a napkin.|How did the owner help?|He gave them free tea and drew a map.|He drove them home.|He called a taxi.|'gave us free tea and drew us a map on a napkin'.
             D|I was waiting for the bus when suddenly a car stopped next to me.
-            W|Write a short story (4–5 sentences) about something surprising that happened to you. Use 'when suddenly' and 'in the end'.|Last month I was walking in the park when suddenly a small dog ran up to me. It had no owner, so I took it to a vet nearby. The vet found the owner's number on its collar. In the end, the owner was so grateful that she invited me for dinner.|45
+            W|Write a short story (4–5 sentences) about something surprising that happened to you. Use 'when suddenly' and 'in the end'.|Last month I was walking in the park when suddenly a small dog ran up to me. It had no owner, so I took it to a vet nearby. The vet found the owner's number on its collar. In the end, the owner was so grateful that she invited me for dinner.|44
             """),
         A2Situation("explaining-process", "Explaining how to do something", "Give clear steps and check understanding",
             listOf("First of all, you need to… | Starting the steps", "Once you've done that, … | Linking steps",
@@ -239,7 +239,7 @@ internal object B1Situations8 {
             Q|The bus stop is in front of the hospital, but be careful — there are two hospitals on this road. You need the government hospital, the big white one.|Which hospital should the visitor look for?|The big white government hospital|The private hospital|Any hospital|'You need the government hospital, the big white one.'
             Q|It's much easier to take an auto from here. Tell the driver 'Lal Bagh west gate' — everyone knows it. It should cost about eighty rupees.|What does the local suggest?|Taking an auto to the west gate|Walking|Taking the metro|'It's much easier to take an auto from here.'
             D|If you reach the river, you've gone too far.
-            W|Write directions from your home to a nearby shop or park using at least two landmarks.|Turn right out of my building and walk past the bakery. At the big banyan tree, turn left. Keep going until you see a blue gate. The park is behind it, opposite the post office.|30
+            W|Write directions from your home to a nearby shop or park using at least two landmarks.|Turn right out of my building and walk past the bakery. At the big banyan tree, turn left. Keep going until you see a blue gate. The park is behind it, opposite the post office.|29
             """),
         A2Situation("making-toast", "Giving a short speech at a celebration", "Thank people, share a memory and end with good wishes",
             listOf("Could I have everyone's attention for a moment? | Getting attention", "I'd like to say a few words about… | Introducing your speech",
@@ -295,7 +295,7 @@ internal object B1Situations8 {
             Q|Sorry, Rahul, you're on mute. … That's better. We can hear you now. Go ahead.|What was the problem?|Rahul was on mute.|Rahul's camera was off.|Rahul was late.|'Rahul, you're on mute'.
             Q|We've got ten minutes left. Let's finish the budget, and we'll discuss the design at Thursday's meeting.|When will they discuss the design?|At Thursday's meeting|Now|Tomorrow morning|'we'll discuss the design at Thursday's meeting'.
             D|The aim of today's meeting is to plan the product launch.
-            W|Write a short message to your team after an online meeting: summarise two decisions and the next step.|Hi team, thanks for today's meeting. To sum up: the social media campaign will start on 1 June, and the budget has been approved. Next step: Priya will share the design ideas by Friday. Asha|35
+            W|Write a short message to your team after an online meeting: summarise two decisions and the next step.|Hi team, thanks for today's meeting. To sum up: the social media campaign will start on 1 June, and the budget has been approved. Next step: Priya will share the design ideas by Friday. Asha|29
             """),
     )
 }

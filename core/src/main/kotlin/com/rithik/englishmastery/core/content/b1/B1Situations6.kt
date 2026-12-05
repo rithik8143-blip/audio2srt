@@ -32,7 +32,7 @@ internal object B1Situations6 {
             Q|The repair will cost about two thousand rupees per flat. If everyone agrees, we can collect the money this month and start next month.|When could the repair start?|Next month|This week|Next year|'we can collect the money this month and start next month'.
             Q|Thank you for the suggestion. Before we vote, I think we need more information about the cost. Could Mr Rao get three quotes by our next meeting?|What does the secretary want before voting?|More information about the cost|Everyone's phone numbers|A new secretary|'we need more information about the cost'.
             D|I'd like to raise an issue that affects all of us.
-            W|Write a short message to your residents' group about a problem in the building and suggest a solution.|Dear neighbours, I've noticed that the lift has been broken several times this month, and it's very difficult for older residents. What if we asked the company for a full service instead of small repairs? Could we discuss this at Sunday's meeting? Thanks, Anita (Flat 302)|40
+            W|Write a short message to your residents' group about a problem in the building and suggest a solution.|Dear neighbours, I've noticed that the lift has been broken several times this month, and it's very difficult for older residents. What if we asked the company for a full service instead of small repairs? Could we discuss this at Sunday's meeting? Thanks, Anita (Flat 302)|39
             """),
         A2Situation("community-event", "Organising a community event", "Plan tasks, dates and responsibilities with neighbours",
             listOf("We're thinking of organising a street party for Diwali. | Introducing the plan", "Would anyone be interested in helping? | Asking for help",
@@ -60,7 +60,7 @@ internal object B1Situations6 {
             Q|The council says we can use the park, but we must finish by eight and clean up afterwards. We also need to keep music at a low volume.|Which condition does the council give?|Finish by eight and clean up|Pay a large fee|Invite the mayor|'we must finish by eight and clean up afterwards'.
             Q|So far, twenty families have said they're coming, and eight people have offered to cook. We still need someone to bring tables and chairs.|What is still needed?|Someone to bring tables and chairs|More cooks|More families|'We still need someone to bring tables and chairs.'
             D|Could you be in charge of collecting the gloves and bags?
-            W|Write a short message to neighbours inviting them to help with a community event. Include what, when and how they can help.|Hi everyone, we're organising a cleanliness drive in Green Park on Sunday 12 March from 8 to 11 a.m. We need volunteers to collect rubbish, make posters and bring water. If you'd like to help, please reply by Thursday. Thanks, Meena|40
+            W|Write a short message to neighbours inviting them to help with a community event. Include what, when and how they can help.|Hi everyone, we're organising a cleanliness drive in Green Park on Sunday 12 March from 8 to 11 a.m. We need volunteers to collect rubbish, make posters and bring water. If you'd like to help, please reply by Thursday. Thanks, Meena|34
             """),
         A2Situation("renovation", "Dealing with a builder", "Discuss work, prices and delays",
             listOf("Could you give me a quote for the work? | Asking for a price", "How long will the job take? | Asking about time",
@@ -90,7 +90,7 @@ internal object B1Situations6 {
             Q|We found a water leak behind the wall. We need to fix it before we can put the tiles on. It'll cost an extra five thousand and add two days.|Why will the job take longer?|They found a water leak.|The builder is ill.|The tiles are the wrong colour.|'We found a water leak behind the wall.'
             Q|I'll need half the money before we start, to buy materials, and the other half when the job is finished.|When must the owner pay the second half?|When the job is finished|Before they start|After one week|'the other half when the job is finished'.
             D|The work was supposed to be finished last week.
-            W|Write a short message to a builder about a delay and a problem with the quality of the work.|Hello Mr Singh, the bathroom work was supposed to be finished on Friday, but it's still not complete. Also, the tiles near the shower are not straight. Could you fix this by Wednesday? I'll pay the rest when the work is finished. Thanks, Priya|40
+            W|Write a short message to a builder about a delay and a problem with the quality of the work.|Hello Mr Singh, the bathroom work was supposed to be finished on Friday, but it's still not complete. Also, the tiles near the shower are not straight. Could you fix this by Wednesday? I'll pay the rest when the work is finished. Thanks, Priya|37
             """),
         A2Situation("parking-dispute", "A disagreement with a neighbour about parking", "Solve a conflict without making it worse",
             listOf("Sorry to bother you, but I think you've parked in my space. | Starting politely", "I need to leave early for work. | Explaining your need",
@@ -118,7 +118,7 @@ internal object B1Situations6 {
             Q|My guests will be here until Sunday. Would it be OK if they parked in your space during the day while you're at work? They'll move by six.|What does the neighbour ask?|If her guests can use the space during the day|If she can buy the space|If he can move to another flat|'Would it be OK if they parked in your space during the day'.
             Q|The committee has decided to paint flat numbers on each space and put up a sign for visitor parking near the gate.|What has the committee decided?|To paint numbers and add a visitor sign|To ban visitors|To charge for parking|'paint flat numbers on each space and put up a sign for visitor parking'.
             D|Sorry to bother you, but I think you've parked in my space.
-            W|Write a friendly note to leave on a neighbour's car that is parked in your space.|Hello! I'm sorry to bother you, but this is the space for flat 12, and I need to leave at seven tomorrow for work. Could you move your car tonight? If you need the space sometimes, please message me on 98450 12345. Thanks, Kiran|40
+            W|Write a friendly note to leave on a neighbour's car that is parked in your space.|Hello! I'm sorry to bother you, but this is the space for flat 12, and I need to leave at seven tomorrow for work. Could you move your car tonight? If you need the space sometimes, please message me on 98450 12345. Thanks, Kiran|37
             """),
         A2Situation("lost-pet", "Asking neighbours about a lost pet", "Describe your pet and ask for help",
             listOf("Have you seen a small brown dog around here? | Asking for help", "He's got a white patch on his chest and a red collar. | Describing the pet",
@@ -147,7 +147,7 @@ internal object B1Situations6 {
             Q|I think I saw a dog like that near the school this morning. It was sitting under the bus shelter. I tried to call it, but it ran away.|Where was the dog seen?|Near the school, under the bus shelter|In the market|At the vet's|'near the school… under the bus shelter'.
             Q|Someone brought a brown dog to the clinic last night. He's safe and has eaten. Please bring a photo of him to show he's yours.|What should the owner bring?|A photo of the dog|Money|The dog's food|'Please bring a photo of him'.
             D|He's got a white patch on his chest and a red collar.
-            W|Write a short poster for a lost pet. Include a description, when and where it went missing and how to contact you.|LOST DOG. Bruno is a small brown dog with a white patch on his chest and a red collar with a bell. He went missing on Tuesday evening near Lake Road. He is friendly but may be frightened. Please call 98450 77881. Thank you!|40
+            W|Write a short poster for a lost pet. Include a description, when and where it went missing and how to contact you.|LOST DOG. Bruno is a small brown dog with a white patch on his chest and a red collar with a bell. He went missing on Tuesday evening near Lake Road. He is friendly but may be frightened. Please call 98450 77881. Thank you!|37
             """),
         A2Situation("school-admission", "Asking about school admission", "Ask about places, fees and requirements for a child",
             listOf("We're moving to the area and looking for a school for our daughter. | Explaining the situation", "Do you have any places in Class 3? | Asking about places",
@@ -207,7 +207,7 @@ internal object B1Situations6 {
             Q|Your complaint has been sent to the electricity department. An engineer will inspect the area on Thursday, and you'll get a text message when the work is completed.|How will the caller know the work is done?|By text message|By letter|By email|'you'll get a text message when the work is completed'.
             Q|You can also report problems through the city app. You can upload photos and see the progress of your complaint.|What can people do in the city app?|Upload photos and see progress|Pay their rent|Book a taxi|'You can upload photos and see the progress of your complaint.'
             D|They've been broken for over two weeks.
-            W|Write a short online complaint to your city council about a public problem. Include where, how long and why it matters.|Dear Sir or Madam, I would like to report a broken water pipe on Station Road, opposite the post office. Water has been leaking for ten days, and the road is flooded. It is dangerous for people on motorbikes. Please fix it as soon as possible. Regards, Neha Rao|45
+            W|Write a short online complaint to your city council about a public problem. Include where, how long and why it matters.|Dear Sir or Madam, I would like to report a broken water pipe on Station Road, opposite the post office. Water has been leaking for ten days, and the road is flooded. It is dangerous for people on motorbikes. Please fix it as soon as possible. Regards, Neha Rao|41
             """),
         A2Situation("babysitter", "Giving instructions to a babysitter", "Explain routines, rules and emergencies",
             listOf("They usually have dinner at seven. | Explaining routines", "Please don't let them watch TV after eight. | Giving rules",
@@ -236,7 +236,7 @@ internal object B1Situations6 {
             Q|Arjun sometimes wakes up at night because of bad dreams. If he does, just sit with him for a few minutes and leave the hall light on.|What should the babysitter do if Arjun wakes up?|Sit with him and leave the hall light on|Give him sweets|Call the parents immediately|'just sit with him for a few minutes and leave the hall light on'.
             Q|They're allowed one hour on the tablet after homework, but only educational games, not videos.|What are the children allowed to do on the tablet?|Play educational games for one hour|Watch videos|Use it all evening|'only educational games, not videos'.
             D|Please don't let them watch TV after eight o'clock.
-            W|Write a short note for a babysitter with instructions about food, bedtime and emergencies.|Hi Sara, dinner is in the fridge — just heat it up at seven. Riya is allergic to nuts, so please check everything. Bedtime is 8:30, after a story. If there's a problem, call me on 98450 11223. We'll be back by eleven. Thanks!|40
+            W|Write a short note for a babysitter with instructions about food, bedtime and emergencies.|Hi Sara, dinner is in the fridge — just heat it up at seven. Riya is allergic to nuts, so please check everything. Bedtime is 8:30, after a story. If there's a problem, call me on 98450 11223. We'll be back by eleven. Thanks!|37
             """),
         A2Situation("repair-negotiation", "Choosing between repair options", "Compare options and decide with a technician",
             listOf("What exactly is wrong with it? | Asking for the diagnosis", "Is it worth repairing, or should I buy a new one? | Asking for advice",
@@ -267,7 +267,7 @@ internal object B1Situations6 {
             Q|Repairing the phone would cost almost as much as a new one, and it's an old model, so it might have other problems soon. I'd recommend buying a new one.|What does the technician recommend?|Buying a new phone|Repairing it|Waiting a month|'I'd recommend buying a new one.'
             Q|If you decide to buy a new machine from us, we'll take the old one away for free and give you two thousand rupees off.|What will the shop do if the customer buys a new machine?|Take the old one away and give a discount|Repair the old one for free|Give a free gift|'we'll take the old one away for free and give you two thousand rupees off'.
             D|Is it worth repairing, or should I buy a new one?
-            W|Write a short message to a family member explaining two options for a broken appliance and which one you prefer.|Hi Dad, the washing machine motor is broken. We can repair it for 8,000 rupees, and it should last another three years, or buy a new one for 25,000. I think we should repair it because the rest of the machine is fine. What do you think?|40
+            W|Write a short message to a family member explaining two options for a broken appliance and which one you prefer.|Hi Dad, the washing machine motor is broken. We can repair it for 8,000 rupees, and it should last another three years, or buy a new one for 25,000. I think we should repair it because the rest of the machine is fine. What do you think?|39
             """),
         A2Situation("helping-newcomer", "Helping a new neighbour settle in", "Give useful local information and offer help",
             listOf("Welcome to the building! I'm in flat nine. | Introducing yourself", "If you need anything, just knock. | Offering help",
@@ -296,7 +296,7 @@ internal object B1Situations6 {
             Q|The water supply is turned off every Sunday from ten to twelve for cleaning, so it's a good idea to fill a bucket on Saturday night.|What does the neighbour advise?|Filling a bucket on Saturday night|Not using water on Sunday|Calling the plumber|'it's a good idea to fill a bucket on Saturday night'.
             Q|If you want a reliable electrician, call Mr Das. He's honest and quick, and he doesn't charge too much.|Why does the neighbour recommend Mr Das?|He's honest, quick and not too expensive.|He's her brother.|He lives in the building.|'He's honest and quick, and he doesn't charge too much.'
             D|If you need anything, just knock on my door.
-            W|Write a short welcome note for a new neighbour with two useful tips and an offer of help.|Hi Sophie, welcome to the building! I'm Anita from flat 9. The vegetable market on Station Road is great on Tuesdays, and rubbish is collected every morning at eight. If you need anything, just knock. See you soon!|35
+            W|Write a short welcome note for a new neighbour with two useful tips and an offer of help.|Hi Sophie, welcome to the building! I'm Anita from flat 9. The vegetable market on Station Road is great on Tuesdays, and rubbish is collected every morning at eight. If you need anything, just knock. See you soon!|32
             """),
     )
 }

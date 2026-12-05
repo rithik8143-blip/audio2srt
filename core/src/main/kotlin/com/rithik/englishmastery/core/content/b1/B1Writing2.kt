@@ -21,8 +21,8 @@ internal object B1Writing2 {
             F|I'm really excited, but ___ a bit nervous.|also|Adding a contrasting feeling.
             X|I have got a job and I start it in next month.|I've got a job, and I start next month.|No 'in' before 'next month'.
             O|Put the email in order.|Hi Rahul,;Guess what? I've passed my driving test!;I was so nervous, but everything went well.;How's your new job going?;See you soon, Ankit|Greeting, news, feelings, question, ending.
-            P|Write an informal email (6–8 sentences) to a friend with some personal news (a new job, a move, a course). Say how you feel and ask about them.|Hi Ravi, sorry I haven't written for ages! I've got some big news: I've started a course in photography. I go to class every Saturday, and I'm really enjoying it, although it's harder than I expected. Last week we took photos at the old fort. How are things with you? Are you still playing cricket? Let's meet when you're back in town. Take care, Arjun|60
-            P|Write two sentences describing how you feel about a change in your life.|I'm really excited about moving to a new city, but I'm also a bit nervous. I've never lived on my own before.|20
+            P|Write an informal email (6–8 sentences) to a friend with some personal news (a new job, a move, a course). Say how you feel and ask about them.|Hi Ravi, sorry I haven't written for ages! I've got some big news: I've started a course in photography. I go to class every Saturday, and I'm really enjoying it, although it's harder than I expected. Last week we took photos at the old fort. How are things with you? Are you still playing cricket? Let's meet when you're back in town. Take care, Arjun|55
+            P|Write two sentences describing how you feel about a change in your life.|I'm really excited about moving to a new city, but I'm also a bit nervous. I've never lived on my own before.|18
             """),
         A2Write("advice-email", "Giving advice to a friend", "Reply to a friend's problem with useful suggestions", """
             Hi Kiran,
@@ -42,7 +42,7 @@ internal object B1Writing2 {
             X|You should to take more breaks.|You should take more breaks.|No 'to' after 'should'.
             O|Put the advice email in order.|Hi Zoya,;I'm sorry to hear you're having problems with your flatmate.;If I were you, I'd talk to her calmly.;You could also make a list of house rules together.;Good luck, and let me know how it goes!|Greeting, sympathy, advice 1, advice 2, ending.
             P|Your friend has written to say that they feel lonely in a new city. Write a reply (6–8 sentences) with sympathy and three pieces of advice.|Hi Anil, I'm sorry you're feeling lonely in Pune. Moving to a new city is really hard at first. Why don't you join a club or a sports team? It's a great way to meet people. You could also talk to your colleagues at lunch and suggest going out after work. If I were you, I'd call your family regularly too. I'm sure things will get better soon. Take care, Rohan|60
-            P|Write one piece of advice with a reason, using 'If I were you, I'd…'.|If I were you, I'd talk to your manager about the problem, because she might not know how difficult things are for you.|20
+            P|Write one piece of advice with a reason, using 'If I were you, I'd…'.|If I were you, I'd talk to your manager about the problem, because she might not know how difficult things are for you.|19
             """),
         A2Write("invitation-reply", "Accepting and declining invitations", "Reply warmly to invitations, with reasons and alternatives", """
             Hi Arjun,
@@ -65,8 +65,8 @@ internal object B1Writing2 {
             F|I'm afraid I can't ___ it on Saturday.|make|'make it' = be able to come.
             X|I can't come because I will be in Delhi in that weekend.|I can't come because I'll be in Delhi that weekend.|No 'in' before 'that weekend'.
             O|Put the reply in order.|Hi Lalitha,;Thanks so much for the invitation to your wedding!;I'd love to come.;Is there anything I can help with?;Lots of love, Kavya|Greeting, thanks, acceptance, offer, ending.
-            P|Write two short replies (3–4 sentences each): accept an invitation to a picnic and decline an invitation to a concert, giving a reason and an alternative.|Hi Ravi, thanks for inviting me to the picnic on Sunday! I'd love to come. Can I bring some sandwiches? Hi Meena, thank you for inviting me to the concert. I'm really sorry, but I'm afraid I can't make it, because I have an exam the next day. Could we go to a film next weekend instead?|55
-            P|Write two sentences declining an invitation politely and suggesting another time.|I'm really sorry, but I can't come on Friday because I'm working late. Could we meet on Sunday afternoon instead?|18
+            P|Write two short replies (3–4 sentences each): accept an invitation to a picnic and decline an invitation to a concert, giving a reason and an alternative.|Hi Ravi, thanks for inviting me to the picnic on Sunday! I'd love to come. Can I bring some sandwiches? Hi Meena, thank you for inviting me to the concert. I'm really sorry, but I'm afraid I can't make it, because I have an exam the next day. Could we go to a film next weekend instead?|48
+            P|Write two sentences declining an invitation politely and suggesting another time.|I'm really sorry, but I can't come on Friday because I'm working late. Could we meet on Sunday afternoon instead?|17
             """),
         A2Write("describe-experience", "Describing an experience in an email", "Tell a friend about something you did and how you felt", """
             Hi Rahul,
@@ -85,7 +85,7 @@ internal object B1Writing2 {
             X|It was one of the best day of my life.|It was one of the best days of my life.|'one of the + plural noun'.
             O|Put the description in order.|Hi Farhan,;I have to tell you about my trip to the zoo.;At first, it was very hot and crowded.;Then we saw a baby elephant playing in the water!;It was such a fun day.|Greeting, introduction, beginning, highlight, ending.
             P|Write an email (7–9 sentences) to a friend describing an exciting or unusual experience. Describe your feelings at the start and the end.|Hi Kavya, I just had to tell you about my first trek in the Western Ghats last weekend! At first, I was worried because I'm not very fit. We started at six in the morning in thick fog. Then the sun came out, and the views were amazing. At one point, we saw a group of wild deer near the path. By the end, my legs hurt, but I felt so proud. You should come next time! Love, Asha|65
-            P|Write two sentences describing how you felt at the beginning and at the end of an experience.|At first, I was really nervous because I didn't know anyone. By the end of the evening, I had made three new friends.|20
+            P|Write two sentences describing how you felt at the beginning and at the end of an experience.|At first, I was really nervous because I didn't know anyone. By the end of the evening, I had made three new friends.|19
             """),
         A2Write("recommendation-email", "Recommending a place to a friend", "Recommend somewhere and give practical tips", """
             Hi Sam,
@@ -104,8 +104,8 @@ internal object B1Writing2 {
             F|It's well ___ visiting the old market.|worth|'worth + -ing'.
             X|I recommend you to visit the museum.|I recommend visiting the museum.|'recommend + -ing'.
             O|Put the email in order.|Hi Lena,;I'm so happy you're visiting Goa!;You definitely have to see the old churches.;One more tip: rent a scooter to get around.;Have a great trip!|Greeting, response, recommendation, tip, ending.
-            P|Write an email (6–8 sentences) recommending your town or city to a friend who is visiting. Recommend two places and give one practical tip.|Hi Tom, I'm so glad you're coming to Mysore! You definitely have to visit the palace, especially on Sunday evening when it's lit up with thousands of lights. I'd also recommend the Devaraja market for flowers and spices. It's well worth trying the Mysore pak from the sweet shop near the gate. One more tip: rent a bicycle to explore the city. Have a great trip! Cheers, Kiran|60
-            P|Write two sentences recommending a restaurant or café and explaining why.|I'd recommend the small café near the lake. The coffee is excellent, and you can sit outside and watch the sunset.|20
+            P|Write an email (6–8 sentences) recommending your town or city to a friend who is visiting. Recommend two places and give one practical tip.|Hi Tom, I'm so glad you're coming to Mysore! You definitely have to visit the palace, especially on Sunday evening when it's lit up with thousands of lights. I'd also recommend the Devaraja market for flowers and spices. It's well worth trying the Mysore pak from the sweet shop near the gate. One more tip: rent a bicycle to explore the city. Have a great trip! Cheers, Kiran|57
+            P|Write two sentences recommending a restaurant or café and explaining why.|I'd recommend the small café near the lake. The coffee is excellent, and you can sit outside and watch the sunset.|17
             """),
         A2Write("complaint-friendly", "A friendly complaint to a neighbour", "Raise a problem politely in writing", """
             Dear Mr and Mrs Verma,
@@ -123,8 +123,8 @@ internal object B1Writing2 {
             F|I'd be happy to talk about it whenever ___ you.|suits|'whenever suits you' = at a convenient time.
             X|The noise makes it difficult for concentrate.|The noise makes it difficult to concentrate.|'difficult to + verb'.
             O|Put the note in order.|Dear neighbour,;I hope you're well.;Recently, the music from your flat has been very loud late at night.;Could you turn it down after eleven?;Thanks for understanding, Ravi (Flat 4)|Greeting, friendly line, problem, request, ending.
-            P|Write a friendly note (5–7 sentences) to a neighbour about a problem (rubbish, parking or noise). Describe the problem and suggest a solution.|Dear neighbour, I hope you're well. I'm writing about something I hope we can sort out easily. Recently, your rubbish bags have been left in the corridor overnight, and they smell quite bad. I'm sure you're very busy. Could you take them down to the bins in the evening? Thanks for understanding, Meena (Flat 12)|50
-            P|Write two sentences describing a problem and its effect without blaming the reader.|Over the past few weeks, the music has been quite loud late at night. I start work very early, so it makes it difficult for me to sleep.|25
+            P|Write a friendly note (5–7 sentences) to a neighbour about a problem (rubbish, parking or noise). Describe the problem and suggest a solution.|Dear neighbour, I hope you're well. I'm writing about something I hope we can sort out easily. Recently, your rubbish bags have been left in the corridor overnight, and they smell quite bad. I'm sure you're very busy. Could you take them down to the bins in the evening? Thanks for understanding, Meena (Flat 12)|46
+            P|Write two sentences describing a problem and its effect without blaming the reader.|Over the past few weeks, the music has been quite loud late at night. I start work very early, so it makes it difficult for me to sleep.|23
             """),
         A2Write("thank-you-host", "A thank-you message after a visit", "Thank someone and mention specific things you enjoyed", """
             Dear Aunty and Uncle,
@@ -142,8 +142,8 @@ internal object B1Writing2 {
             F|Please give my ___ to your parents.|love;regards|'give my love to…'
             X|Thank you for have me to stay.|Thank you for having me to stay.|'thank you for + -ing'.
             O|Put the message in order.|Dear Shalini,;Thank you so much for the lovely weekend.;I especially enjoyed the walk by the lake.;I hope you can visit me soon.;Love, Sara|Greeting, thanks, detail, future, ending.
-            P|Write a thank-you message (5–7 sentences) to someone who let you stay with them. Mention two specific things you enjoyed.|Dear Rahul and Priya, I just wanted to say a big thank you for having me to stay last weekend. It was so kind of you to show me around Hyderabad. I really enjoyed the visit to the old fort, and the biryani at your favourite restaurant was amazing. I hope you'll come and visit me in Pune soon. Thanks again, Ankit|55
-            P|Write two sentences mentioning specific things you enjoyed during a visit.|I really enjoyed our walk along the beach at sunset. And your mother's fish curry was the best I've ever had!|18
+            P|Write a thank-you message (5–7 sentences) to someone who let you stay with them. Mention two specific things you enjoyed.|Dear Rahul and Priya, I just wanted to say a big thank you for having me to stay last weekend. It was so kind of you to show me around Hyderabad. I really enjoyed the visit to the old fort, and the biryani at your favourite restaurant was amazing. I hope you'll come and visit me in Pune soon. Thanks again, Ankit|52
+            P|Write two sentences mentioning specific things you enjoyed during a visit.|I really enjoyed our walk along the beach at sunset. And your mother's fish curry was the best I've ever had!|17
             """),
         A2Write("apology-friend", "Apologising to a friend in writing", "Say sorry sincerely and suggest how to make it right", """
             Hi Riya,
@@ -162,7 +162,7 @@ internal object B1Writing2 {
             X|I'm sorry that I have embarrassed you yesterday.|I'm sorry that I embarrassed you yesterday.|Past simple with 'yesterday'.
             O|Put the apology in order.|Hi Karan,;I'm really sorry I missed your match on Sunday.;I should have told you earlier that I couldn't come.;Can I come to the next one?;See you soon, Dev|Greeting, apology, responsibility, offer, ending.
             P|Write an apology message (5–7 sentences) to a friend after you forgot their birthday. Take responsibility and suggest a way to make it up.|Hi Neha, I owe you a big apology. I completely forgot your birthday yesterday, and I feel terrible. I should have put it in my calendar. I know how much birthdays mean to you, and I'm really sorry I let you down. Can I take you out for dinner this weekend to make it up to you? Love, Sara|50
-            P|Write two sentences that take responsibility for a mistake without making excuses.|I shouldn't have shouted at you on Saturday. There's no excuse for it, and I'm really sorry.|15
+            P|Write two sentences that take responsibility for a mistake without making excuses.|I shouldn't have shouted at you on Saturday. There's no excuse for it, and I'm really sorry.|14
             """),
         A2Write("congratulations-message", "A message of congratulations", "Congratulate someone warmly and personally", """
             Dear Vikram,
@@ -180,8 +180,8 @@ internal object B1Writing2 {
             F|You've worked so hard ___ this.|for|'work hard for something'.
             X|Congratulations for passing your exam!|Congratulations on passing your exam!|'on + -ing'.
             O|Put the message in order.|Dear Asha,;Congratulations on your graduation!;You studied so hard, and you deserve it.;I'm sure you'll have a great career.;With love, Aunty Meena|Greeting, congratulations, effort, future, ending.
-            P|Write a message (5–6 sentences) congratulating a friend on getting married or having a baby. Make it personal.|Dear Arjun and Kavya, congratulations on your wedding! I was so happy to see you both so happy on Sunday. I still remember when you first met at my birthday party five years ago. You're perfect for each other. Wishing you a lifetime of love and happiness. Best wishes, Sameer|45
-            P|Write two sentences recognising someone's effort and expressing confidence in them.|You've worked so hard for this, studying every evening for a whole year. I'm sure you'll be a wonderful doctor.|18
+            P|Write a message (5–6 sentences) congratulating a friend on getting married or having a baby. Make it personal.|Dear Arjun and Kavya, congratulations on your wedding! I was so happy to see you both so happy on Sunday. I still remember when you first met at my birthday party five years ago. You're perfect for each other. Wishing you a lifetime of love and happiness. Best wishes, Sameer|42
+            P|Write two sentences recognising someone's effort and expressing confidence in them.|You've worked so hard for this, studying every evening for a whole year. I'm sure you'll be a wonderful doctor.|17
             """),
         A2Write("asking-help-message", "Asking a friend for help", "Explain your situation and make a clear request", """
             Hi Joel,
@@ -199,8 +199,8 @@ internal object B1Writing2 {
             F|It would ___ take about forty minutes.|only|'only' makes the request feel small.
             X|Since you have lived in Toronto, I was wondering if you can help.|Since you lived in Toronto, I was wondering if you could help.|Past simple for a finished period; 'could' after 'wondering if'.
             O|Put the message in order.|Hey Imran,;I hope you're well!;I'm moving flat on Saturday and I need help carrying boxes.;Could you possibly help for a couple of hours?;No worries if you can't!|Greeting, friendly line, situation, request, easy refusal.
-            P|Write a message (6–8 sentences) asking a friend for help with something (a CV, moving, a presentation). Explain the situation and make a polite request.|Hi Riya, I hope you're well! I'm writing because I need a bit of help. I'm applying for a marketing job, and I've finished my CV, but I'm not sure it's good enough. Since you work in marketing, I was wondering if you could look at it for me. It would only take about twenty minutes. Of course, I completely understand if you're too busy. Thanks a lot, Ankit|60
-            P|Write one sentence making a polite request and one giving a practical detail.|I was wondering if you could help me practise for my interview. It would only take about half an hour, any evening this week.|22
+            P|Write a message (6–8 sentences) asking a friend for help with something (a CV, moving, a presentation). Explain the situation and make a polite request.|Hi Riya, I hope you're well! I'm writing because I need a bit of help. I'm applying for a marketing job, and I've finished my CV, but I'm not sure it's good enough. Since you work in marketing, I was wondering if you could look at it for me. It would only take about twenty minutes. Of course, I completely understand if you're too busy. Thanks a lot, Ankit|58
+            P|Write one sentence making a polite request and one giving a practical detail.|I was wondering if you could help me practise for my interview. It would only take about half an hour, any evening this week.|20
             """),
         A2Write("blog-comment-reply", "Replying to a comment online", "Respond to someone's opinion politely and add your own view", """
             Thanks for your comment, Deepak! I agree that public transport in our city needs to improve, and you're right that the buses are often late.
@@ -216,7 +216,7 @@ internal object B1Writing2 {
             X|I am agree that the buses are late.|I agree that the buses are late.|'agree' is a verb.
             O|Put the reply in order.|Thanks for your comment, Sara!;I agree that the park needs more lights.;However, I don't think we need more security guards.;Better lighting would be cheaper and just as effective.;What do others think?|Thanks, agreement, disagreement, suggestion, invitation.
             P|Someone has commented: 'Students should not have part-time jobs.' Write a polite reply (5–7 sentences) giving your view and an example.|Thanks for your comment! I agree that studies should come first. However, I don't think part-time jobs are always bad. In my experience, working a few hours a week taught me to manage my time and money. For example, I worked in a bookshop at weekends and still passed all my exams. I think it depends on the student and the number of hours. What do others think?|55
-            P|Write two sentences: agree with part of an opinion and then politely disagree.|You're right that online shopping is convenient. However, I don't think it's always cheaper than shopping locally.|18
+            P|Write two sentences: agree with part of an opinion and then politely disagree.|You're right that online shopping is convenient. However, I don't think it's always cheaper than shopping locally.|14
             """),
     )
 }

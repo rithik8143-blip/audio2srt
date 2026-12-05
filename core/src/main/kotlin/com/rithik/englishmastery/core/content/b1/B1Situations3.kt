@@ -63,7 +63,7 @@ internal object B1Situations3 {
             Q|Your policy covers accidental damage to your phone, but not loss. If you've lost it, unfortunately we can't pay for a replacement.|What is NOT covered?|Losing the phone|Accidental damage|Screen repairs|'not loss'.
             Q|We'll send an assessor to look at the damage on Thursday. After that, we'll tell you how much we can pay.|What will happen on Thursday?|An assessor will look at the damage.|The customer will be paid.|The claim will be closed.|'We'll send an assessor to look at the damage on Thursday.'
             D|I'd like to make a claim on my home insurance.
-            W|Write a short description of an accident for an insurance claim: what happened, when and what was damaged.|On Saturday 4 May at about 8 p.m., a strong wind blew a tree branch onto our car, which was parked outside our house. The windscreen was broken and the roof was badly scratched. I have attached photos.|35
+            W|Write a short description of an accident for an insurance claim: what happened, when and what was damaged.|On Saturday 4 May at about 8 p.m., a strong wind blew a tree branch onto our car, which was parked outside our house. The windscreen was broken and the roof was badly scratched. I have attached photos.|32
             """),
         A2Situation("cancel-subscription", "Cancelling a subscription", "Cancel clearly and refuse offers politely",
             listOf("I'd like to cancel my subscription, please. | Stating your aim", "I'm not using it enough. | Giving a reason",
@@ -94,7 +94,7 @@ internal object B1Situations3 {
             Q|You signed a twelve-month contract, so if you cancel now, there's a fee of one month's payment. Alternatively, you can pause your membership for up to three months for free.|What can the customer do instead of cancelling?|Pause the membership for free|Get a refund|Change to a cheaper plan|'you can pause your membership for up to three months for free'.
             Q|Your cancellation has been processed. Your reference number is C two seven four nine. You'll receive a confirmation email shortly.|What will the customer receive?|A confirmation email|A refund cheque|A new card|'You'll receive a confirmation email shortly.'
             D|Thank you, but I've already decided to cancel.
-            W|Write a short email cancelling a subscription. Give a reason and ask for confirmation.|Dear Customer Services, I would like to cancel my subscription to your music service from the end of this month, as I no longer use it. Could you please confirm the cancellation and tell me that I will not be charged again? Thank you, Rahul Verma|40
+            W|Write a short email cancelling a subscription. Give a reason and ask for confirmation.|Dear Customer Services, I would like to cancel my subscription to your music service from the end of this month, as I no longer use it. Could you please confirm the cancellation and tell me that I will not be charged again? Thank you, Rahul Verma|39
             """),
         A2Situation("loan-enquiry", "Asking about a loan", "Ask about interest, repayments and conditions",
             listOf("I'm thinking of taking out a loan for… | Explaining your plan", "What interest rate do you offer? | Asking about interest",
@@ -187,7 +187,7 @@ internal object B1Situations3 {
             Q|The warranty covers faults from the factory, but not water damage. I'm afraid this phone has water inside, so the repair will cost two thousand five hundred rupees.|Why isn't the repair free?|The phone has water damage.|The warranty has ended.|There is no receipt.|'not water damage… this phone has water inside'.
             Q|We've repaired your camera. The problem was a loose connection. We've also cleaned the lens for free. You can collect it any time after four.|What did the shop do for free?|Cleaned the lens|Replaced the camera|Gave a new battery|'We've also cleaned the lens for free.'
             D|It's still under warranty, so the repair should be free.
-            W|Write a short email to a shop about a faulty product: what you bought, when, the problem and what you want.|Dear Sir or Madam, I bought a microwave from your shop on 10 January. Since last week, it has stopped heating food, although the light and the timer still work. It is still under warranty. Could you please repair or replace it? I have attached my receipt. Regards, Anita Das|45
+            W|Write a short email to a shop about a faulty product: what you bought, when, the problem and what you want.|Dear Sir or Madam, I bought a microwave from your shop on 10 January. Since last week, it has stopped heating food, although the light and the timer still work. It is still under warranty. Could you please repair or replace it? I have attached my receipt. Regards, Anita Das|42
             """),
         A2Situation("fraud-report", "Reporting a suspicious payment", "Act quickly and give clear information to your bank",
             listOf("I'd like to report a payment I didn't make. | Starting the call", "I noticed it on my statement this morning. | Explaining how you found it",
@@ -217,7 +217,7 @@ internal object B1Situations3 {
             Q|This payment was made with your card and your one-time password. If you shared the password with someone on the phone, the bank may not be able to refund the money.|When might the bank not refund the money?|If the customer shared the password|If the payment was small|If the shop is abroad|'If you shared the password… the bank may not be able to refund'.
             Q|Your new card will arrive in five working days. Until then, you can still use online banking and withdraw cash at the branch with your ID.|How can the customer get cash before the new card arrives?|At the branch with ID|At any ATM|From a friend's card|'withdraw cash at the branch with your ID'.
             D|Please block my card immediately.
-            W|Write a short message to your bank reporting a payment you didn't make. Include the amount, date and what you want them to do.|Dear Sir or Madam, I would like to report a payment of 12,000 rupees on 5 June to an online shop that I have never used. I did not make this payment and have not shared my details with anyone. Please block my card and refund the money. Regards, Kiran Rao|45
+            W|Write a short message to your bank reporting a payment you didn't make. Include the amount, date and what you want them to do.|Dear Sir or Madam, I would like to report a payment of 12,000 rupees on 5 June to an online shop that I have never used. I did not make this payment and have not shared my details with anyone. Please block my card and refund the money. Regards, Kiran Rao|43
             """),
         A2Situation("event-venue", "Booking a venue for an event", "Ask about space, prices and what is included",
             listOf("I'm looking for a venue for about fifty people. | Explaining your needs", "Is it available on the evening of the twelfth? | Checking the date",
@@ -248,7 +248,7 @@ internal object B1Situations3 {
             Q|We need a deposit of five thousand rupees to confirm the booking. If you cancel more than a month before, we'll return the deposit in full.|When will the deposit be returned in full?|If the booking is cancelled more than a month before|Always|Never|'If you cancel more than a month before, we'll return the deposit in full.'
             Q|Music must finish by ten thirty because of the neighbours. After that, guests can stay until eleven, but quietly.|When must the music finish?|By ten thirty|By eleven|By midnight|'Music must finish by ten thirty'.
             D|What's included in the price of the hall?
-            W|Write a short email to a venue asking about booking it for an event. Include the date, number of guests and two questions.|Dear Manager, I would like to book your garden for a birthday party on Saturday 15 March for about forty guests. Could you tell me the price for an evening and what is included? Can we bring our own food? Thank you, Meera Iyer|40
+            W|Write a short email to a venue asking about booking it for an event. Include the date, number of guests and two questions.|Dear Manager, I would like to book your garden for a birthday party on Saturday 15 March for about forty guests. Could you tell me the price for an evening and what is included? Can we bring our own food? Thank you, Meera Iyer|37
             """),
         A2Situation("online-order-refund", "Getting a refund for an online order", "Explain an order problem and agree a solution",
             listOf("I'm contacting you about order number… | Giving the reference", "The item I received is different from the one in the photo. | Explaining the problem",
@@ -277,7 +277,7 @@ internal object B1Situations3 {
             Q|You can return items within thirty days. For sale items, we can only offer store credit, not a refund.|What can customers get for sale items?|Store credit|A full refund|Nothing|'For sale items, we can only offer store credit'.
             Q|We've received your returned shoes. Your refund of three thousand two hundred rupees has been sent to your card and should appear within three days.|How much is the refund?|Three thousand two hundred rupees|Three hundred rupees|Two thousand three hundred rupees|'Your refund of three thousand two hundred rupees'.
             D|The item I received is different from the one in the photo.
-            W|Write a short message to an online shop asking for a refund. Include the order number, the problem and what you want.|Hello, I'm writing about order number 4571. The lamp I received is broken, and the glass is cracked. I have attached photos. I would prefer a refund rather than a replacement. Could you tell me how to return it? Thank you, Sunita|40
+            W|Write a short message to an online shop asking for a refund. Include the order number, the problem and what you want.|Hello, I'm writing about order number 4571. The lamp I received is broken, and the glass is cracked. I have attached photos. I would prefer a refund rather than a replacement. Could you tell me how to return it? Thank you, Sunita|35
             """),
         A2Situation("tenancy-agreement", "Discussing a rental agreement", "Ask about rent, deposit, rules and repairs",
             listOf("Before I sign, could I ask a few questions? | Starting politely", "How much is the deposit, and when will I get it back? | Asking about the deposit",

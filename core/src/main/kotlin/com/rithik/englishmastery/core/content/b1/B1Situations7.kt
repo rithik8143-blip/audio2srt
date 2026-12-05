@@ -32,7 +32,7 @@ internal object B1Situations7 {
             Q|I thought you weren't coming to my party because you didn't reply. — Oh no! I replied on the group chat, not to you directly. I'm sorry, I should have messaged you.|Why did the friend think she wasn't coming?|She replied in the group chat, not directly.|She didn't want to come.|She forgot the date.|'I replied on the group chat, not to you directly.'
             Q|When I said the food was interesting, I meant it was unusual, in a good way. I really enjoyed it!|What did the speaker mean by 'interesting'?|Unusual in a good way|Bad|Too spicy|'I meant it was unusual, in a good way.'
             D|That's not what I meant at all.
-            W|Write a short message to a friend to clear up a misunderstanding. Explain what you meant and apologise.|Hi Sneha, I think there was a misunderstanding at lunch. When I talked about your job, I didn't mean that it wasn't a real job. I meant that you love it so much. I'm sorry if I upset you. Can we meet this weekend?|40
+            W|Write a short message to a friend to clear up a misunderstanding. Explain what you meant and apologise.|Hi Sneha, I think there was a misunderstanding at lunch. When I talked about your job, I didn't mean that it wasn't a real job. I meant that you love it so much. I'm sorry if I upset you. Can we meet this weekend?|37
             """),
         A2Situation("sincere-apology", "Making a sincere apology", "Take responsibility and offer to put things right",
             listOf("I owe you an apology. | Starting", "I shouldn't have said that. | Taking responsibility",
@@ -63,7 +63,7 @@ internal object B1Situations7 {
             Q|I'm sorry I broke your camera. I've already checked repair shops, and I'll pay for the repair. If it can't be fixed, I'll buy you a new one.|What does the speaker offer?|To pay for the repair or buy a new camera|To borrow it again|Nothing|'I'll pay for the repair… I'll buy you a new one.'
             Q|Thank you for apologising. I know it wasn't easy. Let's forget about it — I've missed you.|How does the friend respond to the apology?|She accepts it.|She refuses it.|She asks for money.|'Thank you for apologising… Let's forget about it'.
             D|I shouldn't have said that, and I'm really sorry.
-            W|Write a short apology message to a friend after you forgot an important event. Take responsibility and offer to make it up.|Dear Meera, I'm really sorry I missed your birthday dinner. I shouldn't have made other plans without checking. There's no excuse. I know how much it hurt you. Can I take you out for dinner this weekend to make it up to you? Arjun|40
+            W|Write a short apology message to a friend after you forgot an important event. Take responsibility and offer to make it up.|Dear Meera, I'm really sorry I missed your birthday dinner. I shouldn't have made other plans without checking. There's no excuse. I know how much it hurt you. Can I take you out for dinner this weekend to make it up to you? Arjun|37
             """),
         A2Situation("condolences", "Offering condolences", "Show sympathy to someone who has lost a family member",
             listOf("I was so sorry to hear about your father. | Expressing sympathy", "He was a wonderful man. | Saying something kind",
@@ -92,7 +92,7 @@ internal object B1Situations7 {
             Q|Thank you for coming. Many of his old students have visited this week. It means a lot to the family to hear how much he helped them.|What means a lot to the family?|Hearing how much he helped his students|The flowers|The food|'It means a lot to the family to hear how much he helped them.'
             Q|I didn't know what to say, so I just sat with her for an hour. Later she told me that was the most helpful thing anyone did.|What did the friend find most helpful?|Someone just sitting with her|Long speeches|Gifts|'I just sat with her… that was the most helpful thing'.
             D|I was so sorry to hear about your father.
-            W|Write a short sympathy message to a friend whose grandmother has died. Share a kind memory and offer help.|Dear Ravi, I was so sorry to hear about your grandmother. I'll always remember her delicious sweets and how kindly she welcomed us. If there's anything I can do for you or your family, please let me know. You're in my thoughts. Priya|40
+            W|Write a short sympathy message to a friend whose grandmother has died. Share a kind memory and offer help.|Dear Ravi, I was so sorry to hear about your grandmother. I'll always remember her delicious sweets and how kindly she welcomed us. If there's anything I can do for you or your family, please let me know. You're in my thoughts. Priya|36
             """),
         A2Situation("refusing-favour", "Saying no to a favour", "Refuse politely without damaging the relationship",
             listOf("I'd really like to help, but… | Softening a refusal", "I'm afraid I can't this weekend because… | Giving a reason",
@@ -122,7 +122,7 @@ internal object B1Situations7 {
             Q|I'm sorry, I can't lend you money right now. I've just paid for my sister's wedding. But I can help you look for a cheaper laptop online.|What does the speaker offer instead of money?|Help finding a cheaper laptop|A smaller amount of money|Her old laptop|'I can help you look for a cheaper laptop online.'
             Q|I'd love to look after your dog, but my flat doesn't allow pets. My parents have a garden, though. Shall I ask them?|Why can't the speaker look after the dog?|Her flat doesn't allow pets.|She doesn't like dogs.|She's going away.|'my flat doesn't allow pets'.
             D|I'd really like to help, but I'm afraid I can't this weekend.
-            W|Write a short, kind message refusing a friend's request. Give a reason and offer an alternative.|Hi Kiran, I'd really like to help you move on Saturday, but I'm afraid I'm working all day. I could come on Sunday evening to help you unpack, if that's useful. Have you asked Rohan? He has a big car. Good luck! Anil|40
+            W|Write a short, kind message refusing a friend's request. Give a reason and offer an alternative.|Hi Kiran, I'd really like to help you move on Saturday, but I'm afraid I'm working all day. I could come on Sunday evening to help you unpack, if that's useful. Have you asked Rohan? He has a big car. Good luck! Anil|36
             """),
         A2Situation("big-favour", "Asking for a big favour", "Ask politely and make it easy to say no",
             listOf("I hope you don't mind me asking, but… | Starting gently", "I was wondering if you could possibly… | Making the request",
@@ -151,7 +151,7 @@ internal object B1Situations7 {
             Q|I can drive you to the airport, but only if your flight is after ten. I have an important meeting at eight.|What is the condition?|The flight must be after ten.|She must pay for petrol.|She must take a bus back.|'only if your flight is after ten'.
             Q|Thank you so much for lending us your flat for the wedding guests. We've left some sweets and flowers to say thank you.|What did they leave to say thank you?|Sweets and flowers|Money|A letter only|'We've left some sweets and flowers'.
             D|I was wondering if you could possibly look after my cat.
-            W|Write a polite message asking a friend for a big favour. Explain why, say what is involved and make it easy to say no.|Hi Neha, I hope you don't mind me asking, but could you possibly look after my cat from the 10th to the 17th? I have to visit my grandmother in hospital. You'd just need to feed her twice a day. Please don't worry if you can't. Sara|40
+            W|Write a polite message asking a friend for a big favour. Explain why, say what is involved and make it easy to say no.|Hi Neha, I hope you don't mind me asking, but could you possibly look after my cat from the 10th to the 17th? I have to visit my grandmother in hospital. You'd just need to feed her twice a day. Please don't worry if you can't. Sara|39
             """),
         A2Situation("train-smalltalk", "Talking to a stranger on a long journey", "Start, continue and end a friendly conversation",
             listOf("Excuse me, is this seat free? | Starting", "Are you going all the way to Delhi? | Opening question",
@@ -211,7 +211,7 @@ internal object B1Situations7 {
             Q|Rahul, this is Anjali. She's the one who organised the music festival last year. Anjali, Rahul plays the guitar in a band.|Why might Rahul and Anjali have a lot to talk about?|They are both involved in music.|They work together.|They are cousins.|One organised a music festival; the other plays in a band.
             Q|I'm sorry, I've forgotten your name. — It's Kavya. — Of course! Kavya, this is my husband, Vikram.|What does the speaker admit?|She has forgotten Kavya's name.|She doesn't know her husband.|She's leaving early.|'I'm sorry, I've forgotten your name.'
             D|Let me introduce you. This is Sameer, my friend from college.
-            W|Write what you would say to introduce two friends at a party. Give names, how you know them and one thing they have in common.|Neha, this is Rohan, my colleague from work. Rohan, Neha is my oldest friend from school. You both love trekking, so I'm sure you'll have lots to talk about!|25
+            W|Write what you would say to introduce two friends at a party. Give names, how you know them and one thing they have in common.|Neha, this is Rohan, my colleague from work. Rohan, Neha is my oldest friend from school. You both love trekking, so I'm sure you'll have lots to talk about!|24
             """),
         A2Situation("congratulating-achievement", "Celebrating someone's success", "Congratulate warmly and ask about the experience",
             listOf("Congratulations! I heard you passed your exam. | Congratulating", "You must be really proud of yourself. | Recognising effort",
@@ -242,7 +242,7 @@ internal object B1Situations7 {
             Q|She ran her first marathon at the age of sixty, and she finished in under five hours. Her grandchildren were waiting at the finish line with a big sign.|Who was waiting at the finish line?|Her grandchildren|Her doctor|Her coach|'Her grandchildren were waiting at the finish line'.
             Q|I didn't win, but I came second out of two hundred people, and the judges said my design was the most original.|What did the judges say?|The design was the most original.|The design was the most expensive.|He should win next year.|'the judges said my design was the most original'.
             D|You deserve it after all your hard work.
-            W|Write a short message congratulating a friend on an achievement. Mention their effort and ask a question.|Congratulations on getting the scholarship, Kiran! You really deserve it after studying so hard all year. How did you feel when you found out? We must celebrate before you leave for London!|30
+            W|Write a short message congratulating a friend on an achievement. Mention their effort and ask a question.|Congratulations on getting the scholarship, Kiran! You really deserve it after studying so hard all year. How did you feel when you found out? We must celebrate before you leave for London!|27
             """),
         A2Situation("group-holiday-plan", "Planning a group holiday", "Agree on a destination and budget with friends",
             listOf("Where does everyone want to go? | Opening the discussion", "What's our budget per person? | Asking about money",
@@ -273,7 +273,7 @@ internal object B1Situations7 {
             Q|The homestay is lovely, but it only has three rooms, so two people will have to share each room. Is everyone OK with that?|What is the issue with the homestay?|People will have to share rooms.|It's too expensive.|It's far from town.|'two people will have to share each room'.
             Q|I've booked the train for Friday night. Everyone needs to send me two thousand rupees by Wednesday, please.|What should everyone do by Wednesday?|Send two thousand rupees|Pack their bags|Book their own tickets|'Everyone needs to send me two thousand rupees by Wednesday'.
             D|What's our budget per person, including travel?
-            W|Write a message to a group of friends suggesting a destination for a trip. Give two reasons and ask a question.|Hi everyone! How about Coorg for the long weekend? It's only six hours away by bus, and homestays there are cheap and beautiful. What's everyone's budget? Let's decide by Friday!|30
+            W|Write a message to a group of friends suggesting a destination for a trip. Give two reasons and ask a question.|Hi everyone! How about Coorg for the long weekend? It's only six hours away by bus, and homestays there are cheap and beautiful. What's everyone's budget? Let's decide by Friday!|25
             """),
         A2Situation("family-decision", "Discussing a family problem", "Share views respectfully and reach agreement",
             listOf("Can we all sit down and talk about this? | Starting", "I understand why you feel that way. | Showing understanding",
@@ -303,7 +303,7 @@ internal object B1Situations7 {
             Q|If Grandpa moves in, we'll need to make the bathroom safer. I'll ask an electrician to put in better lights and handles next to the shower.|What will be changed in the bathroom?|Better lights and handles|A new bath|New tiles|'put in better lights and handles next to the shower'.
             Q|Let's make a rota. I'll cook on weekdays, your father will cook at weekends, and you two can wash up.|What will the children do?|Wash up|Cook on weekdays|Cook at weekends|'you two can wash up'.
             D|From my point of view, she'd be happier with us.
-            W|Write a short message to your family suggesting a solution to a shared problem and asking for their opinion.|Hi everyone, I've been thinking about Grandma. What if she moved in with us for three months to see how it goes? She could have the study, and we could all share the cooking. What do you all think?|35
+            W|Write a short message to your family suggesting a solution to a shared problem and asking for their opinion.|Hi everyone, I've been thinking about Grandma. What if she moved in with us for three months to see how it goes? She could have the study, and we could all share the cooking. What do you all think?|33
             """),
     )
 }

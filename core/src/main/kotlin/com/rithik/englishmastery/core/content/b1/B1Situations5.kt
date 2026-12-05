@@ -33,7 +33,7 @@ internal object B1Situations5 {
             Q|Your tests are normal, which is good news. I think the headaches are caused by stress and too much screen time. Try taking a break every hour, and come back in a month if nothing changes.|What does the doctor think is causing the headaches?|Stress and too much screen time|A serious illness|Bad food|'caused by stress and too much screen time'.
             Q|I'd like you to keep a diary for two weeks. Write down when the pain starts, how long it lasts and what you were doing.|What does the doctor ask the patient to do?|Keep a diary about the pain|Stop working|Take more medicine|'I'd like you to keep a diary for two weeks.'
             D|I've been having back pain for about three months.
-            W|Write what you would say to a doctor about a problem you've had for a while: how long, how it started, how it's changed and what you've tried.|I've been having headaches for about two months. They started when I got a new job with long hours at the computer. Recently they've been getting worse. I've tried painkillers, but they only help for a short time.|35
+            W|Write what you would say to a doctor about a problem you've had for a while: how long, how it started, how it's changed and what you've tried.|I've been having headaches for about two months. They started when I got a new job with long hours at the computer. Recently they've been getting worse. I've tried painkillers, but they only help for a short time.|32
             """),
         A2Situation("side-effects", "Asking about medicine and side effects", "Understand how to take medicine safely",
             listOf("How often should I take it? | Asking about dosage", "Should I take it before or after meals? | Asking about timing",
@@ -93,7 +93,7 @@ internal object B1Situations5 {
             Q|Your results are all normal. There's no need for another appointment unless you start feeling unwell again.|When does the patient need another appointment?|Only if he feels unwell again|Next week|In a month|'unless you start feeling unwell again'.
             Q|Your sugar level is slightly high, but it's not diabetes. If you exercise regularly and eat less sugar, it should come down. We'll test it again in six months.|What does the doctor recommend?|More exercise and less sugar|Medicine immediately|A special operation|'If you exercise regularly and eat less sugar, it should come down.'
             D|Is it anything serious, or is it easy to treat?
-            W|Write a short message to a family member explaining your test results and what the doctor told you to do.|Hi Mum, I got my test results today. Everything is normal except my vitamin D, which is a bit low. The doctor says it's not serious. I have to take tablets for three months and spend more time in the sun.|35
+            W|Write a short message to a family member explaining your test results and what the doctor told you to do.|Hi Mum, I got my test results today. Everything is normal except my vitamin D, which is a bit low. The doctor says it's not serious. I have to take tablets for three months and spend more time in the sun.|34
             """),
         A2Situation("physiotherapy", "At a physiotherapy session", "Follow exercise instructions and describe pain",
             listOf("It hurts when I lift my arm above my head. | Describing pain", "On a scale of one to ten, it's about a six. | Rating pain",
@@ -124,7 +124,7 @@ internal object B1Situations5 {
             Q|Before each exercise, warm up for five minutes. Then hold each stretch for thirty seconds, and don't bounce.|How long should each stretch be held?|Thirty seconds|Five minutes|Ten seconds|'hold each stretch for thirty seconds'.
             Q|You can swim, but avoid tennis and cricket for at least a month, because they put a lot of pressure on your shoulder.|Which sport is allowed?|Swimming|Tennis|Cricket|'You can swim, but avoid tennis and cricket'.
             D|It hurts when I lift my arm above my head.
-            W|Write a short note about your exercise plan from the physiotherapist: what to do, how often and what to avoid.|I need to do three shoulder exercises twice a day, ten times each. A little discomfort is normal, but I must stop if I feel sharp pain. I shouldn't play tennis for a month.|30
+            W|Write a short note about your exercise plan from the physiotherapist: what to do, how often and what to avoid.|I need to do three shoulder exercises twice a day, ten times each. A little discomfort is normal, but I must stop if I feel sharp pain. I shouldn't play tennis for a month.|28
             """),
         A2Situation("counsellor", "Talking to a counsellor", "Talk about stress and find ways to cope",
             listOf("I've been feeling really stressed lately. | Starting the conversation", "I find it hard to switch off after work. | Describing a difficulty",
@@ -183,7 +183,7 @@ internal object B1Situations5 {
             Q|If you can't come, please cancel at least forty-eight hours before. Otherwise, you may be charged for the appointment.|When must patients cancel to avoid a charge?|At least forty-eight hours before|The same day|One week before|'please cancel at least forty-eight hours before'.
             Q|The specialist would like you not to eat anything for eight hours before the appointment, because she wants to do a blood test.|Why shouldn't the patient eat before the appointment?|There will be a blood test.|The appointment is long.|The hospital has no café.|'because she wants to do a blood test'.
             D|How long is the waiting list for a specialist?
-            W|Write a short email to a hospital asking for an appointment with a specialist. Mention your referral and ask two questions.|Dear Sir or Madam, my doctor has referred me to a skin specialist, and she sent the letter last week. Could you tell me when the next appointment is available? Will my insurance cover the cost? Thank you, Ravi Kumar|35
+            W|Write a short email to a hospital asking for an appointment with a specialist. Mention your referral and ask two questions.|Dear Sir or Madam, my doctor has referred me to a skin specialist, and she sent the letter last week. Could you tell me when the next appointment is available? Will my insurance cover the cost? Thank you, Ravi Kumar|34
             """),
         A2Situation("elderly-parent", "Helping an elderly parent at the hospital", "Ask questions for someone else and understand care instructions",
             listOf("I'm her son. Could you explain what's happening? | Introducing yourself", "My mother finds it hard to hear, so could you speak slowly? | Asking for help",
@@ -214,7 +214,7 @@ internal object B1Situations5 {
             Q|She can go home tomorrow, but she shouldn't climb stairs for two weeks. Can she sleep on the ground floor?|What should the patient avoid?|Climbing stairs|Eating sugar|Watching TV|'she shouldn't climb stairs for two weeks'.
             Q|A nurse will visit your home every Monday and Thursday to check her blood pressure and change the bandage.|How often will the nurse visit?|Twice a week|Every day|Once a month|'every Monday and Thursday'.
             D|Could you write the instructions down for us, please?
-            W|Write a short message to your brother explaining what the nurse said about your mother's care at home.|Hi Arjun, Mum is OK. She hurt her hip, but nothing is broken. She can come home tomorrow. She needs to rest for a week and use a walking stick, and someone should stay with her for a few days. Can you come on Saturday?|40
+            W|Write a short message to your brother explaining what the nurse said about your mother's care at home.|Hi Arjun, Mum is OK. She hurt her hip, but nothing is broken. She can come home tomorrow. She needs to rest for a week and use a walking stick, and someone should stay with her for a few days. Can you come on Saturday?|38
             """),
         A2Situation("nutritionist", "Seeing a nutritionist", "Talk about eating habits and agree on realistic changes",
             listOf("I'd like to eat more healthily, but I don't know where to start. | Explaining your goal", "I usually skip breakfast because I'm in a hurry. | Describing habits",
@@ -244,7 +244,7 @@ internal object B1Situations5 {
             Q|Don't try to change everything at once. This week, just add one portion of vegetables to your lunch. Next week, we'll look at snacks.|What should the client change this week?|Add one portion of vegetables to lunch|Stop eating snacks|Eat only fruit|'This week, just add one portion of vegetables to your lunch.'
             Q|Instead of crisps in the evening, try roasted chana or a handful of nuts. They'll keep you full for longer.|What does the nutritionist suggest instead of crisps?|Roasted chana or nuts|Biscuits|Nothing|'try roasted chana or a handful of nuts'.
             D|I usually skip breakfast because I'm in a hurry.
-            W|Write a short plan with two realistic changes to your eating habits and why.|First, I'm going to eat breakfast every day, because I get too hungry in the evening. Second, I'll bring lunch from home three times a week, so I eat more vegetables and less fried food.|30
+            W|Write a short plan with two realistic changes to your eating habits and why.|First, I'm going to eat breakfast every day, because I get too hungry in the evening. Second, I'll bring lunch from home three times a week, so I eat more vegetables and less fried food.|29
             """),
         A2Situation("optician", "At the optician's", "Describe eyesight problems and choose glasses",
             listOf("I've been having trouble reading small print. | Describing the problem", "My eyes get tired when I use the computer. | Explaining symptoms",
@@ -274,7 +274,7 @@ internal object B1Situations5 {
             Q|Your eyes are healthy, but your prescription has changed a little since your last test. I recommend new lenses, but you can keep your frames.|What does the optician recommend?|New lenses in the same frames|New frames and lenses|No change|'I recommend new lenses, but you can keep your frames.'
             Q|For computer work, try the twenty-twenty-twenty rule: every twenty minutes, look at something twenty feet away for twenty seconds.|What is the rule for?|Reducing eye strain from computer work|Choosing glasses|Reading faster|'For computer work, try the twenty-twenty-twenty rule'.
             D|I've been having trouble reading small print recently.
-            W|Write what you would say to an optician about your eye problems: what is difficult, when and what you need.|I've been having trouble reading small print on my phone, and my eyes get tired after an hour at the computer. I think I might need glasses for reading and computer work.|30
+            W|Write what you would say to an optician about your eye problems: what is difficult, when and what you need.|I've been having trouble reading small print on my phone, and my eyes get tired after an hour at the computer. I think I might need glasses for reading and computer work.|27
             """),
         A2Situation("emergency-room", "At the emergency department", "Give quick, clear information in an emergency",
             listOf("My friend has hurt her head. | Explaining the emergency", "She fell off her bike about half an hour ago. | Saying what happened",
@@ -304,7 +304,7 @@ internal object B1Situations5 {
             Q|Patients are seen in order of how serious their condition is, not in order of arrival. Someone who arrived after you may be seen first.|How are patients seen?|In order of how serious their condition is|In order of arrival|By age|'in order of how serious their condition is'.
             Q|Please don't give him anything to eat or drink until the doctor has seen him, in case he needs an operation.|Why shouldn't the patient eat or drink?|He might need an operation.|The food is bad.|It's against the rules.|'in case he needs an operation'.
             D|She fell off her bike about half an hour ago.
-            W|Write three short sentences you would say at an emergency department about someone who is hurt.|My brother cut his hand badly with a knife ten minutes ago. It's still bleeding a lot. He's allergic to penicillin.|20
+            W|Write three short sentences you would say at an emergency department about someone who is hurt.|My brother cut his hand badly with a knife ten minutes ago. It's still bleeding a lot. He's allergic to penicillin.|17
             """),
     )
 }

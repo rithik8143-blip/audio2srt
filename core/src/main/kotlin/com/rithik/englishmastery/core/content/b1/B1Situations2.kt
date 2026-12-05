@@ -64,7 +64,7 @@ internal object B1Situations2 {
             Q|I can give you until Wednesday, but not longer, because I need to give the marks to the department on Thursday.|Why can't the extension be longer?|Marks are due on Thursday.|The teacher is going away.|Other students would complain.|'I need to give the marks to the department on Thursday'.
             Q|Next time, please ask me before the deadline, not after it. I'll accept it this time, but there'll be a small penalty of five marks.|What penalty will the student get?|Five marks|No penalty|Ten marks|'a small penalty of five marks'.
             D|Would it be possible to submit the essay on Monday instead?
-            W|Write a short email to your teacher asking for an extension. Give a reason and suggest a new date.|Dear Mrs Rao, I'm writing to ask if I could have a short extension for my project. Unfortunately, my grandmother was in hospital last week, and I had to help my family. Would it be possible to submit it next Tuesday? Thank you for understanding. Kavya|40
+            W|Write a short email to your teacher asking for an extension. Give a reason and suggest a new date.|Dear Mrs Rao, I'm writing to ask if I could have a short extension for my project. Unfortunately, my grandmother was in hospital last week, and I had to help my family. Would it be possible to submit it next Tuesday? Thank you for understanding. Kavya|39
             """),
         A2Situation("discussing-grade", "Discussing a mark with a teacher", "Ask about your result and how to improve",
             listOf("Could I ask you about my mark for the essay? | Starting politely", "I was a bit surprised by the result. | Explaining your feeling",
@@ -93,7 +93,7 @@ internal object B1Situations2 {
             Q|Your ideas were excellent, but your essay was eight hundred words too long. When you go over the word limit, you lose marks for organisation.|Why did the student lose marks?|The essay was too long.|The ideas were weak.|The essay was late.|'your essay was eight hundred words too long'.
             Q|Next time, try writing your conclusion first. Then you'll know exactly where your essay is going, and every paragraph will lead to it.|What does the teacher suggest?|Writing the conclusion first|Writing a longer introduction|Using more quotations|'try writing your conclusion first'.
             D|Could you explain where I lost marks in this essay?
-            W|Write a short message to your teacher asking for a meeting to discuss your mark and how to improve.|Dear Mr Thomas, could I meet you this week to discuss my mark for the science report? I'd like to understand where I lost marks and what I can do to improve next time. Thank you, Meera|35
+            W|Write a short message to your teacher asking for a meeting to discuss your mark and how to improve.|Dear Mr Thomas, could I meet you this week to discuss my mark for the science report? I'd like to understand where I lost marks and what I can do to improve next time. Thank you, Meera|31
             """),
         A2Situation("roommate-conflict", "Solving a problem with a flatmate", "Talk about a problem honestly and agree on a solution",
             listOf("Have you got a minute? There's something I'd like to talk about. | Starting the conversation", "I've noticed that… | Describing the problem without blame",
@@ -123,7 +123,7 @@ internal object B1Situations2 {
             Q|I've noticed that your friends often stay over during the week. I don't mind at weekends, but I have exams now and I need quiet. — Oh, I didn't realise. I'll ask them to come only on Saturdays.|What will the flatmate do?|Ask friends to come only on Saturdays|Stop seeing friends|Move out|'I'll ask them to come only on Saturdays.'
             Q|Could we split the bills differently? You use the air conditioner much more than I do. — That's fair. How about I pay sixty per cent of the electricity?|What does the flatmate offer?|To pay sixty per cent of the electricity|To stop using the air conditioner|To pay all the bills|'How about I pay sixty per cent of the electricity?'
             D|There's something I'd like to talk to you about.
-            W|Write a polite message to a flatmate about a problem (noise, cleaning or bills). Describe the problem and suggest a solution.|Hi Divya, I've noticed that the kitchen is often messy in the mornings, and it's difficult for me because I cook early. How would you feel about making a cleaning timetable so we can take turns? Thanks, Kavya|35
+            W|Write a polite message to a flatmate about a problem (noise, cleaning or bills). Describe the problem and suggest a solution.|Hi Divya, I've noticed that the kitchen is often messy in the mornings, and it's difficult for me because I cook early. How would you feel about making a cleaning timetable so we can take turns? Thanks, Kavya|32
             """),
         A2Situation("academic-advisor", "Talking to an academic adviser", "Discuss your study choices and plans",
             listOf("I'm not sure which subjects to choose next year. | Explaining your problem", "I'm really interested in… but I'm worried about… | Explaining interests and worries",
@@ -153,7 +153,7 @@ internal object B1Situations2 {
             Q|If you're thinking of medicine, you must take biology and chemistry. Physics is useful but not required.|Which subject is NOT required for medicine?|Physics|Biology|Chemistry|'Physics is useful but not required.'
             Q|Don't choose a subject only because your friends are taking it. Choose what you enjoy, because you'll study it every day for three years.|What advice does the adviser give?|Choose subjects you enjoy.|Choose the same subjects as your friends.|Choose the easiest subjects.|'Choose what you enjoy'.
             D|I'm really interested in psychology, but I'm worried about jobs.
-            W|Write a short message to an adviser asking for a meeting. Explain what you need help with.|Dear Ms Pillai, I'd like to book a meeting with you next week. I'm not sure which subjects to choose for next year. I'm interested in economics, but I'm worried about the maths. Would Tuesday afternoon be possible? Thank you, Rohan|35
+            W|Write a short message to an adviser asking for a meeting. Explain what you need help with.|Dear Ms Pillai, I'd like to book a meeting with you next week. I'm not sure which subjects to choose for next year. I'm interested in economics, but I'm worried about the maths. Would Tuesday afternoon be possible? Thank you, Rohan|34
             """),
         A2Situation("joining-club", "Joining a club or society", "Ask about activities, commitment and costs",
             listOf("I saw your poster and I'm interested in joining. | Starting the conversation", "What kind of activities do you do? | Asking about activities",
@@ -215,7 +215,7 @@ internal object B1Situations2 {
             Q|Reference books, like encyclopaedias and dictionaries, can't be taken out of the library, but you can photocopy up to ten pages.|What can students do with reference books?|Photocopy up to ten pages|Borrow them for a week|Take them home overnight|'you can photocopy up to ten pages'.
             Q|If the book you need is in another university library, we can order it for you. It usually takes about five working days to arrive.|How long does it take to get a book from another library?|About five working days|One day|A month|'It usually takes about five working days'.
             D|I'm doing a project on water pollution, and I need some sources.
-            W|Write a short message to your college library asking for help with a project. Explain the topic and what you need.|Dear Librarian, I'm doing a project on renewable energy in India for my economics course. I need some recent articles and statistics. Could you recommend where to start, and can I access the databases from home? Thank you, Priya|35
+            W|Write a short message to your college library asking for help with a project. Explain the topic and what you need.|Dear Librarian, I'm doing a project on renewable energy in India for my economics course. I need some recent articles and statistics. Could you recommend where to start, and can I access the databases from home? Thank you, Priya|33
             """),
         A2Situation("visa-interview", "A student visa interview", "Answer questions clearly about your study plans",
             listOf("I've been accepted onto a master's course at… | Explaining your plan", "I chose this university because… | Giving reasons",
@@ -273,7 +273,7 @@ internal object B1Situations2 {
             Q|I'm sorry, I've had family problems this month. — We didn't know. Don't worry, we'll share your part, and you can do the final checking when you're ready.|What will the group do?|Share his part and let him do the checking|Tell the teacher|Remove him from the group|'we'll share your part, and you can do the final checking'.
             Q|We've tried talking to him twice, and he still hasn't sent anything. I think we should explain the situation to the teacher, but let's tell him first.|What do they decide?|To tell him, then talk to the teacher|To do nothing|To give him another month|'we should explain the situation to the teacher, but let's tell him first'.
             D|We're worried that we won't finish the project on time.
-            W|Write a polite message to a group member who hasn't done their part. Ask if they're OK and give a clear task.|Hi Vikram, we haven't heard from you this week. Is everything OK? We're worried about the deadline on Monday. Could you finish the slides about the survey by Thursday? Let us know if you need help. Thanks, Sara|35
+            W|Write a polite message to a group member who hasn't done their part. Ask if they're OK and give a clear task.|Hi Vikram, we haven't heard from you this week. Is everything OK? We're worried about the deadline on Monday. Could you finish the slides about the survey by Thursday? Let us know if you need help. Thanks, Sara|32
             """),
         A2Situation("parent-teacher", "A parent-teacher meeting", "Discuss a child's progress and agree how to help",
             listOf("How is Aarav getting on in class? | Asking about progress", "He seems to find maths difficult. | Raising a concern",
@@ -303,7 +303,7 @@ internal object B1Situations2 {
             Q|Riya is doing very well in all subjects. My only concern is that she often forgets her homework. Perhaps you could check her bag every evening.|What does the teacher suggest?|Checking her bag every evening|Giving her more homework|Getting a tutor|'Perhaps you could check her bag every evening.'
             Q|He's been much happier since he joined the football team. His concentration in class has also improved.|What has improved since he joined the team?|His concentration|His handwriting|His maths marks|'His concentration in class has also improved.'
             D|Is there anything we can do at home to help?
-            W|Write a short message to your child's teacher asking for a meeting. Explain your concern briefly.|Dear Mrs Nair, we would like to meet you to discuss Aarav's progress in maths. He seems to find fractions difficult, and he gets nervous before tests. Would next Wednesday after school be possible? Thank you, Mr and Mrs Shah|35
+            W|Write a short message to your child's teacher asking for a meeting. Explain your concern briefly.|Dear Mrs Nair, we would like to meet you to discuss Aarav's progress in maths. He seems to find fractions difficult, and he gets nervous before tests. Would next Wednesday after school be possible? Thank you, Mr and Mrs Shah|34
             """),
     )
 }

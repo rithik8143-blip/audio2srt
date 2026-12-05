@@ -179,7 +179,7 @@ internal object B1Situations1 {
             Q|Your presentation was too long, and some slides had too much text. — Thank you. I agree the slides were busy. Would you mind looking at my next presentation before the meeting?|What does the speaker ask?|For the manager to check the next presentation|For more time|For a different topic|'Would you mind looking at my next presentation'.
             Q|Customers say you're sometimes impatient on the phone. — I'm sorry to hear that. I didn't realise. I'll try to slow down and listen more, even when we're busy.|How does the speaker respond?|He accepts it and promises to listen more.|He says the customers are wrong.|He wants a new job.|'I'll try to slow down and listen more'.
             D|You're right, I should have checked the figures more carefully.
-            W|Your teacher says your essay was not well organised. Write a calm reply: thank her, accept the point and say what you will do next time.|Thank you for the feedback. I agree that my ideas were not in a clear order. Next time, I'll make a plan before I start writing, and I'll use one paragraph for each main idea.|30
+            W|Your teacher says your essay was not well organised. Write a calm reply: thank her, accept the point and say what you will do next time.|Thank you for the feedback. I agree that my ideas were not in a clear order. Next time, I'll make a plan before I start writing, and I'll use one paragraph for each main idea.|29
             """),
         A2Situation("angry-customer", "Dealing with an angry customer", "Stay calm, apologise and solve the problem",
             listOf("I'm very sorry to hear that. | Showing sympathy", "I completely understand why you're upset. | Accepting their feelings",
@@ -209,7 +209,7 @@ internal object B1Situations1 {
             Q|I'm sorry the food was cold. I'll ask the chef to prepare a fresh dish for you right away, and of course there will be no charge for it.|What will the customer pay for the new dish?|Nothing|Half price|Full price|'there will be no charge for it'.
             Q|I understand you've waited a long time. Unfortunately, the manager isn't here today, but I can take your details and ask her to call you before twelve tomorrow.|When will the manager call?|Before twelve tomorrow|Today|Next week|'ask her to call you before twelve tomorrow'.
             D|I completely understand why you're upset.
-            W|A customer writes: 'My parcel is two weeks late!' Write a short, polite reply with an apology and a solution.|Dear Mr Khan, I'm very sorry that your parcel is late. I've checked, and it was sent to the wrong address. I've sent a new one today by express delivery, and you will receive it tomorrow. Thank you for your patience.|35
+            W|A customer writes: 'My parcel is two weeks late!' Write a short, polite reply with an apology and a solution.|Dear Mr Khan, I'm very sorry that your parcel is late. I've checked, and it was sent to the wrong address. I've sent a new one today by express delivery, and you will receive it tomorrow. Thank you for your patience.|34
             """),
         A2Situation("resigning", "Telling your manager you're leaving", "Resign politely and plan the handover",
             listOf("I'd like to let you know that I've decided to leave. | Starting the conversation", "I've been offered a position at another company. | Giving the reason",
@@ -238,7 +238,7 @@ internal object B1Situations1 {
             Q|We'd really like you to stay. If we offered you a higher salary, would you change your mind? — Thank you, that's kind, but it's not about money. I want to live closer to my parents.|Why won't the employee stay?|She wants to live closer to her parents.|The salary is too low.|She doesn't like her manager.|'it's not about money. I want to live closer to my parents.'
             Q|Before you leave, could you write a list of your daily tasks and the contacts you use? That will help the new person a lot.|What does the manager ask for?|A list of tasks and contacts|A goodbye party|A reference letter|'could you write a list of your daily tasks and the contacts you use?'
             D|I've decided to leave, and my last day will be the end of June.
-            W|Write a short resignation email to your manager. Include the reason, your last day and an offer to help.|Dear Ms Sharma, I'd like to let you know that I've decided to leave the company, as I've been offered a position closer to my family. My last day will be 30 June. I'm happy to help train my replacement. Thank you for everything. Best regards, Sana|40
+            W|Write a short resignation email to your manager. Include the reason, your last day and an offer to help.|Dear Ms Sharma, I'd like to let you know that I've decided to leave the company, as I've been offered a position closer to my family. My last day will be 30 June. I'm happy to help train my replacement. Thank you for everything. Best regards, Sana|39
             """),
         A2Situation("networking", "Networking at an event", "Start conversations, talk about work and exchange contacts",
             listOf("Hi, I don't think we've met. I'm… | Introducing yourself", "What brings you to the conference? | Starting a conversation",
@@ -268,7 +268,7 @@ internal object B1Situations1 {
             Q|I've just started my own design studio. We help small businesses with logos and websites. — Oh, my cousin runs a bakery and needs a new website. Could I give her your card?|What does the second speaker offer?|To give the card to her cousin|To buy a logo|To work for the studio|'Could I give her your card?'
             Q|It was lovely meeting you. I'll send you an email next week about the project. — Great, I look forward to it.|What will happen next week?|One will email the other about a project.|They'll meet for lunch.|They'll attend another conference.|'I'll send you an email next week about the project.'
             D|What brings you to the conference this year?
-            W|Write a short follow-up message to someone you met at an event. Remind them who you are and suggest a next step.|Hi Vikram, it was great to meet you at the energy conference on Friday. I really enjoyed our conversation about solar power for farms. Would you be free for a call next week to talk about working together? Best wishes, Asha|35
+            W|Write a short follow-up message to someone you met at an event. Remind them who you are and suggest a next step.|Hi Vikram, it was great to meet you at the energy conference on Friday. I really enjoyed our conversation about solar power for farms. Would you be free for a call next week to talk about working together? Best wishes, Asha|34
             """),
         A2Situation("client-call", "A call with a client", "Confirm details, deal with changes and summarise",
             listOf("I'm calling to confirm the details of… | Starting the call", "Just to make sure I understand, you'd like… | Checking understanding",

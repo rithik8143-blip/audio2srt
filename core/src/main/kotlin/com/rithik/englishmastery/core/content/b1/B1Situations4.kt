@@ -32,7 +32,7 @@ internal object B1Situations4 {
             Q|If you agree to take a later flight voluntarily, we'll give you a free upgrade to business class and a voucher for your next trip.|What will passengers get if they agree to take a later flight?|A business-class upgrade and a voucher|Cash|A free hotel for a week|'a free upgrade to business class and a voucher'.
             Q|Because your new flight is tomorrow morning, we'll pay for a hotel near the airport and taxis to and from it. Please keep your receipts.|What should the passenger keep?|Receipts|The old ticket|The hotel key|'Please keep your receipts.'
             D|Am I entitled to any compensation for the delay?
-            W|Write a short email to an airline asking for compensation after a long delay. Give the flight details and what happened.|Dear Customer Relations, my flight AI 504 from Mumbai to Kolkata on 3 May was delayed by seven hours. As a result, I missed an important meeting. I would like to know if I am entitled to any compensation. Regards, Rohan Mehta|40
+            W|Write a short email to an airline asking for compensation after a long delay. Give the flight details and what happened.|Dear Customer Relations, my flight AI 504 from Mumbai to Kolkata on 3 May was delayed by seven hours. As a result, I missed an important meeting. I would like to know if I am entitled to any compensation. Regards, Rohan Mehta|35
             """),
         A2Situation("hotel-overcharge", "A mistake on the hotel bill", "Check the bill and question extra charges",
             listOf("Could I go through the bill with you? | Starting politely", "I think there's an extra charge here. | Pointing out a problem",
@@ -61,7 +61,7 @@ internal object B1Situations4 {
             Q|The extra charge is the city tourist tax, which is two hundred rupees per person per night. It's not included in online prices.|What is the extra charge?|A city tourist tax|The minibar|Room service|'The extra charge is the city tourist tax'.
             Q|I'm sorry about the mistake. I've corrected the bill, and because of the inconvenience, we won't charge you for parking.|What will the guest not pay for?|Parking|Breakfast|The room|'we won't charge you for parking'.
             D|I think there's an extra charge on our bill.
-            W|Write a short email to a hotel about a mistake on your bill after your stay. Explain the mistake and ask for a refund.|Dear Manager, I stayed at your hotel from 2 to 4 June. When I checked my credit card statement, I noticed a charge of 1,500 rupees for room service, which we did not order. Could you please check this and refund the amount? Regards, Anita Rao|40
+            W|Write a short email to a hotel about a mistake on your bill after your stay. Explain the mistake and ask for a refund.|Dear Manager, I stayed at your hotel from 2 to 4 June. When I checked my credit card statement, I noticed a charge of 1,500 rupees for room service, which we did not order. Could you please check this and refund the amount? Regards, Anita Rao|39
             """),
         A2Situation("visa-application", "At a visa application centre", "Understand requirements and fix problems with documents",
             listOf("I'd like to apply for a tourist visa. | Stating your purpose", "Do I need to make an appointment? | Asking about the process",
@@ -91,7 +91,7 @@ internal object B1Situations4 {
             Q|Your passport must be valid for at least three months after you leave the country, and it must have two empty pages.|What must the passport have?|Two empty pages|Ten stamps|A photo of the hotel|'it must have two empty pages'.
             Q|If your visa is refused, you'll receive a letter explaining why. You can apply again, but the fee won't be returned.|What happens to the fee if the visa is refused?|It won't be returned.|It will be returned.|It will be halved.|'the fee won't be returned'.
             D|How long does it usually take to process an application?
-            W|Write a short email to a visa centre explaining that a document was missing and that you are sending it now.|Dear Sir or Madam, I had my visa appointment yesterday, reference number V2391. My hotel booking for the last two nights was missing. Please find it attached. Could you please add it to my application? Thank you, Sneha Kapoor|35
+            W|Write a short email to a visa centre explaining that a document was missing and that you are sending it now.|Dear Sir or Madam, I had my visa appointment yesterday, reference number V2391. My hotel booking for the last two nights was missing. Please find it attached. Could you please add it to my application? Thank you, Sneha Kapoor|33
             """),
         A2Situation("lost-passport", "Losing your passport abroad", "Report the loss and get emergency documents",
             listOf("I'm afraid I've lost my passport. | Explaining the problem", "I think it was stolen at the station. | Giving details",
@@ -121,7 +121,7 @@ internal object B1Situations4 {
             Q|An emergency certificate allows you to travel home only. You can't use it to visit other countries on the way.|What is the limit of the emergency certificate?|It can only be used to travel home.|It lasts one day.|It costs a lot.|'allows you to travel home only'.
             Q|Please come back tomorrow at two to collect it. Bring your ticket home so we can check your travel date.|What should the traveller bring tomorrow?|Their ticket home|Their hotel bill|A new photo|'Bring your ticket home'.
             D|I'm afraid I've lost my passport, and I need to travel on Friday.
-            W|Write a short statement for the police about your lost passport: when, where and how you noticed.|On 12 April, at about 4 p.m., I was at the central train station. My bag was on my shoulder, but when I got on the train, I noticed that it was open and my passport was missing. I think someone stole it in the crowd.|40
+            W|Write a short statement for the police about your lost passport: when, where and how you noticed.|On 12 April, at about 4 p.m., I was at the central train station. My bag was on my shoulder, but when I got on the train, I noticed that it was open and my passport was missing. I think someone stole it in the crowd.|39
             """),
         A2Situation("medical-abroad", "Seeing a doctor abroad", "Explain symptoms and insurance clearly",
             listOf("I'm a tourist, and I'm not feeling well. | Explaining your situation", "I've had a fever and stomach pain since yesterday. | Describing symptoms",
@@ -152,7 +152,7 @@ internal object B1Situations4 {
             Q|You've got a mild infection. These antibiotics should help, but you must finish the course. Don't drink alcohol while you're taking them.|What must the patient not do?|Drink alcohol|Eat fruit|Travel|'Don't drink alcohol while you're taking them.'
             Q|The consultation fee is two thousand rupees. Keep the receipt and the doctor's report so your insurance company can pay you back.|Why should the tourist keep the receipt?|So the insurance company can pay them back|To show the hotel|To get a discount|'so your insurance company can pay you back'.
             D|I've had a fever and stomach pain since yesterday.
-            W|Write what you would say to a doctor abroad: your symptoms, how long you've had them and one important fact about your health.|I'm a tourist from India. I've had a sore throat and a high temperature since Monday, and I feel very tired. I'm allergic to aspirin, so please don't give me any.|30
+            W|Write what you would say to a doctor abroad: your symptoms, how long you've had them and one important fact about your health.|I'm a tourist from India. I've had a sore throat and a high temperature since Monday, and I feel very tired. I'm allergic to aspirin, so please don't give me any.|26
             """),
         A2Situation("car-accident", "A minor car accident", "Stay calm, exchange details and describe what happened",
             listOf("Are you all right? Is anyone hurt? | Checking on people", "Let's move the cars to the side of the road. | Making it safe",
@@ -182,7 +182,7 @@ internal object B1Situations4 {
             Q|Don't say 'It was my fault' at the scene, even if you think it was. Just exchange details and let the insurance companies decide.|What does the speaker advise?|Not to say it was your fault at the scene|To pay immediately|To leave quickly|'Don't say "It was my fault" at the scene'.
             Q|If anyone is injured, or if the other driver refuses to give their details, you must call the police.|When must you call the police?|If someone is hurt or the driver won't give details|Always|Never|'If anyone is injured, or if the other driver refuses…'
             D|Could we exchange insurance details, please?
-            W|Write a short description of a minor car accident for your insurance company: where, when and what happened.|On 10 May at about 6 p.m., I was waiting at the traffic lights on MG Road when a white car hit the back of my car. Nobody was hurt, but my back bumper was damaged. We exchanged details, and I took photos.|40
+            W|Write a short description of a minor car accident for your insurance company: where, when and what happened.|On 10 May at about 6 p.m., I was waiting at the traffic lights on MG Road when a white car hit the back of my car. Nobody was hurt, but my back bumper was damaged. We exchanged details, and I took photos.|36
             """),
         A2Situation("tour-complaint", "Complaining about a tour", "Explain what was promised and what happened",
             listOf("I'd like to give some feedback about the tour yesterday. | Starting politely", "The website said… but in fact… | Comparing promise and reality",
@@ -212,7 +212,7 @@ internal object B1Situations4 {
             Q|I'm sorry about the guide. He's new, and we've received other complaints. We'll offer you a free tour on another day with our most experienced guide.|What does the company offer?|A free tour with an experienced guide|A full refund|A discount on hotels|'a free tour on another day with our most experienced guide'.
             Q|Unfortunately, the weather is not something we can control, so we can't give refunds for rain. But you can change your booking to another day without paying extra.|What can the customer do?|Change the booking to another day for free|Get a refund|Get a free umbrella|'you can change your booking to another day without paying extra'.
             D|We were disappointed because the museum was the main reason we booked.
-            W|Write a short complaint email about a tour that was different from the advertisement. Say what was promised, what happened and what you want.|Dear Manager, I took your sunset boat tour on 2 June. Your website said the tour lasted two hours and included dinner, but in fact it lasted only one hour, and dinner was not provided. We were very disappointed. Would you consider a partial refund? Regards, Kavya Menon|45
+            W|Write a short complaint email about a tour that was different from the advertisement. Say what was promised, what happened and what you want.|Dear Manager, I took your sunset boat tour on 2 June. Your website said the tour lasted two hours and included dinner, but in fact it lasted only one hour, and dinner was not provided. We were very disappointed. Would you consider a partial refund? Regards, Kavya Menon|40
             """),
         A2Situation("car-rental-desk", "At the car rental desk", "Check the car, the insurance and the rules before you drive",
             listOf("I have a booking under the name… | Giving your booking", "What does the insurance cover? | Asking about insurance",
