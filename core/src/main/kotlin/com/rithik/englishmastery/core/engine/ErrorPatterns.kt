@@ -165,8 +165,8 @@ object ErrorPatterns {
             if (verb !in BASE_VERBS) return@Rule null
             val prev = previousWord(text, m.range.first)
             if (prev != null && prev in AUX_BEFORE_BASE) return@Rule null
-            // "What was it like?" — 'like' is a preposition after a form of 'be'.
-            if (verb == "like" && prev in setOf("is", "was", "are", "were", "isn't", "wasn't")) return@Rule null
+            // "What was it like?", "Is it open?" — after a form of 'be' the next word is not a main verb.
+            if (prev in setOf("is", "was", "are", "were", "isn't", "wasn't")) return@Rule null
             // Formal subjunctive: "They insisted that he pay."
             if (prev == "that") {
                 val before = previousWord(text, text.lastIndexOf("that", m.range.first, ignoreCase = true).coerceAtLeast(0))

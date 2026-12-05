@@ -12,6 +12,9 @@ enum class AssessmentType(val title: String, val source: EvidenceSource, val des
     MONTHLY("Monthly comprehensive examination", EvidenceSource.MONTHLY, "A broad examination including writing, sentence construction and thought organization."),
     STAGE("Stage mastery examination", EvidenceSource.STAGE_EXAM, "A CEFR-aligned examination. Every skill must reach its threshold to move to the next stage."),
     REVISION("Revision session", EvidenceSource.REVISION, "Delayed review of items that are due."),
+    MOCK("Mock examination", EvidenceSource.MONTHLY, "A full practice exam in the same format as the stage examination. It never changes your level."),
+    VOCAB_TEST("Vocabulary test", EvidenceSource.REVISION, "Twenty questions on words and phrases of your level: meanings, collocations, opposites and use."),
+    GRAMMAR_TEST("Grammar mastery test", EvidenceSource.REVISION, "Twenty mixed grammar questions across every topic of your level."),
 }
 
 data class AssessmentPlan(
@@ -110,6 +113,53 @@ object AssessmentBuilder {
         items += if (examPassages.isNotEmpty()) examPassages[((seed + 3) % examPassages.size).toInt().let { if (it < 0) -it else it }].questions
         else readingSet(data, level, seed + 3, 5)
         return AssessmentPlan(AssessmentType.STAGE, level, items)
+    }
+
+    /** Number of fixed mock examinations per level. */
+    const val MOCKS = 10
+
+    /**
+     * Mock examination [number] (1..MOCKS) for [level]: a fixed slice of the examination bank, so each
+     * mock is different and the same mock is the same every time. Same format as the stage examination.
+     */
+    fun mock(data: CurriculumData, level: CefrLevel, number: Int): AssessmentPlan {
+        val n = (number - 1).coerceIn(0, MOCKS - 1)
+        // Items n, n+10, n+20, ... (wrapping round): every mock gets a different spread of the bank.
+        fun slice(list: List<Exercise>, count: Int): List<Exercise> {
+            val sorted = list.sortedBy { it.id.substringAfterLast('-').toIntOrNull() ?: 0 }
+            if (sorted.isEmpty()) return emptyList()
+            return (0 until minOf(count, sorted.size)).map { k -> sorted[(n + k * MOCKS) % sorted.size] }.distinct()
+        }
+        val items = ArrayList<Exercise>()
+        val counts = mapOf(Skill.GRAMMAR to 10, Skill.SENTENCE to 7, Skill.ORGANIZING to 7, Skill.VOCABULARY to 7, Skill.LISTENING to 6)
+        for ((skill, count) in counts) {
+            val bank = data.examBank.filter { it.skill == skill && it.level == level }
+            items += slice(bank.filter { !it.openEnded }, count)
+            if (skill == Skill.SENTENCE || skill == Skill.ORGANIZING) items += slice(bank.filter { it.openEnded }, 1)
+        }
+        val passages = data.examReadings.filter { it.level == level }
+        if (passages.isNotEmpty()) items += passages[n % passages.size].questions
+        return AssessmentPlan(AssessmentType.MOCK, level, items)
+    }
+
+    /** True if the level's examination bank is big enough for the mock examinations. */
+    fun hasMocks(data: CurriculumData, level: CefrLevel): Boolean =
+        data.examBank.count { it.level == level && it.skill == Skill.GRAMMAR } >= MOCKS * 5 &&
+            data.examReadings.count { it.level == level } >= MOCKS
+
+    /** Vocabulary test: 20 questions from the level's vocabulary lessons, preferring items not seen recently. */
+    fun vocabularyTest(data: CurriculumData, level: CefrLevel, lastSeen: Map<String, Long>, now: Long, seed: Long): AssessmentPlan {
+        val p = data.lessons.filter { it.skill == Skill.VOCABULARY && it.level == level }.flatMap { it.exercises }
+        return AssessmentPlan(AssessmentType.VOCAB_TEST, level, pick(p, 20, lastSeen, now, seed, allowOpen = false))
+    }
+
+    /** Grammar mastery test: 20 questions, at most two from each grammar lesson of the level, so every topic is covered. */
+    fun grammarTest(data: CurriculumData, level: CefrLevel, lastSeen: Map<String, Long>, now: Long, seed: Long): AssessmentPlan {
+        val rnd = java.util.Random(seed)
+        val perLesson = data.lessons.filter { it.skill == Skill.GRAMMAR && it.level == level }
+            .map { l -> pick(l.exercises, 2, lastSeen, now, seed + l.id.hashCode(), allowOpen = false) }
+        val items = perLesson.shuffled(rnd).flatten().take(20)
+        return AssessmentPlan(AssessmentType.GRAMMAR_TEST, level, items)
     }
 
     /** Average score per skill, from (exercise, score) results. */

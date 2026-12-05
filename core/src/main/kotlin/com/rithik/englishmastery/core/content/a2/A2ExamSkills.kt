@@ -1,0 +1,240 @@
+package com.rithik.englishmastery.core.content.a2
+
+/** A2 examination bank: sentence construction, organizing thoughts, vocabulary and listening. */
+internal object A2ExamSkills {
+    const val SENTENCE = """
+        C|The shop was closed. We went to the supermarket.|The shop was closed, so we went to the supermarket.;The shop was closed so we went to the supermarket.|so = result.
+        C|I was tired. I finished the report.|I was tired, but I finished the report.;I was tired but I finished the report.|but = contrast.
+        C|I was cooking. My friend called.|While I was cooking, my friend called.;My friend called while I was cooking.;I was cooking when my friend called.|while + background.
+        C|I have a cousin. He works in Singapore.|I have a cousin who works in Singapore.;I have a cousin that works in Singapore.|who replaces 'he'.
+        C|This is the phone. I bought it last week.|This is the phone which I bought last week.;This is the phone that I bought last week.;This is the phone I bought last week.|which/that replaces 'it'.
+        C|I went to the post office. I wanted to send a letter.|I went to the post office to send a letter.|to + verb = purpose.
+        C|It might rain. We'll stay at home.|If it rains, we'll stay at home.;If it rains, we will stay at home.;We'll stay at home if it rains.|First conditional.
+        C|I finished my homework. Then I watched TV.|After I finished my homework, I watched TV.;I watched TV after I finished my homework.;I finished my homework before I watched TV.|after/before.
+        C|The hotel was cheap. It was very clean.|The hotel was cheap, and it was very clean.;The hotel was cheap and very clean.;The hotel was cheap and it was very clean.|and adds.
+        C|We can take a taxi. We can walk.|We can take a taxi, or we can walk.;We can take a taxi or walk.;We can take a taxi or we can walk.|or = choice.
+        C|I want a room. It should have a balcony.|I want a room with a balcony.|with + feature.
+        C|She studied hard. She passed the exam.|She studied hard, so she passed the exam.;She passed the exam because she studied hard.|cause and result.
+        X|Because I missed the bus.|I was late because I missed the bus.;I took a taxi because I missed the bus.|A because-clause needs a main clause.
+        X|My sister lives in Pune she is a nurse.|My sister lives in Pune. She is a nurse.;My sister lives in Pune, and she is a nurse.;My sister lives in Pune, where she is a nurse.|Separate or join the two sentences.
+        X|It was cold, we stayed inside.|It was cold, so we stayed inside.;It was cold. We stayed inside.|Use so or a full stop.
+        X|Could you tell me what time does the bank open?|Could you tell me what time the bank opens?|Indirect question: no 'does'.
+        X|The man who he sold me the car was very friendly.|The man who sold me the car was very friendly.|No extra pronoun.
+        X|I visit often my grandparents.|I often visit my grandparents.|Adverb before the main verb.
+        X|I don't like horror films too.|I don't like horror films either.|either for negatives.
+        X|She bought a leather black new bag.|She bought a new black leather bag.|Age → colour → material.
+        X|I'll text you when I will arrive.|I'll text you when I arrive.;I will text you when I arrive.|Present simple after when.
+        X|Went to the cinema with my friends.|I went to the cinema with my friends.;We went to the cinema with my friends.|Add a subject.
+        X|Would you mind to wait here?|Would you mind waiting here?|mind + -ing.
+        X|I bought a bag. The bag is very useful.|I bought a bag. It's very useful.;I bought a bag. It is very useful.|Use a pronoun.
+        A|I usually have breakfast at seven thirty.
+        A|Could you tell me where the station is?
+        A|While I was waiting for the bus, it started to rain.
+        A|The woman who lives upstairs is a teacher.
+        A|We left early so that we could avoid the traffic.
+        A|If you need any help, please call me.
+        A|I've already finished the report.
+        A|She was too tired to go out last night.
+        T|Make it polite with 'Could you'.|Open the window.|Could you open the window, please?;Could you open the window?|Could you + verb?
+        T|Make it indirect with 'Do you know'.|Where does she live?|Do you know where she lives?|No 'does' in indirect questions.
+        T|Join with 'who'.|That's the boy. He won the race.|That's the boy who won the race.;That's the boy that won the race.|who replaces he.
+        T|Add 'already' in the correct place.|I have paid the bill.|I have already paid the bill.;I've already paid the bill.|already after have.
+        T|Use 'not as... as'.|The bus is slower than the train.|The bus isn't as fast as the train.;The bus is not as fast as the train.|not as + adjective + as.
+        T|Start with 'Before'.|Turn off the lights before you leave.|Before you leave, turn off the lights.|Comma after the time clause.
+        M|Which sentence is complete and correct?|We stayed at home because it was raining.|Because it was raining.|Stayed at home because raining.|It has a main clause.
+        M|Which sentence is correct?|I like cricket, and my brother likes it too.|I like cricket, my brother likes it too.|I like cricket and, my brother likes too.|Join with and.
+        M|Which sentence is the most polite?|Would you mind closing the door?|Close the door.|You close the door now.|Would you mind + -ing.
+        M|Which sentence is correct?|He's the man with the grey beard.|He's the man with grey beard he.|He's the grey beard with man.|noun + with + feature.
+        M|Which sentence is correct?|I was surprised by the news.|I was surprising by the news.|The news was surprised.|-ed for feelings.
+        W|Write one sentence about your plans for tomorrow with 'if'.|If I finish work early tomorrow, I'll go to the gym.|8
+        W|Write one sentence about a person you know with 'who'.|My aunt is a woman who always helps other people.|8
+        W|Write one sentence about yesterday with 'while'.|While I was walking to work, I met an old friend.|8
+        W|Write one sentence with 'so that'.|I wrote a list so that I wouldn't forget anything.|8
+        W|Write two sentences: one with 'but' and one with 'so'.|I wanted to go out, but it was raining. I was tired, so I went to bed early.|12
+        W|Write a polite request you could make to a hotel receptionist.|Could you tell me what time breakfast is served, please?|8
+        W|Write a sentence comparing two places you know.|Mumbai is busier than Pune, but Pune is more relaxed.|8
+        W|Write a sentence about something you've never done.|I've never travelled by plane, but I'd like to.|7
+        W|Write a sentence with 'because' about why you are learning English.|I'm learning English because I want a better job.|8
+        W|Write a sentence about your morning routine with 'after'.|After I have breakfast, I take the bus to work.|8
+    """
+
+    const val ORGANIZING = """
+        O|Put the email in order.|Hi Neha,;Thank you for the lovely birthday present.;I'm wearing the scarf right now!;Let's meet for coffee soon.;Love, Asha|Greeting, thanks, detail, suggestion, ending.
+        O|Put the story in order.|Last Sunday, we went to the beach.;Suddenly, it started to rain heavily.;We ran to a small café.;We drank hot tea until the rain stopped.;In the end, it was a fun day.|Setting, problem, action, action, ending.
+        O|Put the instructions in order.|First, wash the rice.;Next, put it in a pot with water.;Then, cook it for fifteen minutes.;Finally, serve it hot.|First, next, then, finally.
+        O|Put the paragraph in order.|Cycling is a great way to travel.;It's cheap because you don't need petrol.;It's also healthy.;For example, my uncle lost five kilos in two months.|Topic, reason, reason, example.
+        O|Put the complaint in order.|Dear Sir or Madam,;I am writing about my order number 4512.;The shoes I received are the wrong size.;I would like to exchange them.;Yours faithfully, Ravi Kumar|Greeting, topic, problem, request, ending.
+        O|Put the opinion in order.|I think students should learn to cook.;It helps them live independently.;Some people say there isn't enough time.;However, a short weekly class is enough.|Opinion, reason, other side, final view.
+        O|Put the problem-solution text in order.|Traffic is a big problem in our city.;As a result, people are late for work.;One solution is to build more metro lines.;Companies could also let people work from home.|Problem, effect, solution, solution.
+        O|Put the comparison in order.|I'm choosing between two phones.;Phone A is cheaper.;Phone B has a better camera.;Both have good batteries.;I'll choose Phone B because I love taking photos.|Topic, A, B, common, choice.
+        O|Put the invitation in order.|Hi Ravi,;We're having a small party on Saturday.;It starts at seven at my flat.;Please bring some snacks if you can.;Let me know by Thursday!|Greeting, event, details, request, reply.
+        O|Put the description in order.|My best friend is called Meena.;She's tall with long curly hair.;She's funny and very kind.;She always helps me when I have problems.|Who, appearance, personality, example.
+        O|Put the biography in order.|My grandfather was born in 1950.;He left school at fourteen to work on a farm.;In 1975, he opened a small shop.;Later, the shop became very successful.;He retired last year.|Time order.
+        O|Put the apology in order.|Hi Sita,;I'm really sorry I missed your party.;My train was delayed for three hours.;Can I take you out for dinner to say sorry?;Love, Kiran|Greeting, apology, reason, offer, ending.
+        O|Put the routine in order.|I get up at six.;After that, I go for a walk.;Then I have breakfast with my family.;I leave for work at eight thirty.|Morning order.
+        O|Put the review in order.|Spice Garden is a small restaurant near the station.;The food is delicious and fresh.;However, the service is slow.;Overall, I'd recommend it for a quiet dinner.|Introduction, positive, negative, overall.
+        O|Put the summary steps in order.|Read the whole text.;Find the main idea.;Choose the key details.;Write it in your own words.|Summary process.
+        M|Which is the best topic sentence for a paragraph about your town?|My town is small, but it has everything I need.|There is a bank on Main Road.|I bought bread yesterday.|A topic sentence gives the main idea.
+        M|Which sentence does NOT belong in a paragraph about healthy habits?|My cousin lives in Canada.|I walk for thirty minutes every day.|I drink a lot of water.|It's off-topic.
+        M|Which linker shows contrast?|However|For example|Also|However = contrast.
+        M|Which linker introduces an example?|For example|However|In conclusion|For example.
+        M|Which linker shows a result?|As a result|Although|Such as|As a result = effect.
+        M|Which is the best ending for an informal email?|See you soon, Ravi|Yours faithfully, Ravi|Dear Ravi|Informal ending.
+        M|Which is the best opening for a formal email when you don't know the name?|Dear Sir or Madam,|Hi friend,|Hey there,|Formal opening.
+        M|Which sentence is a good conclusion?|In the end, it was the best trip of my life.|First, we packed our bags.|We left at six.|A conclusion gives a final thought.
+        M|Which sentence gives a reason?|I prefer trains because I can sleep.|I prefer trains.|For example, the Rajdhani.|because = reason.
+        M|What should a summary NOT include?|Your own opinion|The main idea|The key facts|Summaries report facts.
+        M|Which is the best answer to 'Do you like your job?'|Yes, I do. My colleagues are friendly, and I learn a lot.|Yes.|Job good.|Answer + reason + detail.
+        M|In a story, what usually comes first?|The setting: when, where and who|The ending|The lesson|Setting first.
+        M|Which phrase introduces the other side of an argument?|On the other hand,|For example,|Firstly,|On the other hand.
+        M|Which is the best first step when you write a short email?|Decide why you are writing.|Choose a long word.|Write the ending first.|Purpose first.
+        M|Which sentence offers a solution?|The council should repair the roads.|The roads are bad.|Many cars use this road.|should + action.
+        M|Which order is best for a paragraph?|Main idea → reasons → example → conclusion|Example → conclusion → main idea|Conclusion → example → reasons|Logical order.
+        M|Which sentence asks for a reply in an invitation?|Please let me know by Friday if you can come.|The party is at seven.|There will be music.|let me know.
+        M|Which is the clearest instruction?|First, press the green button.|The button is green and you might press.|Green button.|Imperative + sequence word.
+        M|Which sentence describes a feeling in a story?|I was so nervous that my hands were shaking.|The room was big.|It was Tuesday.|Feelings make stories vivid.
+        P|Write an email to a friend inviting them to a weekend trip. Include where, when and what to bring.|Hi Ravi, we're going to Ananthagiri Hills on Saturday. We'll leave at six in the morning by car. Please bring comfortable shoes, water and a jacket. Let me know by Thursday if you can come!|30|when:saturday,sunday,morning,at
+        P|Write a short story about a day when something went wrong. Use first, then and in the end.|Last Monday was terrible. First, I woke up late. Then I missed the bus and had to walk. When I arrived, the meeting had started. In the end, my manager laughed and said it was OK.|30|order:first,then,in the end
+        P|Write a paragraph describing your favourite place in your town. Start with a topic sentence.|The lake near my house is my favourite place. It's quiet and green, and there are lots of birds. In the evenings, I walk around it with my family. It helps me relax after a busy day.|30
+        P|Write your opinion: 'Is it better to live in a city or a village?' Give two reasons.|In my opinion, it's better to live in a city. Firstly, there are more jobs. Secondly, there are better hospitals and schools. However, cities are noisy, so I sometimes visit my village.|30|opinion:in my opinion,I think,I believe
+        P|Write a formal email to a hotel complaining that your room was dirty. Say what you want.|Dear Sir or Madam, I stayed in room 204 at your hotel last weekend. Unfortunately, the room was dirty, and the bathroom had no towels. I would like a partial refund. Yours faithfully, Anita Rao|30|request:would like,please
+        P|Write instructions for something you know how to do, in four steps.|First, open the app and log in. Next, choose 'Pay bills'. Then, enter your customer number. Finally, check the amount and press 'Pay'.|20|steps:first,next,then,finally
+        P|Write a thank-you message to a teacher or colleague who helped you. Say how they helped.|Dear Mrs Iyer, thank you so much for helping me prepare for my interview. Your advice about answering questions really helped, and I got the job! I'm very grateful. Best wishes, Priya|25|thanks:thank
+        P|Compare two ways to spend a weekend and say which you prefer.|I can spend the weekend at home or go out with friends. Staying at home is relaxing and cheap. Going out is more fun, but it's expensive. I prefer staying at home because I'm tired after the week.|30|compare:than,but,prefer,both
+        P|Write about a problem in your area and one or two solutions.|There isn't enough parking near the market. As a result, cars block the road. One solution is to build a car park. The town could also start a bus service to the market.|25|solution:solution,should,could
+        P|Write a short review of a film, book or restaurant. Give one good point and one bad point.|I watched 'Lucky Star' last week. It's a comedy about a young man who loses a lottery ticket. The actors are brilliant. However, the second half is too long. Overall, it's a fun film.|30|contrast:however,but
+    """
+
+    const val VOCABULARY = """
+        M|'I need to ___ an appointment with the doctor.'|make|do|take|make an appointment.
+        M|'Could you ___ me a favour?'|do|make|give|do someone a favour.
+        M|'We ___ a great time at the wedding.'|had|made|did|have a good time.
+        M|What does 'reasonable' mean in 'The prices are reasonable'?|not too expensive|very high|unfair|reasonable = fair, not too high.
+        M|What does 'cancel' mean?|decide that a planned event will not happen|start something early|arrive late|cancel = stop a plan.
+        M|Which word means 'to give something to someone for a short time'?|lend|borrow|steal|lend = give temporarily.
+        M|Which word means 'the money you get back when you return something'?|refund|receipt|discount|refund.
+        M|'I'm looking ___ my keys. Have you seen them?'|for|after|at|look for = try to find.
+        M|'Can you look ___ my cat while I'm away?'|after|for|up|look after = take care of.
+        M|'Please ___ in this form.'|fill|full|feel|fill in a form.
+        M|'The plane ___ off at six.'|took|got|went|take off = leave the ground.
+        M|'I ___ up at six every day.'|get|go|take|get up.
+        M|'Turn ___ the TV, please. I'm trying to sleep.'|off|on|up|turn off.
+        M|What's the opposite of 'crowded'?|empty|busy|full|crowded ↔ empty.
+        M|What's the opposite of 'cheap'?|expensive|poor|free|cheap ↔ expensive.
+        M|What's the opposite of 'arrive'?|leave|reach|come|arrive ↔ leave.
+        M|Which word means the same as 'start'?|begin|finish|stop|start = begin.
+        M|Which word means the same as 'big'?|large|tiny|narrow|big = large.
+        M|Where do you go to get medicine?|a pharmacy|a bakery|a stationery shop|pharmacy = chemist.
+        M|Who repairs water pipes?|a plumber|an electrician|a tailor|plumber.
+        M|Who makes and repairs clothes?|a tailor|a mechanic|a carpenter|tailor.
+        M|What do you call the paper you get after you pay?|a receipt|a ticket|a recipe|receipt.
+        M|'My flight was ___ because of fog.'|delayed|cancelled for|late on|delayed = later than planned.
+        M|'I'm very ___ about my exam tomorrow.'|nervous|nervously|nerve|adjective after be.
+        M|'She's ___ in history.'|interested|interesting|interest|interested in.
+        M|'It's a ___ film. You should see it.'|wonderful|wonderfully|wonder|adjective before noun.
+        M|Which word goes with 'homework'?|do|make|take|do homework.
+        M|Which word goes with 'a mistake'?|make|do|have|make a mistake.
+        M|Which word goes with 'a photo'?|take|make|do|take a photo.
+        M|Which word goes with 'a shower'?|have|make|do|have a shower.
+        M|What does 'on time' mean?|at the correct time|late|very early|on time = punctual.
+        M|What does 'in advance' mean?|before|after|during|in advance = beforehand.
+        M|What is a 'deadline'?|the last time to finish something|a type of line|a long meeting|deadline.
+        M|What does 'fragile' mean?|easily broken|very heavy|very cheap|fragile.
+        M|'The ___ is the person who rents a flat from the owner.'|tenant|landlord|neighbour|tenant.
+        M|'Can I pay by ___?'|card|cart|credit|pay by card.
+        M|'I'd like a ___ ticket. I'm coming back on Sunday.'|return|single|one|return = there and back.
+        M|'There's a ___ on my shirt. Can you clean it?'|stain|stamp|stair|stain = dirty mark.
+        M|Which word describes a person who is always on time?|punctual|lazy|rude|punctual.
+        M|Which word describes someone who gives a lot?|generous|selfish|mean|generous.
+        F|I'm sorry, the tickets are ___ out.|sold|sold out = none left.
+        F|Can I ___ your pen for a minute?|borrow|borrow = take for a short time.
+        F|Don't forget to ___ the receipt. You might need it.|keep|keep = not throw away.
+        F|We need to ___ a decision today.|make|make a decision.
+        F|She ___ her driving test on the first try.|passed|pass a test.
+        F|He ___ his job last month and now he's looking for a new one.|lost;left;quit|lose a job.
+        F|I've ___ weight since I started running.|lost|lose weight.
+        F|Please ___ quiet in the library.|be;keep|be quiet.
+        F|I'm going to ___ a taxi to the airport.|take;get|take a taxi.
+        F|Could you turn the music ___? It's too loud.|down|turn down = make quieter.
+        F|We ran ___ of milk, so I went to the shop.|out|run out of = have none left.
+        F|My grandmother ___ me stories when I was a child.|told|tell a story.
+        F|I'm ___ forward to seeing you.|looking|look forward to.
+        F|The meeting has been ___ until next week.|postponed;moved|postpone = move later.
+        F|It's very ___ outside. Take a jacket.|cold;windy|weather adjective.
+        F|I usually ___ the bus to work.|take;catch|take/catch a bus.
+        F|Could you ___ me the way to the station?|tell;show|tell someone the way.
+        F|She ___ a lot of money on clothes.|spends|spend money on.
+        F|I ___ my keys at home, so I couldn't open the door.|left|leave → left.
+        F|He was ___ in Chennai in 1990.|born|was born.
+        F|Can you ___ me up at the station at six?|pick|pick up = collect.
+        F|The film was so ___ that I laughed all the time.|funny|funny = makes you laugh.
+        F|My phone ___ is low. I need to charge it.|battery|phone battery.
+        F|The shop gives a ten per cent ___ to students.|discount|discount = lower price.
+        F|I need to ___ some money from the ATM.|take out;withdraw;get|take out money.
+        F|Excuse me, is this seat ___?|free;taken|Is this seat free?
+        F|We ___ a lot of photos on holiday.|took|take photos.
+        F|Can I try this shirt ___?|on|try on clothes.
+        F|My sister and I ___ on very well.|get|get on = have a good relationship.
+        F|I'll ___ you back in ten minutes.|call;ring|call back.
+    """
+
+    const val LISTENING = """
+        L|The train to Mysore will now leave from platform nine.|The train will leave from platform ___.|nine;9|Listen for the platform.
+        L|Your appointment is on Thursday at a quarter past three.|Your appointment is on ___.|Thursday|Listen for the day.
+        L|The concert has been moved to the City Hall because of the rain.|The concert has been moved to the City ___.|Hall|Listen for the new place.
+        L|A large coffee and a cheese sandwich, please.|A large coffee and a cheese ___, please.|sandwich|Listen for the food.
+        L|I've lived in this city for twelve years.|I've lived in this city for ___ years.|twelve;12|Listen for the number.
+        L|The museum is closed on Mondays for cleaning.|The museum is closed on ___.|Mondays|Listen for the day.
+        L|Please bring your passport and two photos.|Please bring your passport and two ___.|photos|Listen for what to bring.
+        L|The total comes to eight hundred and fifty rupees.|The total comes to ___ rupees.|850;eight hundred and fifty|Listen for the price.
+        L|We're flying to Kolkata on the nineteenth.|We're flying to Kolkata on the ___.|nineteenth;19th|Listen for the date.
+        L|Turn left at the hospital, and it's on your right.|Turn left at the ___.|hospital|Listen for the landmark.
+        L|The doctor told me to rest for a week.|The doctor told me to rest for a ___.|week|Listen for the time.
+        L|There's a twenty per cent discount on all shoes this weekend.|There's a ___ per cent discount.|twenty;20|Listen for the number.
+        Q|Hi, it's Kavya. I'm stuck in traffic, so I'll be about twenty minutes late. Please start without me.|What does Kavya want?|The others to start without her|To cancel the meeting|Someone to pick her up|'Please start without me.'
+        Q|The Chennai Express will leave at seven forty instead of six thirty because of a technical problem.|Why is the train late?|A technical problem|Bad weather|A late crew|'because of a technical problem'.
+        Q|I'd like to return this jacket. It's too small. — Do you have the receipt? — Yes, here. — OK, would you like a bigger size or a refund? — A bigger size, please.|What will the customer get?|A bigger size|A refund|A different colour|'A bigger size, please.'
+        Q|Take one tablet twice a day after meals, and don't drink coffee while you're taking them.|What should the patient avoid?|Coffee|Meals|Water|'don't drink coffee'.
+        Q|Are you free on Saturday? — Sorry, I'm going to my cousin's wedding. How about Sunday? — Sunday's perfect.|When will they meet?|Sunday|Saturday|Next week|'Sunday's perfect.'
+        Q|The hotel room was lovely, and the staff were friendly, but the breakfast was disappointing.|What was the problem?|The breakfast|The room|The staff|'the breakfast was disappointing'.
+        Q|I've worked here for three years. Before that, I was a teacher in a village school.|What was the speaker's job before?|Teacher|Nurse|Driver|'I was a teacher'.
+        Q|Excuse me, does this bus go to the airport? — No, you need the number two-sixteen. It stops across the road.|Where does the airport bus stop?|Across the road|Here|At the station|'It stops across the road.'
+        Q|Tomorrow will be cloudy in the morning, with heavy rain in the afternoon. The weekend will be sunny.|When will it rain heavily?|Tomorrow afternoon|Tomorrow morning|At the weekend|'heavy rain in the afternoon'.
+        Q|Membership is fifteen hundred a month, but students pay a thousand with an ID card.|How much do students pay?|1,000 rupees|1,500 rupees|500 rupees|'students pay a thousand'.
+        Q|I'm sorry, the manager isn't here. She'll be back after lunch, at about two.|When will the manager be back?|At about two|Tomorrow|In ten minutes|'at about two'.
+        Q|We used to live in a small flat, but last year we moved to a house with a garden.|What do they have now?|A house with a garden|A small flat|A big flat|'we moved to a house with a garden'.
+        Q|Attention, shoppers. The store will close in fifteen minutes. Please take your items to the checkout.|What should shoppers do?|Go to the checkout|Leave immediately|Come back tomorrow|'take your items to the checkout'.
+        Q|My grandfather is eighty, but he still walks five kilometres every morning.|What does the grandfather do every morning?|Walks five kilometres|Reads the newspaper|Goes swimming|'he still walks five kilometres every morning'.
+        Q|Could I change my appointment from Monday to Wednesday? — Wednesday at eleven is free. — Perfect.|When is the new appointment?|Wednesday at eleven|Monday at eleven|Wednesday at seven|'Wednesday at eleven is free. — Perfect.'
+        Q|The parcel couldn't be delivered because nobody was at home. You can collect it from the post office.|Why wasn't the parcel delivered?|Nobody was at home.|The address was wrong.|It was too big.|'because nobody was at home'.
+        Q|I've never been abroad, but next summer I'm going to visit my sister in Australia.|What is the speaker going to do?|Visit his sister in Australia|Move abroad|Study in Australia|'I'm going to visit my sister in Australia.'
+        Q|If you buy two shirts, you get the third one free.|What is the offer?|Buy two shirts, get one free|Half price on all shirts|A free bag|'you get the third one free'.
+        Q|The library is open from nine to eight on weekdays and from ten to four on Saturdays.|When does the library close on Saturdays?|At four|At eight|At ten|'from ten to four on Saturdays'.
+        Q|Sorry I'm late. My car wouldn't start, so I came by auto.|How did the speaker travel?|By auto|By car|By bus|'so I came by auto'.
+        Q|Before the interview, find out about the company and prepare some questions to ask.|What advice is given?|Prepare questions to ask|Arrive late|Talk about salary first|'prepare some questions to ask'.
+        Q|We need to finish the report by Thursday, because the client meeting is on Friday morning.|When is the client meeting?|Friday morning|Thursday|Next week|'the client meeting is on Friday morning'.
+        Q|You mustn't use your phone during the exam, but you can use a calculator.|What can students use?|A calculator|A phone|A dictionary|'you can use a calculator'.
+        Q|I'm going to cook tonight. Can you buy some tomatoes and onions on your way home?|What should the person buy?|Tomatoes and onions|Rice and dal|Bread and milk|'buy some tomatoes and onions'.
+        Q|The rent is twelve thousand a month, and the deposit is two months' rent.|How much is the deposit?|24,000 rupees|12,000 rupees|2,000 rupees|Two months at twelve thousand.
+        Q|While I was walking home, I saw an accident. Luckily, nobody was badly hurt.|What did the speaker see?|An accident|A fire|A friend|'I saw an accident'.
+        Q|The tour starts at nine. Please be at the main gate ten minutes early.|What time should people be at the gate?|8:50|9:00|9:10|Ten minutes before nine.
+        Q|This laptop is lighter, but that one has a bigger screen and a longer battery life.|What is better about 'that one'?|Bigger screen and longer battery|It's lighter|It's cheaper|'a bigger screen and a longer battery life'.
+        Q|We're out of sugar. — I'll get some. I'm going to the shop anyway.|What will the second speaker do?|Buy sugar|Make tea|Stay at home|'I'll get some.'
+        D|I've been waiting here for twenty minutes.
+        D|Could you tell me where the nearest bank is?
+        D|If it rains tomorrow, we'll stay at home.
+        D|She has lived in Chennai since she was a child.
+        D|While I was cooking, the phone rang.
+        D|The train was cancelled because of the storm.
+        D|I'd like to book a table for four people.
+        D|We're going to visit our grandparents next weekend.
+        D|You mustn't park in front of the gate.
+        D|This is the most beautiful beach I've ever seen.
+        D|He was too tired to finish his homework.
+        D|I usually take the metro to work.
+        D|Please let me know if you need any help.
+        D|The woman who lives next door is a doctor.
+        D|I'm looking forward to the holidays.
+        D|We left early so that we could find parking.
+    """
+}

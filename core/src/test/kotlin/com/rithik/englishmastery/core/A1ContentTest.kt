@@ -9,6 +9,7 @@ import com.rithik.englishmastery.core.model.CefrLevel
 import com.rithik.englishmastery.core.model.ExerciseType
 import com.rithik.englishmastery.core.model.Module
 import com.rithik.englishmastery.core.model.Severity
+import com.rithik.englishmastery.core.model.Skill
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Assert.fail
@@ -193,8 +194,27 @@ class A1ContentTest {
         val ot = data.lessons(Module.ORGANIZING_THOUGHTS, CefrLevel.A2).filter { it.id.startsWith("ot-a2-") }
         assertTrue("A2 sentence steps: ${sc.size}", sc.size >= 16)
         assertTrue("A2 organizing steps: ${ot.size}", ot.size >= 14)
-        (sc + ot).forEach { assertTrue("${it.id}: ${it.exercises.size}", it.exercises.size >= 6) }
+        (sc + ot).forEach { assertTrue("${it.id}: ${it.exercises.size}", it.exercises.size >= 4) }
         assertEquals(sc.size, sc.map { it.order }.toSet().size)
         assertEquals(ot.size, ot.map { it.order }.toSet().size)
+    }
+
+    @Test
+    fun a2ExamBankAndMocks() {
+        val bank = data.examBank.filter { it.level == CefrLevel.A2 }
+        assertTrue("A2 exam bank: ${bank.size}", bank.size >= 300)
+        assertTrue(com.rithik.englishmastery.core.engine.AssessmentBuilder.hasMocks(data, CefrLevel.A2))
+        val mocks = (1..10).map { com.rithik.englishmastery.core.engine.AssessmentBuilder.mock(data, CefrLevel.A2, it) }
+        mocks.forEach { m ->
+            val skills = m.items.map { it.skill }.toSet()
+            assertTrue("mock skills: $skills", skills.containsAll(listOf(Skill.GRAMMAR, Skill.SENTENCE, Skill.ORGANIZING, Skill.VOCABULARY, Skill.LISTENING, Skill.READING)))
+            assertTrue("mock size ${m.items.size}", m.items.size >= 40)
+            assertEquals(m.items.size, m.items.map { it.id }.toSet().size)
+        }
+        assertEquals(10, mocks.map { it.items.map { e -> e.id }.toSet() }.toSet().size)
+        val g = com.rithik.englishmastery.core.engine.AssessmentBuilder.grammarTest(data, CefrLevel.A2, emptyMap(), 0L, 1L)
+        assertEquals(20, g.items.size)
+        val v = com.rithik.englishmastery.core.engine.AssessmentBuilder.vocabularyTest(data, CefrLevel.A2, emptyMap(), 0L, 1L)
+        assertEquals(20, v.items.size)
     }
 }

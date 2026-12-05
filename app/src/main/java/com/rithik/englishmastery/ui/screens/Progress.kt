@@ -140,7 +140,24 @@ fun AssessmentsScreen(nav: (String) -> Unit, onBack: () -> Unit) {
                 last?.let { Muted("Last: ${(it.overall * 100).toInt()}% on ${DateFormat.getDateInstance().format(Date(it.createdAt))}") }
             }
         }
+        listOf(AssessmentType.VOCAB_TEST, AssessmentType.GRAMMAR_TEST).forEach { t ->
+            val last = assessments.firstOrNull { it.type == t.name }
+            Panel(onClick = { nav("assessment/${t.name}") }) {
+                Text(t.title, style = MaterialTheme.typography.titleMedium)
+                Muted(t.description)
+                last?.let { Muted("Last: ${(it.overall * 100).toInt()}% on ${DateFormat.getDateInstance().format(Date(it.createdAt))}") }
+            }
+        }
         Note("Assessments prefer items you haven't seen for a few days, so they measure what you have retained, not what you just practised.")
+        CefrLevel.entries.filter { AssessmentBuilder.hasMocks(repo.data, it) }.forEach { lvl ->
+            SectionTitle("${lvl.code} mock examinations")
+            Muted("Ten full practice exams in the stage-exam format: grammar, sentences, organizing, vocabulary, listening and reading. They never change your level.")
+            for (i in 1..AssessmentBuilder.MOCKS) {
+                Panel(onClick = { nav("assessment/MOCK-${lvl.name}-$i") }, padding = 12.dp) {
+                    Text("Mock examination $i", style = MaterialTheme.typography.titleSmall)
+                }
+            }
+        }
         SectionTitle("History")
         if (assessments.isEmpty()) Muted("No assessments yet.")
         assessments.forEach { a ->
@@ -159,13 +176,18 @@ fun AssessmentsScreen(nav: (String) -> Unit, onBack: () -> Unit) {
 fun AssessmentRun(typeName: String, nav: (String) -> Unit, onBack: () -> Unit) {
     val c = appContainer()
     val repo = c.repository
-    val type = AssessmentType.valueOf(typeName)
+    // typeName: WEEKLY, MONTHLY, STAGE, VOCAB_TEST, GRAMMAR_TEST or MOCK-<level>-<number> (e.g. MOCK-A2-3)
+    val parts = typeName.split("-")
+    val type = AssessmentType.valueOf(parts[0])
+    val mockLevel = parts.getOrNull(1)?.let { runCatching { CefrLevel.valueOf(it) }.getOrNull() }
+    val mockNumber = parts.getOrNull(2)?.toIntOrNull() ?: 1
+    val title = if (type == AssessmentType.MOCK && mockLevel != null) "${mockLevel.code} mock examination $mockNumber" else type.title
     var plan by remember { mutableStateOf<AssessmentPlan?>(null) }
     var outcome by remember { mutableStateOf<AssessmentOutcome?>(null) }
     TrackStudyTime("ASSESSMENT", typeName, outcome != null)
 
     ExerciseRunner(
-        key = "assessment-$typeName", title = type.title,
+        key = "assessment-$typeName", title = title,
         config = RunConfig(RunMode.TEST, record = true, source = type.source),
         onBack = onBack, onPractice = { nav("practice/rule/$it") },
         loader = {
@@ -175,6 +197,9 @@ fun AssessmentRun(typeName: String, nav: (String) -> Unit, onBack: () -> Unit) {
             val p = when (type) {
                 AssessmentType.WEEKLY -> AssessmentBuilder.weekly(repo.data, levels, seen, repo.now(), seed)
                 AssessmentType.MONTHLY -> AssessmentBuilder.monthly(repo.data, levels, seen, repo.now(), seed)
+                AssessmentType.MOCK -> AssessmentBuilder.mock(repo.data, mockLevel ?: repo.overall(levels), mockNumber)
+                AssessmentType.VOCAB_TEST -> AssessmentBuilder.vocabularyTest(repo.data, levels[Skill.VOCABULARY] ?: CefrLevel.A1, seen, repo.now(), System.currentTimeMillis())
+                AssessmentType.GRAMMAR_TEST -> AssessmentBuilder.grammarTest(repo.data, levels[Skill.GRAMMAR] ?: CefrLevel.A1, seen, repo.now(), System.currentTimeMillis())
                 else -> AssessmentBuilder.stage(repo.data, repo.overall(levels), seen, repo.now(), seed)
             }
             plan = p
@@ -199,8 +224,13 @@ fun AssessmentResult(o: AssessmentOutcome, onDone: () -> Unit, nav: (String) -> 
         Text(o.type.title, style = MaterialTheme.typography.titleLarge)
         Text("Overall ${(o.overall * 100).toInt()}% · ${o.level.code}")
         when (o.passed) {
-            true -> Text(if (o.promotedTo != null) "Passed. You have moved to stage ${o.promotedTo.display}." else "Passed.", color = Palette.Green)
-            false -> Text("Not yet passed. Every section must reach its threshold.", color = Palette.Amber)
+            true -> Text(when {
+                o.type == AssessmentType.MOCK -> "Passed. With this result you would pass the ${o.level.code} stage examination."
+                o.promotedTo != null -> "Passed. You have moved to stage ${o.promotedTo.display}."
+                else -> "Passed."
+            }, color = Palette.Green)
+            false -> Text(if (o.type == AssessmentType.MOCK) "Not yet at pass level. Every section must reach its threshold; practise the weak sections below."
+                else "Not yet passed. Every section must reach its threshold.", color = Palette.Amber)
             null -> {}
         }
     }

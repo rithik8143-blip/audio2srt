@@ -326,7 +326,8 @@ class LearningRepository(private val context: Context, val db: AppDatabase, val 
         val overall = if (sections.isEmpty()) 0.0 else sections.values.average()
         var passed: Boolean? = null
         var promoted: CefrLevel? = null
-        for ((s, v) in sections) addEvidence(s, if (type == AssessmentType.STAGE) level else (skillLevelsNow()[s] ?: level), v, type.source)
+        for ((s, v) in sections) addEvidence(s, if (type == AssessmentType.STAGE || type == AssessmentType.MOCK) level else (skillLevelsNow()[s] ?: level), v, type.source)
+        if (type == AssessmentType.MOCK) passed = MasteryEngine.stageExamResult(sections, policy).first
         if (type == AssessmentType.STAGE) {
             val (ok, _) = MasteryEngine.stageExamResult(sections, policy)
             passed = ok
