@@ -135,7 +135,7 @@ internal object VocabularyContent {
         }
         var order = mixedLessons.size
         val topicLessons = levelWords.filter { it.topic.isNotEmpty() }.groupBy { it.topic }.flatMap { (topic, list) ->
-            val slug = topic.lowercase().replace(Regex("[^a-z]+"), "-").trim('-')
+            val slug = topic.lowercase().replace(Regex("[^a-z0-9]+"), "-").trim('-')
             val parts = list.chunked(10)
             parts.mapIndexed { i, chunk ->
                 order++
