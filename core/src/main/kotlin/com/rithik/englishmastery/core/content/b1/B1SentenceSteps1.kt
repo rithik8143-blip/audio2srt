@@ -27,7 +27,7 @@ internal object B1SentenceSteps1 {
             C|It was very hot. We couldn't sleep.|It was so hot that we couldn't sleep.;It was very hot, so we couldn't sleep.;We couldn't sleep because it was very hot.|so ... that / so.
             X|I stayed at home, because I was ill.|I stayed at home because I was ill.|No comma before because in the middle.
             X|Because of it was late, we took a taxi.|Because it was late, we took a taxi.;As it was late, we took a taxi.|Clause → because.
-            X|The test was such difficult that I failed.|The test was so difficult that I failed.|so + adjective.
+            X|The road was such narrow that the bus couldn't pass.|The road was so narrow that the bus couldn't pass.|so + adjective.
             A|As it was my first day, I arrived early.
             A|There was so much noise that I couldn't hear.
             T|Start with 'As'.|I was hungry, so I ordered a pizza.|As I was hungry, I ordered a pizza.|As + reason, result.
@@ -313,7 +313,7 @@ internal object B1SentenceSteps1 {
                 Sec("Meaning changes", "remember / forget / stop / try change meaning with to or -ing.",
                     "Remember to call Amma. (Don't forget.)", "I remember calling her. (A memory.)", "He stopped smoking. (He doesn't smoke now.)")), """
             F|My parents want me ___ (study) medicine.|to study|want + person + to.
-            F|I enjoy ___ (cook) for my friends.|cooking|enjoy + -ing.
+            F|I enjoy ___ (paint) at the weekend.|painting|enjoy + -ing.
             F|We decided ___ (move) to Pune.|to move|decide + to.
             F|Before ___ (leave), switch off the lights.|leaving|before + -ing.
             F|Remember ___ (lock) the door when you go out.|to lock|Duty → remember to.
@@ -345,7 +345,7 @@ internal object B1SentenceSteps1 {
             F|___, nobody was hurt in the accident. (good news)|Luckily;Fortunately|Comment adverb + comma.
             F|___, the shop was closed when we got there. (bad news)|Unfortunately;Sadly|Comment adverb + comma.
             F|___ the morning, I usually go for a run.|In|Time phrase first.
-            F|___ it was raining, we went for a walk.|Although;Even though|Contrast first.
+            F|___ the hall was full, they let us in.|Although;Even though|Contrast first.
             F|___ the end, we decided to stay at home.|In|In the end = finally.
             M|Which sentence has the comma in the right place?|After dinner, we watched a film.|After dinner we, watched a film.|After, dinner we watched a film.|Comma after the opening phrase.
             M|Which opening shows surprise?|Surprisingly, the test was easy.|Luckily, the test was easy.|Sadly, the test was easy.|Surprisingly = unexpected.

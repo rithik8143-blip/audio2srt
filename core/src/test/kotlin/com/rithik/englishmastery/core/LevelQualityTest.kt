@@ -95,8 +95,8 @@ class LevelQualityTest {
         val within = b1.groupBy { key(it) }.filter { it.value.size > 1 }
         val against = b1.filter { key(it) in lowerKeys }
         out("B1 duplicates: within=${within.size} againstA1A2=${against.size}")
-        within.entries.take(10).forEach { out("  DUP ${it.value.map { e -> e.id }}") }
-        against.take(10).forEach { out("  DUP-LOWER ${it.id}: ${it.prompt.take(60)}") }
+        within.entries.take(40).forEach { out("  DUP ${it.value.map { e -> e.id }}") }
+        against.take(40).forEach { out("  DUP-LOWER ${it.id}: ${it.prompt.take(60)}") }
         assertTrue("B1 duplicates: within=${within.keys.take(5)} lower=${against.map { it.id }.take(5)}", within.isEmpty() && against.isEmpty())
     }
 

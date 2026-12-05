@@ -24,7 +24,7 @@ internal object B1OrganizingSteps2 {
             F|Let me ___ if you can come.|know|Let me know.
             F|Can't ___ to see you!|wait|Can't wait.
             W|Make it informal. Dear Mr Rao, I am writing to inform you that I have moved house.|Hi Ravi, just wanted to let you know I've moved house!|6
-            W|Make it informal. I look forward to hearing from you.|Write soon!|3
+            W|Make it informal. I look forward to hearing from you.|Write soon!|2
             W|You're inviting a friend to dinner on Saturday. Ask if they're free.|Are you free on Saturday? Come over for dinner!|5
             W|Apologise to a friend for not calling on their birthday.|Sorry I didn't call on your birthday!|4
             X|Hi Anu, Yours faithfully, Ravi|Hi Anu, Take care, Ravi;Hi Anu, Love, Ravi;Hi Anu, See you soon, Ravi|Informal ending.
@@ -218,7 +218,7 @@ internal object B1OrganizingSteps2 {
             W|Write it in one or two sentences — Ideas: clean air, quiet, few jobs, friendly people. Topic: life in a village. Choose and order the good points.|Life in a village is good because of the clean air, the quiet and the friendly people.|10
             W|Write it in one or two sentences — Ideas: cheap, healthy, fun, my bike is red. Topic: why I cycle to work.|I cycle to work because it is cheap, healthy and fun.|6
             X|Brainstorm: I will write the conclusion first and then think of ideas.|First I will brainstorm ideas, and then I will write the outline.;First, brainstorm ideas. Then choose, order and outline them.|Brainstorm first.
-            W|Brainstorm five ideas for the topic 'How to stay healthy'.|exercise every day, eat vegetables, sleep eight hours, drink water, reduce stress|10
+            W|Brainstorm five ideas for the topic 'How to stay healthy'.|Exercise every day, eat vegetables, sleep eight hours, drink water and reduce stress.|10
             W|Write a 4-line outline for an essay: 'The best holiday I've ever had'.|Introduction: My trip to Kerala was my best holiday. P1: the houseboat on the backwaters. P2: the food and the people. Conclusion: I want to go back one day.|25
             P|Write a short outline (4 lines) and then the introduction (2–3 sentences) for the essay 'Why everyone should learn to cook'.|Outline: Intro — cooking is a life skill. P1 — saves money. P2 — healthier food. Conclusion — start with simple dishes. Introduction: Many young people today never learn to cook. However, cooking is one of the most useful skills you can have. In this essay, I will explain why everyone should learn it.|45|Planning: outline, intro, introduction, P1, conclusion
             P|Write a 4-line outline for the essay 'The advantages and disadvantages of living in a big city'.|Introduction: More people are moving to big cities. Paragraph 1: Advantages — jobs, hospitals, entertainment. Paragraph 2: Disadvantages — traffic, pollution, high rents. Conclusion: Cities suit young people, but they need to become greener.|30|Planning: introduction, paragraph, conclusion

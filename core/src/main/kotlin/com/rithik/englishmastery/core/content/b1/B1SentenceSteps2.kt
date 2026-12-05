@@ -27,7 +27,7 @@ internal object B1SentenceSteps2 {
             C|They moved to Kochi. They moved in 2020. They wanted to be near the sea.|They moved to Kochi in 2020 to be near the sea.;In 2020, they moved to Kochi because they wanted to be near the sea.|where → when → why.
             X|We went yesterday to the market by bus.|We went to the market by bus yesterday.;Yesterday, we went to the market by bus.|where → how → when (or time first).
             X|I bought a red beautiful dress.|I bought a beautiful red dress.|Opinion before colour.
-            X|She speaks very well English.|She speaks English very well.|Object before the adverb.
+            X|He plays very well the flute.|He plays the flute very well.|Object before the adverb.
             A|Every evening, my grandfather walks slowly around the lake.
             A|We stayed in a small wooden house near the river.
             T|Add 'where' and 'when'.|I met my wife. (at a friend's wedding / in 2015)|I met my wife at a friend's wedding in 2015.;In 2015, I met my wife at a friend's wedding.|where → when.
@@ -73,11 +73,11 @@ internal object B1SentenceSteps2 {
                 Sec("however, therefore and then", "however, therefore and then are NOT joining words. Start a new sentence (or use a semicolon) before however and therefore.",
                     "The hotel was expensive. However, it was worth it.", "✗ The hotel was expensive, however it was worth it. | Use a full stop before However.")), """
             F|I was tired, ___ I went to bed early.|so|so joins two sentences.
-            F|The film was long. ___, it was never boring.|However|New sentence + However.
+            F|The food was simple. ___, it was delicious.|However|New sentence + However.
             F|She studied hard; ___ she passed easily.|therefore;so|; therefore.
             F|We missed the bus, ___ we took a taxi.|so|so joins.
             F|I wanted to come, ___ I was too busy.|but|but joins.
-            M|Which is correct?|It was raining, so we stayed inside.|It was raining, we stayed inside.|It was raining so, we stayed inside.|Joining word after the comma.
+            M|Which is correct?|It was cold, so we closed the windows.|It was cold, we closed the windows.|It was cold so, we closed the windows.|Joining word after the comma.
             M|Which is correct?|The phone is cheap. However, the battery is weak.|The phone is cheap, however the battery is weak.|The phone is cheap however, the battery is weak.|Full stop before However.
             M|Which is correct?|I called her twice; she didn't answer.|I called her twice, she didn't answer.|I called her twice she didn't answer.|Semicolon joins two sentences.
             C|The shop was closed. We went to the market instead.|The shop was closed, so we went to the market instead.;As the shop was closed, we went to the market instead.;The shop was closed; we went to the market instead.|Joining word / semicolon.
@@ -85,7 +85,7 @@ internal object B1SentenceSteps2 {
             C|She loves animals. She works at a zoo.|She loves animals, so she works at a zoo.;She works at a zoo because she loves animals.;She loves animals, and she works at a zoo.|Joining word.
             C|The traffic was terrible. Therefore, we arrived late.|The traffic was terrible, so we arrived late.;We arrived late because the traffic was terrible.|so / because.
             C|I finished my work. Then I went for a walk.|I finished my work, and then I went for a walk.;After I finished my work, I went for a walk.|and then / after.
-            X|It was late, we took a taxi.|It was late, so we took a taxi.;It was late. We took a taxi.;As it was late, we took a taxi.|Comma splice.
+            X|It was dark, we switched on the lights.|It was dark, so we switched on the lights.;It was dark. We switched on the lights.;As it was dark, we switched on the lights.|Comma splice.
             X|The food was cold, however we ate it.|The food was cold. However, we ate it.;The food was cold; however, we ate it.;The food was cold, but we ate it.|however is not a joining word.
             X|I love cricket, my brother loves football.|I love cricket, but my brother loves football.;I love cricket, while my brother loves football.;I love cricket. My brother loves football.|Comma splice.
             A|The road was closed, so we took another route.
@@ -187,7 +187,7 @@ internal object B1SentenceSteps2 {
             W|Write a polite review of a hotel with one problem, using softening words.|The hotel was in a great location. However, the rooms were a bit small and the Wi-Fi didn't seem to work.|16
             W|Disagree politely with a friend's plan in two sentences.|I'm not sure that's the best idea. It might be a bit expensive.|12
             """),
-        A2Step("formal-informal", "Formal and informal sentences", "Change your sentences for a manager, a stranger or a friend", listOf("polite-sentences"), STYLE,
+        A2Step("formal-informal", "Formal and informal sentences", "Change your sentences for a manager, a stranger or a friend", listOf("b1-would-you-mind"), STYLE,
             listOf(Sec("Different readers", "With friends: contractions, short sentences, phrasal verbs (find out, get back). Formal (manager, official, customer): full forms, polite phrases, more exact words (receive, inform, request).",
                 "Informal: Thanks for getting back to me!", "Formal: Thank you for your reply.", "Informal: Can you send me the file?", "Formal: Could you please send me the file?"),
                 Sec("Polite formal phrases", "I would like to..., I am writing to..., Could you please...?, I would be grateful if..., Please let me know if...",

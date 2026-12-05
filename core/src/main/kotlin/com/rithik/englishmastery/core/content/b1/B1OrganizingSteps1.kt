@@ -17,7 +17,7 @@ internal object B1OrganizingSteps1 {
             M|Main idea: 'Our new neighbours are very friendly.' Which sentence does NOT belong?|Our building was built in 1995.|They invited us for dinner in their first week.|They always say hello in the lift.|Off-topic.
             M|What is a paragraph with 'unity'?|Every sentence supports one main idea.|Every sentence is short.|It has many different ideas.|Unity = one idea.
             O|Put the paragraph in order.|Working from home has several advantages.;Firstly, you save time because you don't travel.;Secondly, you can work in a quiet place.;Finally, you can spend more time with your family.|Main idea, then supports.
-            O|Put the paragraph in order.|My grandmother is the most patient person I know.;She never gets angry, even when we break things.;She listens to everyone's problems for hours.;She taught me that patience solves most problems.|Main idea, supports, conclusion.
+            O|Put the paragraph in order.|My grandfather is the calmest person in our family.;He never shouts, even when we break things.;He listens to everyone's problems for hours.;He taught me that patience solves most problems.|Main idea, supports, conclusion.
             O|Put the paragraph in order.|Street food in Kolkata is amazing.;You can find kathi rolls on almost every corner.;The puchkas are spicy and very cheap.;No visit to the city is complete without trying them.|Main idea, examples, conclusion.
             F|The ___ idea of a paragraph is what the whole paragraph is about.|main|main idea.
             F|A sentence that does not support the main idea is ___-topic.|off|off-topic.
@@ -41,7 +41,7 @@ internal object B1OrganizingSteps1 {
                     "✗ I will talk about food. | Say what about food: Indian street food is cheap, tasty and varied.")), """
             M|Which is the strongest topic sentence?|Learning a second language opens many doors.|This paragraph is about languages.|I will write about languages now.|Topic + controlling idea.
             M|Which topic sentence is too narrow?|My bus leaves at 7.15 every morning.|Public transport in my city needs improvement.|Buses are the most popular transport in my town.|A detail, not a main idea.
-            M|Which topic sentence is too general?|Life is interesting.|Living abroad teaches you independence.|Moving to a new city can be lonely at first.|Too general.
+            M|Which topic sentence is too general?|People are different.|Living abroad teaches you independence.|Moving to a new city can be lonely at first.|Too general.
             M|Which sentence best introduces a paragraph about problems with social media?|Social media can harm young people in several ways.|Many people use Instagram.|I joined Facebook in 2012.|Topic + controlling idea.
             F|A strong topic sentence has a topic and a ___ idea.|controlling|controlling idea.
             F|The topic sentence is usually the ___ sentence in a paragraph.|first|First sentence.
@@ -94,8 +94,8 @@ internal object B1OrganizingSteps1 {
                 Sec("Linkers", "For: One advantage is..., Another benefit is..., Moreover... Against: However..., On the other hand..., One disadvantage is... Conclusion: Overall..., To sum up..., All things considered...",
                     "One advantage of living alone is freedom.", "However, it can be expensive.")), """
             M|What comes first in a for-and-against text?|An introduction to the question|The conclusion|Only arguments against|Introduction first.
-            M|Which linker introduces the other side?|On the other hand|Moreover|For example|Contrast linker.
-            M|Which linker starts a conclusion?|Overall|Firstly|Another advantage|Conclusion linker.
+            M|In a for-and-against text, which linker introduces the opposite view?|On the other hand|Moreover|For example|Contrast linker.
+            M|In a for-and-against text, which linker best starts the conclusion?|Overall|Firstly|Another advantage|Conclusion linker.
             M|What does a balanced text do?|It shows both advantages and disadvantages.|It shows only advantages.|It tells a story.|Balance = both sides.
             O|Put the text in order.|Should children have smartphones?;On the one hand, phones help children stay in touch with their parents.;On the other hand, they can be addictive and distract from homework.;Overall, I think children should have phones, but with clear rules.|Question, for, against, conclusion.
             O|Put the text in order.|Many people now work from home.;One advantage is that they save time and money on travel.;However, some people feel lonely without colleagues.;To sum up, working from home suits some people but not everyone.|Intro, advantage, disadvantage, conclusion.
@@ -139,8 +139,8 @@ internal object B1OrganizingSteps1 {
             X|In my opinion, I personally think that exams are useful.|In my opinion, exams are useful.;Personally, I think exams are useful.|One opinion phrase.
             W|Write your opinion on 'Should children learn a second language at school?' with one reason.|In my opinion, every child should learn a second language because it helps them understand other cultures.|16
             W|Write a conclusion for an opinion paragraph about why cities need more trees.|For these reasons, I strongly believe our cities need many more trees.|10
-            P|Write an opinion paragraph (6 sentences): 'Is it better to live in a city or in the countryside?'|Personally, I think it is better to live in the countryside. Firstly, the air is cleaner and life is healthier. For example, my uncle's cough disappeared after he moved to a village. Secondly, life is calmer and less stressful. People have more time for family and friends. For these reasons, I would choose the countryside over the city.|55|Opinion: in my opinion, personally, I think, I believe
-            P|Write an opinion paragraph (6 sentences): 'Should people be allowed to use mobile phones while driving?'|I strongly believe that people should never use mobile phones while driving. Firstly, it is very dangerous. Drivers who look at their phones cannot see the road. Secondly, it puts other people's lives at risk too. For example, many accidents happen because drivers are texting. Therefore, using a phone while driving should be strictly banned.|55|Opinion: in my opinion, I believe, I think, personally
+            P|Write an opinion paragraph (6 sentences): 'Is it better to live in a city or in the countryside?'|Personally, I think it is better to live in the countryside. Firstly, the air is cleaner and life is healthier. For example, my uncle's cough disappeared after he moved to a village. Secondly, life is calmer and less stressful. People have more time for family and friends. For these reasons, I would choose the countryside over the city.|55|Opinion: believe, opinion, think, personally
+            P|Write an opinion paragraph (6 sentences): 'Should people be allowed to use mobile phones while driving?'|I strongly believe that people should never use mobile phones while driving. Firstly, it is very dangerous. Drivers who look at their phones cannot see the road. Secondly, it puts other people's lives at risk too. For example, many accidents happen because drivers are texting. Therefore, using a phone while driving should be strictly banned.|55|Opinion: believe, opinion, think, personally
             """),
         A2Step("problem-solution-b1", "Problem, causes and solutions", "Analyse a problem and recommend action", listOf("cause-effect"), THOUGHT_ORGANIZATION,
             listOf(Sec("Structure", "1. Describe the problem. 2. Explain the causes. 3. Suggest solutions. 4. Recommend the best one and say why.",
@@ -231,7 +231,7 @@ internal object B1OrganizingSteps1 {
             M|Which linker shows two things happening at the same time?|Meanwhile|Finally|First|Meanwhile = at the same time.
             M|Which sentence is correct?|At first, I hated my job, but now I love it.|First, I hated my job, but now I love it after.|In first, I hated my job.|At first = in the beginning.
             M|Which sentence is correct?|At the end of the meeting, we had tea.|In the end of the meeting, we had tea.|Finally of the meeting, we had tea.|at the end of + noun.
-            M|Which is the best final linker?|Finally|Then|Next|Finally ends a sequence.
+            M|Which linker is best for the last step of a report?|Finally|Then|Next|Finally ends a sequence.
             O|Put the report in order.|First, we met at the station at seven.;Then we took the train to Lonavala.;After that, we walked up to the fort.;Finally, we had lunch at a small dhaba.|First, then, after that, finally.
             O|Put the report in order.|At first, the meeting went well.;Then the manager announced some bad news.;Meanwhile, the projector stopped working.;In the end, we decided to meet again next week.|At first, then, meanwhile, in the end.
             O|Put the report in order.|To begin with, the students cleaned the beach.;Next, they sorted the rubbish into plastic and glass.;Later, a truck collected everything.;Eventually, the beach looked clean again.|To begin with, next, later, eventually.
@@ -259,7 +259,7 @@ internal object B1OrganizingSteps1 {
             M|Which sentence states the purpose?|I am writing to apply for the post of receptionist.|I look forward to hearing from you.|Yours faithfully.|Purpose sentence.
             M|Which closing goes with 'Dear Mr Patel'?|Yours sincerely|Yours faithfully|Love|Name known → sincerely.
             M|Which sentence is too informal for a formal email?|Pls send me the info asap!|Could you please send me the information?|I would be grateful for your help.|No abbreviations.
-            O|Put the email in order.|Dear Sir or Madam,;I am writing to complain about a laptop I bought from your website.;The screen stopped working after two days.;I would be grateful if you could replace it or give me a refund.;Yours faithfully, Meena Iyer|Greeting, purpose, details, request, closing.
+            O|Put the email in order.|Dear Customer Service Team,;I am writing to complain about a laptop I bought from your website.;The screen stopped working after two days.;I would be grateful if you could replace it or give me a refund.;Yours faithfully, Meena Iyer|Greeting, purpose, details, request, closing.
             O|Put the email in order.|Dear Mr Thomas,;I am writing to ask about the apartment you advertised.;Could you please tell me if it is still available?;I would also like to know whether pets are allowed.;I look forward to hearing from you.|Greeting, purpose, question, question, closing.
             O|Put the email in order.|Dear Ms Rao,;Thank you for your email of 3 March.;I am pleased to confirm my place on the course.;Please find the payment receipt attached.;Yours sincerely, Arjun Nair|Greeting, reference, confirmation, attachment, closing.
             F|I am ___ to enquire about your evening classes.|writing|I am writing to...
