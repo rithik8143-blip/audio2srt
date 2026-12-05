@@ -160,7 +160,7 @@ internal object B1Listening5 {
         A2Listen("public-announcements", "Public announcements", "Shopping centres, stations and events",
             "Public announcements are often repeated. Listen the first time for the topic and the second time for the details: where, when and what to do.",
             listOf("The store will close in fifteen minutes.", "Would the parents of a little boy called Arjun please come to the information desk."), """
-            D|Attention, shoppers. The store will close in fifteen minutes.
+            D|Attention, please. The supermarket will be closing in a quarter of an hour.
             D|Please make your way to the checkouts.
             D|Would the parents of a boy called Arjun please come to the information desk.
             D|The car park on level two is now full.
