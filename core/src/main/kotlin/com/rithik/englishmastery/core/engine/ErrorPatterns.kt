@@ -165,6 +165,9 @@ object ErrorPatterns {
         Rule("third-person-s", SUBJECT_VERB_AGREEMENT, Severity.ERROR, "sva", """\b(he|she|it)\s+([a-z]+)\b""") { m, text ->
             val subj = m.groupValues[1]; val verb = m.groupValues[2].lowercase()
             if (verb !in BASE_VERBS) return@Rule null
+            // "I didn't mean it like that": 'it' is an object and 'like' a preposition
+            if (verb == "like" && subj.equals("it", true) &&
+                Regex("^\\s*(that|this|a|an|the|me|you|him|her|us|them)\\b", RegexOption.IGNORE_CASE).containsMatchIn(text.substring(m.range.last + 1))) return@Rule null
             val prev = previousWord(text, m.range.first)
             if (prev != null && prev in AUX_BEFORE_BASE) return@Rule null
             // "What was it like?", "Is it open?" — after a form of 'be' the next word is not a main verb.

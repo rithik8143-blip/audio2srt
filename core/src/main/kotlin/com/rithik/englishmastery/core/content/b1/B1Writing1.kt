@@ -19,7 +19,7 @@ internal object B1Writing1 {
             M|Which is the best first sentence for a job application?|I am writing to apply for the position of sales assistant advertised on your website.|Hi, I want your job.|I need money, so I am writing.|Say why you're writing and which job.
             M|Which sentence shows your skills best?|I dealt with customer complaints every day, so I know how to stay calm.|I am the best.|I can do everything.|Support your skills with experience.
             F|I am writing to apply ___ the position of receptionist.|for|'apply for a job'.
-            F|I look forward to ___ from you.|hearing|'look forward to + -ing'.
+            F|We look forward to ___ from you very soon.|hearing|'look forward to + -ing'.
             X|I am interesting in this position.|I am interested in this position.|'interested' = how you feel.
             O|Put the email in order.|Dear Mr Rao,;I am writing to apply for the post of junior accountant.;I have a degree in commerce and one year of experience.;I have attached my CV and look forward to hearing from you.;Yours sincerely, Priya Shah|Greeting, purpose, experience, closing, ending.
             P|Write a short job application email (5–6 sentences) for a job as a summer camp assistant. Mention your experience with children and why you want the job.|Dear Sir or Madam, I am writing to apply for the position of summer camp assistant. I have experience with children, as I have taught swimming to young kids for two summers. I am patient, energetic and good at organising games. I would love to help children enjoy the outdoors. I have attached my CV. Yours faithfully, Neha Joshi|55
