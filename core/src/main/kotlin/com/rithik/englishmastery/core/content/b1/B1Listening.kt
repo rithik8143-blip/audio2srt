@@ -38,7 +38,7 @@ internal object B1Listening {
 
     val listening: List<A2Listen> = B1Listening1.all + B1Listening2.all + B1Listening3.all + B1Listening4.all + B1Listening5.all + B1Listening6.all + B1Listening7.all + B1Listening8.all
 
-    val pronunciation: List<A2Listen> = emptyList()
+    val pronunciation: List<A2Listen> = B1Pronunciation1.all + B1Pronunciation2.all
 
     val lessons: List<Lesson> =
         listening.mapIndexed { i, t -> build(t, 101 + i, false) } +
