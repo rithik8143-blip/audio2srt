@@ -171,7 +171,7 @@ internal object VocabularyContent {
         for ((k, w) in chunk.withIndex()) {
             // 1) Match the meaning
             val pool = if (meaningPool.size >= 3) meaningPool else levelWords
-            val distractors = pool.filter { it.word != w.word && it.meaning != w.meaning }.let { TextTools.stableShuffle(it, w.word) }.take(2).map { it.meaning }
+            val distractors = pool.filter { it.word != w.word && it.meaning != w.meaning }.distinctBy { it.meaning }.let { TextTools.stableShuffle(it, w.word) }.take(2).map { it.meaning }
             val options = TextTools.stableShuffle(listOf(w.meaning) + distractors, w.word + "m")
             exercises += Exercise(nextId(), ExerciseType.MULTIPLE_CHOICE, Skill.VOCABULARY, level, "Match the word with its meaning.",
                 "'${w.word}' means...", options = options, answers = listOf(w.meaning), category = MistakeCategory.VOCABULARY,

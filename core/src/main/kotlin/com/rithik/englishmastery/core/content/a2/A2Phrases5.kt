@@ -72,7 +72,6 @@ internal object A2Phrases5 {
             how's it going|expression|how are you (informal)|Hi Sam, how's it going?|how's it going|how are you|—|—|Informal.
             long time no see|expression|I haven't seen you for a long time|Ravi! Long time no see!|long time no see|—|—|—|Informal.
             what have you been up to|expression|what have you been doing|Hi! What have you been up to?|what have you been up to|—|—|—|Informal.
-            nice to meet you too|expression|reply to 'nice to meet you'|'Nice to meet you.' — 'Nice to meet you too.'|nice to meet you too|—|—|—|—
             this is my friend|expression|introducing someone|This is my friend, Arjun.|this is my friend|—|—|—|—
             have we met before|expression|asking if you know someone|Excuse me, have we met before?|have we met before|—|—|—|—
             what do you do|expression|asking about someone's job|So, what do you do?|what do you do|—|—|—|—
