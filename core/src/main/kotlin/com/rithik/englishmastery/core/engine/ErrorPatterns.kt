@@ -171,7 +171,9 @@ object ErrorPatterns {
             if (prev in setOf("is", "was", "are", "were", "isn't", "wasn't")) return@Rule null
             // Causative/perception verbs take a bare infinitive: "making it feel", "let her go", "saw him leave".
             if (prev in setOf("make", "makes", "making", "made", "let", "lets", "letting", "help", "helps", "helping", "helped",
-                    "watch", "watched", "watching", "see", "saw", "seeing", "hear", "heard", "hearing", "have", "had", "having")) return@Rule null
+                    "watch", "watched", "watching", "see", "saw", "seeing", "hear", "heard", "hearing", "have", "had", "having",
+                    // "keep it open", "leave it clean" — an adjective after the object
+                    "keep", "keeps", "kept", "keeping", "leave", "leaves", "left", "leaving")) return@Rule null
             // "What's it like?", "How's it going?" — a contracted 'is' before the subject.
             if (prev != null && prev.replace('\u2019', '\'') in setOf("what's", "how's", "where's", "when's", "who's", "why's")) return@Rule null
             // Formal subjunctive: "They insisted that he pay."
