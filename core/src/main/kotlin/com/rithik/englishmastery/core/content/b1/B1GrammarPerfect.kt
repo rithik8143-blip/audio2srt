@@ -441,7 +441,7 @@ internal object B1GrammarPerfect {
             F|You ___ (look) tired. Are you OK?|look|Appearance → state.
             F|What ___ you looking at?|are|look at = action.
             X|I'm thinking that you're right.|I think that you're right.;I think you're right.;I think that you are right.|Opinion → I think.
-            X|He is having a new car.|He has a new car.;He's got a new car.|have = own → state.
+            X|My uncle is having a big house in Ooty.|My uncle has a big house in Ooty.;My uncle has got a big house in Ooty.|have = own → state.
             X|This soup is smelling wonderful.|This soup smells wonderful.|Quality → state.
             X|Do you have a good time at the party now?|Are you having a good time at the party?|have a good time = action now.
             X|I'm not understanding this word.|I don't understand this word.;I do not understand this word.|understand → state.
