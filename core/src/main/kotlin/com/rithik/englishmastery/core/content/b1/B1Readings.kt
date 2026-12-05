@@ -1,0 +1,12 @@
+package com.rithik.englishmastery.core.content.b1
+
+import com.rithik.englishmastery.core.content.a1.A1Readings
+import com.rithik.englishmastery.core.model.CefrLevel
+import com.rithik.englishmastery.core.model.ReadingPassage
+
+/** B1 reading texts (articles, stories, emails, interviews, notices and opinions) with six questions each. */
+internal object B1Readings {
+    val texts = B1Texts1.all
+
+    val passages: List<ReadingPassage> = A1Readings.build(texts, CefrLevel.B1, "rd-b1-")
+}
