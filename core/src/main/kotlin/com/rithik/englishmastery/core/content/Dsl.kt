@@ -77,7 +77,7 @@ internal class Ex(
                 rules: List<String> = listOf("word-order") + this.rules) =
         add(Exercise(id(), ExerciseType.ARRANGE_WORDS, skill, level, "Arrange the words into a correct sentence.", "",
             answers = listOf(answer) + alternatives, pieces = TextTools.stableShuffle(arrangePieces(answer), answer),
-            category = cat, ruleIds = rules.distinct(), explanation = why, topic = topic, reference = answer))
+            category = cat, ruleIds = rules.distinct(), explanation = why ?: "Correct order: $answer", topic = topic, reference = answer))
 
     fun combine(parts: String, vararg answers: String, why: String, hint: String? = null,
                 cat: MistakeCategory = MistakeCategory.CLAUSES, rules: List<String> = this.rules) =

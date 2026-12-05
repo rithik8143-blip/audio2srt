@@ -67,6 +67,7 @@ class B1AuditTest {
             if (ls.size >= 8) {
                 val q = ls.chunked((ls.size + 3) / 4).map { c -> c.flatMap { it.exercises }.map { it.difficulty }.average() }
                 out("${m.name}: difficulty by quarter ${q.map { "%.2f".format(it) }}")
+                if (q.last() <= q.first()) problems += "${m.name} difficulty does not rise: $q"
             }
         }
         for (l in b1) {
