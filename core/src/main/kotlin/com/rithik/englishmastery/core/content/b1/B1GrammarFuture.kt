@@ -329,7 +329,7 @@ internal object B1GrammarFuture {
             F|My sister ___ (get) married in December. The hall is booked.|is getting;'s getting|Arrangement → present continuous.
             F|I promise I ___ (not / tell) anyone.|won't tell;will not tell|Promise → will.
             X|I will meet Ravi at the station at six; we arranged it yesterday.|I'm meeting Ravi at the station at six; we arranged it yesterday.;I am meeting Ravi at the station at six; we arranged it yesterday.|Arrangement → present continuous.
-            X|The phone's ringing. I'm going to answer it.|The phone's ringing. I'll answer it.;The phone is ringing. I'll answer it.|Instant decision → will.
+            X|Someone's at the door. I'm going to get it! (You decide this now.)|Someone's at the door. I'll get it!;Someone is at the door. I'll get it!|Instant decision → will.
             X|Look at that car! It will crash!|Look at that car! It's going to crash!;Look at that car! It is going to crash!|Evidence now → going to.
             X|The train is leaving at 6.40 according to the timetable.|The train leaves at 6.40 according to the timetable.|Timetable → present simple.
             X|I'll study medicine; I decided last year.|I'm going to study medicine; I decided last year.;I am going to study medicine; I decided last year.|Plan made before → going to.

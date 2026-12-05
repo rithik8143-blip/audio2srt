@@ -252,10 +252,10 @@ internal object B1GrammarPast {
             M|Choose the correct sentence.|When I opened my bag, I realised I had left my wallet at home.|When I opened my bag, I realised I left my wallet at home now.|When I was opening my bag, I had realised I leave my wallet.|Earlier → had left.
             M|In a story, which tense describes the background?|past continuous|past perfect|present perfect|Background → was / were + -ing.
             M|Choose the correct sentence.|Everyone was laughing when I walked in.|Everyone laughed when I was walking in for an hour.|Everyone had laughing when I walked in.|Background + event.
-            A|I was reading when I heard a strange noise.
+            A|I was reading in bed when I heard a strange noise downstairs.
             A|It was getting dark when we reached the village.
             A|She had left before I arrived.
-            A|While we were having lunch, it started to rain.
+            A|While we were having lunch in the garden, it started to pour.
             T|Join with 'when': long action + short event.|I / watch TV. The doorbell / ring.|I was watching TV when the doorbell rang.|was + -ing, when + past simple.
             T|Join with 'while'.|She / jog in the park. She / find a wallet.|While she was jogging in the park, she found a wallet.;She found a wallet while she was jogging in the park.|while + past continuous.
             T|Add an earlier reason (past perfect).|He couldn't pay. (forget his card)|He couldn't pay because he had forgotten his card.;He couldn't pay because he'd forgotten his card.|had forgotten.
