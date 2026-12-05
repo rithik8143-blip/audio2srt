@@ -21,7 +21,7 @@ internal object B1Writing1 {
             F|I am writing to apply ___ the position of receptionist.|for|'apply for a job'.
             F|We look forward to ___ from you very soon.|hearing|'look forward to + -ing'.
             X|I am interesting in this position.|I am interested in this position.|'interested' = how you feel.
-            O|Put the email in order.|Dear Mr Rao,;I am writing to apply for the post of junior accountant.;I have a degree in commerce and one year of experience.;I have attached my CV and look forward to hearing from you.;Yours sincerely, Priya Shah|Greeting, purpose, experience, closing, ending.
+            O|Put the email in order.|Dear Mr Venkatesh,;I am writing to apply for the post of junior accountant.;I have a degree in commerce and one year of experience.;I have attached my CV and look forward to hearing from you.;Yours sincerely, Priya Shah|Greeting, purpose, experience, closing, ending.
             P|Write a short job application email (5–6 sentences) for a job as a summer camp assistant. Mention your experience with children and why you want the job.|Dear Sir or Madam, I am writing to apply for the position of summer camp assistant. I have experience with children, as I have taught swimming to young kids for two summers. I am patient, energetic and good at organising games. I would love to help children enjoy the outdoors. I have attached my CV. Yours faithfully, Neha Joshi|55
             P|Write the paragraph of a job application that explains why you want to work for this company.|I am particularly interested in your company because of your reputation for training young staff. I would like to develop my skills in a team where I can learn from experienced people, and I believe I could contribute my energy and my language skills.|35
             """),
@@ -41,7 +41,7 @@ internal object B1Writing1 {
             F|I am writing to complain ___ the delivery service.|about|'complain about'.
             F|___ a result, I had to take a day off work.|As|'As a result' = because of this.
             X|I am writing for complain about my order.|I am writing to complain about my order.|'writing to + verb' for purpose.
-            O|Put the complaint letter in order.|Dear Sir or Madam,;I am writing to complain about a jacket I bought last week.;When I first wore it, the zip broke.;I would like a full refund.;Yours faithfully, Ravi Das|Greeting, purpose, problem, request, ending.
+            O|Put the complaint letter in order.|To the Customer Services Manager,;I am writing to complain about a jacket I bought last week.;When I first wore it, the zip broke.;I would like a full refund.;Yours faithfully, Ravi Das|Greeting, purpose, problem, request, ending.
             P|Write a complaint letter (6–8 sentences) about a hotel stay where the room was dirty and the air conditioning didn't work. Say what you want.|Dear Sir or Madam, I am writing to complain about my stay at your hotel from 2 to 4 May. When we arrived, the room was dirty, and the bathroom had not been cleaned. In addition, the air conditioning did not work, so we could not sleep. We reported both problems, but nothing was done. As a result, our holiday was spoiled. I would therefore like a partial refund. I look forward to your reply. Yours faithfully, Kiran Rao|70
             P|Write the paragraph of a complaint that explains the effect of the problem on you.|As a result of the late delivery, I had nothing to wear for my sister's wedding, and I had to buy another dress at a much higher price. This caused me a great deal of stress and extra cost.|35
             """),
@@ -60,7 +60,7 @@ internal object B1Writing1 {
             F|I am writing to ___ about your courses.|enquire;inquire;ask|'enquire' = ask formally.
             F|Could you tell me ___ students need to bring their own cameras?|whether;if|Indirect yes/no question.
             X|Could you tell me how much does the course cost?|Could you tell me how much the course costs?|Indirect question word order.
-            O|Put the enquiry in order.|Dear Sir or Madam,;I am writing to enquire about your yoga classes.;Could you tell me what time the classes start?;Thank you in advance for your help.;Yours faithfully, Meera Pillai|Greeting, purpose, question, thanks, ending.
+            O|Put the enquiry in order.|Dear Course Director,;I am writing to enquire about your yoga classes.;Could you tell me what time the classes start?;Thank you in advance for your help.;Yours faithfully, Meera Pillai|Greeting, purpose, question, thanks, ending.
             P|Write an enquiry email (5–7 sentences) to a language school asking about a course. Ask three questions using Firstly, Secondly and Finally.|Dear Sir or Madam, I am writing to enquire about your evening French course. Firstly, could you tell me when the next course starts? Secondly, I would like to know how much it costs. Finally, is there a test before the course? Thank you in advance for your help. Yours faithfully, Arjun Mehta|50
             P|Turn these direct questions into polite indirect questions in one short paragraph: When does it start? How much is it? Are books included?|I would be grateful if you could tell me when the course starts and how much it costs. I would also like to know whether books are included in the price.|30
             """),
@@ -79,7 +79,7 @@ internal object B1Writing1 {
             F|Would you be ___ to write a reference for me?|willing|'willing to' = happy to.
             F|The ___ for references is 15 April.|deadline|Last date.
             X|I would be very grateful if you will write a reference.|I would be very grateful if you would write a reference.|'would' after 'I would be grateful if you'.
-            O|Put the email in order.|Dear Mr Thomas,;I worked in your team from 2020 to 2022.;I am writing to ask if you could write a reference for a new job.;The deadline is next Friday.;Thank you very much for considering my request.|Greeting, reminder, request, detail, thanks.
+            O|Put the email in order.|Dear Mr Abraham,;I worked in your team from 2020 to 2022.;I am writing to ask if you could write a reference for a new job.;The deadline is next Friday.;Thank you very much for considering my request.|Greeting, reminder, request, detail, thanks.
             P|Write an email (5–7 sentences) to a former manager asking for a reference for a new job. Remind them who you are and give the deadline.|Dear Mr Thomas, I hope you are well. I worked in your sales team from 2020 to 2022. I am writing to ask if you would be willing to write a reference for me, as I am applying for a sales manager position. The deadline is 30 May. Thank you very much for considering my request. Best wishes, Ravi Kumar|55
             P|Write a sentence that makes it easy for the person to say no politely.|I completely understand if you are too busy at the moment, and thank you for considering it.|12
             """),
@@ -99,7 +99,7 @@ internal object B1Writing1 {
             F|I am writing to ___ for the delay.|apologise;apologize|'apologise for'.
             F|Please ___ our sincere apologies.|accept|'accept our apologies'.
             X|We apologise for the delay what happened.|We apologise for the delay that happened.|Use 'that', not 'what', after a noun.
-            O|Put the apology in order.|Dear Ms Rao,;I am writing to apologise for the late delivery of your order.;This was caused by a problem with our supplier.;We have sent your order by express delivery today.;Please accept our sincere apologies.|Greeting, apology, cause, solution, closing.
+            O|Put the apology in order.|Dear Ms Chatterjee,;I am writing to apologise for the late delivery of your order.;This was caused by a problem with our supplier.;We have sent your order by express delivery today.;Please accept our sincere apologies.|Greeting, apology, cause, solution, closing.
             P|Write a formal apology email (5–7 sentences) from a restaurant to a customer who received the wrong food at a party. Explain and offer something.|Dear Mrs Gupta, I am writing to apologise for the mistakes with the food at your party on Saturday. Several of the dishes were not the ones you ordered. This was caused by a mix-up in our kitchen. I understand that this was very disappointing. We would like to refund 30% of the bill. Please accept our sincere apologies. Yours sincerely, Raj Malhotra|55
             P|Write two sentences explaining what went wrong and how it has been fixed.|The delay was caused by a problem with our computer system. I can assure you that the problem has now been fixed and your order will arrive tomorrow.|25
             """),
@@ -138,7 +138,7 @@ internal object B1Writing1 {
             F|I am writing on ___ of the students' council.|behalf|'on behalf of' = representing.
             F|We would be very grateful if you could ___ our request.|consider|'consider a request'.
             X|We would like to request for permission to use the hall.|We would like to request permission to use the hall.|'request permission' (no 'for').
-            O|Put the request in order.|Dear Sir or Madam,;I am writing to request permission to film in the park.;The film is a student project about nature.;We will need two hours on Sunday morning.;We would be very grateful if you could consider our request.|Greeting, request, purpose, details, closing.
+            O|Put the request in order.|Dear Park Manager,;I am writing to request permission to film in the park.;The film is a student project about nature.;We will need two hours on Sunday morning.;We would be very grateful if you could consider our request.|Greeting, request, purpose, details, closing.
             P|Write a formal request (5–7 sentences) to your college asking to use a classroom for a weekly study group. Include the purpose, the time and a reassurance.|Dear Sir or Madam, I am writing on behalf of a group of second-year students to request permission to use Room 12 for a weekly study group. The aim is to help each other prepare for our exams. We would need the room on Wednesdays from 4 to 6 p.m. We will make sure that the room is left clean and tidy. We would be very grateful if you could consider our request. Yours faithfully, Rohan Iyer|60
             P|Write one or two sentences reassuring the reader that you will be responsible.|We will make sure that the hall is cleaned after the event, and a teacher will be present at all times.|18
             """),

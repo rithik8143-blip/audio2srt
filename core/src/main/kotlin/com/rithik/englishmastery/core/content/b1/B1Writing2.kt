@@ -40,7 +40,7 @@ internal object B1Writing2 {
             F|If I ___ you, I'd make a timetable.|were|'If I were you…'
             F|Why don't you ___ a short walk every evening?|take;go for|'Why don't you + base verb?'
             X|You should to take more breaks.|You should take more breaks.|No 'to' after 'should'.
-            O|Put the advice email in order.|Hi Sara,;I'm sorry to hear you're having problems with your flatmate.;If I were you, I'd talk to her calmly.;You could also make a list of house rules together.;Good luck, and let me know how it goes!|Greeting, sympathy, advice 1, advice 2, ending.
+            O|Put the advice email in order.|Hi Zoya,;I'm sorry to hear you're having problems with your flatmate.;If I were you, I'd talk to her calmly.;You could also make a list of house rules together.;Good luck, and let me know how it goes!|Greeting, sympathy, advice 1, advice 2, ending.
             P|Your friend has written to say that they feel lonely in a new city. Write a reply (6–8 sentences) with sympathy and three pieces of advice.|Hi Anil, I'm sorry you're feeling lonely in Pune. Moving to a new city is really hard at first. Why don't you join a club or a sports team? It's a great way to meet people. You could also talk to your colleagues at lunch and suggest going out after work. If I were you, I'd call your family regularly too. I'm sure things will get better soon. Take care, Rohan|60
             P|Write one piece of advice with a reason, using 'If I were you, I'd…'.|If I were you, I'd talk to your manager about the problem, because she might not know how difficult things are for you.|20
             """),
@@ -64,7 +64,7 @@ internal object B1Writing2 {
             F|Thanks so much for ___ me to your party.|inviting|'thanks for + -ing'.
             F|I'm afraid I can't ___ it on Saturday.|make|'make it' = be able to come.
             X|I can't come because I will be in Delhi in that weekend.|I can't come because I'll be in Delhi that weekend.|No 'in' before 'that weekend'.
-            O|Put the reply in order.|Hi Meena,;Thanks so much for the invitation to your wedding!;I'd love to come.;Is there anything I can help with?;Lots of love, Kavya|Greeting, thanks, acceptance, offer, ending.
+            O|Put the reply in order.|Hi Lalitha,;Thanks so much for the invitation to your wedding!;I'd love to come.;Is there anything I can help with?;Lots of love, Kavya|Greeting, thanks, acceptance, offer, ending.
             P|Write two short replies (3–4 sentences each): accept an invitation to a picnic and decline an invitation to a concert, giving a reason and an alternative.|Hi Ravi, thanks for inviting me to the picnic on Sunday! I'd love to come. Can I bring some sandwiches? Hi Meena, thank you for inviting me to the concert. I'm really sorry, but I'm afraid I can't make it, because I have an exam the next day. Could we go to a film next weekend instead?|55
             P|Write two sentences declining an invitation politely and suggesting another time.|I'm really sorry, but I can't come on Friday because I'm working late. Could we meet on Sunday afternoon instead?|18
             """),
@@ -83,7 +83,7 @@ internal object B1Writing2 {
             F|___ first, I was really nervous.|At|'At first'.
             F|By the ___, I was exhausted but happy.|end|'By the end'.
             X|It was one of the best day of my life.|It was one of the best days of my life.|'one of the + plural noun'.
-            O|Put the description in order.|Hi Neha,;I have to tell you about my trip to the zoo.;At first, it was very hot and crowded.;Then we saw a baby elephant playing in the water!;It was such a fun day.|Greeting, introduction, beginning, highlight, ending.
+            O|Put the description in order.|Hi Farhan,;I have to tell you about my trip to the zoo.;At first, it was very hot and crowded.;Then we saw a baby elephant playing in the water!;It was such a fun day.|Greeting, introduction, beginning, highlight, ending.
             P|Write an email (7–9 sentences) to a friend describing an exciting or unusual experience. Describe your feelings at the start and the end.|Hi Kavya, I just had to tell you about my first trek in the Western Ghats last weekend! At first, I was worried because I'm not very fit. We started at six in the morning in thick fog. Then the sun came out, and the views were amazing. At one point, we saw a group of wild deer near the path. By the end, my legs hurt, but I felt so proud. You should come next time! Love, Asha|65
             P|Write two sentences describing how you felt at the beginning and at the end of an experience.|At first, I was really nervous because I didn't know anyone. By the end of the evening, I had made three new friends.|20
             """),
@@ -141,7 +141,7 @@ internal object B1Writing2 {
             F|It was so kind of you ___ look after me.|to|'kind of you to + verb'.
             F|Please give my ___ to your parents.|love;regards|'give my love to…'
             X|Thank you for have me to stay.|Thank you for having me to stay.|'thank you for + -ing'.
-            O|Put the message in order.|Dear Meena,;Thank you so much for the lovely weekend.;I especially enjoyed the walk by the lake.;I hope you can visit me soon.;Love, Sara|Greeting, thanks, detail, future, ending.
+            O|Put the message in order.|Dear Shalini,;Thank you so much for the lovely weekend.;I especially enjoyed the walk by the lake.;I hope you can visit me soon.;Love, Sara|Greeting, thanks, detail, future, ending.
             P|Write a thank-you message (5–7 sentences) to someone who let you stay with them. Mention two specific things you enjoyed.|Dear Rahul and Priya, I just wanted to say a big thank you for having me to stay last weekend. It was so kind of you to show me around Hyderabad. I really enjoyed the visit to the old fort, and the biryani at your favourite restaurant was amazing. I hope you'll come and visit me in Pune soon. Thanks again, Ankit|55
             P|Write two sentences mentioning specific things you enjoyed during a visit.|I really enjoyed our walk along the beach at sunset. And your mother's fish curry was the best I've ever had!|18
             """),
@@ -198,7 +198,7 @@ internal object B1Writing2 {
             F|I was wondering ___ you could help me.|if;whether|'I was wondering if…'
             F|It would ___ take about forty minutes.|only|'only' makes the request feel small.
             X|Since you have lived in Toronto, I was wondering if you can help.|Since you lived in Toronto, I was wondering if you could help.|Past simple for a finished period; 'could' after 'wondering if'.
-            O|Put the message in order.|Hi Sara,;I hope you're well!;I'm moving flat on Saturday and I need help carrying boxes.;Could you possibly help for a couple of hours?;No worries if you can't!|Greeting, friendly line, situation, request, easy refusal.
+            O|Put the message in order.|Hey Imran,;I hope you're well!;I'm moving flat on Saturday and I need help carrying boxes.;Could you possibly help for a couple of hours?;No worries if you can't!|Greeting, friendly line, situation, request, easy refusal.
             P|Write a message (6–8 sentences) asking a friend for help with something (a CV, moving, a presentation). Explain the situation and make a polite request.|Hi Riya, I hope you're well! I'm writing because I need a bit of help. I'm applying for a marketing job, and I've finished my CV, but I'm not sure it's good enough. Since you work in marketing, I was wondering if you could look at it for me. It would only take about twenty minutes. Of course, I completely understand if you're too busy. Thanks a lot, Ankit|60
             P|Write one sentence making a polite request and one giving a practical detail.|I was wondering if you could help me practise for my interview. It would only take about half an hour, any evening this week.|22
             """),

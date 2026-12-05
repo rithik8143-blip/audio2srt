@@ -291,7 +291,7 @@ internal object B1Situations8 {
             X|Could everyone to mute their microphones?|Could everyone mute their microphones?|No 'to' after 'could'.
             A|We're running out of time, so let's move on to the budget.
             T|Make this instruction more polite.|Turn on your cameras.|Could everyone turn on their cameras, please?;Would you mind turning your cameras on?|Use 'Could everyone…?' or 'Would you mind…?'.
-            O|Put the meeting in order.|Can everyone hear me?;Yes, we can.;Great. Today we're discussing the new schedule.;Let's start with Ravi's update.|Check, response, aim, first speaker.
+            O|Put the meeting in order.|Hi everyone, can you all hear me clearly?;Yes, we can.;Great. Today we're discussing the new schedule.;Let's start with Ravi's update.|Check, response, aim, first speaker.
             Q|Sorry, Rahul, you're on mute. … That's better. We can hear you now. Go ahead.|What was the problem?|Rahul was on mute.|Rahul's camera was off.|Rahul was late.|'Rahul, you're on mute'.
             Q|We've got ten minutes left. Let's finish the budget, and we'll discuss the design at Thursday's meeting.|When will they discuss the design?|At Thursday's meeting|Now|Tomorrow morning|'we'll discuss the design at Thursday's meeting'.
             D|The aim of today's meeting is to plan the product launch.
