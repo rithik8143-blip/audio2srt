@@ -137,7 +137,7 @@ internal object B1Writing4 {
             To reduce stress, young people need enough sleep, time for hobbies and someone to talk to. Parents and schools can also help by focusing on effort and wellbeing, not only on marks.
         """, listOf("1. Introduction: the situation", "2. First cause with explanation", "3. Second cause", "4. Effects", "5. Possible solutions or conclusion"),
             listOf("One of the main causes is…", "Another cause is…", "… makes this worse, because…", "As a result, …", "… leads to…", "To reduce…, …"), """
-            M|Which linker introduces an effect?|As a result|For example|However|'As a result' shows consequence.
+            M|Which linker introduces the effect of something in an essay?|As a result|For example|However|'As a result' shows consequence.
             M|Which sentence explains a cause?|One of the main causes is pressure to succeed in exams.|Students are stressed.|Stress is bad.|Causes explain why.
             F|One of the main ___ is lack of sleep.|causes;reasons|'one of the main causes'.
             F|Stress can ___ to health problems.|lead|'lead to' = cause.
