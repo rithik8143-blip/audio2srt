@@ -57,7 +57,7 @@ internal class Ex(
 
     fun mcq(q: String, options: List<String>, correct: Int, why: String, cat: MistakeCategory = this.cat,
             rules: List<String> = this.rules, instruction: String = "Choose the correct answer.", diff: Int = 2) =
-        add(Exercise(id(), ExerciseType.MULTIPLE_CHOICE, skill, level, instruction, q, options = options,
+        add(Exercise(id(), ExerciseType.MULTIPLE_CHOICE, skill, level, instruction, q, options = TextTools.stableShuffle(options, "$prefix-$n|$q"),
             answers = listOf(options[correct]), category = cat, ruleIds = rules, explanation = why, topic = topic, difficulty = diff, strict = true))
 
     /** [sentence] contains ___ for the blank. */
@@ -129,7 +129,7 @@ internal class Ex(
 
     /** Listening: the phone reads [audio] aloud; the learner answers a question about it. */
     fun listenChoice(audio: String, question: String, options: List<String>, correct: Int, why: String) =
-        add(Exercise(id(), ExerciseType.MULTIPLE_CHOICE, skill, level, "Listen and choose the answer.", question, options = options,
+        add(Exercise(id(), ExerciseType.MULTIPLE_CHOICE, skill, level, "Listen and choose the answer.", question, options = TextTools.stableShuffle(options, "$prefix-$n|$audio"),
             answers = listOf(options[correct]), category = MistakeCategory.READING, ruleIds = emptyList(), explanation = why,
             topic = topic, strict = true, audio = audio))
 
