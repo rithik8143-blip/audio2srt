@@ -51,7 +51,7 @@ internal object B1Words4 {
             """),
         A1Topic("At the hospital", """
             ward|noun|a room in a hospital with beds for patients|She is in the children's ward.|a hospital ward; the maternity ward|—|—|—|—
-            A&E|noun|the hospital department for urgent cases|We took him to A&E after the accident.|go to A&E; in A&E|emergency department|—|—|Short for Accident and Emergency. US: ER.
+            operating theatre|noun|a room in a hospital where operations are done|The patient was taken to the operating theatre.|in the operating theatre|operating room|—|operate|US: operating room.
             waiting room|noun|a room where people wait to see a doctor|The waiting room was full.|in the waiting room|—|—|—|—
             pharmacist|noun|a person who prepares and sells medicines|Ask the pharmacist which tablets to take.|a qualified pharmacist|chemist|—|pharmacy|—
             stretcher|noun|a bed for carrying injured people|They carried him out on a stretcher.|on a stretcher|—|—|—|—
