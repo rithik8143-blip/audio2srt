@@ -226,8 +226,11 @@ object ErrorPatterns {
 
         // everyone/everybody/nobody + are
         Rule("everyone-are", SUBJECT_VERB_AGREEMENT, Severity.ERROR, "sva",
-            """\b(everyone|everybody|nobody|somebody|someone|anyone|anybody|no one|each)\s+(are|were|have)\b""") { m, _ ->
+            """\b(everyone|everybody|nobody|somebody|someone|anyone|anybody|no one|each)\s+(are|were|have)\b""") { m, text ->
             val n = m.groupValues[1]; val v = m.groupValues[2].lowercase()
+            // Questions and negatives: "Does anyone have...?", "Did someone have...?", "Will everyone have...?" are correct.
+            val before = text.substring(0, m.range.first).lowercase()
+            if (v == "have" && Regex("""\b(does|do|did|doesn't|didn't|will|would|can|could|should|must|might|may|to)\s*$""").containsMatchIn(before)) return@Rule null
             val fixed = when (v) { "are" -> "is"; "were" -> "was"; else -> "has" }
             "$n $fixed" to "Words like '${n.lowercase()}' are grammatically singular: '${n.lowercase()} $fixed'."
         },

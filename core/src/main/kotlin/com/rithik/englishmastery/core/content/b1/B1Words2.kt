@@ -133,7 +133,7 @@ internal object B1Words2 {
             item|noun|a single thing in a list or group|I bought ten items at the supermarket.|an item of clothing; household items|thing, article|—|—|—
             product range|noun|all the products a company sells|They have a wide product range.|a wide product range|selection|—|—|—
             impulse buy|noun|something you buy suddenly without planning|The sunglasses were an impulse buy.|make an impulse buy|—|—|impulse|—
-            bargain hunter|noun|a person who looks for cheap things to buy|Bargain hunters queued outside the shop.|—|—|—|bargain|—
+            bargain hunter|noun|a person who looks for cheap things to buy|Bargain hunters queued outside the shop.|a keen bargain hunter|—|—|bargain|—
             retail|noun|the business of selling goods to the public|She has worked in retail for ten years.|retail price; work in retail|selling|wholesale|retailer|—
             online shopping|noun|buying things on the internet|Online shopping saves time.|do online shopping|e-commerce|—|—|—
             """),
