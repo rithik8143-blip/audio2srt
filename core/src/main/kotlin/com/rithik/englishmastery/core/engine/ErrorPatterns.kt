@@ -297,6 +297,8 @@ object ErrorPatterns {
         Rule("modal-to", MODALS, Severity.ERROR, "modals", """\b(can|could|must|should|will|would|might|may)\s+to\s+(\w+)""") { m, _ ->
             val modal = m.groupValues[1]; val v = m.groupValues[2]
             if (modal.equals("would", true) && v.equals("be", true)) return@Rule null
+            if (modal.first().isUpperCase() && modal.lowercase() in setOf("will", "may")) return@Rule null // names / the month: "1 May to 31 July"
+            if (v.first().isDigit()) return@Rule null
             "$modal $v" to "Modal verbs like '${modal.lowercase()}' are followed directly by the base verb, without 'to': '${modal.lowercase()} $v'."
         },
 
