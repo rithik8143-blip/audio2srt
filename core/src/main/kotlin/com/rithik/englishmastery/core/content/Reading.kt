@@ -158,7 +158,7 @@ internal object ReadingContent {
             mcq("What does the grandmother example show?", listOf("A phrase can be translated accurately and still lose most of its significance.", "Grandmothers speak more than one language.", "Proverbs cannot be written down."), 0, "'Nothing in it is mistranslated; everything in it is lost.'")
             mcq("How certain is the author's final claim?", listOf("Moderately — it is qualified with 'to some extent'.", "Absolutely certain.", "The author says it is false."), 0, "'to some extent' hedges the claim.")
         },
-    ) + com.rithik.englishmastery.core.content.a1.A1Readings.passages
+    ) + com.rithik.englishmastery.core.content.a1.A1Readings.passages + com.rithik.englishmastery.core.content.a2.A2Readings.passages
 
     val lessons: List<Lesson> = passages.groupBy { it.level }.flatMap { (_, list) ->
         list.mapIndexed { i, p ->

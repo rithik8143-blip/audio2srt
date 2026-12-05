@@ -17,14 +17,17 @@ internal class A1Text(
 internal object A1Readings {
     val texts: List<A1Text> = A1Texts1.all + A1Texts2.all
 
-    val passages: List<ReadingPassage> = texts.map { t ->
-        val id = "rd-a1-${t.id}"
-        val ex = Ex(id, Skill.READING, CefrLevel.A1, MistakeCategory.READING, emptyList(), t.topic)
+    val passages: List<ReadingPassage> = build(texts, CefrLevel.A1, "rd-a1-")
+
+    /** Builds passages for any level from compact texts (question lines: question|correct|wrong|wrong|why). */
+    fun build(list: List<A1Text>, level: CefrLevel, prefix: String): List<ReadingPassage> = list.map { t ->
+        val id = prefix + t.id
+        val ex = Ex(id, Skill.READING, level, MistakeCategory.READING, emptyList(), t.topic)
         t.questions.trimIndent().lines().map { it.trim() }.filter { it.isNotEmpty() }.forEach { line ->
             val p = line.split("|").map { it.trim() }
             require(p.size == 5) { "$id: bad question line: $line" }
             ex.mcq(p[0], listOf(p[1], p[2], p[3]), 0, p[4])
         }
-        ReadingPassage(id, CefrLevel.A1, t.title, t.kind, t.topic, t.text.trimIndent().trim(), ex.list)
+        ReadingPassage(id, level, t.title, t.kind, t.topic, t.text.trimIndent().trim(), ex.list)
     }
 }

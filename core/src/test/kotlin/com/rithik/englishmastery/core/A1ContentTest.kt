@@ -148,4 +148,14 @@ class A1ContentTest {
         assertEquals(10, a.size)
         assertTrue(a != b)
     }
+
+    @Test
+    fun a2HasHundredReadingTexts() {
+        val a2 = data.readings.filter { it.level == CefrLevel.A2 }
+        assertTrue("A2 readings: ${a2.size}", a2.size >= 100)
+        a2.filter { it.id.startsWith("rd-a2-") }.forEach {
+            assertEquals(it.id, 5, it.questions.size)
+            assertTrue("${it.id} is short", it.text.split(Regex("\\s+")).size >= 110)
+        }
+    }
 }
