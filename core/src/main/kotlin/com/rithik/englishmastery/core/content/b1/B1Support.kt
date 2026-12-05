@@ -17,7 +17,7 @@ internal fun b1Lesson(t: B1Topic): Lesson =
 
 /** All B1 grammar topics written so far. */
 internal object B1Grammar {
-    private val groups = listOf(B1GrammarPerfect.topics, B1GrammarPast.topics, B1GrammarFuture.topics, B1GrammarConditionals.topics, B1GrammarModals1.topics, B1GrammarModals2.topics, B1GrammarPassive.topics, B1GrammarReported.topics)
-    val rules: List<GrammarRule> = B1GrammarPerfect.rules + B1GrammarPast.rules + B1GrammarFuture.rules + B1GrammarConditionals.rules + B1GrammarModals1.rules + B1GrammarModals2.rules + B1GrammarPassive.rules + B1GrammarReported.rules
+    private val groups = listOf(B1GrammarPerfect.topics, B1GrammarPast.topics, B1GrammarFuture.topics, B1GrammarConditionals.topics, B1GrammarModals1.topics, B1GrammarModals2.topics, B1GrammarPassive.topics, B1GrammarReported.topics, B1GrammarClauses.topics, B1GrammarPatterns.topics, B1GrammarLinking.topics)
+    val rules: List<GrammarRule> = B1GrammarPerfect.rules + B1GrammarPast.rules + B1GrammarFuture.rules + B1GrammarConditionals.rules + B1GrammarModals1.rules + B1GrammarModals2.rules + B1GrammarPassive.rules + B1GrammarReported.rules + B1GrammarClauses.rules + B1GrammarPatterns.rules + B1GrammarLinking.rules
     val lessons: List<Lesson> = groups.flatten().sortedBy { it.number }.map { b1Lesson(it) }
 }
