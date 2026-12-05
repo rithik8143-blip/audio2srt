@@ -55,6 +55,8 @@ class LevelQualityTest {
             var keys = 0; var distract = 0; var prompts = 0; var models = 0
             for (e in ex) {
                 if (e.openEnded) {
+                    // Vocabulary 'own sentence' tasks must differ from the example, so the example can't be their model.
+                    if (e.requirements.any { it is com.rithik.englishmastery.core.model.Requirement.DiffersFrom }) continue
                     val r = e.reference ?: continue
                     val c = CorrectionEngine.check(e, r)
                     // CANNOT_ASSESS is by design for some open tasks (the learner compares with the model answer).
