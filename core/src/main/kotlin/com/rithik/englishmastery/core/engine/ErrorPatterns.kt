@@ -381,7 +381,9 @@ object ErrorPatterns {
         },
 
         // prepositions of time
-        Rule("in-day", PREPOSITIONS, Severity.ERROR, "prep-time", """\b(in|at)\s+(monday|tuesday|wednesday|thursday|friday|saturday|sunday|weekdays)\b""") { m, _ ->
+        Rule("in-day", PREPOSITIONS, Severity.ERROR, "prep-time", """\b(in|at)\s+(monday|tuesday|wednesday|thursday|friday|saturday|sunday|weekdays)\b""") { m, text ->
+            // "at Sunday's meeting": the day is a possessive, the preposition belongs to the noun after it
+            if (text.getOrNull(m.range.last + 1) == '\'' || text.getOrNull(m.range.last + 1) == '\u2019') return@Rule null
             "on ${m.groupValues[2]}" to "Use 'on' with days: 'on ${m.groupValues[2].replaceFirstChar { it.uppercase() }}'."
         },
         Rule("on-morning", PREPOSITIONS, Severity.ERROR, "prep-time", """\b(on|at)\s+the\s+(morning|afternoon|evening)\b""") { m, text ->
