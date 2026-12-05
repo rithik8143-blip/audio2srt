@@ -173,4 +173,17 @@ class A1ContentTest {
             assertTrue(l.id, l.exercises.all { !it.audio.isNullOrBlank() })
         }
     }
+
+    @Test
+    fun a2RealLifeAndWriting() {
+        val rl = data.lessons(Module.REAL_LIFE, CefrLevel.A2).filter { it.id.startsWith("rl-a2-") }
+        assertEquals(60, rl.size)
+        rl.forEach { assertTrue("${it.id}: ${it.exercises.size}", it.exercises.size >= 14) }
+        val wr = data.lessons(Module.ORGANIZING_THOUGHTS, CefrLevel.A2).filter { it.id.startsWith("wr-a2-") }
+        assertEquals(50, wr.size)
+        wr.forEach { l ->
+            assertTrue(l.id, l.exercises.size >= 8)
+            assertTrue(l.id, l.exercises.count { it.type == com.rithik.englishmastery.core.model.ExerciseType.PARAGRAPH } >= 2)
+        }
+    }
 }
