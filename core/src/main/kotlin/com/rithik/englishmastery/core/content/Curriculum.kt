@@ -13,7 +13,7 @@ object Curriculum {
     val data: CurriculumData by lazy {
         CurriculumData(
             lessons = (SentenceLessons.all + A1Lessons.sentence + OrganizingLessons.all + A1Lessons.organizing + GrammarLessons.all.map { A1Grammar.extend(it) } + A1Grammar.lessons + A2Grammar.lessons +
-                VocabularyContent.lessons + ReadingContent.lessons + A1Listening.lessons + A1Situations.lessons).map { A1Bank.apply(it) },
+                VocabularyContent.lessons + ReadingContent.lessons + A1Listening.lessons + com.rithik.englishmastery.core.content.a2.A2Listening.lessons + A1Situations.lessons).map { A1Bank.apply(it) },
             rules = Rules.all + A1Grammar.rules + A2Grammar.rules,
             vocabulary = VocabularyContent.words,
             readings = ReadingContent.passages,

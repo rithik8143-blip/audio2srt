@@ -160,4 +160,17 @@ class A1ContentTest {
             assertTrue("${it.id} is short", it.text.split(Regex("\\s+")).size >= 110)
         }
     }
+
+    @Test
+    fun a2ListeningAndPronunciation() {
+        val lessons = data.lessons(Module.LISTENING, CefrLevel.A2)
+        val listening = lessons.filter { it.id.startsWith("li-a2-") }
+        val pron = lessons.filter { it.id.startsWith("pr-a2-") }
+        assertEquals(60, listening.size)
+        assertEquals(25, pron.size)
+        (listening + pron).forEach { l ->
+            assertTrue("${l.id}: ${l.exercises.size}", l.exercises.size >= 12)
+            assertTrue(l.id, l.exercises.all { !it.audio.isNullOrBlank() })
+        }
+    }
 }

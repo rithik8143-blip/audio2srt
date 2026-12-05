@@ -9,6 +9,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -71,19 +72,34 @@ fun ListeningScreen(nav: (String) -> Unit, onBack: () -> Unit) {
     Screen("Listening Comprehension", onBack) {
         SectionTitle("Built-in listening practice")
         Muted("Your phone's own voice reads each exercise aloud (offline text-to-speech). You type what you hear or answer a question. Nothing is recorded.")
+        val levels by repo.skillLevels.collectAsState(initial = emptyMap())
+        val myLevel = levels[Skill.LISTENING] ?: CefrLevel.A1
         CefrLevel.entries.forEach { lvl ->
-            repo.data.lessons(com.rithik.englishmastery.core.model.Module.LISTENING, lvl).forEach { l ->
-                val p = progress[l.id]
-                Panel(onClick = { nav("lesson/${l.id}") }, padding = 12.dp) {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Column(Modifier.weight(1f)) {
-                            Text(l.title, style = MaterialTheme.typography.titleSmall)
-                            Muted("${l.level.code} · ${l.summary}")
+            val all = repo.data.lessons(com.rithik.englishmastery.core.model.Module.LISTENING, lvl)
+            if (all.isEmpty()) return@forEach
+            val unlocked = lvl.ordinal <= myLevel.ordinal
+            val groups = all.partition { !it.id.startsWith("pr-") }
+            listOf("${lvl.code} listening" to groups.first, "${lvl.code} pronunciation (listening only)" to groups.second).forEach { (title, list) ->
+                if (list.isEmpty()) return@forEach
+                val done = list.count { progress[it.id]?.completedAt != null }
+                SectionTitle("$title · $done/${list.size}")
+                list.forEach { l ->
+                    val p = progress[l.id]
+                    Panel(onClick = if (unlocked) ({ nav("lesson/${l.id}") }) else null, padding = 12.dp) {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Column(Modifier.weight(1f)) {
+                                Text(l.title, style = MaterialTheme.typography.titleSmall, color = if (unlocked) Palette.Text else Palette.TextFaint)
+                                Muted(l.summary)
+                            }
+                            when {
+                                !unlocked -> Icon(Icons.Filled.Lock, contentDescription = "Locked", tint = Palette.TextFaint)
+                                p?.completedAt != null -> Text("${(p.bestScore * 100).toInt()}%", style = MaterialTheme.typography.labelMedium, color = Palette.Green)
+                            }
                         }
-                        if (p?.completedAt != null) Text("${(p.bestScore * 100).toInt()}%", style = MaterialTheme.typography.labelMedium, color = Palette.Green)
                     }
                 }
             }
+            if (!unlocked && lvl == myLevel.next()) Note("Unlocks when you pass the ${myLevel.code} stage examination (Progress → Stage examination).")
         }
         SectionTitle("Your own audio")
         Panel(highlight = true) {
