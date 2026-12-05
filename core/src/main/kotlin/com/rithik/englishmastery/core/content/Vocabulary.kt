@@ -249,9 +249,8 @@ internal object VocabularyContent {
         val vowelSound = (low.first() in "aeiou" && listOf("uni", "use", "usu", "eu", "one", "once").none { low.startsWith(it) }) ||
             listOf("hour", "honest", "honour", "heir").any { low.startsWith(it) }
         val article = if (vowelSound) "an" else "a"
-        return Regex("\\b([Aa]n?) (" + Regex.escape(syn) + ")\\b").replaceFirst(replaced) { m ->
-            val a = if (m.groupValues[1].first().isUpperCase()) article.replaceFirstChar { it.uppercase() } else article
-            "$a ${m.groupValues[2]}"
-        }
+        val m = Regex("\\b([Aa]n?) (" + Regex.escape(syn) + ")\\b").find(replaced) ?: return replaced
+        val a = if (m.groupValues[1].first().isUpperCase()) article.replaceFirstChar { it.uppercase() } else article
+        return replaced.replaceRange(m.range, "$a ${m.groupValues[2]}")
     }
 }
