@@ -137,9 +137,9 @@ fun LessonScreen(lessonId: String, nav: (String) -> Unit, onBack: () -> Unit) {
             val next = done.indexOfFirst { !it }
             Muted("This lesson has ${lesson.exercises.size} exercises in ${sets.size} sets. Do one set per sitting. The lesson is completed when every set is done (${done.count { it }} of ${sets.size} done).")
             sets.forEachIndexed { i, r ->
-                val label = "${if (done[i]) "✓ " else ""}Set ${i + 1}: ${r.first + 1}–${r.last + 1} of ${lesson.exercises.size}"
-                if (i == next) PrimaryButton("Start $label") { nav("practice/lesson/${lesson.id}/$i") }
-                else SecondaryButton(label) { nav("practice/lesson/${lesson.id}/$i") }
+                val range = "${r.first + 1}–${r.last + 1} of ${lesson.exercises.size}"
+                if (i == next) PrimaryButton("Start exercises: set ${i + 1} ($range)") { nav("practice/lesson/${lesson.id}/$i") }
+                else SecondaryButton("${if (done[i]) "✓ " else ""}Exercise set ${i + 1} ($range)") { nav("practice/lesson/${lesson.id}/$i") }
             }
         }
     }
