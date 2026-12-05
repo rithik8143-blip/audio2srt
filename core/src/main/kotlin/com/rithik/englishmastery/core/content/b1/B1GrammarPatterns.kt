@@ -156,7 +156,7 @@ internal object B1GrammarPatterns {
             M|Choose the correct sentence.|Would you like me to help you?|Would you like that I help you?|Would you like me helping you?|would like + person + to.
             M|Choose the correct sentence.|My grandfather taught me to fish.|My grandfather taught me fishing to.|My grandfather taught to me fish.|teach + person + to.
             A|I want you to be honest with me.
-            A|She asked me to wait outside.
+            A|She asked me to wait in the car.
             A|They invited us to their wedding.
             A|My teacher encouraged me to write stories.
             T|Use 'want + person + to'.|My mother: "I hope you come home early." (want)|My mother wants me to come home early.|want + person + to.
@@ -242,7 +242,7 @@ internal object B1GrammarPatterns {
             A|Think carefully before answering.
             A|She's really good at drawing.
             A|We left without paying the bill by mistake.
-            A|I'm looking forward to seeing you.
+            A|We're looking forward to visiting our cousins in Assam.
             T|Use 'before + -ing'.|I check my bag. Then I leave the house.|I check my bag before leaving the house.;Before leaving the house, I check my bag.|before + -ing.
             T|Use 'without + -ing'.|He went out. He didn't take his phone.|He went out without taking his phone.|without + -ing.
             T|Use 'by + -ing'.|How did you learn English? (I watched films.)|I learnt English by watching films.;I learned English by watching films.|by + -ing.
@@ -252,7 +252,7 @@ internal object B1GrammarPatterns {
             C|She passed the exam. She didn't study much.|She passed the exam without studying much.|without + -ing.
             C|Thank you. You helped me move house.|Thank you for helping me move house.|for + -ing.
             O|Put the email ending in order.|Thank you for sending the information.;I'm interested in joining the course.;Could you tell me more about the fees before I apply?;I look forward to hearing from you.|Thanks, interest, question, closing.
-            W|Write three sentences about your skills and interests with good at, interested in and tired of + -ing.|I'm good at organising events. I'm interested in learning French. I'm tired of working late every day.|18
+            W|Write three sentences about your skills and interests with good at, interested in and tired of + -ing.|I'm good at organising events. I'm interested in learning French. I'm tired of working late every day.|14
             W|Write a short email ending with 'Thank you for...' and 'I look forward to...'.|Thank you for answering my questions. I look forward to meeting you on Monday.|12
             F|How about ___ (go) to the beach this weekend?|going|How about + -ing.
             X|I'm used to wake up early.|I'm used to waking up early.;I am used to waking up early.|be used to + -ing.
@@ -391,7 +391,7 @@ internal object B1GrammarPatterns {
             F|I'm looking ___ my keys. Have you seen them?|for|look for (not separable).
             F|Can you pick me ___ at six?|up|pick me up.
             F|She takes ___ her mother. They look the same.|after|take after (not separable).
-            F|Please fill ___ this form.|in;out|fill in / fill out.
+            F|Could you fill ___ your details on this page?|in;out|fill in / fill out.
             F|Who looks ___ your children when you're at work?|after|look after.
             F|Don't throw that box ___. We can use it.|away|throw away.
             F|I ran ___ an old friend at the market.|into|run into = meet by chance.

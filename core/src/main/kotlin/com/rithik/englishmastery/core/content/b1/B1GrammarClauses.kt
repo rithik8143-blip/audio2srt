@@ -152,7 +152,7 @@ internal object B1GrammarClauses {
             F|The people we ___ (meet) on holiday were very kind.|met|meet → met.
             F|The bus ___ goes to the airport leaves every hour.|that;which|Subject → keep it.
             F|The film we ___ (watch) last night was boring.|watched|Object clause.
-            F|The woman ___ called you is my aunt.|who;that|Subject → keep it.
+            F|The woman ___ sold us the flat is now our neighbour.|who;that|Subject → keep it.
             F|Everything you ___ (say) is true.|said;say|Object clause.
             F|The shop ___ sells the best samosas is closed today.|that;which|Subject → keep it.
             F|The cake my mother ___ (make) was delicious.|made|Object clause.

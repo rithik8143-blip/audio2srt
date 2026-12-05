@@ -215,7 +215,10 @@ object ErrorPatterns {
         },
 
         // people/children + is
-        Rule("people-is", SUBJECT_VERB_AGREEMENT, Severity.ERROR, "sva", """\b(people|children|police)\s+(is|was|has)\b""") { m, _ ->
+        Rule("people-is", SUBJECT_VERB_AGREEMENT, Severity.ERROR, "sva", """\b(people|children|police)\s+(is|was|has)\b""") { m, text ->
+            // "Meeting new people is fun": the subject is the -ing activity, not "people".
+            val before = text.substring(0, m.range.first).trim().split(Regex("\\s+")).takeLast(3)
+            if (before.any { it.lowercase().endsWith("ing") && it.lowercase() !in setOf("during", "among", "nothing", "something", "anything", "everything") }) return@Rule null
             val n = m.groupValues[1]; val v = m.groupValues[2].lowercase()
             val fixed = when (v) { "is" -> "are"; "was" -> "were"; else -> "have" }
             "$n $fixed" to "'${n.lowercase()}' is plural, so it takes a plural verb: '${n.lowercase()} $fixed'."
@@ -460,7 +463,10 @@ object ErrorPatterns {
         },
 
         // first conditional: if + will
-        Rule("if-will", CONDITIONALS, Severity.ERROR, "first-conditional", """\bif\s+(i|you|he|she|it|we|they)\s+will\s+(\w+)""") { m, _ ->
+        Rule("if-will", CONDITIONALS, Severity.ERROR, "first-conditional", """\bif\s+(i|you|he|she|it|we|they)\s+will\s+(\w+)""") { m, text ->
+            // Indirect yes / no questions are not conditionals: "I'm not sure if he will come", "Ask her if she will help".
+            val before = text.substring(0, m.range.first).lowercase()
+            if (Regex("""\b(sure|know|wonder|wondering|ask|asked|asking|see|check|find out|tell me|doubt|idea|unclear|decide)\s*$""").containsMatchIn(before)) return@Rule null
             val subj = m.groupValues[1]; val v = m.groupValues[2].lowercase()
             if (v == "be" || v == "not") return@Rule null
             if (v in setOf("excuse", "allow", "permit", "forgive", "bear", "indulge", "follow")) return@Rule null // polite "if you will excuse me"

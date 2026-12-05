@@ -434,7 +434,7 @@ internal object B1GrammarLinking {
             C|I asked ten people. Not one of them knew the way.|None of them knew the way.;None of the people knew the way.|none of.
             C|Eight of my ten cousins live in Chennai.|Most of my cousins live in Chennai.|most of.
             O|Put the survey results in order.|We asked 100 students about their phones.;Most of them use their phones for more than four hours a day.;Several students said they use them in class.;None of them wanted to give up their phone!|Context, most, several, none.
-            W|Write three sentences about your class, office or family with most of, none of and several.|Most of my colleagues are young. None of us smoke. Several people cycle to work.|16
+            W|Write three sentences about your class, office or family with most of, none of and several.|Most of my colleagues are young. None of us smoke. Several people cycle to work.|12
             W|Write two sentences about your kitchen with plenty of and hardly any.|We have plenty of rice. There's hardly any oil left.|10
             F|___ of the questions were easy, but a few were hard.|Most|Most of.
             X|None of us don't like spicy food.|None of us like spicy food.;None of us likes spicy food.|none + positive verb.
