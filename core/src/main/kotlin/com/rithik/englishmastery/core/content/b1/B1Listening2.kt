@@ -89,7 +89,7 @@ internal object B1Listening2 {
             D|It's on the right, opposite the bank.
             D|You can't miss it. It's a big white building.
             D|It's about a ten-minute walk from here.
-            L|Turn right at the traffic lights.|Turn ___ at the traffic lights.|right|Listen for the direction.
+            L|At the second set of traffic lights, turn right.|At the second set of traffic lights, turn ___.|right|Listen for the direction.
             L|The museum is next to the police station.|The museum is next to the ___ station.|police|Listen for the building.
             L|Walk past the park and cross the bridge.|Walk past the park and cross the ___.|bridge|Listen for what to cross.
             L|The pharmacy is at the end of this street.|The pharmacy is at the ___ of this street.|end|Listen for where.

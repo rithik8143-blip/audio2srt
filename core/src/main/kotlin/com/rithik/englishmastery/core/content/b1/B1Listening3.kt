@@ -16,7 +16,7 @@ internal object B1Listening3 {
             L|I've been coughing for about five days.|I've been coughing for about ___ days.|five;5|Listen for how long.
             L|My back hurts when I bend down.|My ___ hurts when I bend down.|back|Listen for the body part.
             L|You should drink plenty of water and get some rest.|You should drink plenty of water and get some ___.|rest|Listen for the advice.
-            L|Take one tablet in the morning and one at night.|Take one tablet in the morning and one at ___.|night|Listen for when.
+            L|Take the first tablet before breakfast and the second one at bedtime.|Take the second one at ___.|bedtime|Listen for when.
             Q|So what seems to be the problem? — I've had a high temperature for two days, and I feel very tired. My whole body aches. — It sounds like flu. There's a lot of it around at the moment.|What does the doctor think the problem is?|Flu|A broken bone|Food poisoning|'It sounds like flu.'
             Q|These antibiotics are for the infection. Take one every eight hours, and make sure you finish the whole packet, even if you feel better after a few days.|What is important about the antibiotics?|Finish the whole packet.|Take them only when you feel ill.|Take them with milk.|'make sure you finish the whole packet, even if you feel better'.
             Q|I hurt my ankle playing football yesterday. It's swollen, and I can't put any weight on it. — Let me have a look. I don't think it's broken, but we'll do an X-ray to be sure.|Why will they do an X-ray?|To check whether the ankle is broken|Because the patient asked|To check the knee|'I don't think it's broken, but we'll do an X-ray to be sure.'
