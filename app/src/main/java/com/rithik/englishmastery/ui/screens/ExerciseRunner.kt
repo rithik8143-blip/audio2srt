@@ -38,6 +38,8 @@ data class RunConfig(
     val record: Boolean,
     val source: EvidenceSource,
     val lessonId: String? = null,
+    /** Examinations: open tasks are scored by the checker (no self-rating). */
+    val examScoring: Boolean = false,
 )
 
 data class ItemResult(val exercise: Exercise, val answer: String, val correction: Correction, val score: Double)
@@ -73,6 +75,7 @@ class RunnerViewModel(private val repo: LearningRepository) : ViewModel() {
         val c = CorrectionEngine.check(task.exercise, text)
         correction = c
         if (!c.needsSelfRating) finalize(c.score)
+        else if (config.examScoring) finalize(CorrectionEngine.examScore(task.exercise, c))
     }
 
     fun selfRate(r: SelfRating) {
@@ -89,7 +92,7 @@ class RunnerViewModel(private val repo: LearningRepository) : ViewModel() {
             val a = answer
             viewModelScope.launch { repo.recordResult(task.exercise, a, c, s, config.source, config.lessonId, task.key) }
         }
-        if (config.mode == RunMode.TEST && !c.needsSelfRating) next()
+        if (config.mode == RunMode.TEST && (!c.needsSelfRating || config.examScoring)) next()
     }
 
     fun next() {

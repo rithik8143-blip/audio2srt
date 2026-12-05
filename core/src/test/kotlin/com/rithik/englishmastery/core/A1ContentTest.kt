@@ -8,6 +8,7 @@ import com.rithik.englishmastery.core.engine.ErrorPatterns
 import com.rithik.englishmastery.core.model.CefrLevel
 import com.rithik.englishmastery.core.model.ExerciseType
 import com.rithik.englishmastery.core.model.Module
+import com.rithik.englishmastery.core.model.Requirement
 import com.rithik.englishmastery.core.model.Severity
 import com.rithik.englishmastery.core.model.Skill
 import org.junit.Assert.assertEquals
@@ -197,6 +198,34 @@ class A1ContentTest {
         (sc + ot).forEach { assertTrue("${it.id}: ${it.exercises.size}", it.exercises.size >= 4) }
         assertEquals(sc.size, sc.map { it.order }.toSet().size)
         assertEquals(ot.size, ot.map { it.order }.toSet().size)
+    }
+
+    @Test
+    fun examWritingIsScoredWithoutSelfRating() {
+        val ce = com.rithik.englishmastery.core.engine.CorrectionEngine
+        val open = data.examBank.filter { it.level == CefrLevel.A2 && it.openEnded && it.reference != null }
+        assertTrue("open exam tasks: ${open.size}", open.size >= 20)
+        // Model answers score as good writing.
+        val good = open.map { it to ce.examScore(it, ce.check(it, it.reference!!)) }
+        val weak = good.filter { it.second < 0.8 }
+        println("AUDIT exam model answers below 0.8: ${weak.size}/${good.size} ${weak.take(5).map { it.first.id to it.second }}")
+        assertTrue("model answers below 0.8: ${weak.map { it.first.id }}", weak.size * 10 <= good.size)
+        // Paragraphs padded with the required words but about something else score low.
+        val paragraphs = open.filter { it.type == ExerciseType.PARAGRAPH }
+        val filler = "The volcano erupted at night. Hot lava covered the mountain roads. Scientists measured the ash in the ocean air. The volcano is quiet now."
+        val padded = paragraphs.map { ex ->
+            val keys = ex.requirements.flatMap {
+                when (it) {
+                    is Requirement.ContainsAny -> it.words.take(1)
+                    is Requirement.ContainsAll -> it.words
+                    else -> emptyList()
+                }
+            }
+            ex to ce.examScore(ex, ce.check(ex, (keys.joinToString(" ") + ". " + filler).trim()))
+        }
+        val high = padded.filter { it.second > 0.3 }
+        println("AUDIT off-topic paragraphs above 0.3: ${high.size}/${padded.size} ${high.take(5).map { it.first.id }}")
+        assertTrue("off-topic paragraphs accepted: ${high.map { it.first.id }}", high.size * 5 <= padded.size)
     }
 
     @Test

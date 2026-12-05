@@ -11,6 +11,7 @@ import com.rithik.englishmastery.core.engine.AssessmentPlan
 import com.rithik.englishmastery.core.engine.AssessmentType
 import com.rithik.englishmastery.core.engine.MasteryEngine
 import com.rithik.englishmastery.core.model.CefrLevel
+import com.rithik.englishmastery.core.model.ExerciseType
 import com.rithik.englishmastery.core.model.Module
 import com.rithik.englishmastery.core.model.Skill
 import com.rithik.englishmastery.data.AppSettings
@@ -188,7 +189,7 @@ fun AssessmentRun(typeName: String, nav: (String) -> Unit, onBack: () -> Unit) {
 
     ExerciseRunner(
         key = "assessment-$typeName", title = title,
-        config = RunConfig(RunMode.TEST, record = true, source = type.source),
+        config = RunConfig(RunMode.TEST, record = true, source = type.source, examScoring = true),
         onBack = onBack, onPractice = { nav("practice/rule/$it") },
         loader = {
             val levels = repo.skillLevelsNow()
@@ -212,12 +213,12 @@ fun AssessmentRun(typeName: String, nav: (String) -> Unit, onBack: () -> Unit) {
         }
         val o = outcome
         if (o == null) { Muted("Scoring…"); return@ExerciseRunner }
-        AssessmentResult(o, onDone = onBack, nav = nav)
+        AssessmentResult(o, onDone = onBack, nav = nav, review = if (type == AssessmentType.STAGE) emptyList() else vm.results)
     }
 }
 
 @Composable
-fun AssessmentResult(o: AssessmentOutcome, onDone: () -> Unit, nav: (String) -> Unit) {
+fun AssessmentResult(o: AssessmentOutcome, onDone: () -> Unit, nav: (String) -> Unit, review: List<ItemResult> = emptyList()) {
     val repo = appContainer().repository
     val settings by repo.settings.settings.collectAsState(initial = AppSettings())
     Panel(highlight = o.passed != false) {
@@ -248,5 +249,36 @@ fun AssessmentResult(o: AssessmentOutcome, onDone: () -> Unit, nav: (String) -> 
             SmallTextButton("Open the Revision Centre →") { nav("revision") }
         }
     }
+    if (review.isNotEmpty()) AnswerReview(review)
     PrimaryButton("Done", onClick = onDone)
+}
+
+/** Question-by-question review after a practice examination (not shown after the stage examination). */
+@Composable
+private fun AnswerReview(review: List<ItemResult>) {
+    var showAll by remember { mutableStateOf(false) }
+    val wrong = review.filter { it.score < 0.8 }
+    SectionTitle("Review your answers")
+    Muted("${review.size - wrong.size} of ${review.size} answers were fully correct. " +
+        if (showAll) "Showing every question." else "Showing the ${wrong.size} to look at again.")
+    SmallTextButton(if (showAll) "Show only the ones to look at again" else "Show every question") { showAll = !showAll }
+    (if (showAll) review else wrong).forEachIndexed { i, r ->
+        val ex = r.exercise
+        Panel(padding = 12.dp) {
+            Row {
+                Text(if (r.score >= 0.8) "✓" else "✗", color = if (r.score >= 0.8) Palette.Green else Palette.Rose)
+                Spacer(Modifier.width(8.dp))
+                Text("${ex.skill.title} · ${(r.score * 100).toInt()}%", style = MaterialTheme.typography.labelMedium, color = Palette.TextMuted)
+            }
+            if (!ex.audio.isNullOrBlank()) Muted("Audio: ${ex.audio}")
+            Text(listOf(ex.instruction, ex.prompt).filter { it.isNotBlank() }.joinToString("\n"), style = MaterialTheme.typography.bodyMedium)
+            Muted("Your answer: ${r.answer.ifBlank { "—" }.replace("\n", " → ")}")
+            val right = if (ex.openEnded) ex.reference else when (ex.type) {
+                ExerciseType.ORDER_IDEAS -> ex.answers.joinToString(" → ")
+                else -> ex.answers.firstOrNull()
+            }
+            right?.let { Text((if (ex.openEnded) "Model answer: " else "Correct answer: ") + it, style = MaterialTheme.typography.bodyMedium, color = Palette.GreenSoft) }
+            ex.explanation?.takeIf { it.isNotBlank() && !ex.openEnded }?.let { Muted(it) }
+        }
+    }
 }

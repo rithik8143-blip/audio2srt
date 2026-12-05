@@ -87,6 +87,43 @@ object CorrectionEngine {
     }
 
     /** Combine the engine's provisional result with the learner's own rating. */
+    private val stopWords = setOf(
+        "the", "and", "for", "with", "that", "this", "your", "you", "are", "was", "were", "have", "has", "had", "will", "would",
+        "about", "from", "they", "them", "their", "there", "what", "when", "where", "which", "who", "how", "why", "into", "some",
+        "write", "short", "sentence", "sentences", "text", "paragraph", "give", "say", "include", "using", "use", "one", "two",
+        "three", "four", "five", "very", "also", "then", "than", "just", "only", "much", "many", "more", "most", "can", "could",
+        "should", "been", "being", "does", "did", "not", "but", "because", "its", "it's", "i'm", "i've", "i'll", "we're", "our",
+        "his", "her", "him", "she", "he", "we", "my", "me", "is", "a", "an", "to", "of", "in", "on", "at", "it", "be", "do", "or", "if", "so",
+    )
+
+    private fun contentWords(s: String): Set<String> =
+        TextTools.words(s).filter { it.length >= 4 && it !in stopWords }.map { it.removeSuffix("s") }.toSet()
+
+    /**
+     * True if an open answer shares enough content words with the task and its model answer to be on topic.
+     * The task's required keywords are not counted, so writing only the keywords is not enough.
+     */
+    fun isOnTopic(ex: Exercise, answer: String): Boolean {
+        val keywords = ex.requirements.flatMap {
+            when (it) { is Requirement.ContainsAny -> it.words; is Requirement.ContainsAll -> it.words; else -> emptyList() }
+        }.flatMap { TextTools.words(it) }.map { it.removeSuffix("s") }.toSet()
+        val task = contentWords(ex.prompt + " " + (ex.reference ?: "")) - keywords
+        val shared = (contentWords(answer) - keywords) intersect task
+        return shared.size >= minOf(2, maxOf(1, task.size / 4))
+    }
+
+    /**
+     * Score for an open task in an examination: no self-rating. The checker's score is used, and a paragraph
+     * that is not on topic scores at most 0.3. The checker cannot judge meaning fully, so writing in exams is
+     * capped at 0.8.
+     */
+    fun examScore(ex: Exercise, c: Correction): Double {
+        if (!c.needsSelfRating) return c.score
+        val base = minOf(c.score, 0.8)
+        // Short sentence tasks are defined by their structure (checked by the requirements); paragraphs also need to be on topic.
+        return if (ex.type != ExerciseType.PARAGRAPH || isOnTopic(ex, c.original)) base else minOf(base, 0.3)
+    }
+
     fun applySelfRating(c: Correction, rating: SelfRating): Double = when (c.verdict) {
         Verdict.NO_ISSUES_FOUND, Verdict.CANNOT_ASSESS -> rating.score
         Verdict.NEEDS_WORK -> minOf(rating.score, maxOf(c.score, 0.3))
