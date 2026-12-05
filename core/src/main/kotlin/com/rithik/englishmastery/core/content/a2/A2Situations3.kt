@@ -85,7 +85,7 @@ internal object A2Situations3 {
             O|Put the conversation in order.|Hello, I'm in room 210. The TV isn't working.;I'm sorry. I'll send someone now.;Thank you. Also, there are no towels.;I'll bring some right away.|Problem, solution, second problem, solution.
             Q|We're very sorry about the noise. As an apology, breakfast tomorrow is free for you.|What does the hotel offer?|Free breakfast|A free night|A discount|'breakfast tomorrow is free for you'.
             Q|The repair man can't come until tomorrow morning. Would you like to move to room 518 tonight?|What does the receptionist suggest?|Moving to room 518|Waiting until tomorrow|Going to another hotel|'Would you like to move to room 518 tonight?'
-            D|I'm afraid the air conditioner isn't working.
+            D|I'm afraid the TV in my room isn't working.
             W|Write what you'd say to reception about two problems in your hotel room and ask for a solution.|Hello, I'm in room 305. I'm afraid the air conditioner isn't working, and there's no hot water. Could you send someone to look at it, please?|22
             """),
         A2Situation("local-tips", "Asking locals for recommendations", "Get tips about food, places and getting around",

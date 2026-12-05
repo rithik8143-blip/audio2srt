@@ -34,7 +34,7 @@ internal object A2Writing1 {
             M|What information is MOST important in an invitation?|The day, time and place|The weather|Your favourite food|Guests need to know when and where.
             M|Which sentence asks for a reply?|Please let me know by Thursday if you can come.|It will be fun.|I'm having a party.|let me know = tell me.
             F|I'd love you ___ come to my party.|to|I'd love you to + verb.
-            F|Please let me know ___ Friday.|by|by = not later than.
+            F|Please let me know ___ Friday.|by;before;on|by = not later than.
             X|The party will start on seven o'clock.|The party will start at seven o'clock.|at + clock time.
             O|Put the invitation in order.|Hi Lakshmi,;We're having a picnic at the lake on Sunday.;We'll meet at the main gate at ten.;Bring a hat and some snacks.;Let me know if you can come!|Greeting, event, time and place, what to bring, reply.
             P|Write an email inviting a friend to watch a cricket match at your home. Include the day, time, place and what to bring.|Hi Ravi, India is playing Australia on Sunday, and I'm inviting a few friends to watch it at my place. Come at two, before the match starts. Bring some snacks if you can. Let me know by Friday!|30|time:at,o'clock,pm,am
@@ -125,7 +125,7 @@ internal object A2Writing1 {
             M|Which is the most polite request?|Could you water my plants while I'm away?|Water my plants.|You will water my plants.|Could you...? is polite.
             M|Which sentence thanks someone in advance?|I'd really appreciate it.|I'm going away.|My plants are in the kitchen.|I'd appreciate it = thank you for doing it.
             F|I've got a small ___ to ask.|favour;favor|ask a favour.
-            F|Could you feed my cat ___ I'm away?|while|while = during the time.
+            F|Could you feed my cat ___ I'm away?|while;when|while = during the time.
             X|Can you please to help me?|Can you please help me?;Could you please help me?|Can/Could you + base verb.
             O|Put the message in order.|Hi Ram,;I've got a favour to ask.;My car is at the garage this week.;Could you give me a lift to work tomorrow?;Thanks a lot!|Greeting, favour, situation, request, thanks.
             P|Write a message asking a neighbour to collect a parcel for you. Explain why and thank them.|Hi Mrs Rao, I've got a small favour to ask. A parcel is coming tomorrow, but I'll be at work all day. Could you collect it for me? I'd really appreciate it. Thanks a lot, Pooja|35|request:could,would,can
@@ -142,7 +142,7 @@ internal object A2Writing1 {
             listOf("Take Exit 2 and turn right.", "Walk straight until you see...", "It's the third building on the right.", "Call me when you're outside."), """
             M|Which sentence uses a landmark?|Turn left after the big temple.|Walk for five minutes.|Call me.|Landmarks help people find the way.
             M|What should come first in directions?|The starting point|The flat number|The ending|Start from where they begin.
-            F|Walk straight ___ you see a bank.|until|until = up to the time when.
+            F|Walk straight ___ you see a bank.|until;till|until = up to the time when.
             F|My building is the third one ___ the right.|on|on the right/left.
             X|Go straight and take the left.|Go straight and turn left.|turn left/right.
             O|Put the directions in order.|Get off the bus at the post office.;Cross the road.;Walk past the school.;My house is the white one next to the park.|Start, step, step, destination.
@@ -178,7 +178,7 @@ internal object A2Writing1 {
             listOf("Congratulations on...!", "You really deserve it.", "I'm sure you'll...", "Let's celebrate soon."), """
             M|Which sentence gives a reason they deserve success?|I know how hard you've worked this year.|Let's celebrate soon.|Best wishes.|Show you know their effort.
             M|Which is a good wish for the future?|I'm sure you'll be a great team leader.|Congratulations!|Dinner's on me.|I'm sure you'll... wishes success.
-            F|Congratulations ___ your new baby!|on|congratulations on + noun.
+            F|Congratulations ___ passing your driving test!|on|congratulations on + noun or -ing.
             F|You really ___ it.|deserve|deserve = have earned.
             X|Congratulation for your wedding!|Congratulations on your wedding!|Congratulations (plural) + on.
             O|Put the message in order.|Dear Meena,;Congratulations on passing your exams!;All those late nights were worth it.;I'm sure you'll be a wonderful doctor.;Love, Anu|Greeting, congratulations, effort, future wish, ending.

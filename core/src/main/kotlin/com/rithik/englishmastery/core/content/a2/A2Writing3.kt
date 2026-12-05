@@ -12,7 +12,7 @@ internal object A2Writing3 {
             M|Which sentence describes personality?|She's patient, funny and very hard-working.|She has short grey hair.|She's seventy-five.|Personality = what someone is like inside.
             M|Which sentence gives a reason for admiring someone?|I admire her because she never complains.|She's small.|My grandmother is Lakshmi.|because + reason.
             F|She's tall ___ long black hair.|with|with + hair/eyes.
-            F|I admire him ___ he always helps people.|because|because + reason.
+            F|I admire him ___ he always helps people.|because;as;since|because + reason.
             X|She is having long hair and brown eyes.|She has long hair and brown eyes.|have (possession) is not used in the continuous.
             O|Put the description in order.|The person I admire is my teacher, Mr Das.;He's tall and wears glasses.;He's kind and very patient.;He helped me pass my exams when I was struggling.;I admire him because he believes in his students.|Who, appearance, personality, example, reason.
             P|Write a paragraph about a person you admire. Describe their appearance and personality and say why you admire them.|The person I admire most is my older sister, Meena. She's tall, with long curly hair and a big smile. She's clever and very generous. She works as a nurse and often works at night. I admire her because she always helps people who are sick.|35|reason:because
@@ -138,7 +138,7 @@ internal object A2Writing3 {
             M|Which sentence talks about the future?|One day, I'd like to have my own exhibition.|I started three years ago.|I usually go on Sundays.|I'd like to = I want to (future wish).
             M|Which sentence explains when the hobby started?|I started three years ago when my uncle gave me a camera.|It's relaxing.|I take photos of birds.|ago + past simple.
             F|I started playing chess five years ___.|ago|time + ago.
-            F|I enjoy it ___ it helps me relax.|because|because + reason.
+            F|I enjoy it ___ it helps me relax.|because;as;since|because + reason.
             X|I am liking painting very much.|I like painting very much.;I really like painting.|'like' isn't usually continuous.
             O|Put the paragraph in order.|My hobby is gardening.;I started last year during the lockdown.;I water my plants every morning.;It makes me feel calm.;Next year, I'd like to grow vegetables.|Hobby, start, routine, reason, future.
             P|Describe your hobby: how you started, how often you do it, why you enjoy it and a future goal.|My hobby is playing the guitar. I started two years ago when I watched some videos online. I practise for thirty minutes every evening. I enjoy it because music helps me forget my stress. One day, I'd like to play in a band.|35|reason:because

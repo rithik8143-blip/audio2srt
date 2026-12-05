@@ -358,9 +358,9 @@ internal object A2GrammarPatterns {
             F|The shop is open ___ ten o'clock.|until;till|Up to a time → until.
             F|Please don't talk ___ the film.|during|during + event.
             F|We work ___ nine to five.|from|from ... to.
-            F|I waited ___ an hour.|for|Period → for.
+            F|I waited ___ an hour.|for;about;over|Period → for.
             F|I haven't seen him ___ Monday.|since|Starting point → since.
-            F|It rained ___ the night.|during|during + time/event.
+            F|It rained ___ the night.|during;in;all;through|during + time/event.
             X|I've known her since ten years.|I've known her for ten years.;I have known her for ten years.|Period → for.
             X|He has lived here for 2018.|He has lived here since 2018.;He's lived here since 2018.|Starting point → since.
             X|I slept while the film.|I slept during the film.|during + noun.

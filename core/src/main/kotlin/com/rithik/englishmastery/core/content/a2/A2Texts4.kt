@@ -37,7 +37,7 @@ internal object A2Texts4 {
         """),
         A1Text("zoo-trip", "A School Trip to the Zoo", "Report", STORYTELLING, """
             On Friday, the students of Class 6 went on a trip to the city zoo. Two buses left the school at eight o'clock, and we arrived at the zoo at nine.
-            Our guide, Mrs Thomas, first took us to see the tigers. There were three of them, and one was sleeping in the shade. She told us that there are fewer than 4,000 wild tigers left in the world, and that India has about 75 per cent of them.
+            Our guide, Mrs Thomas, first took us to see the tigers. There were three of them, and one was sleeping in the shade. She told us that there are only about 5,500 wild tigers left in the world, and that India has about 75 per cent of them.
             Next we visited the elephants. A keeper showed us how they wash the elephants every morning with a big hose. The elephants seemed to enjoy it!
             At lunchtime we sat under the trees and ate our packed lunches. Some monkeys tried to steal Rohan's sandwich, and everyone laughed.
             In the afternoon we saw snakes, birds and crocodiles. We got back to school at four o'clock, tired but happy. Our homework is to write about our favourite animal.

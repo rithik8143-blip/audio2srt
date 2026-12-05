@@ -61,16 +61,16 @@ internal object A2ExamReadings {
             When are beginners' lessons?|Weekend mornings|Every evening|Monday mornings|'on Saturday and Sunday mornings'.
         """),
         A1Text("solar-village", "A Village with Solar Power", "Article", SCIENCE, """
-            Five years ago, the village of Dharnai in Bihar had electricity for only a few hours a day. Students studied by the light of kerosene lamps, and shops closed when it got dark.
-            Then an environmental group helped the village build a small solar power plant. Now, solar panels provide electricity to homes, schools and shops day and night.
-            The changes have been big. Children can study in the evenings, and women feel safer because the streets have lights. Some families have started small businesses, like tailoring and mobile phone repairs.
-            However, the villagers had to learn how to look after the panels and not use too many machines at once. Today, other villages are visiting Dharnai to learn from its experience.
+            In 2014, the village of Dharnai in Bihar had electricity for only a few hours a day. Students studied by the light of kerosene lamps, and shops closed when it got dark.
+            That year, an environmental group helped the village build a small solar power plant. Solar panels provided electricity to homes, schools and shops day and night.
+            The changes were big. Children could study in the evenings, and women felt safer because the streets had lights. Some families started small businesses, like tailoring and mobile phone repairs.
+            However, the villagers had to learn how to look after the panels and not use too many machines at once. A few years later, the village was connected to the main electricity grid, and many families stopped using the solar plant because grid electricity was cheaper. Today experts use Dharnai's story to show that local projects need a long-term plan.
         """, """
-            What was the problem five years ago?|There was electricity for only a few hours a day.|There was no school.|The village had no shops.|'had electricity for only a few hours a day'.
+            What was the problem in 2014?|There was electricity for only a few hours a day.|There was no school.|The village had no shops.|'had electricity for only a few hours a day'.
             Who helped build the solar plant?|An environmental group|The students|A big company|'an environmental group helped'.
-            Why do women feel safer now?|The streets have lights.|There are more police.|They work at home.|'because the streets have lights'.
+            Why did women feel safer?|The streets had lights.|There were more police.|They worked at home.|'because the streets had lights'.
             What did villagers have to learn?|How to look after the panels|How to build roads|How to repair phones|'how to look after the panels'.
-            Why do other villages visit Dharnai?|To learn from its experience|To buy solar panels|To go shopping|'to learn from its experience'.
+            What happened after the village was connected to the main grid?|Many families stopped using the solar plant.|The solar plant became bigger.|The village lost electricity.|'many families stopped using the solar plant because grid electricity was cheaper'.
         """),
         A1Text("cooking-class-ad", "Weekend Cooking Classes", "Advert", EVERYDAY, """
             LEARN TO COOK WITH CHEF MEERA!

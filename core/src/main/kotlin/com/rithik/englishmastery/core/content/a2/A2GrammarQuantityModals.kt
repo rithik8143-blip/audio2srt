@@ -108,13 +108,13 @@ internal object A2GrammarQuantityModals {
     val topics = listOf(
         A2Topic("gr-a2-much-many", 71, muchMany, "many books, much time, a lot of people", """
             F|How ___ brothers do you have?|many|Plural → many.
-            F|I don't have ___ time today.|much|Uncountable, negative → much.
+            F|I don't have ___ time today.|much;enough;any;a lot of|Uncountable, negative → much.
             F|There are ___ of people at the station.|a lot|a lot of + noun.
             F|How ___ money do you need?|much|Uncountable → much.
-            F|There weren't ___ cars on the road.|many|Plural → many.
-            F|Did you drink ___ water?|much|Uncountable question → much.
+            F|There weren't ___ cars on the road.|many;any|Plural → many.
+            F|Did you drink ___ water?|much;any;enough|Uncountable question → much.
             F|She has ___ of friends in Delhi.|lots;a lot|lots of / a lot of.
-            F|We didn't buy ___ vegetables.|many|Plural → many.
+            F|We didn't buy ___ vegetables.|many;any|Plural → many.
             X|How much people live in your house?|How many people live in your house?|People → many.
             X|There are much shops in this street.|There are many shops in this street.;There are a lot of shops in this street.|Plural → many.
             X|I have much work today.|I have a lot of work today.|Positive → a lot of.
@@ -197,9 +197,9 @@ internal object A2GrammarQuantityModals {
             W|Write three sentences with something, anyone and everywhere.|I want to buy something for my mother. Did anyone call me? I have looked everywhere for my phone.|14
         """),
         A2Topic("gr-a2-must", 81, must, "You must wear a helmet. You mustn't smoke.", """
-            F|You ___ wear a seat belt in the car. It's the law.|must|Necessary → must.
+            F|You ___ wear a seat belt in the car. It's the law.|must;have to|Necessary → must.
             F|You ___ smoke in the hospital. (not allowed)|mustn't;must not|Not allowed → mustn't.
-            F|I ___ remember to call my mother.|must|Strong personal feeling → must.
+            F|I ___ remember to call my mother.|must;have to;should|Strong personal feeling → must.
             F|Passengers ___ talk to the driver. (not allowed)|mustn't;must not|Not allowed → mustn't.
             F|You must ___ (show) your ticket.|show|must + base verb.
             F|Students ___ use phones during the exam. (not allowed)|mustn't;must not|Not allowed → mustn't.
@@ -243,7 +243,7 @@ internal object A2GrammarQuantityModals {
             W|Write two things you have to do every week and one thing you don't have to do.|I have to go to the office five days a week. I have to cook on Sundays. I don't have to work at weekends.|15
         """),
         A2Topic("gr-a2-should", 83, should, "You should see a doctor. You shouldn't work so late.", """
-            F|You look ill. You ___ see a doctor.|should|Advice → should.
+            F|You look ill. You ___ see a doctor.|should;must|Advice → should.
             F|You ___ eat so much sugar. It's bad for you.|shouldn't;should not|Negative advice → shouldn't.
             F|What ___ I wear to the interview?|should|Asking for advice → should.
             F|I think you ___ apologise to her.|should|Advice → should.
@@ -286,7 +286,7 @@ internal object A2GrammarQuantityModals {
             W|Write two polite requests and one request for permission you might use at work.|Could you send me the file, please? Could you check this email? Can I leave at four today?|12
         """),
         A2Topic("gr-a2-could-past", 85, couldPast, "I could swim when I was five", """
-            F|I ___ ride a bike when I was six.|could|Past ability → could.
+            F|I ___ ride a bike when I was six.|could;couldn't;could not|Past ability → could.
             F|She ___ sleep last night because of the noise.|couldn't;could not|Not able, past → couldn't.
             F|We ___ find the hotel. We were lost.|couldn't;could not|Not able, past → couldn't.
             F|___ you read when you were four?|Could|Question → Could you...?

@@ -7,19 +7,15 @@ internal object A2GrammarBank3 {
             F|She ___ (lose) her keys again.|has lost|has + past participle.
             F|We ___ (finish) the project.|have finished|have + past participle.
             F|I ___ (write) three emails this morning.|have written|write → written.
-            X|He has went home.|He has gone home.;He's gone home.|go → gone.
             X|They have saw the film.|They have seen the film.;They've seen the film.|see → seen.
-            X|She have finished her work.|She has finished her work.;She's finished her work.|she → has.
             T|Change to the present perfect.|I break my phone.|I have broken my phone.;I've broken my phone.|break → broken.
             A|We've already eaten lunch.
             """,
         "gr-a2-pp-experience" to """
             F|Have you ___ been to Kerala?|ever|Have you ever...?
-            F|I've ___ eaten sushi. I'd like to try it.|never|never = at no time.
             F|She ___ visited Singapore three times.|has|has + past participle.
             F|How many times ___ you flown in a plane?|have|How many times have you...?
             X|Did you ever see a tiger?|Have you ever seen a tiger?|Experience → present perfect.
-            X|I have never went abroad.|I have never been abroad.;I've never been abroad.|been abroad.
             X|Have you ever ate Thai food?|Have you ever eaten Thai food?|eat → eaten.
             M|Which question asks about experience?|Have you ever ridden a camel?|Did you ride a camel yesterday?|Are you riding a camel?|ever + present perfect.
             M|'Have you ever been to Delhi?' Correct short answer:|Yes, I have.|Yes, I did.|Yes, I been.|Short answer with have.
@@ -32,10 +28,10 @@ internal object A2GrammarBank3 {
             C|I've been to Goa. It was two years ago.|I've been to Goa. I went two years ago.;I've been to Goa. I went there two years ago.|Experience → present perfect; details → past simple.
             """,
         "gr-a2-pp-just-yet" to """
-            F|I've ___ finished my homework. Can I go out now?|just|just = a very short time ago.
+            F|I've ___ finished my homework. Can I go out now?|just;already|just = a very short time ago.
             F|Have you sent the email ___?|yet|yet at the end of questions.
             F|She hasn't called me ___.|yet|yet at the end of negatives.
-            F|We've ___ booked the hotel, so don't worry.|already|already = earlier than expected.
+            F|We've ___ booked the hotel, so don't worry.|already;just|already = earlier than expected.
             X|I have yet finished.|I haven't finished yet.;I have not finished yet.|yet in negatives, at the end.
             X|Have you already eaten yet?|Have you eaten yet?;Have you already eaten?|Use yet or already, not both.
             X|He just has left.|He has just left.;He's just left.|just between has and the participle.
@@ -49,9 +45,7 @@ internal object A2GrammarBank3 {
             M|Your friend asks 'Do you want lunch?' You ate ten minutes ago. You say:|No thanks, I've just eaten.|No thanks, I just eat.|No thanks, I've eaten yet.|just = very recently.
             """,
         "gr-a2-pp-vs-past" to """
-            F|I ___ (see) that film last week.|saw|Finished time → past simple.
             F|I ___ (see) that film. It's very good.|have seen|No time → present perfect.
-            F|She ___ (live) here since 2015.|has lived|since → present perfect.
             F|When ___ you start this job?|did|When → past simple.
             F|We ___ (go) to Ooty in 2019.|went|in 2019 → past simple.
             X|I have visited Mysore last year.|I visited Mysore last year.|last year → past simple.
@@ -66,10 +60,8 @@ internal object A2GrammarBank3 {
             M|'Where's your car?' — 'I ___ it to my brother.'|have lent|have lend|am lend|Present result → present perfect.
             """,
         "gr-a2-been-gone" to """
-            F|Ravi isn't here. He's ___ to the bank.|gone|gone = he's still there.
             F|I've ___ to the bank. Here's your money.|been|been = I went and came back.
             F|Have you ever ___ to Mumbai?|been|been for experience.
-            F|My parents have ___ to Tirupati. They'll be back on Sunday.|gone|gone = they are there now.
             F|She's ___ to London twice.|been|been = visited and returned.
             X|My sister has been to Canada. She lives there now.|My sister has gone to Canada. She lives there now.|Still there → gone.
             X|Have you ever gone to Goa?|Have you ever been to Goa?|Experience → been.
@@ -91,7 +83,6 @@ internal object A2GrammarBank3 {
             F|My bag is ___ (heavy) than yours.|heavier|y → ier.
             F|Delhi is ___ (hot) than Shimla in summer.|hotter|Double the t.
             F|This road is ___ (wide) than the old one.|wider|e → add r.
-            F|The second test was ___ (easy) than the first.|easier|y → ier.
             X|My brother is more old than me.|My brother is older than me.;My brother is older than I am.|old → older.
             X|This box is biger than that one.|This box is bigger than that one.|big → bigger.
             X|Today is more cold than yesterday.|Today is colder than yesterday.|cold → colder.
@@ -105,7 +96,6 @@ internal object A2GrammarBank3 {
         "gr-a2-comp-long" to """
             F|This hotel is ___ (expensive) than the one we stayed in last year.|more expensive|more + long adjective.
             F|Your English is ___ (good) than mine.|better|good → better.
-            F|The traffic is ___ (bad) today than yesterday.|worse|bad → worse.
             F|Learning Chinese is ___ (difficult) than learning Spanish.|more difficult|more + long adjective.
             F|This chair is ___ (comfortable) than that one.|more comfortable|more + long adjective.
             X|My cooking is gooder than yours.|My cooking is better than yours.|good → better.
@@ -121,7 +111,6 @@ internal object A2GrammarBank3 {
             F|The city is ___ (crowded) than the village.|more crowded|more + -ed adjective.
             """,
         "gr-a2-superlatives" to """
-            F|Mount Everest is the ___ (high) mountain in the world.|highest|the + -est.
             F|This is the ___ (good) restaurant in town.|best|good → best.
             F|It was the ___ (bad) day of my life.|worst|bad → worst.
             F|She's the ___ (intelligent) student in the class.|most intelligent|the most + long adjective.
@@ -140,11 +129,9 @@ internal object A2GrammarBank3 {
             """,
         "gr-a2-as-as" to """
             F|My brother is as tall ___ my father.|as|as + adjective + as.
-            F|This phone isn't ___ expensive as that one.|as|not as... as.
             F|The film wasn't as good ___ the book.|as|not as... as.
             F|Is Hyderabad as hot ___ Chennai?|as|as... as in questions.
             X|She is as clever than her brother.|She is as clever as her brother.|as... as.
-            X|The bus is not as fast like the train.|The bus is not as fast as the train.;The bus isn't as fast as the train.|as... as.
             X|My flat is as big as yours flat.|My flat is as big as yours.;My flat is as big as your flat.|yours = your flat.
             M|Which means 'The train and the bus cost the same'?|The train is as cheap as the bus.|The train is cheaper than the bus.|The train isn't as cheap as the bus.|as... as = the same.
             M|Which means 'Ravi is taller than Anil'?|Anil isn't as tall as Ravi.|Anil is as tall as Ravi.|Ravi isn't as tall as Anil.|not as... as = less.
@@ -152,7 +139,6 @@ internal object A2GrammarBank3 {
             T|Rewrite with 'as... as'.|My cousin and I are the same age.|My cousin is as old as me.;My cousin is as old as I am.;I am as old as my cousin.|as old as.
             A|The second exam wasn't as difficult as the first.
             A|Is your new job as interesting as your old one?
-            F|Today isn't as hot ___ yesterday.|as|not as... as.
             F|I can't run as ___ as you. (fast)|fast|as + adverb + as.
             C|Coffee costs fifty rupees. Tea costs fifty rupees.|Coffee is as cheap as tea.;Tea is as cheap as coffee.;Coffee is as expensive as tea.;Tea is as expensive as coffee.|as... as = the same.
             M|Which is correct?|She speaks English as well as her teacher.|She speaks English as good as her teacher.|She speaks English as well than her teacher.|as + adverb (well) + as.
@@ -163,11 +149,8 @@ internal object A2GrammarBank3 {
             """,
         "gr-a2-too-enough" to """
             F|The tea is ___ hot to drink. Wait a minute.|too|too + adjective = more than OK.
-            F|He isn't old ___ to drive.|enough|adjective + enough.
             F|We don't have ___ time to finish.|enough|enough + noun.
-            F|This shirt is ___ small for me.|too|too + adjective.
-            F|Is the room big ___ for four people?|enough|adjective + enough.
-            X|She is enough old to vote.|She is old enough to vote.|adjective + enough.
+            F|This shirt is ___ small for me.|too;very|too + adjective.
             X|The box is too much heavy.|The box is too heavy.|too + adjective.
             X|I don't have money enough.|I don't have enough money.|enough + noun.
             M|Which is correct?|It's too far to walk.|It's too much far to walk.|It's enough far to walk.|too + adjective + to.
@@ -180,12 +163,9 @@ internal object A2GrammarBank3 {
             F|There are ___ many people here. Let's go somewhere quieter.|too|too many + plural.
             """,
         "gr-a2-adverbs-manner" to """
-            F|Please drive ___. (careful)|carefully|Adverb of manner.
-            F|She sings ___. (beautiful)|beautifully|adjective + -ly.
             F|He did the work very ___. (good)|well|good → well.
             F|They worked ___ all day. (hard)|hard|hard stays hard.
             F|The time went ___. (quick)|quickly|adjective + -ly.
-            X|He speaks English very good.|He speaks English very well.|Adverb: well.
             X|She drives very careful.|She drives very carefully.|Adverb: carefully.
             X|He works very hardly.|He works very hard.|hard is the adverb; hardly means almost not.
             M|Which is correct?|Please speak slowly.|Please speak slow.|Please speak slowlily.|Verb + adverb.

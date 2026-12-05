@@ -102,7 +102,7 @@ internal object A2Listening6 {
             "In taxis, listen for the destination, the price, the route and any problems. With car problems, listen for what's wrong and when it'll be fixed.",
             listOf("Can you take me to the airport?", "The car needs a new battery."), """
             D|Could you take me to the railway station, please?
-            D|How long will it take?
+            D|How long will the journey take?
             D|Please stop here, on the left.
             D|Can you wait for five minutes?
             D|My car won't start this morning.

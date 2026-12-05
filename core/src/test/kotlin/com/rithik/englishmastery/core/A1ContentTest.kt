@@ -233,4 +233,10 @@ class A1ContentTest {
         topics.forEach { assertTrue("${it.id}: ${it.exercises.size}", it.exercises.size >= 30) }
         assertEquals(topics.sumOf { it.exercises.size }, topics.flatMap { it.exercises }.map { it.id }.toSet().size)
     }
+
+    @Test
+    fun dictationAcceptsDigitsForNumberWords() {
+        val e = data.exercise("li-a2-work-intro-1")!!
+        assertTrue(CorrectionEngine.check(e, e.answers.first().replace("three", "3")).verdict.countsAsCorrect)
+    }
 }

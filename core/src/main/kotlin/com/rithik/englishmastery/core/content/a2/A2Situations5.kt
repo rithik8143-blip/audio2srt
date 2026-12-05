@@ -136,7 +136,7 @@ internal object A2Situations5 {
             M|You give directions to your house. You say:|My address is 14 Rose Street, near the post office.|I live in a house.|Come find me.|Give the address and a landmark.
             F|The bathroom pipe is ___.|leaking|leaking = water is coming out.
             F|Can you come ___ possible?|as soon as|as soon as possible.
-            F|There was a loud noise ___ I turned on the geyser.|when|when + past.
+            F|There was a loud noise ___ I turned on the geyser.|when;after;as|when + past.
             X|The lights are not working since morning.|The lights haven't worked since this morning.;The lights haven't been working since this morning.;The lights stopped working this morning.|Present perfect with since.
             A|How much do you charge for a visit?
             T|Change to a question with 'Can you'.|Come today.|Can you come today?;Could you come today?|Can/Could you + verb?
@@ -162,7 +162,7 @@ internal object A2Situations5 {
             M|You want a gas cylinder. You say:|I'd like to book a gas cylinder, please.|Gas!|Cylinder give me.|I'd like to book...
             M|Your delivery hasn't come. You say:|I booked a cylinder three days ago, but I haven't received it yet.|Where cylinder?|You forgot me.|Explain clearly with dates.
             M|You need a morning delivery. You ask:|Can it come in the morning?|Morning give.|I want morning time come.|Can it come...?
-            F|When ___ it be delivered?|will|When will it be delivered?
+            F|When ___ it be delivered?|will;can|When will it be delivered?
             F|I haven't ___ it yet.|received;got|haven't + past participle + yet.
             F|My customer number ___ 45278.|is|My number is...
             X|I didn't received the cylinder.|I didn't receive the cylinder.;I haven't received the cylinder.|didn't + base verb.

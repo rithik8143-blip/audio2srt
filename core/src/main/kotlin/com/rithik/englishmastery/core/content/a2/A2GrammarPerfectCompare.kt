@@ -160,7 +160,7 @@ internal object A2GrammarPerfectCompare {
             F|I haven't replied to his email ___.|yet|Negative → yet at the end.
             F|Hurry! The train has ___ left. (sooner than expected)|already|Sooner than expected → already.
             F|She has ___ called. She's on her way. (a minute ago)|just|A minute ago → just.
-            F|We've ___ seen this film. Let's watch something else.|already|already = before now.
+            F|We've ___ seen this film. Let's watch something else.|already;just|already = before now.
             F|Has the bus come ___?|yet|Question → yet.
             F|I've ___ finished. Can we go now? (a second ago)|just|A second ago → just.
             X|I have finished yet.|I have already finished.;I've already finished.;I have just finished.|Positive → already/just.
@@ -315,13 +315,13 @@ internal object A2GrammarPerfectCompare {
             W|Compare two of your friends using 'as ... as' and 'not as ... as'.|Kiran is as funny as Ravi, but he isn't as hard-working as Ravi.|10
         """),
         A2Topic("gr-a2-too-enough", 65, tooEnough, "too hot, old enough, enough time", """
-            F|This tea is ___ hot. I can't drink it.|too|More than OK → too.
+            F|This tea is ___ hot. I can't drink it.|too;very;so;really|More than OK → too.
             F|He isn't old ___ to drive.|enough|Adjective + enough.
             F|We don't have ___ chairs for everyone.|enough|enough + noun.
             F|It's ___ late to call him now.|too|More than OK → too.
             F|Is the room big ___ for five people?|enough|Adjective + enough.
-            F|These shoes are ___ small for me.|too|More than OK → too.
-            F|I don't have ___ money for a taxi.|enough|enough + noun.
+            F|These shoes are ___ small for me.|too;very|More than OK → too.
+            F|I don't have ___ money for a taxi.|enough;any|enough + noun.
             F|The box is ___ heavy to lift.|too|too + adjective.
             X|He is enough old to vote.|He is old enough to vote.|Adjective + enough.
             X|We have time enough.|We have enough time.|enough + noun.

@@ -13,7 +13,6 @@ internal object A2GrammarBank2 {
             """,
         "gr-a2-past-irregular1" to """
             F|I ___ (take) a lot of photos in Goa.|took|take → took.
-            F|We ___ (eat) dosas for breakfast.|ate|eat → ate.
             F|She ___ (come) home late last night.|came|come → came.
             X|He goed to the market.|He went to the market.|go → went.
             X|I buyed a new shirt.|I bought a new shirt.|buy → bought.
@@ -53,10 +52,7 @@ internal object A2GrammarBank2 {
             F|Where ___ you buy that bag?|did|Where did + subject + verb?
             F|What time ___ the train leave?|did|What time did...?
             F|How ___ the exam? — It was easy.|was|How was...?
-            F|Why ___ you late this morning?|were|Why were you...?
             X|Where you went on holiday?|Where did you go on holiday?|Where did + you + go.
-            X|What did she said?|What did she say?|did + base verb.
-            X|Who did call you?|Who called you?|Subject question: no did.
             M|Which question is correct?|How long did you stay in Delhi?|How long you stayed in Delhi?|How long did you stayed in Delhi?|How long did + subject + base verb.
             T|Ask about the underlined part: 'She went to Mysore.' (where)|She went to Mysore.|Where did she go?|Where did + subject + go.
             T|Ask with 'When'.|They moved here in 2018.|When did they move here?|When did + subject + base verb.
@@ -110,7 +106,6 @@ internal object A2GrammarBank2 {
             M|Which sentence means 'not true now'?|I used to smoke.|I smoke.|I'm smoking.|used to = past, not now.
             M|Which is correct?|There used to be a cinema here.|There use to be a cinema here.|There used to was a cinema here.|There used to be.
             T|Rewrite with 'used to'.|When I was a child, I played in the street every evening.|When I was a child, I used to play in the street every evening.|used to + base verb.
-            T|Make it negative.|I used to eat meat.|I didn't use to eat meat.;I did not use to eat meat.|didn't use to.
             C|My grandmother told us stories every night. She doesn't now.|My grandmother used to tell us stories every night.|used to = past habit.
             A|We used to visit my uncle every summer.
             A|Did your father use to work in a factory?
@@ -121,12 +116,10 @@ internal object A2GrammarBank2 {
         "gr-a2-past-continuous" to """
             F|At nine last night, I ___ (watch) TV.|was watching|was + -ing.
             F|What ___ you doing at six this morning?|were|were + you + -ing.
-            F|They ___ (not / listen) to the teacher.|weren't listening;were not listening|weren't + -ing.
             F|It ___ (rain) when we left the house.|was raining|Background → was + -ing.
             F|The children ___ (play) in the garden all afternoon.|were playing|Plural → were + -ing.
             X|I was study when you called.|I was studying when you called.|was + -ing.
             X|They was waiting for the bus.|They were waiting for the bus.|They → were.
-            X|What did you doing at eight?|What were you doing at eight?|were + -ing.
             M|Which sentence describes an action in progress in the past?|At 7 pm, she was cooking dinner.|At 7 pm, she cooked dinner.|At 7 pm, she cooks dinner.|was + -ing.
             M|Which question is correct?|Were you sleeping when I called?|Did you sleeping when I called?|Was you sleeping when I called?|Were + you + -ing.
             T|Change to the past continuous.|I drive to work.|I was driving to work.|was + -ing.
@@ -137,13 +130,11 @@ internal object A2GrammarBank2 {
             F|She ___ (wear) a beautiful red saree at the wedding.|was wearing|Description in the past.
             """,
         "gr-a2-when-while" to """
-            F|I was walking home ___ I saw an accident.|when|when + short action.
-            F|___ I was cooking, my brother was cleaning.|While|while + two long actions.
+            F|___ I was cooking, my brother was cleaning.|While;When|while + two long actions.
             F|The lights went out while we ___ (watch) a film.|were watching|while + was/were + -ing.
             F|She ___ (fall) while she was running.|fell|Short action → past simple.
             F|When the teacher came in, the students ___ (talk).|were talking|Background → past continuous.
             X|While I walked to school, it started raining.|While I was walking to school, it started raining.|while + past continuous.
-            X|I was having a shower when the doorbell was ringing.|I was having a shower when the doorbell rang.|Short action → past simple.
             M|Which is correct?|I was sleeping when the phone rang.|I slept when the phone was ringing.|I was sleep when the phone rang.|Long action + when + short action.
             M|Which is correct?|While she was reading, I was cooking.|While she read, I was cook.|While she was reading, I cooked was.|Two long actions → while + continuous.
             C|I was waiting for the bus. I met an old friend.|While I was waiting for the bus, I met an old friend.;I met an old friend while I was waiting for the bus.;I was waiting for the bus when I met an old friend.|while/when.

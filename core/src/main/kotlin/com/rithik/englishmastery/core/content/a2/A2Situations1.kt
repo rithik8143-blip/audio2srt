@@ -187,7 +187,7 @@ internal object A2Situations1 {
             M|Which sentence talks about a goal?|I'd like to improve my speaking.|I live in Delhi.|I'm thirty years old.|'I'd like to...' talks about what you want.
             M|The teacher asks 'Who wants to go first?' You say:|I'll go.|I go now first.|Me first going.|'I'll go' = I'll do it now.
             F|I work ___ a nurse at a hospital.|as|work as + job.
-            F|I'm taking this course ___ I need English for my job.|because|because + reason.
+            F|I'm taking this course ___ I need English for my job.|because;as;since|because + reason.
             F|In my free time, I enjoy ___ badminton.|playing|enjoy + -ing.
             X|I am working as teacher since five years.|I have worked as a teacher for five years.;I've worked as a teacher for five years.;I have been working as a teacher for five years.|Present perfect with 'for'; 'a teacher'.
             A|I'd like to improve my speaking and writing.

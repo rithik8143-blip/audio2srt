@@ -58,7 +58,7 @@ internal object A2Situations4 {
             O|Put the conversation in order.|What's the problem?;I've had a bad cough for a week.;Do you have a fever?;No, but I feel very tired.|Question, symptom, question, answer.
             Q|I feel dizzy when I stand up quickly, and I've been very tired for about two weeks.|How long has the patient been tired?|About two weeks|Two days|Since yesterday|'for about two weeks'.
             Q|The pain started after I lifted a heavy box. It's worse in the morning and better after a hot shower.|When is the pain better?|After a hot shower|In the morning|After lifting boxes|'better after a hot shower'.
-            D|I've had a sore throat since Monday.
+            D|I've had a bad cough since the weekend.
             W|Write three sentences to describe your symptoms to a doctor: what hurts, since when and when it's worse.|I've had a headache for three days. It's worse in the evening. I also feel tired and a bit dizzy.|18
             """),
         A2Situation("pharmacy", "At the pharmacy", "Ask for medicine, check doses and side effects",
@@ -108,7 +108,7 @@ internal object A2Situations4 {
             M|You're nervous about the treatment. You ask:|Will it hurt?|Pain is coming?|You hurt me?|Will it hurt? is natural.
             M|You want to know about the next visit. You ask:|Do I need to come back?|Again come?|Finish?|come back = return.
             F|My tooth is very ___ to cold water.|sensitive|sensitive = reacts strongly.
-            F|It hurts ___ I eat sweets.|when|when + action.
+            F|It hurts ___ I eat sweets.|when;if;whenever|when + action.
             F|You need to come back ___ six months.|in|in + time = after that time.
             X|My tooth is paining.|My tooth hurts.;My tooth is hurting.;I have toothache.|Use 'hurt' or 'have toothache'.
             A|How much will the treatment cost?

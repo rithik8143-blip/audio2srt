@@ -156,14 +156,14 @@ internal object A2Situations6 {
             M|You want to suggest an activity. You say:|Why don't we go for a picnic?|We picnic go.|Picnic must.|Why don't we...?
             F|What are you ___ this weekend?|doing|present continuous for plans.
             F|I'm ___ to visit my aunt.|going|going to + verb.
-            F|I ___ go to the beach if it's sunny.|might|might = possible.
+            F|I ___ go to the beach if it's sunny.|might;will;may|might = possible.
             X|What you are doing on Sunday?|What are you doing on Sunday?|Question: are + you.
             A|What are you doing this weekend?
             T|Use 'might' to show you're not sure.|I will go to the party.|I might go to the party.|might + base verb.
             O|Put the conversation in order.|Any plans for the weekend?;Not really. You?;I'm going to the beach. Want to come?;Sure, sounds great!|Question, answer + question, plan + invitation, accept.
             Q|I'm working on Saturday, but on Sunday I'm meeting some old school friends for lunch.|What is the speaker doing on Sunday?|Meeting old friends for lunch|Working|Going to the beach|'on Sunday I'm meeting some old school friends for lunch'.
             Q|I don't know yet. It depends on the weather. If it rains, I'll just stay at home.|What will the speaker do if it rains?|Stay at home|Go out|Go to the cinema|'If it rains, I'll just stay at home.'
-            D|What are you doing this weekend?
+            D|Are you doing anything special on Sunday?
             W|Write three sentences about your plans for next weekend: one fixed plan and one 'might' plan.|On Saturday I'm going to visit my grandparents. On Sunday I might go to the cinema with my friends. I'm also going to clean my room.|20
             """),
         A2Situation("friend-advice", "Asking a friend for advice", "Explain a problem and ask for and give advice",

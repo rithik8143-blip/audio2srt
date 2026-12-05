@@ -11,9 +11,9 @@ internal object A2SentenceSteps {
                 Sec("Choosing the word", "and = adds, but = contrast, or = choice, so = result.",
                     "We can take the bus, or we can walk.", "It was raining, and the roads were wet.")), """
             F|I was hungry, ___ I made a sandwich.|so|so = result.
-            F|He's rich, ___ he isn't happy.|but|but = contrast.
+            F|He's rich, ___ he isn't happy.|but;yet|but = contrast.
             F|You can pay by card, ___ you can pay in cash.|or|or = choice.
-            F|She cleaned the kitchen, ___ I washed the clothes.|and|and = adds information.
+            F|She cleaned the kitchen, ___ I washed the clothes.|and;while|and = adds information.
             M|Which sentence is correct?|The shop was closed, so we went home.|The shop was closed, we went home.|The shop was closed so, we went home.|Join two sentences with a comma + so.
             M|Choose the best word: 'I called him twice, ___ he didn't answer.'|but|so|or|Contrast: but.
             C|I missed the bus. I was late for work.|I missed the bus, so I was late for work.;I missed the bus and I was late for work.;I missed the bus, and I was late for work.|so shows the result.
@@ -34,9 +34,9 @@ internal object A2SentenceSteps {
                 Sec("Future time clauses", "After when, before, after, as soon as, use the present simple for the future, not will.",
                     "I'll call you when I arrive.", "✗ I'll call you when I will arrive. | Use present simple after when.")), """
             F|I'll call you when I ___ (arrive).|arrive|Present simple after when for the future.
-            F|___ I was walking home, I saw an accident.|While|while + background action.
+            F|___ I was walking home, I saw an accident.|While;As;When|while + background action.
             F|Wash your hands ___ you eat.|before|before = earlier than.
-            F|We went for a walk ___ we had dinner.|after|after = later than.
+            F|We went for a walk ___ we had dinner.|after;before|after = later than.
             M|Which sentence is correct?|I'll text you as soon as I get there.|I'll text you as soon as I will get there.|I text you as soon as I will get there.|Present simple after as soon as.
             M|Which sentence has the comma in the right place?|When the film ended, we went home.|When the film ended we, went home.|When, the film ended we went home.|Comma after the time clause when it comes first.
             C|I was having a shower. The doorbell rang.|While I was having a shower, the doorbell rang.;The doorbell rang while I was having a shower.;I was having a shower when the doorbell rang.|while + background.
@@ -152,12 +152,12 @@ internal object A2SentenceSteps {
                 Sec("Order of adjectives", "Opinion → size → age → colour → origin → material → noun.", "a lovely small old wooden table", "a big black Italian car")), """
             F|The lesson was very ___. I almost fell asleep. (bore)|boring|-ing = the thing.
             F|I was ___ when I heard the news. (surprise)|surprised|-ed = how you feel.
-            F|This book is really ___. (interest)|interesting|-ing = the thing.
+            F|The documentary about tigers was really ___. (interest)|interesting|-ing = the thing.
             F|After the long journey, we were very ___. (tire)|tired|-ed = how you feel.
             M|Which sentence is correct?|I'm excited about the trip.|I'm exciting about the trip.|I'm excite about the trip.|-ed for feelings.
             M|Which order is correct?|a beautiful old house|an old beautiful house|a house beautiful old|Opinion before age.
             M|Which order is correct?|a small red bag|a red small bag|a bag small red|Size before colour.
-            X|The match was very excited.|The match was very exciting.|The match causes the feeling: exciting.
+            X|The last episode of the series was very surprised.|The last episode of the series was very surprising.|surprising = the thing.
             X|I'm confusing about the instructions.|I'm confused about the instructions.|You feel confused.
             X|She bought a cotton blue new shirt.|She bought a new blue cotton shirt.|Age → colour → material.
             A|It was an interesting and relaxing holiday.

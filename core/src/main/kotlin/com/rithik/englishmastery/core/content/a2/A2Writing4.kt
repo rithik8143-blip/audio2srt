@@ -13,7 +13,7 @@ internal object A2Writing4 {
             listOf("The best day of my life was...", "In the morning,...", "When..., I...", "After that,...", "I'll never forget..."), """
             M|Which sentence is a good first line for a story?|The best day of my life was the day I graduated.|I felt proud.|We had lunch.|Introduce the topic first.
             M|Which phrase is a good ending?|I'll never forget that day.|In the morning,...|When the principal called my name,...|A memorable ending.
-            F|___ the principal called my name, I walked onto the stage.|When|When + past simple.
+            F|___ the principal called my name, I walked onto the stage.|When;As|When + past simple.
             F|___ the ceremony, we went to a restaurant.|After|After + noun.
             X|When I was reaching the stage, everyone clapped.|When I reached the stage, everyone clapped.|Past simple for completed actions.
             O|Put the story in order.|Last year I ran my first marathon.;I got up at four and drank a lot of water.;The race started at six, and it was very hard.;After four hours, I finally finished.;I was tired but very proud.|Intro, start, event, end, feeling.
@@ -46,7 +46,7 @@ internal object A2Writing4 {
             M|Which sentence describes feelings?|I was very nervous at the airport.|I was going to Delhi.|I fly often now.|nervous = a feeling.
             M|Which sentence links the past and now?|Now I fly often, but I still remember that first flight.|The plane took off.|A woman helped me.|Now + present simple.
             F|The first time I ___ a train was when I was six.|took;rode|Past simple for a past experience.
-            F|I was nervous ___ I didn't know anyone.|because|because + reason.
+            F|I was nervous ___ I didn't know anyone.|because;as;since|because + reason.
             X|The first time I have visited Goa was in 2018.|The first time I visited Goa was in 2018.|Past simple with a past time.
             O|Put the story in order.|The first time I cooked for my family was last Diwali.;I wanted to surprise my mother.;I was worried that the food would be bad.;In the end, everyone loved my biryani.;Now I cook every Sunday.|What, why, feeling, result, now.
             P|Write about the first time you did something (cooked, travelled alone, gave a speech). Describe your feelings then and now.|The first time I gave a speech was in Class 9. I had to speak about the environment in front of the whole school. My legs were shaking and my voice was quiet. But when people clapped, I felt proud. Now I enjoy speaking in public.|35|feeling:nervous,proud,happy,scared,excited,worried
@@ -142,7 +142,7 @@ internal object A2Writing4 {
             M|What is the first thing in a diary entry?|The date|The ending|Your address|A diary entry starts with the date.
             M|Which sentence talks about tomorrow?|Tomorrow I'll start the next project.|Today was a good day.|I called my parents.|will for future decisions.
             F|Today ___ a really good day!|was|Past simple of be.
-            F|I feel tired now, ___ very proud.|but|but = contrast.
+            F|I feel tired now, ___ very proud.|but;yet|but = contrast.
             X|Today I go to the market and buy vegetables.|Today I went to the market and bought vegetables.|Past simple for things already done today.
             O|Put the diary entry in order.|Monday, 3 April;Today was very stressful.;In the morning, my laptop stopped working.;In the evening, a friend helped me fix it.;Tomorrow I'll buy a backup drive.|Date, feeling, morning, evening, tomorrow.
             P|Write a diary entry about yesterday: what happened and how you felt.|Sunday, 5 May. Yesterday was a lovely day. In the morning, I went to the beach with my friends. We played volleyball and ate ice cream. In the evening, I watched a film at home. I felt relaxed and happy. Today I need to clean my room.|35|feeling:happy,tired,relaxed,sad,excited,proud,stressed

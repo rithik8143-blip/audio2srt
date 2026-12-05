@@ -8,9 +8,9 @@ internal object A2ExamSkills {
         C|I was cooking. My friend called.|While I was cooking, my friend called.;My friend called while I was cooking.;I was cooking when my friend called.|while + background.
         C|I have a cousin. He works in Singapore.|I have a cousin who works in Singapore.;I have a cousin that works in Singapore.|who replaces 'he'.
         C|This is the phone. I bought it last week.|This is the phone which I bought last week.;This is the phone that I bought last week.;This is the phone I bought last week.|which/that replaces 'it'.
-        C|I went to the post office. I wanted to send a letter.|I went to the post office to send a letter.|to + verb = purpose.
+        C|He went to the pharmacy. He wanted to buy some medicine.|He went to the pharmacy to buy some medicine.|to + verb = purpose.
         C|It might rain. We'll stay at home.|If it rains, we'll stay at home.;If it rains, we will stay at home.;We'll stay at home if it rains.|First conditional.
-        C|I finished my homework. Then I watched TV.|After I finished my homework, I watched TV.;I watched TV after I finished my homework.;I finished my homework before I watched TV.|after/before.
+        C|We had dinner. Then we went for a walk.|After we had dinner, we went for a walk.;We went for a walk after we had dinner.;We had dinner before we went for a walk.|after/before.
         C|The hotel was cheap. It was very clean.|The hotel was cheap, and it was very clean.;The hotel was cheap and very clean.;The hotel was cheap and it was very clean.|and adds.
         C|We can take a taxi. We can walk.|We can take a taxi, or we can walk.;We can take a taxi or walk.;We can take a taxi or we can walk.|or = choice.
         C|I want a room. It should have a balcony.|I want a room with a balcony.|with + feature.
@@ -28,18 +28,18 @@ internal object A2ExamSkills {
         X|Would you mind to wait here?|Would you mind waiting here?|mind + -ing.
         X|I bought a bag. The bag is very useful.|I bought a bag. It's very useful.;I bought a bag. It is very useful.|Use a pronoun.
         A|I usually have breakfast at seven thirty.
-        A|Could you tell me where the station is?
+        A|Do you know what time the bank closes?
         A|While I was waiting for the bus, it started to rain.
-        A|The woman who lives upstairs is a teacher.
-        A|We left early so that we could avoid the traffic.
+        A|The doctor who treated my mother was very kind.
+        A|She saved money every month to buy a scooter.
         A|If you need any help, please call me.
         A|I've already finished the report.
         A|She was too tired to go out last night.
-        T|Make it polite with 'Could you'.|Open the window.|Could you open the window, please?;Could you open the window?|Could you + verb?
+        T|Make it polite with 'Could you'.|Close the gate.|Could you close the gate, please?;Could you close the gate?|Could you + verb?
         T|Make it indirect with 'Do you know'.|Where does she live?|Do you know where she lives?|No 'does' in indirect questions.
         T|Join with 'who'.|That's the boy. He won the race.|That's the boy who won the race.;That's the boy that won the race.|who replaces he.
-        T|Add 'already' in the correct place.|I have paid the bill.|I have already paid the bill.;I've already paid the bill.|already after have.
-        T|Use 'not as... as'.|The bus is slower than the train.|The bus isn't as fast as the train.;The bus is not as fast as the train.|not as + adjective + as.
+        T|Add 'already' in the correct place.|They have left for the airport.|They have already left for the airport.;They've already left for the airport.|already after have.
+        T|Use 'not as... as'.|My phone is older than yours.|My phone isn't as new as yours.;My phone is not as new as yours.|not as + adjective + as.
         T|Start with 'Before'.|Turn off the lights before you leave.|Before you leave, turn off the lights.|Comma after the time clause.
         M|Which sentence is complete and correct?|We stayed at home because it was raining.|Because it was raining.|Stayed at home because raining.|It has a main clause.
         M|Which sentence is correct?|I like cricket, and my brother likes it too.|I like cricket, my brother likes it too.|I like cricket and, my brother likes too.|Join with and.
@@ -55,23 +55,23 @@ internal object A2ExamSkills {
         C|You might need help. Call me.|If you need help, call me.;Call me if you need help.|if + condition.
         C|I was walking home. It started to rain.|While I was walking home, it started to rain.;I was walking home when it started to rain.;It started to rain while I was walking home.|while/when.
         X|I have been to Delhi last year.|I went to Delhi last year.|Past time → past simple.
-        X|She is enough old to drive.|She is old enough to drive.|adjective + enough.
+        X|The water isn't enough warm for swimming.|The water isn't warm enough for swimming.|adjective + enough.
         X|Do you know where is the post office?|Do you know where the post office is?|Indirect question order.
         X|The hotel was very comfortable but, it was expensive.|The hotel was very comfortable, but it was expensive.|Comma before but.
         X|I didn't went to work yesterday.|I didn't go to work yesterday.;I did not go to work yesterday.|didn't + base verb.
         X|My father and me cooked dinner.|My father and I cooked dinner.|Subject pronoun: I.
-        X|This is the most cheapest shop.|This is the cheapest shop.|No most with -est.
+        X|It was the most hottest day of the year.|It was the hottest day of the year.|No most with -est.
         X|She speaks very good Hindi and English very good.|She speaks Hindi and English very well.;She speaks very good Hindi and English.|Adverb well after the verb.
         X|I'm looking forward to meet you.|I'm looking forward to meeting you.;I am looking forward to meeting you.|look forward to + -ing.
         X|We arrived to Chennai at night.|We arrived in Chennai at night.|arrive in + city.
         A|I have lived in this city for ten years.
-        A|Would you like something to drink?
+        A|Would you like me to carry your bag?
         A|She didn't come because she was ill.
         A|The museum that we visited was very old.
         A|We're going to visit Jaipur next month.
         A|It takes forty minutes to get to work.
         T|Make it negative.|She has finished her homework.|She hasn't finished her homework.;She has not finished her homework.|has + not.
-        T|Make a question.|They were waiting for the bus.|Were they waiting for the bus?|Were + subject + -ing.
+        T|Make a question.|The children were sleeping at ten.|Were the children sleeping at ten?|Were + subject + -ing.
         T|Rewrite with 'used to'.|When I was young, I played cricket every day.|When I was young, I used to play cricket every day.|used to + verb.
         T|Change to the past simple.|I buy fruit at the market.|I bought fruit at the market.|buy → bought.
         T|Rewrite with 'too'.|The bag isn't light enough for me to carry.|The bag is too heavy for me to carry.|too + opposite adjective.
@@ -294,10 +294,10 @@ internal object A2ExamSkills {
         L|My brother is studying engineering in Bengaluru.|My brother is studying ___ in Bengaluru.|engineering|Listen for the subject.
         Q|Could you bring the bill, please? — Of course. Cash or card? — Card, please.|How will the customer pay?|By card|In cash|By UPI|'Card, please.'
         Q|The sale ends on Sunday, so hurry! Everything is half price.|When does the sale end?|On Sunday|On Saturday|Next week|'The sale ends on Sunday'.
-        D|I'm afraid the air conditioner isn't working.
+        D|I'm afraid the lift in our building isn't working.
         D|Have you ever been to Kerala?
-        D|I've been waiting here for twenty minutes.
-        D|Could you tell me where the nearest bank is?
+        D|We've lived in this flat since last summer.
+        D|Could you tell me how to get to the museum?
         D|If it rains tomorrow, we'll stay at home.
         D|She has lived in Chennai since she was a child.
         D|While I was cooking, the phone rang.
@@ -308,7 +308,7 @@ internal object A2ExamSkills {
         D|This is the most beautiful beach I've ever seen.
         D|He was too tired to finish his homework.
         D|I usually take the metro to work.
-        D|Please let me know if you need any help.
+        D|Please call me when you reach the station.
         D|The woman who lives next door is a doctor.
         D|I'm looking forward to the holidays.
         D|We left early so that we could find parking.
