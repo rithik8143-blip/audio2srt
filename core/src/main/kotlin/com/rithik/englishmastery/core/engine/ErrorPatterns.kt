@@ -507,6 +507,8 @@ object ErrorPatterns {
         },
         Rule("make-homework", WORD_CHOICE, Severity.ERROR, "word-choice", """\b(make|makes|made|making)\s+(my|your|his|her|our|their|the)\s+(homework|housework|best)\b""") { m, text ->
             if (text.substring(m.range.last + 1).trimStart().lowercase().startsWith("of")) return@Rule null // "make the best of it"
+            // "made the best mango pickle": 'best' is an adjective before a noun
+            if (m.groupValues[3].equals("best", true) && Regex("^[a-z]").containsMatchIn(text.substring(m.range.last + 1).trimStart())) return@Rule null
             val v = when (m.groupValues[1].lowercase()) { "make" -> "do"; "makes" -> "does"; "made" -> "did"; else -> "doing" }
             "$v ${m.groupValues[2]} ${m.groupValues[3]}" to "We 'do' homework, housework and our best."
         },
