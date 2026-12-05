@@ -217,4 +217,11 @@ class A1ContentTest {
         val v = com.rithik.englishmastery.core.engine.AssessmentBuilder.vocabularyTest(data, CefrLevel.A2, emptyMap(), 0L, 1L)
         assertEquals(20, v.items.size)
     }
+
+    @Test
+    fun a2GrammarTopicsAreDeep() {
+        val topics = data.lessons(Module.GRAMMAR_IN_PRACTICE, CefrLevel.A2).filter { it.id.count { c -> c == '-' } > 2 }
+        topics.forEach { assertTrue("${it.id}: ${it.exercises.size}", it.exercises.size >= 30) }
+        assertEquals(topics.sumOf { it.exercises.size }, topics.flatMap { it.exercises }.map { it.id }.toSet().size)
+    }
 }

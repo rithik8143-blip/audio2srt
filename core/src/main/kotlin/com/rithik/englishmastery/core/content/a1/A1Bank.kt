@@ -21,7 +21,8 @@ import com.rithik.englishmastery.core.model.MistakeCategory
 internal object A1Bank {
 
     private val sources: Map<String, List<String>> by lazy {
-        (A1GrammarBank1.all + A1GrammarBank2.all + A1GrammarBank3.all + A1GrammarBank4.all + A1GrammarBank5.all + A1SentenceBank.all + A1OrganizingBank.all + A1VocabBank.all + A1VocabBank2.all + A1SentenceBank2.all)
+        (A1GrammarBank1.all + A1GrammarBank2.all + A1GrammarBank3.all + A1GrammarBank4.all + A1GrammarBank5.all + A1SentenceBank.all + A1OrganizingBank.all + A1VocabBank.all + A1VocabBank2.all + A1SentenceBank2.all +
+            com.rithik.englishmastery.core.content.a2.A2GrammarBank1.all + com.rithik.englishmastery.core.content.a2.A2GrammarBank2.all + com.rithik.englishmastery.core.content.a2.A2GrammarBank3.all + com.rithik.englishmastery.core.content.a2.A2GrammarBank4.all + com.rithik.englishmastery.core.content.a2.A2GrammarBank5.all)
             .groupBy({ it.first }, { it.second })
     }
 
