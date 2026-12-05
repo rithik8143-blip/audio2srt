@@ -28,7 +28,7 @@ internal object B1Phrases4 {
             have a lot on your plate|idiom|to be very busy with many problems|With two jobs and a new baby, you have a lot on your plate.|have too much on your plate|be very busy|—|—|Informal.
             """),
         A1Topic("Idioms: work and study", """
-            piece of cake|idiom|something very easy|The test was a piece of cake.|a piece of cake|very easy|very difficult|—|Informal.
+            piece of cake|idiom|something very easy|The test was a piece of cake.|a piece of cake|easy task|very difficult|—|Informal.
             hit the books|idiom|to start studying hard|Exams are next week, so it's time to hit the books.|hit the books hard|study|—|—|Informal.
             learn the ropes|idiom|to learn how to do a new job|It takes a few weeks to learn the ropes.|learn the ropes quickly|—|—|—|—
             on the ball|idiom|quick to understand and act|Our new manager is really on the ball.|be on the ball|sharp, alert|—|—|Informal.
@@ -138,7 +138,7 @@ internal object B1Phrases4 {
             easy come, easy go|saying|something you get easily, you lose easily|I won the money and lost it the same day — easy come, easy go.|easy come, easy go|—|—|—|—
             """),
         A1Topic("Adjectives with prepositions", """
-            capable of|adjective + preposition|able to do something|She is capable of running a big company.|capable of doing something|able to|incapable of|capable|Followed by -ing or a noun.
+            capable of|adjective + preposition|able to do something|She is capable of running a big company.|capable of doing something|—|incapable of|capable|Followed by -ing or a noun.
             jealous of|adjective + preposition|unhappy because someone has what you want|He's jealous of his brother's success.|be jealous of someone|envious of|—|jealousy|—
             short of|adjective + preposition|not having enough of something|We're short of milk, so I'll buy some.|short of money; short of time|lacking|—|shortage|—
             ashamed of|adjective + preposition|feeling bad about something you did|I'm ashamed of what I said yesterday.|be ashamed of yourself|embarrassed about|proud of|shame|—

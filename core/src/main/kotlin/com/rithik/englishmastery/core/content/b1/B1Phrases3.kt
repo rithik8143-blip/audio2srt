@@ -50,7 +50,7 @@ internal object B1Phrases3 {
             that's exactly what I think|expression|I have the same opinion|That's exactly what I think about the new rules.|that's exactly what I think|I agree completely|—|—|—
             """),
         A1Topic("Requests, offers and replies", """
-            could you possibly|expression|a very polite way to ask for something|Could you possibly lend me your notes?|could you possibly help me|would you mind|—|—|Very polite.
+            could you possibly|expression|a very polite way to ask for something|Could you possibly lend me your notes?|could you possibly help me|could you please|—|—|Very polite.
             I was wondering if|expression|a polite way to ask for something|I was wondering if you could help me with my CV.|I was wondering if you could|could you|—|—|Polite and indirect.
             do you think you could|expression|a polite request|Do you think you could turn the music down?|do you think you could help|could you|—|—|Polite.
             is it okay if|expression|a way to ask for permission|Is it okay if I open the window?|is it okay if I leave early|can I, may I|—|—|Informal.
@@ -60,7 +60,7 @@ internal object B1Phrases3 {
             be my guest|expression|please do it; you are welcome to|'Can I use your phone?' 'Be my guest.'|be my guest|go ahead|—|—|—
             thanks anyway|expression|thank you, even though you could not help|'Sorry, I don't know the way.' 'Thanks anyway.'|thanks anyway|thank you all the same|—|—|—
             that's very kind of you|expression|a polite way to say thank you|You've brought me flowers? That's very kind of you.|that's very kind of you to help|how kind|—|kindness|—
-            I'd appreciate it|expression|I would be thankful|If you could call me back, I'd appreciate it.|I'd appreciate it if you could|thank you|—|appreciate|Polite.
+            I'd appreciate it|expression|I would be thankful|If you could call me back, I'd appreciate it.|I'd appreciate it if you could|I'd be grateful|—|appreciate|Polite.
             if it's not too much trouble|expression|used to make a request more polite|Could you send me a copy, if it's not too much trouble?|if it's not too much trouble|if possible|—|—|Very polite.
             don't mention it|expression|a polite reply to 'thank you'|'Thanks for your help.' 'Don't mention it.'|don't mention it|you're welcome|—|—|—
             my pleasure|expression|a polite reply to 'thank you'|'Thank you for dinner.' 'My pleasure.'|it was my pleasure|you're welcome|—|pleasure|—
@@ -94,7 +94,7 @@ internal object B1Phrases3 {
             hang in there|expression|don't give up; stay strong|Exams finish next week. Hang in there!|hang in there|keep going|give up|—|Informal.
             """),
         A1Topic("Advice and warnings", """
-            if I were you|expression|used to give advice|If I were you, I'd take the job.|if I were you, I'd …|you should|—|—|Followed by 'I'd' + verb.
+            if I were you|expression|used to give advice|If I were you, I'd take the job.|if I were you, I'd …|in your position|—|—|Followed by 'I'd' + verb.
             you'd better|expression|you should (or something bad will happen)|You'd better hurry, or you'll miss the train.|you'd better not|you should|—|—|Followed by base verb: you'd better go.
             why don't you|expression|used to make a suggestion|Why don't you ask your teacher for help?|why don't you try|how about|—|—|—
             have you thought about|expression|used to suggest an idea|Have you thought about studying abroad?|have you thought about + -ing|have you considered|—|—|Followed by -ing.
@@ -105,7 +105,7 @@ internal object B1Phrases3 {
             watch out for|expression|be careful of something dangerous|Watch out for snakes on the path.|watch out for traffic|look out for|—|—|—
             be careful not to|expression|try hard to avoid doing something|Be careful not to drop the plates.|be careful not to fall|—|—|careful|—
             whatever you do|expression|used to give a strong warning|Whatever you do, don't tell Mum.|whatever you do, don't …|—|—|—|Usually before 'don't'.
-            the best thing to do is|expression|used to give strong advice|The best thing to do is to call the police.|the best thing to do is to call|you should|—|—|—
+            the best thing to do is|expression|used to give strong advice|The best thing to do is to call the police.|the best thing to do is to call|the best idea is|—|—|—
             I'd suggest|expression|a polite way to give advice|I'd suggest taking the early train.|I'd suggest + -ing|I recommend|—|suggestion|Followed by -ing or 'that'.
             better safe than sorry|expression|it's better to be careful than to have problems later|Take a jacket — better safe than sorry.|better safe than sorry|—|—|—|A common saying.
             it's worth a try|expression|you should try it because it may work|I don't know if it will work, but it's worth a try.|it's worth a try|why not try|—|worth|—
@@ -116,7 +116,7 @@ internal object B1Phrases3 {
             I'd think twice|expression|I'd consider carefully before doing it|I'd think twice before lending him money.|I'd think twice before + -ing|be careful|—|—|—
             """),
         A1Topic("Plans and arrangements", """
-            are you free on|expression|used to ask if someone is available on a day|Are you free on Saturday evening?|are you free on Friday|are you available|—|—|—
+            are you free on|expression|used to ask if someone is available on a day|Are you free on Saturday evening?|are you free on Friday|are you available on|—|—|—
             what are you up to|expression|what are you doing (now or soon)|What are you up to this weekend?|what are you up to tonight|what are you doing|—|—|Informal.
             how does that sound|expression|used to ask if someone likes a plan|We could meet at six. How does that sound?|how does that sound|is that okay|—|—|—
             does that suit you|expression|is that convenient for you|Let's meet on Monday. Does that suit you?|does Monday suit you|is that convenient|—|suitable|—

@@ -243,7 +243,12 @@ internal object VocabularyContent {
 
     private fun synonymSentence(sentence: String, w: VocabWord): String {
         val syn = w.synonyms.first()
-        val replaced = Regex("\\b" + Regex.escape(w.word) + "\\b", RegexOption.IGNORE_CASE).replaceFirst(sentence, syn)
+        val hit = Regex("\\b" + Regex.escape(w.word) + "\\b", RegexOption.IGNORE_CASE).find(sentence) ?: return sentence
+        // Keep a capital letter when the word started the sentence (or a quoted reply).
+        val before = sentence.substring(0, hit.range.first).trimEnd()
+        val starts = before.isEmpty() || before.last() in ".!?'\"" || before.endsWith("—")
+        val sub = if (starts && hit.value.first().isUpperCase()) syn.replaceFirstChar { it.uppercase() } else syn
+        val replaced = sentence.replaceRange(hit.range, sub)
         // Fix the article in front of the new word: "an essay" -> "a composition".
         val low = syn.lowercase()
         val vowelSound = (low.first() in "aeiou" && listOf("uni", "use", "usu", "eu", "one", "once").none { low.startsWith(it) }) ||

@@ -6,7 +6,7 @@ import com.rithik.englishmastery.core.content.a1.A1Topic
 internal object B1Phrases2 {
     val topics = listOf(
         A1Topic("Collocations with make", """
-            make sense|collocation|to be easy to understand; to be a good idea|Your explanation doesn't make sense to me.|it makes sense to; make sense of something|be clear|—|sensible|—
+            make sense|collocation|to be easy to understand; to be a good idea|Your explanation doesn't make sense to me.|it makes sense to; make sense of something|—|—|sensible|—
             make a living|collocation|to earn the money you need to live|It's hard to make a living as an artist.|make a living from; make a living as|earn a living|—|—|—
             make a profit|collocation|to earn more money than you spend|The shop started to make a profit in its second year.|make a big profit; make a profit on|earn|make a loss|profitable|—
             make a loss|collocation|to lose money in business|The company will make a loss this year.|make a loss on something|lose money|make a profit|—|—
@@ -16,7 +16,7 @@ internal object B1Phrases2 {
             make room|collocation|to create space for someone or something|Can you make room for one more person?|make room for; make room on the shelf|make space|—|—|—
             make a point|collocation|to say something important in a discussion|She tried to make a point about safety.|make a good point; make a point of doing something|—|—|—|—
             make an offer|collocation|to say how much you will pay for something|We decided to make an offer on the flat.|make an offer on; make someone an offer|bid|—|—|—
-            make a change|collocation|to do something differently|I want to make a change in my life.|make a big change; make a change to|change|—|—|—
+            make a change|collocation|to do something differently|I want to make a change in my life.|make a big change; make a change to|—|—|—|—
             make the most of|collocation|to use something as well as you can|Make the most of your time at university.|make the most of an opportunity; make the most of the weather|take advantage of|waste|—|—
             make fun of|collocation|to laugh at someone in an unkind way|It's cruel to make fun of other people.|make fun of someone|laugh at, tease|—|—|—
             make a deal|collocation|to come to a business or personal agreement|Let's make a deal: I cook, you wash up.|make a deal with someone|agree|—|deal|—
@@ -28,7 +28,7 @@ internal object B1Phrases2 {
             make a noise|collocation|to make a sound, often a loud one|Please don't make a noise — the baby is sleeping.|make a lot of noise; make a strange noise|—|keep quiet|noisy|—
             """),
         A1Topic("Collocations with do and have", """
-            do damage|collocation|to harm or break something|Strong winds can do damage to old houses.|do a lot of damage; do damage to|damage, harm|—|—|—
+            do damage|collocation|to harm or break something|Strong winds can do damage to old houses.|do a lot of damage; do damage to|cause damage|—|—|—
             do harm|collocation|to hurt or have a bad effect|A little rest won't do harm.|do more harm than good; do harm to|hurt|do good|harmful|—
             do the housework|collocation|to clean and tidy the home|We share the work when we do the housework.|do the housework together|clean|—|—|—
             do your homework|collocation|to do work given by a teacher; to prepare well|You should do your homework before the interview.|do your homework on something|prepare|—|—|Also used for preparing before a meeting.
@@ -38,7 +38,7 @@ internal object B1Phrases2 {
             do overtime|collocation|to work more hours than usual|I have to do overtime this week.|do extra overtime; do paid overtime|work late|—|—|—
             do your hair|collocation|to arrange your hair|Can I do your hair for the party?|do your hair for a party|style|—|hairstyle|—
             do the washing|collocation|to wash clothes|I usually do the washing on Saturday.|do the washing and ironing|wash clothes|—|washing machine|British.
-            do a degree|collocation|to study for a university qualification|She wants to do a degree in law.|do a degree in something|study|—|—|—
+            do a degree|collocation|to study for a university qualification|She wants to do a degree in law.|do a degree in something|study for a degree|—|—|—
             do an experiment|collocation|to carry out a scientific test|In science class we do an experiment every week.|do an experiment on|carry out an experiment|—|experimental|—
             do a test|collocation|to take a test; to carry out a test|The doctor wants to do a test on your blood.|do a blood test; do a test on|test|—|—|—
             have an effect|collocation|to cause a change|Music can have an effect on your mood.|have an effect on; have a big effect|affect, influence|—|effective|—
@@ -104,7 +104,7 @@ internal object B1Phrases2 {
             keep a record|collocation|to write down information to remember it|Keep a record of all your expenses.|keep a record of something|record|—|—|—
             keep going|collocation|to continue|Don't stop now — keep going!|keep going despite problems|continue, carry on|stop|—|—
             pay attention|collocation|to watch, listen or think carefully|Please pay attention to the instructions.|pay attention to; pay close attention|concentrate, listen|ignore|attentive|—
-            pay a compliment|collocation|to say something nice about someone|He likes to pay a compliment to the cook.|pay someone a compliment|praise|criticise|complimentary|—
+            pay a compliment|collocation|to say something nice about someone|He likes to pay a compliment to the cook.|pay someone a compliment|give a compliment|criticise|complimentary|—
             pay the price|collocation|to suffer because of something you did|If you don't sleep, you will pay the price tomorrow.|pay a high price; pay the price for|suffer|—|—|—
             pay respect|collocation|to show respect, especially to someone who has died|Thousands came to pay respect to the leader.|pay your respects to someone|honour|—|respectful|Often: pay your respects.
             pay in cash|collocation|to pay with notes and coins|Can I pay in cash?|pay in cash only|—|pay by card|cash|—
@@ -126,7 +126,7 @@ internal object B1Phrases2 {
             break the news|collocation|to tell someone bad news|Who will break the news to her?|break the news to someone; break the bad news|tell|—|—|—
             break the ice|collocation|to make people feel relaxed when they first meet|A funny story can help break the ice.|break the ice at a party|—|—|icebreaker|—
             break the rules|collocation|to not obey the rules|Players who break the rules get a red card.|break the school rules|disobey|follow the rules|—|—
-            break a habit|collocation|to stop doing something you usually do|It's hard to break a habit like smoking.|break a bad habit|quit, stop|form a habit|—|—
+            break a habit|collocation|to stop doing something you usually do|It's hard to break a habit like smoking.|break a bad habit|kick a habit|form a habit|—|—
             break your heart|collocation|to make you very sad|It will break your heart to see the old house empty.|break someone's heart|—|—|heartbroken|—
             break even|collocation|to earn the same amount as you spend|The café hopes to break even this year.|finally break even|—|make a loss|—|—
             give advice|collocation|to tell someone what you think they should do|My teacher likes to give advice about careers.|give someone advice; give good advice|advise|—|advice|Advice is uncountable.
@@ -148,7 +148,7 @@ internal object B1Phrases2 {
             run out of time|collocation|to have no time left|Hurry up, we'll run out of time!|run out of time to do something|—|—|—|—
             save time|collocation|to do something faster|Taking the metro will save time.|save time and money|—|waste time|—|—
             save a life|collocation|to stop someone from dying|Learning first aid could save a life.|save someone's life|rescue|—|life-saving|—
-            lose touch|collocation|to stop communicating with someone|We lose touch with many school friends.|lose touch with someone|drift apart|keep in touch|—|—
+            lose touch|collocation|to stop communicating with someone|We often lose touch with school friends.|lose touch with someone|lose contact|keep in touch|—|—
             lose interest|collocation|to stop being interested|Children quickly lose interest in new toys.|lose interest in something|get bored|—|—|—
             lose track of|collocation|to forget or not know what is happening|I often lose track of time when I read.|lose track of time; lose track of someone|forget|keep track of|—|—
             lose confidence|collocation|to stop believing in yourself|After the accident, he started to lose confidence.|lose confidence in yourself|—|gain confidence|—|—
@@ -182,7 +182,7 @@ internal object B1Phrases2 {
             wide range|collocation|a lot of different types|The library offers a wide range of books.|a wide range of products|variety|narrow range|—|—
             """),
         A1Topic("Adjective and noun collocations 2", """
-            great deal|collocation|a lot|She spends a great deal of time online.|a great deal of money; a great deal of time|a lot|—|—|With uncountable nouns.
+            great deal|collocation|a lot|She spends a great deal of time online.|a great deal of money; a great deal of time|large amount|—|—|With uncountable nouns.
             narrow escape|collocation|a situation where you nearly have an accident|We had a narrow escape when the tree fell.|have a narrow escape|close call|—|—|—
             heavy smoker|collocation|a person who smokes a lot|My grandfather was a heavy smoker.|a heavy smoker for years|—|light smoker|—|—
             light sleeper|collocation|a person who wakes up easily|I'm a light sleeper, so I need a quiet room.|be a light sleeper|—|heavy sleeper|—|—

@@ -138,7 +138,7 @@ internal object B1Phrases1 {
             show up|phrasal verb|to arrive, often late or not expected|Only five people decided to show up.|show up late; fail to show up|turn up, arrive|—|—|—
             """),
         A1Topic("Phrasal verbs: money and shopping", """
-            pay off|phrasal verb|to pay all of a debt; to be successful|It took ten years to pay off the loan.|pay off a loan; hard work will pay off|repay; succeed|—|—|—
+            pay off|phrasal verb|to pay all of a debt; to be successful|It took ten years to pay off the loan.|pay off a loan; hard work will pay off|repay|—|—|—
             save up|phrasal verb|to keep money to buy something later|I'm trying to save up for a new laptop.|save up for something|save|spend|savings|—
             splash out|phrasal verb|to spend a lot of money on something nice|We decided to splash out on a nice hotel.|splash out on something|—|save|—|British, informal.
             shop around|phrasal verb|to compare prices in different shops|It's a good idea to shop around before you buy.|shop around for a deal|compare prices|—|—|—
@@ -205,7 +205,7 @@ internal object B1Phrases1 {
             """),
         A1Topic("Phrasal verbs: life and change", """
             move in|phrasal verb|to start living in a new home|We will move in next month.|move in with someone; move in together|—|move out|—|—
-            move out|phrasal verb|to leave your home and live somewhere else|My brother wants to move out of our parents' house.|move out of a flat|leave|move in|—|—
+            move out|phrasal verb|to leave your home and live somewhere else|My brother wants to move out next year.|move out of a flat|leave home|move in|—|—
             move on|phrasal verb|to start doing something new; to stop thinking about the past|It's time to move on and find a new job.|move on to the next topic; move on from the past|—|—|—|—
             pack up|phrasal verb|to put your things into bags or boxes|We have to pack up and leave by ten.|pack up your things; pack up the tent|—|unpack|—|—
             turn into|phrasal verb|to change into something different|In winter, the water can turn into ice.|turn into a nightmare; turn into a success|become, change into|—|—|—
