@@ -227,12 +227,17 @@ fun TopicsScreen(onBack: () -> Unit) {
 @Composable
 fun DrillsScreen(nav: (String) -> Unit, onBack: () -> Unit) {
     Screen("Grammar drills", onBack) {
-        Muted("Each set has 10 new questions built from A1 patterns and word lists, so you can practise as much as you like. Mistakes go to your Mistake Library and the rule comes back in revision.")
-        PrimaryButton("Mixed drill: all topics") { nav("practice/drill/ALL") }
-        SectionTitle("Practise one topic")
-        DrillGenerator.topics.forEach { t ->
-            Panel(onClick = { nav("practice/drill/${t.ruleId}") }, padding = 12.dp) {
-                Text(t.title, style = MaterialTheme.typography.titleSmall)
+        Muted("Each set has 10 new questions built from patterns and word lists, so you can practise as much as you like. Mistakes go to your Mistake Library and the rule comes back in revision.")
+        listOf(com.rithik.englishmastery.core.model.CefrLevel.A1, com.rithik.englishmastery.core.model.CefrLevel.A2).forEach { lvl ->
+            val list = DrillGenerator.topics.filter { it.level == lvl }
+            if (list.isNotEmpty()) {
+                SectionTitle("${lvl.code} drills")
+                PrimaryButton("Mixed ${lvl.code} drill: all topics") { nav("practice/drill/ALL-${lvl.name}") }
+                list.forEach { t ->
+                    Panel(onClick = { nav("practice/drill/${t.ruleId}") }, padding = 12.dp) {
+                        Text(t.title, style = MaterialTheme.typography.titleSmall)
+                    }
+                }
             }
         }
     }
@@ -242,13 +247,14 @@ fun DrillsScreen(nav: (String) -> Unit, onBack: () -> Unit) {
 fun DrillPractice(ruleId: String, nav: (String) -> Unit, onBack: () -> Unit) {
     val seed = remember(ruleId) { System.nanoTime() }
     val topic = DrillGenerator.byRule[ruleId]
+    val mixedLevel = if (ruleId.startsWith("ALL")) com.rithik.englishmastery.core.model.CefrLevel.entries.firstOrNull { ruleId.endsWith(it.name) } ?: com.rithik.englishmastery.core.model.CefrLevel.A1 else null
     TrackStudyTime("GRAMMAR", "drill-$ruleId-$seed", completed = false)
     ExerciseRunner(
-        key = "drill-$ruleId-$seed", title = if (topic == null) "Mixed drill" else "Drill: ${topic.title}",
+        key = "drill-$ruleId-$seed", title = if (topic == null) "Mixed ${mixedLevel?.code ?: ""} drill" else "Drill: ${topic.title}",
         config = RunConfig(RunMode.PRACTICE, record = true, source = EvidenceSource.EXERCISE),
         onBack = onBack, onPractice = { nav("practice/rule/$it") },
         loader = {
-            DrillGenerator.generate(ruleId.takeIf { it != "ALL" }, 10, seed).map { RevisionTask(it, null) }
+            DrillGenerator.generate(ruleId.takeIf { !it.startsWith("ALL") }, 10, seed, mixedLevel ?: com.rithik.englishmastery.core.model.CefrLevel.A1).map { RevisionTask(it, null) }
         },
     ) { vm -> RunSummary(vm, onDone = onBack) }
 }

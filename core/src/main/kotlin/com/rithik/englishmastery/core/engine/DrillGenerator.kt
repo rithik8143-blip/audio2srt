@@ -16,7 +16,7 @@ import kotlin.random.Random
  */
 object DrillGenerator {
 
-    class Topic(val ruleId: String, val title: String, internal val make: (Random, String) -> Exercise)
+    class Topic(val ruleId: String, val title: String, val level: CefrLevel = CefrLevel.A1, internal val make: (Random, String) -> Exercise)
 
     // ------------------------------------------------------------------ word lists
 
@@ -134,7 +134,7 @@ object DrillGenerator {
 
     // ------------------------------------------------------------------ topics
 
-    val topics: List<Topic> = listOf(
+    private val a1Topics: List<Topic> = listOf(
         Topic("present-simple-be", "am, is, are") { r, id ->
             val s = subjects.random(r); val rest = beRest.random(r)
             fill(id, "present-simple-be", TENSES, "${s.start} ___ $rest.", listOf(s.be),
@@ -258,19 +258,154 @@ object DrillGenerator {
         },
     )
 
+    // ------------------------------------------------------------------ A2 word lists
+
+    /** base, past, participle, rest of the sentence. */
+    private val irregular = listOf(
+        listOf("go", "went", "gone", "to the market"), listOf("have", "had", "had", "lunch with my friends"),
+        listOf("do", "did", "done", "the shopping"), listOf("make", "made", "made", "a cake"),
+        listOf("get", "got", "got", "a new job"), listOf("see", "saw", "seen", "a good film"),
+        listOf("take", "took", "taken", "the bus to work"), listOf("give", "gave", "given", "a present to my mother"),
+        listOf("eat", "ate", "eaten", "a big breakfast"), listOf("drink", "drank", "drunk", "a lot of water"),
+        listOf("buy", "bought", "bought", "a new phone"), listOf("find", "found", "found", "a wallet in the street"),
+        listOf("tell", "told", "told", "a funny story"), listOf("leave", "left", "left", "the office at six"),
+        listOf("meet", "met", "met", "an old friend"), listOf("pay", "paid", "paid", "the bill"),
+        listOf("send", "sent", "sent", "an email to the manager"), listOf("speak", "spoke", "spoken", "to the teacher"),
+        listOf("write", "wrote", "written", "a long letter"), listOf("break", "broke", "broken", "a glass"),
+        listOf("lose", "lost", "lost", "the keys"), listOf("win", "won", "won", "the match"),
+        listOf("forget", "forgot", "forgotten", "the password"), listOf("begin", "began", "begun", "a new course"),
+        listOf("bring", "brought", "brought", "some sweets"), listOf("sell", "sold", "sold", "the old car"),
+        listOf("wear", "wore", "worn", "a red shirt"), listOf("come", "came", "come", "home"),
+    )
+
+    private val regular = listOf(
+        Triple("work", "worked", "late at the office"), Triple("move", "moved", "to a new flat"), Triple("study", "studied", "for the exam"),
+        Triple("stop", "stopped", "at the shop"), Triple("plan", "planned", "a trip to Goa"), Triple("play", "played", "cricket in the park"),
+        Triple("try", "tried", "the new restaurant"), Triple("arrive", "arrived", "at the station"), Triple("visit", "visited", "the museum"),
+        Triple("cook", "cooked", "dinner for everyone"), Triple("carry", "carried", "the heavy bags"), Triple("drop", "dropped", "a plate"),
+        Triple("open", "opened", "the windows"), Triple("watch", "watched", "a film"), Triple("call", "called", "the doctor"),
+        Triple("wait", "waited", "for an hour"), Triple("clean", "cleaned", "the kitchen"), Triple("dance", "danced", "at the wedding"),
+        Triple("shop", "shopped", "at the mall"), Triple("cry", "cried", "at the end of the film"),
+    )
+
+    private val pastTimes = listOf("yesterday", "last night", "last week", "on Sunday", "two days ago", "last month")
+
+    /** base, -ing form, rest. */
+    private val ingVerbs = listOf(
+        Triple("cook", "cooking", "dinner"), Triple("write", "writing", "an email"), Triple("sit", "sitting", "in the garden"),
+        Triple("swim", "swimming", "in the pool"), Triple("run", "running", "in the park"), Triple("read", "reading", "a book"),
+        Triple("play", "playing", "cricket"), Triple("watch", "watching", "TV"), Triple("dance", "dancing", "to the music"),
+        Triple("study", "studying", "for an exam"), Triple("make", "making", "tea"), Triple("talk", "talking", "on the phone"),
+        Triple("wait", "waiting", "for the bus"), Triple("lie", "lying", "on the sofa"), Triple("drive", "driving", "to work"),
+        Triple("shop", "shopping", "for clothes"),
+    )
+
+    /** adjective, comparative, superlative, noun for 'My X is ... than yours', phrase for 'the ... '. */
+    private val adjectives = listOf(
+        listOf("tall", "taller", "tallest", "brother", "building in the city"), listOf("cheap", "cheaper", "cheapest", "phone", "hotel in town"),
+        listOf("hot", "hotter", "hottest", "city", "month of the year"), listOf("big", "bigger", "biggest", "house", "room in the house"),
+        listOf("easy", "easier", "easiest", "exam", "question in the test"), listOf("happy", "happier", "happiest", "dog", "day of my life"),
+        listOf("old", "older", "oldest", "car", "temple in the city"), listOf("fast", "faster", "fastest", "bike", "train in India"),
+        listOf("busy", "busier", "busiest", "street", "road in the city"), listOf("large", "larger", "largest", "garden", "park in the city"),
+        listOf("expensive", "more expensive", "most expensive", "watch", "watch in the shop"),
+        listOf("interesting", "more interesting", "most interesting", "book", "book in the library"),
+        listOf("comfortable", "more comfortable", "most comfortable", "bed", "chair in the room"),
+        listOf("beautiful", "more beautiful", "most beautiful", "village", "beach in Goa"),
+        listOf("good", "better", "best", "phone", "restaurant in town"), listOf("bad", "worse", "worst", "cold", "film of the year"),
+    )
+
+    private val countableNouns = listOf("eggs", "apples", "chairs", "tickets", "books", "people", "days", "bananas", "plates", "students")
+    private val uncountableNouns = listOf("milk", "money", "time", "sugar", "rice", "water", "bread", "information", "help", "petrol")
+
+    private val adverbPairs = listOf("careful" to "carefully", "slow" to "slowly", "quiet" to "quietly", "easy" to "easily", "good" to "well",
+        "fast" to "fast", "hard" to "hard", "quick" to "quickly", "bad" to "badly", "happy" to "happily", "safe" to "safely", "polite" to "politely")
+
+    private fun a2(e: Exercise) = e.copy(level = CefrLevel.A2)
+
+    private val a2Topics: List<Topic> = listOf(
+        Topic("past-regular", "Past simple: regular verbs", CefrLevel.A2) { r, id ->
+            val s = subjects.random(r); val (base, past, rest) = regular.random(r); val t = pastTimes.random(r)
+            a2(fill(id, "past-regular", TENSES, "${s.start} ___ ($base) $rest $t.", listOf(past), "$base → $past.",
+                listOf(base to "'${t}' is finished time: $past.", base + "ed" to "Spelling: $past.")))
+        },
+        Topic("past-irregular-1", "Past simple: irregular verbs", CefrLevel.A2) { r, id ->
+            val s = subjects.random(r); val v = irregular.random(r); val t = pastTimes.random(r)
+            val wrongPast = if (v[0].endsWith("e")) v[0] + "d" else v[0] + "ed"
+            if (r.nextInt(3) == 0) a2(fix(id, "past-irregular-1", TENSES, "${s.start} $wrongPast ${v[3]} $t.", "${s.start} ${v[1]} ${v[3]} $t.", "${v[0]} → ${v[1]}."))
+            else a2(fill(id, "past-irregular-1", TENSES, "${s.start} ___ (${v[0]}) ${v[3]} $t.", listOf(v[1]), "Irregular: ${v[0]} → ${v[1]}.",
+                listOf(v[0] to "'$t' is finished time: ${v[1]}.", wrongPast to "Irregular: ${v[1]}.")))
+        },
+        Topic("past-negative", "Past simple: didn't", CefrLevel.A2) { r, id ->
+            val s = subjects.random(r); val v = irregular.random(r); val t = pastTimes.random(r)
+            a2(fill(id, "past-negative", QUESTIONS_NEGATIVES, "${s.start} ___ (not / ${v[0]}) ${v[3]} $t.", listOf("didn't ${v[0]}", "did not ${v[0]}"),
+                "didn't + base verb: didn't ${v[0]}.", listOf("didn't ${v[1]}" to "After didn't, use the base verb: ${v[0]}."), hint = "Write two words, e.g. didn't go"))
+        },
+        Topic("past-questions", "Past simple: Did...?", CefrLevel.A2) { r, id ->
+            val s = subjects.filter { it.start != "I" }.random(r); val v = irregular.random(r); val t = pastTimes.random(r)
+            if (r.nextBoolean()) a2(arrange(id, "past-questions", "Did ${s.mid} ${v[0]} ${v[3]} $t?", "Did + subject + base verb."))
+            else a2(fill(id, "past-questions", QUESTIONS_NEGATIVES, "Did ${s.mid} ___ (${v[0]}) ${v[3]} $t?", listOf(v[0]), "After did → base verb: ${v[0]}.",
+                listOf(v[1] to "After did, use the base verb: ${v[0]}.")))
+        },
+        Topic("pc-form", "Present continuous: am/is/are + -ing", CefrLevel.A2) { r, id ->
+            val s = subjects.random(r); val (base, ing, rest) = ingVerbs.random(r)
+            a2(fill(id, "pc-form", TENSES, "Look! ${s.start} ___ ($base) $rest.", listOf("${s.be} $ing"), "${s.start} → ${s.be} + $ing.",
+                listOf(ing to "Add ${s.be}: ${s.be} $ing.", "${s.be} ${base}ing" to "Spelling: $ing."), hint = "Write two words, e.g. is reading"))
+        },
+        Topic("going-to-plans", "going to for plans", CefrLevel.A2) { r, id ->
+            val s = subjects.random(r); val (base, _, rest) = verbs.random(r)
+            a2(fill(id, "going-to-plans", TENSES, "${s.start} ___ going to $base $rest next week.", listOf(s.be), "${s.start} → ${s.be} going to.",
+                listOf("am", "is", "are").filter { it != s.be }.map { it to "With '${s.start}', use '${s.be}'." }))
+        },
+        Topic("pp-form", "Present perfect: past participles", CefrLevel.A2) { r, id ->
+            val s = subjects.random(r); val v = irregular.filter { it[0] !in setOf("go", "wear") }.random(r); val aux = if (s.third) "has" else "have"
+            a2(fill(id, "pp-form", TENSES, "${s.start} $aux just ___ (${v[0]}) ${v[3]}.", listOf(v[2]), "have/has + participle: ${v[2]}.",
+                if (v[1] != v[2]) listOf(v[1] to "Use the participle (3rd form): ${v[2]}.") else emptyList()))
+        },
+        Topic("comp-short", "Comparatives: -er / more", CefrLevel.A2) { r, id ->
+            val a = adjectives.random(r)
+            a2(fill(id, "comp-short", WORD_CHOICE, "My ${a[3]} is ___ (${a[0]}) than yours.", listOf(a[1]), "${a[0]} → ${a[1]}.",
+                listOf("more ${a[0]}" to "The comparative of '${a[0]}' is '${a[1]}'.", "${a[0]}er" to "The comparative of '${a[0]}' is '${a[1]}'.")))
+        },
+        Topic("superlatives-a2", "Superlatives: the -est / the most", CefrLevel.A2) { r, id ->
+            val a = adjectives.random(r)
+            a2(fill(id, "superlatives-a2", WORD_CHOICE, "This is the ___ (${a[0]}) ${a[4]}.", listOf(a[2]), "${a[0]} → the ${a[2]}.",
+                listOf("most ${a[0]}" to "The superlative of '${a[0]}' is '${a[2]}'.", "${a[0]}est" to "The superlative of '${a[0]}' is '${a[2]}'.")))
+        },
+        Topic("much-many", "much or many?", CefrLevel.A2) { r, id ->
+            val countable = r.nextBoolean(); val n = if (countable) countableNouns.random(r) else uncountableNouns.random(r)
+            val right = if (countable) "many" else "much"
+            a2(fill(id, "much-many", SINGULAR_PLURAL, "How ___ $n do we need?", listOf(right),
+                if (countable) "'$n' is plural → many." else "'$n' is uncountable → much.",
+                listOf((if (countable) "much" else "many") to if (countable) "'$n' is plural → many." else "'$n' is uncountable → much.")))
+        },
+        Topic("have-to", "have to / has to", CefrLevel.A2) { r, id ->
+            val s = subjects.random(r); val (base, _, rest) = verbs.filter { it.first !in setOf("like", "want", "need") }.random(r); val right = if (s.third) "has" else "have"
+            a2(fill(id, "have-to", MODALS, "${s.start} ___ to $base $rest.", listOf(right), "${s.start} → $right to.",
+                listOf((if (s.third) "have" else "has") to "${s.start} → $right to.")))
+        },
+        Topic("adverbs-manner", "Adverbs: carefully, well, hard", CefrLevel.A2) { r, id ->
+            val s = subjects.random(r); val (adj, adv) = adverbPairs.random(r)
+            a2(fill(id, "adverbs-manner", WORD_CHOICE, "${s.start} did the job ___ ($adj).", listOf(adv), "How? → adverb: $adv.",
+                if (adj != adv) listOf(adj to "Describe HOW with an adverb: $adv.") else emptyList()))
+        },
+    )
+
+    val topics: List<Topic> = a1Topics + a2Topics
+
     val byRule: Map<String, Topic> = topics.associateBy { it.ruleId }
 
     fun supports(ruleId: String) = ruleId in byRule || ruleId == "sva" || ruleId == "articles"
 
     /** [count] drills for one rule (or mixed when [ruleId] is null or "ALL"). Never repeats a prompt within one set. */
-    fun generate(ruleId: String?, count: Int, seed: Long): List<Exercise> {
+    fun generate(ruleId: String?, count: Int, seed: Long, level: CefrLevel = CefrLevel.A1): List<Exercise> {
         val r = Random(seed)
+        val pool = topics.filter { it.level == level }.ifEmpty { a1Topics }
         val topic = when (ruleId) { "sva" -> byRule["present-simple"]; "articles" -> byRule["an-vs-a"]; else -> ruleId?.let { byRule[it] } }
         val out = ArrayList<Exercise>(); val seen = HashSet<String>()
         var tries = 0
         while (out.size < count && tries < count * 20) {
             tries++
-            val t = topic ?: topics.random(r)
+            val t = topic ?: pool.random(r)
             val e = t.make(r, "drill-${t.ruleId}-$seed-${out.size + 1}")
             if (seen.add(e.prompt + e.answers.first())) out += e
         }
