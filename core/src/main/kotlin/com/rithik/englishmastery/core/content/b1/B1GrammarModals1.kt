@@ -328,7 +328,7 @@ internal object B1GrammarModals1 {
             A|You ought to read this book.
             """),
         B1Topic("gr-b1-supposed-to", 34, supposedTo, "You're supposed to wear a helmet. It was supposed to arrive at six.", """
-            F|You're ___ to wear a helmet on a bike.|supposed|be supposed to = it's the rule.
+            F|You're ___ to wear a helmet on a bike.|supposed;required|be supposed to = it's the rule.
             F|The train was supposed ___ arrive at 6, but it was late.|to|supposed TO.
             F|We ___ supposed to use our phones in class, but everyone does.|aren't;are not;'re not|Negative rule.
             F|This restaurant ___ supposed to be the best in town.|is;'s|People say it is.

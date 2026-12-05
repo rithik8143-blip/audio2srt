@@ -58,7 +58,7 @@ internal object B1ExamGrammar {
         F|The woman ___ lives next door is a pilot.|who;that|Defining relative clause for a person.
         F|The laptop ___ I bought last month has stopped working.|that;which|Defining relative clause for a thing.
         F|That's the boy ___ mother teaches at our school.|whose|'whose' for possession.
-        F|That's the hospital ___ my sister was born.|where|'where' for a place.
+        F|That's the village ___ my grandparents grew up.|where|'where' for a place.
         F|Mumbai, ___ is India's biggest city, is on the west coast.|which|Non-defining clause for a thing (not 'that').
         F|My cousin Arun, ___ works in Dubai, is visiting us next week.|who|Non-defining clause for a person.
         F|I'll never forget the day ___ I passed my driving test.|when;that|'when' for a time.

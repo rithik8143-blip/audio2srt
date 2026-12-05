@@ -266,9 +266,9 @@ internal object B1ExamSkills {
         F|You need to ___ a deposit to rent the flat.|pay|pay a deposit.
         F|She ___ the competition and won a trip to Singapore.|entered;won|enter a competition.
         F|He works ___ time at a café while studying.|part|part-time = not full-time.
-        F|Our team ___ the match 3–1.|won|win a match.
+        F|Our team ___ the match 3–1, so we're through to the final.|won|win a match.
         F|I always ___ a lot of mistakes when I'm tired.|make|make a mistake.
-        F|The concert was a great ___. All the tickets were sold.|success|success = something that works well.
+        F|The concert was a great ___. All the tickets were sold.|success;hit|success = something that works well.
         F|The bus ___ to the airport costs 150 rupees.|fare|fare = price of a journey.
         F|It's important to get enough ___ every night.|sleep;rest|get enough sleep.
         F|I ___ my keys. Have you seen them?|lost;can't find;have lost;'ve lost|lose → lost.

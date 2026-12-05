@@ -135,7 +135,7 @@ internal object B1GrammarReported {
             """),
         B1Topic("gr-b1-say-tell", 49, sayTell, "She told me... / She said (that)...", """
             F|She ___ me that she was leaving.|told|tell + person.
-            F|He ___ that he was tired.|said|say + that.
+            F|He ___ (say) that he was tired.|said|say + that.
             F|Can you ___ me the time, please?|tell|tell the time.
             F|Don't ___ lies!|tell|tell a lie.
             F|They ___ goodbye and left.|said|say goodbye.

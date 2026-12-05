@@ -145,7 +145,7 @@ internal object B1GrammarPassive {
         B1Topic("gr-b1-passive-past", 43, pastPassive, "My bike was stolen. The match was cancelled.", """
             F|My bike ___ (steal) last night.|was stolen|was + past participle.
             F|The match ___ (cancel) because of the rain.|was cancelled;was canceled|was + past participle.
-            F|These photos ___ (take) in Ladakh.|were taken|Plural → were.
+            F|These photos ___ (take) in Ladakh last summer.|were taken|Plural → were.
             F|When ___ this temple built?|was|When was it built?
             F|The letter ___ (not / deliver) on time.|wasn't delivered;was not delivered|Negative past passive.
             F|Three people ___ (injure) in the accident.|were injured|were + past participle.

@@ -235,7 +235,7 @@ internal object B1GrammarClauses {
             F|Could you tell me ___ this bus goes to the airport?|if;whether|Yes / no → if.
             F|I wonder why he ___ (not / call) yet.|hasn't called;has not called|Statement order.
             F|Do you know how much this jacket ___ (cost)?|costs|No does.
-            F|Can you tell me where I ___ buy a ticket?|can|Statement order: I can.
+            F|Can you tell me where I ___ buy a ticket?|can;could|Statement order: I can.
             F|I'd like to know ___ the museum is open on Mondays.|if;whether|Yes / no → if.
             F|Do you know where the nearest ATM ___?|is|Statement order.
             F|Could you tell me what time the last train ___ (leave)?|leaves|No does.

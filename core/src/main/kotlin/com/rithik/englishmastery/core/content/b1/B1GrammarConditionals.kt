@@ -183,7 +183,7 @@ internal object B1GrammarConditionals {
             F|If you see Priya, ___ her to call me.|tell;ask|Imperative in the result.
             F|If it rains this afternoon, we ___ stay at home. We're not sure.|might;may|Not sure → might / may.
             F|If you finish early, you ___ go home.|can;may|Permission → can.
-            F|If you feel dizzy, you ___ sit down.|should|Advice → should.
+            F|If you feel dizzy, you ___ sit down.|should;must|Advice → should.
             F|If you're cold, ___ (close) the window.|close|Imperative.
             F|If the shop is closed, we ___ try the one near the station.|can;could|Option → can / could.
             F|If you ___ (need) anything, just ask.|need|if + present.

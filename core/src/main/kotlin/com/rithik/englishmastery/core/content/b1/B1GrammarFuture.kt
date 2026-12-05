@@ -151,7 +151,7 @@ internal object B1GrammarFuture {
             """),
         B1Topic("gr-b1-will-predictions", 16, predictions, "It'll probably rain. I don't think she'll come.", """
             F|Our team will ___ win. They're the best in the league.|definitely;certainly;probably|Very sure → will definitely.
-            F|She'll ___ be late. She's always late.|probably|Quite sure → will probably.
+            F|She'll ___ be late. She's always late.|probably;definitely;certainly|Quite sure → will probably.
             F|I don't think the price ___ (go) down.|will go|I don't think + will.
             F|He ___ (probably / not) come. He's very busy.|probably won't;probably will not|Negative: probably won't.
             F|I ___ that the shop will be open on a holiday.|doubt|I doubt = I don't think.
