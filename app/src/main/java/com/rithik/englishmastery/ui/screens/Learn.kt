@@ -131,11 +131,15 @@ fun LessonScreen(lessonId: String, nav: (String) -> Unit, onBack: () -> Unit) {
         val sets = lessonSets(lesson.exercises.size)
         if (sets.size <= 1) PrimaryButton("Start exercises (${lesson.exercises.size})") { nav("practice/lesson/${lesson.id}") }
         else {
-            Muted("This lesson has ${lesson.exercises.size} exercises in ${sets.size} sets. Do one set per sitting; each set counts towards the lesson.")
+            val attempts by repo.attemptCount.collectAsState(initial = 0)
+            val answered by produceState(emptySet<String>(), lessonId, attempts) { value = repo.answeredInLesson(lessonId) }
+            val done = sets.map { r -> lesson.exercises.slice(r).all { it.id in answered } }
+            val next = done.indexOfFirst { !it }
+            Muted("This lesson has ${lesson.exercises.size} exercises in ${sets.size} sets. Do one set per sitting. The lesson is completed when every set is done (${done.count { it }} of ${sets.size} done).")
             sets.forEachIndexed { i, r ->
-                val label = "${r.first + 1}–${r.last + 1} of ${lesson.exercises.size}"
-                if (i == 0) PrimaryButton("Start exercises ($label)") { nav("practice/lesson/${lesson.id}/0") }
-                else SecondaryButton("Exercise set ${i + 1} ($label)") { nav("practice/lesson/${lesson.id}/$i") }
+                val label = "${if (done[i]) "✓ " else ""}Set ${i + 1}: ${r.first + 1}–${r.last + 1} of ${lesson.exercises.size}"
+                if (i == next) PrimaryButton("Start $label") { nav("practice/lesson/${lesson.id}/$i") }
+                else SecondaryButton(label) { nav("practice/lesson/${lesson.id}/$i") }
             }
         }
     }
@@ -175,10 +179,16 @@ fun LessonPractice(lessonId: String, nav: (String) -> Unit, onBack: () -> Unit, 
             (if (range == null) lesson.exercises else lesson.exercises.slice(range)).map { RevisionTask(it, null) }
         },
     ) { vm ->
+        var lessonDone by remember { mutableStateOf(set == null) }
         LaunchedEffect(Unit) {
-            if (!completed) { repo.completeLesson(lesson, vm.averageScore); completed = true }
+            if (!completed) {
+                if (set == null) repo.completeLesson(lesson, vm.averageScore)
+                else lessonDone = repo.finishLessonSet(lesson, vm.results.map { it.exercise.id }.toSet())
+                completed = true
+            }
         }
         RunSummary(vm, onDone = onBack) {
+            if (!lessonDone) Note("Set done. Finish the other sets of this lesson to complete it; the daily plan will bring you back to the next set.")
             Note("Completing a lesson is not the same as mastering it. Mastery is measured over time through revision and assessments.")
         }
     }
@@ -260,9 +270,4 @@ fun DrillPractice(ruleId: String, nav: (String) -> Unit, onBack: () -> Unit) {
 }
 
 /** Long lessons are practised in sets of about 20 exercises. */
-fun lessonSets(total: Int, size: Int = 20): List<IntRange> {
-    if (total <= size + 5) return listOf(0 until total)
-    val n = (total + size - 1) / size
-    val per = (total + n - 1) / n
-    return (0 until n).map { i -> (i * per) until minOf(total, (i + 1) * per) }.filter { !it.isEmpty() }
-}
+fun lessonSets(total: Int, size: Int = 20): List<IntRange> = com.rithik.englishmastery.core.engine.LessonSets.ranges(total, size)
