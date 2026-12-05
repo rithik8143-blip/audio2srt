@@ -93,7 +93,7 @@ internal object B1OrganizingSteps2 {
                 "People cut down forests. → There are fewer trees. → The soil washes away in the rain. → Rivers become muddy and floods get worse."),
                 Sec("Linkers for chains", "As a result, ..., This leads to..., This means that..., Consequently, ..., which causes..., so...",
                     "Fewer trees means more soil erosion, which causes floods.", "Prices went up. As a result, people bought less. This led to job losses.")), """
-            M|Which linker shows a result?|As a result|Although|For example|Result linker.
+            M|In a chain of causes, which linker introduces the next result?|As a result|Although|For example|Result linker.
             M|Which sentence shows a chain?|Heavy rain blocked the roads, which caused long delays.|Heavy rain is common in July.|I like rain.|which causes = chain.
             M|What is the next link? 'I didn't sleep well. → I was tired at work. → ...'|I made mistakes in my report.|I bought a new bed last year.|The weather was nice.|Logical next effect.
             M|Which word means 'as a result' (formal)?|Consequently|However|Meanwhile|Consequently = as a result.

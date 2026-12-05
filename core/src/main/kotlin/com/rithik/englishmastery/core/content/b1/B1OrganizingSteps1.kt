@@ -261,10 +261,10 @@ internal object B1OrganizingSteps1 {
             M|Which sentence is too informal for a formal email?|Pls send me the info asap!|Could you please send me the information?|I would be grateful for your help.|No abbreviations.
             O|Put the email in order.|Dear Customer Service Team,;I am writing to complain about a laptop I bought from your website.;The screen stopped working after two days.;I would be grateful if you could replace it or give me a refund.;Yours faithfully, Meena Iyer|Greeting, purpose, details, request, closing.
             O|Put the email in order.|Dear Mr Thomas,;I am writing to ask about the apartment you advertised.;Could you please tell me if it is still available?;I would also like to know whether pets are allowed.;I look forward to hearing from you.|Greeting, purpose, question, question, closing.
-            O|Put the email in order.|Dear Ms Rao,;Thank you for your email of 3 March.;I am pleased to confirm my place on the course.;Please find the payment receipt attached.;Yours sincerely, Arjun Nair|Greeting, reference, confirmation, attachment, closing.
+            O|Put the email in order.|Dear Mrs Kulkarni,;Thank you for your email of 3 March.;I am pleased to confirm my place on the course.;Please find the payment receipt attached.;Yours sincerely, Arjun Nair|Greeting, reference, confirmation, attachment, closing.
             F|I am ___ to enquire about your evening classes.|writing|I am writing to...
             F|I would be ___ if you could send me a timetable.|grateful|I would be grateful if...
-            F|I look forward to ___ from you.|hearing|look forward to + -ing.
+            F|We look forward to ___ you at the event.|seeing;meeting;welcoming|look forward to + -ing.
             F|Please ___ attached my CV.|find|Please find attached.
             W|Make it formal. Hi! I want info about your gym.|Dear Sir or Madam, I am writing to ask for information about your gym.|8
             W|Make it formal. Send me the price list, OK?|Could you please send me the price list?|4
