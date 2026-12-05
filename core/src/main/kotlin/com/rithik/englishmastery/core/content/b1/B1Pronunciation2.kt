@@ -8,7 +8,7 @@ internal object B1Pronunciation2 {
         A2Listen("linking-r-w", "Linking with r, w and y sounds", "far away, go on, I agree",
             "When one word ends in a vowel sound and the next starts with a vowel, English adds a small linking sound: 'far away' (far-r-away), 'go on' (go-w-on), 'I agree' (I-y-agree).",
             listOf("far away → far-r-away", "go on → go-w-on", "the end → the-y-end"), """
-            Q|It's not far away.|What did you hear?|far away|far way|a far way|Linking 'r': far-r-away.
+            Q|The station isn't far away.|What did you hear?|far away|far way|a far way|Linking 'r'. far-r-away.
             Q|Go on, tell me.|What did you hear?|Go on|Gone|Going|Linking 'w': go-w-on.
             Q|I agree with you.|What did you hear?|I agree|I greed|agree|Linking 'y': I-y-agree.
             Q|Where are you?|What did you hear?|Where are|Were|Wear|Linking 'r': where-r-are.
@@ -186,7 +186,7 @@ internal object B1Pronunciation2 {
             listOf("cold — coal", "card — car", "mind — mine", "find — fine"), """
             Q|cold|Which word did you hear?|cold|coal|code|Listen for the final 'd'.
             Q|card|Which word did you hear?|card|car|cart|Listen for the final 'd'.
-            Q|fine|Which word did you hear?|fine|find|five|No final 'd': fine.
+            Q|bold|Which word did you hear?|bold|bowl|boat|Final 'd': bold.
             Q|mind|Which word did you hear?|mind|mine|mint|Final 'd': mind.
             Q|I can't find my keys.|Which word did you hear?|find|fine|fight|Final 'd': find.
             Q|It's a beautiful old tree.|Which word did you hear?|old|all|hold|Final 'd': old.
@@ -235,7 +235,7 @@ internal object B1Pronunciation2 {
             Q|I should have called you yesterday.|Which form did you hear?|should have called|should call|shouldn't call|Weak 'have' after 'should'.
             Q|We'd already left.|Does 'd mean would or had?|had|would|did|'d + past participle = had.
             Q|The photographer took some great photos.|Where is the stress in 'photographer'?|stress on TO|stress on PHO|stress on GRA|Stress before '-grapher'.
-            Q|It's not far away.|What did you hear?|far away|far way|a far way|Linking 'r'.
+            Q|The station isn't far away.|What did you hear?|far away|far way|a far way|Linking 'r'.
             Q|You're coming, aren't you?|Which question tag did you hear?|aren't you|are you|don't you|Tag for 'you're'.
             Q|She caught the bus.|Which word did you hear?|caught|coat|cut|Long 'or' sound.
             L|We need to make a decision.|We need to make a ___.|decision|deCIsion.
