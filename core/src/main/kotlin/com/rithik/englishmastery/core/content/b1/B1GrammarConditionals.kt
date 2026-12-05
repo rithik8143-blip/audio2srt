@@ -350,7 +350,7 @@ internal object B1GrammarConditionals {
         B1Topic("gr-b1-first-or-second", 26, firstOrSecond, "If I get the job (possible) / If I got the job (unlikely)", """
             F|If it ___ (rain) tomorrow, we'll cancel the trip. The forecast says it might.|rains|Possible → if + present.
             F|If I ___ (be) a bird, I'd fly over the mountains.|were;was|Impossible → if + past.
-            F|If you study hard, you ___ (pass) the exam.|will pass;'ll pass|Possible → will.
+            F|If you practise every evening, you ___ (improve) quickly.|will improve;'ll improve|Possible → will.
             F|If I had a million dollars, I ___ (buy) an island.|would buy;'d buy|Imaginary → would.
             F|If I ___ (see) Ravi today, I'll give him your message.|see|Possible today → present.
             F|If I ___ (meet) the prime minister, I'd ask her about schools.|met|Unlikely → past.
