@@ -138,7 +138,7 @@ class A1ContentTest {
         val all = data.vocabulary.map { it.word.lowercase() }
         assertEquals("duplicate words: ${all.groupBy { it }.filter { it.value.size > 1 }.keys}", all.size, all.toSet().size)
         val a2 = data.vocabulary.filter { it.level == CefrLevel.A2 && it.topic.isNotEmpty() }
-        assertTrue("A2 topic words: ${a2.size}", a2.size >= 1300)
+        assertTrue("A2 topic words: ${a2.size}", a2.size >= 1950)
     }
 
     @Test
