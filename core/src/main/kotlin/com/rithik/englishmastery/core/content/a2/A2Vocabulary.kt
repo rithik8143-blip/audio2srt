@@ -6,6 +6,6 @@ import com.rithik.englishmastery.core.model.VocabWord
 
 /** The A2 word and phrase list, grouped into topics (same line format as A1). */
 internal object A2Vocabulary {
-    val topics = A2Words1.topics + A2Words2.topics + A2Words3.topics
+    val topics = A2Words1.topics + A2Words2.topics + A2Words3.topics + A2Words4.topics
     val words: List<VocabWord> = A1Vocabulary.parse(topics, CefrLevel.A2)
 }

@@ -243,6 +243,12 @@ internal object VocabularyContent {
 
     private fun synonymSentence(sentence: String, w: VocabWord): String {
         val syn = w.synonyms.first()
-        return Regex("\\b" + Regex.escape(w.word) + "\\b", RegexOption.IGNORE_CASE).replaceFirst(sentence, syn)
+        val replaced = Regex("\\b" + Regex.escape(w.word) + "\\b", RegexOption.IGNORE_CASE).replaceFirst(sentence, syn)
+        // Fix the article in front of the new word: "an essay" -> "a composition".
+        val article = if (syn.first().lowercaseChar() in "aeiou") "an" else "a"
+        return Regex("\\b([Aa]n?) (" + Regex.escape(syn) + ")\\b").replaceFirst(replaced) { m ->
+            val a = if (m.groupValues[1].first().isUpperCase()) article.replaceFirstChar { it.uppercase() } else article
+            "$a ${m.groupValues[2]}"
+        }
     }
 }
