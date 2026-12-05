@@ -61,7 +61,7 @@ internal object B1Writing6 {
             X|In notes you must to write full sentences.|In notes, you don't have to write full sentences.|No 'to' after 'must'; meaning: not necessary.
             O|Put these notes in order.|Talk: Saving Money (Mr Rao);Problem: students spend too much on snacks + taxis;Tip 1: cook at home → save 2,000/month;Tip 2: use bus pass, not taxis;Key point: track spending every week|Title, problem, tips, key point.
             P|Turn these notes into a short paragraph (50–60 words): 'Talk: Healthy Eating. Problem: too much sugar → tired, weight gain. Tips: fruit not sweets; water not soft drinks; cook at home. Key: small changes every day.'|The talk was about healthy eating. The speaker explained that eating too much sugar makes people tired and causes weight gain. She suggested eating fruit instead of sweets, drinking water instead of soft drinks and cooking at home more often. Her main point was that small changes every day can make a big difference.|40
-            P|Write notes (key words and symbols) for this sentence: 'Because the trains were late, more than half of the students arrived after nine o'clock.'|trains late → > 50% students arrived after 9|6
+            P|Turn these notes into one full sentence: 'rain → match cancelled; tickets refunded next week'.|Because of the heavy rain, the match was cancelled, and the tickets will be refunded next week.|13
             """),
         A2Write("leaving-note", "Leaving a short note or message", "Write a clear, short note with all the important information", """
             Note 1 (to a flatmate):
