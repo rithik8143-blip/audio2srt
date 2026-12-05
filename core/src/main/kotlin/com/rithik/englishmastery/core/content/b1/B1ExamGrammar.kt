@@ -109,7 +109,7 @@ internal object B1ExamGrammar {
         F|You can take ___ road. They both go to the station.|either|either = one or the other of two.
         F|Both Anil ___ Sunita passed the test.|and|both… and….
         F|I didn't like the film, and ___ did my sister.|neither;nor|neither/nor + auxiliary + subject.
-        F|— I love mangoes. — So ___ I!|do|so + auxiliary + subject.
+        F|— I've never been to Kashmir. — Neither ___ I.|have|neither + auxiliary + subject.
         F|You're coming to the wedding, ___ you?|aren't|Question tag: positive sentence → negative tag.
         F|She didn't call you, ___ she?|did|Question tag: negative sentence → positive tag.
         F|Let's go for a walk, ___ we?|shall|Question tag after 'Let's'.
@@ -178,7 +178,7 @@ internal object B1ExamGrammar {
         M|Which sentence about the two options is correct?|Neither of the answers was right.|Neither of the answers weren't right.|Either of the answers wasn't right, neither.|Neither of + singular verb (common in exams).
         X|I am living in Hyderabad since 2018.|I have lived in Hyderabad since 2018.;I have been living in Hyderabad since 2018.;I've lived in Hyderabad since 2018.;I've been living in Hyderabad since 2018.|Present perfect with since.
         X|When I arrived, the guests already left.|When I arrived, the guests had already left.|Past perfect for the earlier action.
-        X|I didn't used to like vegetables.|I didn't use to like vegetables.|didn't + use to.
+        X|My father didn't used to drink coffee.|My father didn't use to drink coffee.|didn't + use to.
         X|If the shop will be closed, we will try the market.|If the shop is closed, we will try the market.;If the shop is closed, we'll try the market.|No 'will' after 'if' in the first conditional.
         X|If I would have a car, I would drive to work.|If I had a car, I would drive to work.;If I had a car, I'd drive to work.|if + past simple in the second conditional.
         X|The letter was wrote by my grandmother.|The letter was written by my grandmother.|Passive needs the past participle.

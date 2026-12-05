@@ -14,7 +14,7 @@ internal object B1ExamSkills {
         C|You must book early. You won't get a seat.|You must book early, or you won't get a seat.;If you don't book early, you won't get a seat.;Unless you book early, you won't get a seat.|or/unless = warning.
         C|I was walking home. I saw an accident.|While I was walking home, I saw an accident.;I saw an accident while I was walking home.;I was walking home when I saw an accident.|while/when for interrupted actions.
         C|The hotel was beautiful. It was far from the beach.|The hotel was beautiful, but it was far from the beach.;Although the hotel was beautiful, it was far from the beach.;The hotel was beautiful. However, it was far from the beach.|Contrast.
-        C|My phone battery died. I couldn't call you.|My phone battery died, so I couldn't call you.;I couldn't call you because my phone battery died.|Result/reason.
+        C|The shop had no change. I paid by card.|The shop had no change, so I paid by card.;I paid by card because the shop had no change.;As the shop had no change, I paid by card.|Result/reason.
         C|The film was boring. We left early.|The film was so boring that we left early.;The film was boring, so we left early.;We left early because the film was boring.|so… that = result.
         C|Kavitha speaks French. She speaks German too.|Kavitha speaks both French and German.;Kavitha speaks French and German.;Kavitha speaks not only French but also German.|both… and.
         C|Arun didn't come. Neha didn't come.|Neither Arun nor Neha came.;Arun didn't come, and neither did Neha.;Arun and Neha didn't come.|neither… nor.
@@ -35,7 +35,7 @@ internal object B1ExamSkills {
         T|Join with 'which' (extra information).|The Ganga is a sacred river. It flows through Varanasi.|The Ganga, which flows through Varanasi, is a sacred river.;The Ganga, which is a sacred river, flows through Varanasi.|Commas for extra information.
         T|Rewrite with 'too'.|The box is very heavy. I can't lift it.|The box is too heavy for me to lift.;The box is too heavy to lift.|too + adjective + to.
         T|Rewrite with 'enough'.|He's too young to vote.|He isn't old enough to vote.;He is not old enough to vote.|not + adjective + enough.
-        T|Rewrite with 'unless'.|If you don't water the plants, they'll die.|Unless you water the plants, they'll die.;Unless you water the plants, they will die.|unless = if not.
+        T|Rewrite with 'unless'.|If you don't leave now, you'll miss the flight.|Unless you leave now, you'll miss the flight.;Unless you leave now, you will miss the flight.|unless = if not.
         T|Rewrite as a second conditional.|I don't have a car, so I can't drive you.|If I had a car, I could drive you.;If I had a car, I would drive you.;If I had a car, I'd drive you.|Imaginary present.
         T|Rewrite with 'used to'.|I played the guitar when I was a teenager, but I don't now.|I used to play the guitar when I was a teenager.;I used to play the guitar.|Past habit.
         T|Rewrite with 'have something done'.|A mechanic is going to fix my car tomorrow.|I'm going to have my car fixed tomorrow.;I am going to have my car fixed tomorrow.;I'm having my car fixed tomorrow.|Causative.
@@ -63,7 +63,7 @@ internal object B1ExamSkills {
         X|He suggested me to take a break.|He suggested that I take a break.;He suggested taking a break.;He suggested that I should take a break.|suggest + -ing / that-clause.
         X|We discussed about the plan for hours.|We discussed the plan for hours.|discuss + object (no 'about').
         X|It's the most tallest building in the city.|It's the tallest building in the city.|Don't use 'most' with -est.
-        X|I didn't went to work yesterday.|I didn't go to work yesterday.|didn't + base verb.
+        X|She didn't came to the meeting on Monday.|She didn't come to the meeting on Monday.|didn't + base verb.
         X|Can you tell me where is the exit?|Can you tell me where the exit is?|Indirect question word order.
         X|If I will meet the director, I'll ask about the job.|If I meet the director, I'll ask about the job.;If I meet the director, I will ask about the job.|No 'will' after 'if'.
         X|The children was playing in the garden.|The children were playing in the garden.|'children' is plural.
@@ -138,7 +138,7 @@ internal object B1ExamSkills {
         M|Which linker adds a similar idea?|Moreover|However|Although|Moreover = in addition.
         M|Which linker introduces an opposite idea at the start of a new sentence?|On the other hand|Furthermore|For instance|On the other hand = contrast.
         M|Which phrase introduces a conclusion?|To sum up|To begin with|For example|To sum up = conclusion.
-        M|Which phrase introduces an example?|For instance|In contrast|Therefore|For instance = for example.
+        M|Which phrase introduces an example to support your point in an essay?|For instance|In contrast|Therefore|For instance = for example.
         M|Which linker shows a result?|Consequently|Meanwhile|Although|Consequently = as a result.
         M|What should the second sentence of a paragraph usually do?|Support or explain the topic sentence|Start a new topic|Give the conclusion of the whole essay|Supporting sentences develop the main idea.
         M|Which sentence does NOT belong in a paragraph about healthy eating?|My cousin bought a new car last week.|Fresh vegetables give us vitamins.|Too much sugar can cause health problems.|Irrelevant sentences break the paragraph.
