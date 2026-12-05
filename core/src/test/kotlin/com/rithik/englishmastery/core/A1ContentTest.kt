@@ -125,6 +125,15 @@ class A1ContentTest {
     }
 
     @Test
+    fun a2GrammarIsDeepAndOrdered() {
+        val a2 = data.lessons(Module.GRAMMAR_IN_PRACTICE, CefrLevel.A2)
+        assertTrue("A2 grammar topics: ${a2.size}", a2.size >= 27)
+        assertEquals("orders must be unique", a2.size, a2.map { it.order }.toSet().size)
+        a2.filter { it.id.count { c -> c == '-' } > 2 }.forEach { assertTrue("${it.id}: ${it.exercises.size}", it.exercises.size >= 15) }
+        assertEquals("gr-a2-past", a2.first().id)
+    }
+
+    @Test
     fun mixedDrillsAreFreshEachTime() {
         val a = DrillGenerator.generate(null, 10, 1L).map { it.prompt }
         val b = DrillGenerator.generate(null, 10, 2L).map { it.prompt }

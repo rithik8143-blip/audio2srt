@@ -84,7 +84,7 @@ internal object GrammarLessons {
         },
 
         // ============================== A2
-        grammarLesson("gr-a2-past", A2, 1, R.pastSimple, summary = "Finished actions: regular and irregular verbs") {
+        grammarLesson("gr-a2-past", A2, 10, R.pastSimple, summary = "Finished actions: regular and irregular verbs") {
             fill("Yesterday I ___ (go) to the market.", "went", why = "Irregular past: go → went.", known = listOf("go" to "'Yesterday' is finished time: went.", "goed" to "'Go' is irregular: went."))
             fill("She ___ (buy) a new phone last week.", "bought", why = "Irregular: buy → bought.")
             fill("We ___ (study) for three hours.", "studied", why = "Consonant + y → -ied.")
@@ -93,7 +93,7 @@ internal object GrammarLessons {
             free("Write two sentences about what you did last weekend.", "Last weekend I visited my grandparents. We cooked lunch together and talked for hours.",
                 sentences(2), minW(10))
         },
-        grammarLesson("gr-a2-continuous", A2, 2, R.presentContinuous, listOf(R.stative), summary = "Actions in progress — and verbs that don't take -ing", cat = MistakeCategory.TENSES) {
+        grammarLesson("gr-a2-continuous", A2, 30, R.presentContinuous, listOf(R.stative), summary = "Actions in progress — and verbs that don't take -ing", cat = MistakeCategory.TENSES) {
             fill("Please be quiet — the baby ___ (sleep).", "is sleeping", why = "Happening now → is + -ing.", known = listOf("sleeps" to "It's happening right now: is sleeping."))
             fill("I ___ (not / work) this week; I'm on holiday.", "am not working", "'m not working", "m not working", why = "Temporary situation → am not working.")
             mcq("Which is correct?", listOf("I know the answer.", "I am knowing the answer.", "I knowing the answer."), 0,
@@ -101,7 +101,7 @@ internal object GrammarLessons {
             fix("She is have lunch now.", "She is having lunch now.", "She's having lunch now.", why = "be + -ing form.")
             fix("He is having a new car.", "He has a new car.", "He's got a new car.", why = "Possession is a state.")
         },
-        grammarLesson("gr-a2-future", A2, 3, R.future, summary = "will, going to and present continuous for future") {
+        grammarLesson("gr-a2-future", A2, 40, R.future, summary = "will, going to and present continuous for future") {
             mcq("The phone is ringing. — '___ get it!'", listOf("I'll", "I'm going to", "I get"), 0, "A decision made at the moment of speaking → will.")
             mcq("'Why are you buying paint?' — 'I ___ paint my room.'", listOf("'m going to", "will", "paint"), 0, "A plan made before → going to.")
             fill("If it ___ (rain), we will stay at home.", "rains", why = "After 'if', use the present simple, not 'will'.", known = listOf("will rain" to "No 'will' in the if-clause."))
@@ -109,7 +109,7 @@ internal object GrammarLessons {
             free("Write one sentence about a plan you have for next month.", "I'm going to start a cooking class next month.",
                 anyOf("Uses a future form", "going to", "will", "'ll", "i'm", "we're", "planning"), minW(6))
         },
-        grammarLesson("gr-a2-compare", A2, 4, R.comparatives, summary = "Comparing two things and the most in a group") {
+        grammarLesson("gr-a2-compare", A2, 60, R.comparatives, summary = "Comparing two things and the most in a group") {
             fill("This laptop is ___ (cheap) than that one.", "cheaper", why = "Short adjective → -er.")
             fill("It's the ___ (interesting) book I've read.", "most interesting", why = "Long adjective → the most.")
             fill("My English is ___ (good) now than last year.", "better", why = "Irregular: good → better.", known = listOf("gooder" to "'Good' is irregular: better.", "more good" to "'Good' is irregular: better."))
@@ -117,14 +117,14 @@ internal object GrammarLessons {
             free("Compare two cities, phones or foods in one sentence.", "Chennai is hotter than Bengaluru, but it is closer to the sea.",
                 anyOf("Uses a comparative", "than", "more", "less", "er than", "the most"), minW(7))
         },
-        grammarLesson("gr-a2-countable", A2, 5, R.uncountable, summary = "information, advice, much and many") {
+        grammarLesson("gr-a2-countable", A2, 70, R.uncountable, summary = "information, advice, much and many") {
             fill("How ___ people came to the meeting?", "many", why = "'People' is countable plural → many.")
             fill("We don't have ___ time.", "much", why = "'Time' (as a quantity) is uncountable → much.")
             fix("Can you give me some informations?", "Can you give me some information?", why = "'Information' has no plural.")
             fix("She gave me a good advice.", "She gave me some good advice.", "She gave me good advice.", "She gave me a good piece of advice.", why = "'Advice' is uncountable.")
             mcq("Which is correct?", listOf("We need more equipment.", "We need more equipments.", "We need an equipment."), 0, "'Equipment' is uncountable.")
         },
-        grammarLesson("gr-a2-modals", A2, 6, R.modals, listOf(R.wordChoice), summary = "can, must, should, might — plus common word-choice traps") {
+        grammarLesson("gr-a2-modals", A2, 80, R.modals, listOf(R.wordChoice), summary = "can, must, should, might — plus common word-choice traps") {
             fill("You look tired. You ___ go to bed early.", "should", why = "Advice → should.")
             fix("I can to speak three languages.", "I can speak three languages.", why = "No 'to' after modals.")
             fix("She cans drive.", "She can drive.", why = "Modals never take -s.")
