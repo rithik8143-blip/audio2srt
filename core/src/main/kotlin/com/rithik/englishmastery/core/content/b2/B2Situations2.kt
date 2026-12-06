@@ -173,7 +173,7 @@ internal object B2Situations2 {
             X|I would like to know how many will you pay me.|I'd like to know how much you'll pay me.;I would like to know how much the stipend is.|Indirect question: subject before verb; 'how much' for money.
             A|Would there be an opportunity to work on real projects?
             T|Turn the demand into a polite question.|I need to finish at four every day.|Would it be possible to finish at four on weekdays?;Would there be any flexibility to finish at four each day?|Requests are better than demands.
-            O|Put the conversation in order.|Thank them for the offer.;Ask about daily duties.;Ask about hours and pay.;Confirm and agree.|Thank, clarify, negotiate, agree.
+            O|Put the conversation in order.|Thank the manager for the offer.;Ask about daily duties.;Ask about hours and pay.;Confirm and agree.|Thank, clarify, negotiate, agree.
             Q|We don't usually pay interns, but we do cover travel and lunch, and most of our interns are offered full-time jobs at the end.|What does the company offer instead of pay?|Travel, lunch and a good chance of a job|A large bonus|Free accommodation|'we do cover travel and lunch'.
             Q|That's helpful to know. I'd be happy to accept, as long as I can attend my exams in May.|What condition does the candidate give?|Time off for her exams in May|Higher pay|A different manager|'as long as I can attend my exams in May'.
             D|I'm very keen on the role, but I'd like to clarify a few points.

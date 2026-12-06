@@ -146,14 +146,14 @@ internal object B2Writing1 {
             Please accept this letter as formal notice of my resignation from my position as Marketing Executive. In line with my contract, my last working day will be 31 July, one month from today.
             I have accepted a role that will allow me to specialise in digital strategy, an area I have been keen to develop for some time. This was not an easy decision, as I have greatly enjoyed my four years here.
             I am particularly grateful for the opportunities you have given me, especially the chance to lead the festival campaign last year, which taught me a great deal about managing a team and a budget.
-            Over the coming month, I will do everything I can to ensure a smooth handover. I will prepare detailed notes on my current projects, and I would be happy to help train my replacement.
+            Over the coming month, I will make every effort to ensure a smooth handover. I will prepare detailed notes on my current projects, and I would be happy to help train my replacement.
             Thank you once again for your support and guidance. I hope we will stay in touch.
             Yours sincerely,
             Nikhil Shah
         """, listOf("1. Formal statement of resignation and last working day", "2. Brief, positive reason (optional)", "3. Gratitude, with a specific example",
             "4. Commitment to a smooth handover", "5. Warm, professional closing"),
             listOf("Please accept this letter as formal notice of my resignation from…", "In line with my contract, my last working day will be…", "This was not an easy decision, as…",
-                "I am particularly grateful for…", "I will do everything I can to ensure a smooth handover.", "I hope we will stay in touch."), """
+                "I am particularly grateful for…", "I will make every effort to ensure a smooth handover.", "I hope we will stay in touch."), """
             M|What must a resignation letter state clearly?|That you are resigning and your last working day|All your complaints about the company|Your new salary|Clarity is essential.
             M|Why offer to help with the handover?|It leaves a positive impression and protects your reputation.|It's legally required.|To get a higher salary.|Professionalism matters.
             F|Please ___ this letter as formal notice of my resignation.|accept|Standard opening.

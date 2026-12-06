@@ -203,8 +203,8 @@ internal object B2Pronunciation2 {
             Q|She's a famous writer.|Which word did you hear?|famous|famish|fame us|Weak ending: '-mus'.
             Q|They live in a small village.|Which word did you hear?|village|villa|villain|Weak ending: '-ij'.
             Q|This is a private meeting.|Which word did you hear?|private|pirate|privet|Weak ending: '-vut'.
-            Q|We need more information.|Which word did you hear?|information|formation|informing|Weak '-tion'.
-            Q|It's a serious problem.|Which word did you hear?|serious|series|serial|Weak ending: '-ius'.
+            Q|We need more detailed information.|Which word did you hear?|information|formation|informing|Weak '-tion'.
+            Q|It was a serious accident.|Which word did you hear?|serious|series|serial|Weak ending: '-ius'.
             Q|There's a shortage of water.|Which word did you hear?|shortage|short age|shorter|Weak ending: '-ij'.
             L|The government announced new rules.|The ___ announced new rules.|government|Weak ending: '-ment'.
             L|It was a very generous offer.|It was a very ___ offer.|generous|Weak ending: '-us'.

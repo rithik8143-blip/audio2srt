@@ -146,7 +146,7 @@ internal object B2Situations5 {
             F|Thank you so much for ___ me.|having;inviting|'Thank you for having me'.
             F|Is there anything I should ___ about table manners here?|know|Asking about customs.
             F|I'm ___ I don't eat pork, but this looks lovely.|afraid|Softening a refusal.
-            X|Thank you for invite me.|Thank you for inviting me.|'for' + -ing.
+            X|Thanks so much for invite us tonight.|Thanks so much for inviting us tonight.|'for' + -ing.
             A|Is there anything I should know about local customs?
             T|Make the refusal more polite.|I don't eat that.|I'm afraid I don't eat beef, but I'd love to try the rice.;I'm sorry, I don't eat beef, but the vegetables look delicious.|Soften and offer an alternative.
             O|Put the evening in order.|Thank your host and give a gift.;Follow and ask about customs.;Compliment the food.;Thank them warmly when leaving.|Arrive, ask, appreciate, leave.
@@ -297,7 +297,7 @@ internal object B2Situations5 {
             X|Welcome in our team!|Welcome to our team!|'welcome to'.
             A|Would you like to join us for lunch today?
             T|Make the explanation friendlier.|You can't wear jeans here.|It might help to know that people usually wear formal clothes on weekdays here.;Just so you know, most people dress quite formally during the week.|Explain gently.
-            O|Put the welcome in order.|Greet them warmly.;Offer general help.;Share practical information.;Invite them to a social activity.|Greet, offer, inform, include.
+            O|Put the welcome in order.|Welcome them to the team.;Offer general help.;Share practical information.;Invite them to a social activity.|Greet, offer, inform, include.
             Q|One thing that surprised me is how indirect people are here. When someone says 'I'll try', it often means 'probably not'.|What surprised the new colleague?|People's indirect communication style|The long working hours|The food|'how indirect people are here.'
             Q|That's a really good observation. If you're not sure what someone means, it's absolutely fine to ask, 'So, can I expect it by Friday?'|What does the colleague advise?|Ask a direct follow-up question to check|Always assume the answer is no|Complain to the manager|'it's absolutely fine to ask'.
             D|If there's anything you need, just let me know.

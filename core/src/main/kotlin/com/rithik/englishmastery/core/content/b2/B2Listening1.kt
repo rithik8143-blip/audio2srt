@@ -126,8 +126,8 @@ internal object B2Listening1 {
             D|What would you do differently if you faced that situation again?
             D|How do you usually prioritise when everything seems urgent?
             D|Why are you interested in leaving your current role?
-            D|Do you have any questions for us?
-            L|I was responsible for coordinating a team of seven people.|I was responsible for coordinating a team of ___ people.|seven;7|Listen for the number.
+            D|Do you have any questions for the panel?
+            L|I was responsible for coordinating a team of nine people.|I was responsible for coordinating a team of ___ people.|nine;9|Listen for the number.
             L|In the end, we delivered the project two days ahead of schedule.|We delivered the project two days ___ of schedule.|ahead|Listen for early or late.
             L|My biggest weakness used to be that I found it hard to say no.|My biggest ___ used to be that I found it hard to say no.|weakness|Listen for the noun.
             L|I'm looking for a role with more opportunities to grow.|I'm looking for a role with more ___ to grow.|opportunities|Listen for what she wants.

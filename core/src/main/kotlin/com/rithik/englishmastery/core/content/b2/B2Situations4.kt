@@ -107,7 +107,7 @@ internal object B2Situations4 {
             M|Which is the most sincere apology?|I'm sorry I criticised you in front of the team. It was unfair.|I'm sorry if you were offended.|I'm sorry, but you were annoying me.|Name the mistake; no excuses.
             M|What's wrong with 'I'm sorry if you felt hurt'?|It suggests the problem is their feelings, not your action.|It's too formal.|It's grammatically wrong.|It avoids responsibility.
             M|What should a good apology include?|Recognition of the impact and a commitment to change|A long explanation of your reasons|A request for the other person to apologise too|Impact and change.
-            F|I ___ you an apology.|owe|'owe someone an apology'.
+            F|I really ___ you an apology for yesterday.|owe|'owe someone an apology'.
             F|I was wrong ___ shout at you.|to|'wrong to do something'.
             F|There's no ___ for what I said.|excuse|Not making excuses.
             X|I'm sorry for I forgot your birthday.|I'm sorry (that) I forgot your birthday.;I'm sorry for forgetting your birthday.|'sorry for + -ing' or 'sorry (that) + clause'.
