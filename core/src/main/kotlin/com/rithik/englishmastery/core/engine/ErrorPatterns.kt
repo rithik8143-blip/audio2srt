@@ -231,6 +231,13 @@ object ErrorPatterns {
             // "Meeting new people is fun": the subject is the -ing activity, not "people".
             val before = text.substring(0, m.range.first).trim().split(Regex("\\s+")).takeLast(3)
             if (before.any { it.lowercase().endsWith("ing") && it.lowercase() !in setOf("during", "among", "nothing", "something", "anything", "everything") }) return@Rule null
+            // "Each of the children was...", "None of the people has...": the subject is each / none / one.
+            val lower = before.map { it.lowercase() }
+            if (lower.size >= 2 && lower[lower.size - 2] == "of" && lower.getOrNull(lower.size - 3) in setOf("each", "one", "none", "neither", "either")) return@Rule null
+            if (lower.lastOrNull() == "of" || (lower.size >= 2 && lower[lower.size - 2] == "of" && lower.last() in setOf("the", "these", "those", "my", "our", "their", "his", "her", "your"))) {
+                val q = lower.getOrNull(lower.size - (if (lower.last() == "of") 2 else 3))
+                if (q in setOf("each", "one", "none", "neither", "either")) return@Rule null
+            }
             val n = m.groupValues[1]; val v = m.groupValues[2].lowercase()
             val fixed = when (v) { "is" -> "are"; "was" -> "were"; else -> "have" }
             "$n $fixed" to "'${n.lowercase()}' is plural, so it takes a plural verb: '${n.lowercase()} $fixed'."
