@@ -295,6 +295,44 @@ class A1ContentTest {
     }
 
     @Test
+    fun b2ExamBankAndMocks() {
+        val ab = com.rithik.englishmastery.core.engine.AssessmentBuilder
+        val bank = data.examBank.filter { it.level == CefrLevel.B2 }
+        val readingQs = data.examReadings.filter { it.level == CefrLevel.B2 }.sumOf { it.questions.size }
+        println("AUDIT B2 exam bank: ${bank.size} items + $readingQs reading questions")
+        assertTrue("B2 exam questions: ${bank.size + readingQs}", bank.size + readingQs >= 700)
+        assertTrue(bank.all { it.id.startsWith("exam-b2-") })
+        assertTrue(ab.hasMocks(data, CefrLevel.B2))
+        assertEquals(12, ab.mockCount(CefrLevel.B2))
+        val mocks = (1..12).map { ab.mock(data, CefrLevel.B2, it) }
+        mocks.forEach { m ->
+            val skills = m.items.map { it.skill }.toSet()
+            assertTrue("mock skills: $skills", skills.containsAll(listOf(Skill.GRAMMAR, Skill.SENTENCE, Skill.ORGANIZING, Skill.VOCABULARY, Skill.LISTENING, Skill.READING)))
+            assertTrue("mock size ${m.items.size}", m.items.size >= 40)
+            assertEquals(m.items.size, m.items.map { it.id }.toSet().size)
+            assertTrue(m.items.all { it.level == CefrLevel.B2 })
+        }
+        assertEquals(12, mocks.map { it.items.map { e -> e.id }.toSet() }.toSet().size)
+        assertEquals(12, mocks.map { m -> m.items.first { it.skill == Skill.READING }.id }.toSet().size)
+        val now = 100L * 86_400_000L
+        val mockIds = mocks.flatMap { it.items.map { e -> e.id } }.toSet()
+        for (ago in listOf(1L, 5L)) {
+            val seen = mockIds.associateWith { now - ago * 86_400_000L }
+            val stage = ab.stage(data, CefrLevel.B2, seen, now, 3L)
+            assertTrue("B2 stage exam reuses mock items: ${stage.items.count { it.id in mockIds }}", stage.items.none { it.id in mockIds })
+            assertTrue(stage.items.any { it.skill == Skill.READING } && stage.items.any { it.skill == Skill.LISTENING })
+            assertTrue(stage.items.all { it.level == CefrLevel.B2 })
+        }
+        val ce = com.rithik.englishmastery.core.engine.CorrectionEngine
+        val open = bank.filter { it.openEnded && it.reference != null }
+        val weak = open.map { it to ce.examScore(it, ce.check(it, it.reference!!)) }.filter { it.second < 0.8 }
+        println("AUDIT B2 exam model answers below 0.8: ${weak.map { it.first.id to it.second }}")
+        assertTrue("B2 model answers below 0.8: ${weak.map { it.first.id }}", weak.size * 10 <= open.size)
+        assertEquals(20, ab.grammarTest(data, CefrLevel.B2, emptyMap(), 0L, 1L).items.size)
+        assertEquals(20, ab.vocabularyTest(data, CefrLevel.B2, emptyMap(), 0L, 1L).items.size)
+    }
+
+    @Test
     fun a2GrammarTopicsAreDeep() {
         val topics = data.lessons(Module.GRAMMAR_IN_PRACTICE, CefrLevel.A2).filter { it.id.count { c -> c == '-' } > 2 }
         topics.forEach { assertTrue("${it.id}: ${it.exercises.size}", it.exercises.size >= 30) }
