@@ -430,7 +430,10 @@ object ErrorPatterns {
         Rule("much-countable", WORD_CHOICE, Severity.ERROR, "uncountable", """\b(much)\s+(people|friends|books|cars|things|students|problems|questions|ideas|times)\b""") { m, _ ->
             "many ${m.groupValues[2]}" to "Use 'many' with plural countable nouns: 'many ${m.groupValues[2].lowercase()}'."
         },
-        Rule("many-uncountable", WORD_CHOICE, Severity.ERROR, "uncountable", """\b(many)\s+(money|information|time|water|advice|traffic|homework|furniture)\b""") { m, _ ->
+        Rule("many-uncountable", WORD_CHOICE, Severity.ERROR, "uncountable", """\b(many)\s+(money|information|time|water|advice|traffic|homework|furniture)\b""") { m, text ->
+            // "Many traffic problems", "many water bottles": the uncountable word is part of a compound with a plural noun.
+            val next = text.substring(m.range.last + 1).trimStart().split(Regex("[^A-Za-z]+")).firstOrNull { it.isNotEmpty() }?.lowercase()
+            if (next != null && next.length > 3 && next.endsWith("s") && !next.endsWith("ss") && next !in setOf("this", "was", "is", "has", "does", "always", "perhaps", "whereas")) return@Rule null
             "much ${m.groupValues[2]}" to "Use 'much' (or 'a lot of') with uncountable nouns: 'much ${m.groupValues[2].lowercase()}'."
         },
 
