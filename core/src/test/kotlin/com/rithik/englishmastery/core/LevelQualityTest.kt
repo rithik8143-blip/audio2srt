@@ -18,7 +18,7 @@ import org.junit.Test
  */
 class LevelQualityTest {
     private val data = Curriculum.data
-    private val gated = listOf(CefrLevel.A1, CefrLevel.A2, CefrLevel.B1)
+    private val gated = listOf(CefrLevel.A1, CefrLevel.A2, CefrLevel.B1, CefrLevel.B2)
     private fun out(s: String) = println("AUDIT $s")
 
     /** The original starter lessons (kept as overviews) are older than this gate; everything new must pass it. */
@@ -61,7 +61,7 @@ class LevelQualityTest {
                     val c = CorrectionEngine.check(e, r)
                     // CANNOT_ASSESS is by design for some open tasks (the learner compares with the model answer).
                     if (!c.verdict.countsAsCorrect && c.verdict != com.rithik.englishmastery.core.engine.Verdict.CANNOT_ASSESS) {
-                        models++; (if (level == CefrLevel.B1 && !isStarter(e)) problems else info) += "$level MODEL-REJECTED ${e.id} ${c.verdict} unmet=${c.requirementChecks.filter { !it.met }.map { it.requirement.label }} findings=${c.findings.map { it.why.take(40) }}: ${r.take(60)}"
+                        models++; (if (level.ordinal >= CefrLevel.B1.ordinal && !isStarter(e)) problems else info) += "$level MODEL-REJECTED ${e.id} ${c.verdict} unmet=${c.requirementChecks.filter { !it.met }.map { it.requirement.label }} findings=${c.findings.map { it.why.take(40) }}: ${r.take(60)}"
                     }
                     continue
                 }
@@ -115,5 +115,33 @@ class LevelQualityTest {
         assertTrue("B1 lessons use rules above B1: $above", above.isEmpty())
         val ids = data.rules.map { it.id }
         assertEquals("rule ids unique: ${ids.groupBy { it }.filter { it.value.size > 1 }.keys}", ids.size, ids.toSet().size)
+    }
+
+    @Test
+    fun noDuplicatesWithinB2OrAgainstLowerLevels() {
+        val b2 = data.lessons.filter { it.level == CefrLevel.B2 && it.exercises.isNotEmpty() && it.id !in starter }
+            .flatMap { it.exercises } + data.examBank.filter { it.level == CefrLevel.B2 }
+        val lower = data.lessons.filter { it.level.ordinal < CefrLevel.B2.ordinal }.flatMap { it.exercises } +
+            data.examBank.filter { it.level.ordinal < CefrLevel.B2.ordinal }
+        val lowerKeys = lower.map { key(it) }.toSet()
+        val within = b2.groupBy { key(it) }.filter { it.value.size > 1 }
+        val against = b2.filter { key(it) in lowerKeys }
+        out("B2 duplicates: within=${within.size} againstA1B1=${against.size}")
+        within.entries.take(40).forEach { out("  B2DUP ${it.value.map { e -> e.id }}") }
+        against.take(40).forEach { out("  B2DUP-LOWER ${it.id}: ${it.prompt.take(60)}") }
+        assertTrue("B2 duplicates: within=${within.keys.take(5)} lower=${against.map { it.id }.take(5)}", within.isEmpty() && against.isEmpty())
+    }
+
+    @Test
+    fun b2GrammarTopicsAreFullAndAtLevel() {
+        val topics = data.lessons.filter { it.level == CefrLevel.B2 && it.module == Module.GRAMMAR_IN_PRACTICE && it.order > 10 }
+        out("B2 grammar topics written=${topics.size} exercises=${topics.sumOf { it.exercises.size }}")
+        topics.forEach { assertTrue("${it.id} has ${it.exercises.size} exercises", it.exercises.size >= 44) }
+        assertEquals("B2 topic numbers unique", topics.size, topics.map { it.order }.toSet().size)
+        val ruleLevel = data.rules.associate { it.id to it.level }
+        val above = data.lessons.filter { it.level == CefrLevel.B2 }
+            .flatMap { l -> (l.ruleIds + l.exercises.flatMap { it.ruleIds }).map { l.id to it } }
+            .filter { (_, r) -> (ruleLevel[r]?.ordinal ?: 0) > CefrLevel.B2.ordinal }.distinct()
+        assertTrue("B2 lessons use rules above B2: $above", above.isEmpty())
     }
 }
