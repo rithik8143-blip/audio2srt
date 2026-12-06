@@ -22,7 +22,7 @@ internal object B2Words14 {
             voicemail|noun|a system that records phone messages|Leave a message on my voicemail.|leave a voicemail; check your voicemail|answerphone|—|—|—
             swivel chair|noun|a chair whose seat turns round|He spun round in his swivel chair.|an office swivel chair|office chair|—|swivel|—
             shredder|noun|a machine that cuts paper into thin strips|Put old bank statements in the shredder.|paper shredder|—|—|shred|—
-            drawing pin|noun|a short pin with a flat head for fixing paper to a board|Fix the notice to the board with a drawing pin.|—|thumbtack, pushpin|—|—|US: thumbtack.
+            drawing pin|noun|a short pin with a flat head for fixing paper to a board|Fix the notice to the board with a drawing pin.|fix with a drawing pin; a box of drawing pins|thumbtack, pushpin|—|—|US: thumbtack.
             intercom|noun|a system for speaking to people in another room or building|The receptionist called me on the intercom.|speak over the intercom|—|—|—|—
             hot desk|noun|a desk used by different workers at different times|There are no fixed seats; everyone uses a hot desk.|hot-desking|shared desk|—|—|—
             lanyard|noun|a cord worn around the neck to hold an ID card|Staff must wear their ID on a lanyard.|wear a lanyard|cord, neck strap|—|—|—
