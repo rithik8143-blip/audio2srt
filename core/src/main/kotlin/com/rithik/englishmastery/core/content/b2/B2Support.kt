@@ -21,7 +21,7 @@ internal fun b2Lesson(t: B2Topic): Lesson =
 
 /** All B2 grammar topics written so far. */
 internal object B2Grammar {
-    private val groups: List<List<B2Topic>> = listOf(B2GrammarTenses.topics, B2GrammarHypothetical.topics, B2GrammarModals.topics, B2GrammarPassive.topics, B2GrammarReporting.topics, B2GrammarClauses.topics, B2GrammarEmphasis.topics, B2GrammarNouns.topics, B2GrammarPatterns.topics)
-    val rules: List<GrammarRule> = B2GrammarTenses.rules + B2GrammarHypothetical.rules + B2GrammarModals.rules + B2GrammarPassive.rules + B2GrammarReporting.rules + B2GrammarClauses.rules + B2GrammarEmphasis.rules + B2GrammarNouns.rules + B2GrammarPatterns.rules
+    private val groups: List<List<B2Topic>> = listOf(B2GrammarTenses.topics, B2GrammarHypothetical.topics, B2GrammarModals.topics, B2GrammarPassive.topics, B2GrammarReporting.topics, B2GrammarClauses.topics, B2GrammarEmphasis.topics, B2GrammarNouns.topics, B2GrammarPatterns.topics, B2GrammarDiscourse.topics)
+    val rules: List<GrammarRule> = B2GrammarTenses.rules + B2GrammarHypothetical.rules + B2GrammarModals.rules + B2GrammarPassive.rules + B2GrammarReporting.rules + B2GrammarClauses.rules + B2GrammarEmphasis.rules + B2GrammarNouns.rules + B2GrammarPatterns.rules + B2GrammarDiscourse.rules
     val lessons: List<Lesson> = groups.flatten().sortedBy { it.number }.map { b2Lesson(it) }
 }

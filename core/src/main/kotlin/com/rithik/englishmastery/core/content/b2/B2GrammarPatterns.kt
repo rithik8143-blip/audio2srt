@@ -288,7 +288,7 @@ internal object B2GrammarPatterns {
             A|She is capable of speaking four languages.
             A|He's very keen on photography.
             A|The school is committed to helping every student.
-            A|Are you aware of the new rules?
+            A|Is everyone aware of the new parking rules?
             T|Rewrite with 'capable of'.|She is able to manage a big team.|She is capable of managing a big team.|capable of + -ing.
             T|Rewrite with 'fed up with'.|I'm tired of this rainy weather.|I'm fed up with this rainy weather.|fed up with.
             T|Rewrite with 'keen on'.|He really likes cooking Thai food.|He's keen on cooking Thai food.;He is keen on cooking Thai food.|keen on.
