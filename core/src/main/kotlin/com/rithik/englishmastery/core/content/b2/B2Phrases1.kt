@@ -215,7 +215,7 @@ internal object B2Phrases1 {
             run over|phrasal verb|to continue past the planned time|The meeting may run over by half an hour.|run over time|overrun, go over|—|—|Also: (a vehicle) to hit someone.
             squeeze in|phrasal verb|to manage to find time for something|Can you squeeze in a quick meeting today?|squeeze in a visit|fit in, slot in|—|—|—
             slot in|phrasal verb|to find time or space for something|The doctor can slot in your appointment at four.|slot in a meeting|fit in, squeeze in|—|slot|—
-            pencil in|phrasal verb|to make a plan that may be changed later|Let's pencil in Friday for the review.|pencil in a date|provisionally book|—|—|—
+            pencil in|phrasal verb|to make a plan that may be changed later|Let's pencil in a review meeting for next week.|pencil in a date|provisionally book|—|—|—
             map out|phrasal verb|to plan something in detail|She tried to map out her career plan.|map out a route; map out the future|plan, outline|—|—|—
             plan ahead|phrasal verb|to make plans for the future|If you plan ahead, you can save money on tickets.|plan ahead for the future; plan ahead carefully|prepare|improvise|—|—
             count down|phrasal verb|to wait eagerly for an event, counting the days|The children count down the days to Diwali.|count down the days|look forward to|—|countdown|—
