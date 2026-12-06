@@ -1,6 +1,21 @@
 package com.rithik.englishmastery.ui.screens
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.DateRange
+import androidx.compose.material.icons.rounded.Edit
+import androidx.compose.material.icons.rounded.Favorite
+import androidx.compose.material.icons.rounded.Lock
+import androidx.compose.material.icons.rounded.Person
+import androidx.compose.material.icons.rounded.Refresh
+import androidx.compose.material.icons.rounded.Star
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
@@ -21,29 +36,45 @@ import kotlinx.coroutines.launch
 @Composable
 fun OnboardingScreen(nav: (String) -> Unit, onStartBeginner: () -> Unit) {
     Screen("Welcome") {
-        Text("English Mastery", style = MaterialTheme.typography.headlineSmall)
-        Muted("A structured, long-term programme from beginner to advanced English — built around six connected skills: sentence construction, organizing thoughts and grammar in practice, supported by vocabulary, reading and listening.")
+        // Brand hero
+        Box(
+            Modifier.fillMaxWidth().clip(RoundedCornerShape(28.dp)).background(Palette.HeroGradient)
+                .border(1.dp, Palette.Green.copy(alpha = 0.25f), RoundedCornerShape(28.dp)).padding(24.dp),
+        ) {
+            Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
+                ProgressRing(0.75f, size = 64.dp, stroke = 6.dp) {
+                    Text("E", style = MaterialTheme.typography.headlineSmall, color = Palette.Text)
+                }
+                Text("English Mastery", style = MaterialTheme.typography.headlineLarge)
+                Muted("A structured, long-term programme from beginner to advanced English — built around six connected skills: sentence construction, organizing thoughts and grammar in practice, supported by vocabulary, reading and listening.")
+            }
+        }
         Panel {
             SectionTitle("How it works")
-            BulletList(listOf(
-                "A 60-minute daily programme chosen for you from your level, mistakes and revision schedule.",
-                "Detailed corrections that explain why, with the rule, examples and targeted practice.",
-                "A personal Mistake Library and a revision engine that brings weak points back.",
-                "Promotion only when you demonstrate mastery — not for time spent.",
-            ))
+            FeatureRow(Icons.Rounded.DateRange, Palette.Green, "A 60-minute daily programme chosen for you from your level, mistakes and revision schedule.")
+            FeatureRow(Icons.Rounded.Edit, Palette.Sky, "Detailed corrections that explain why, with the rule, examples and targeted practice.")
+            FeatureRow(Icons.Rounded.Refresh, Palette.Violet, "A personal Mistake Library and a revision engine that brings weak points back.")
+            FeatureRow(Icons.Rounded.Star, Palette.Amber, "Promotion only when you demonstrate mastery — not for time spent.")
         }
         Panel {
             SectionTitle("Private by design")
-            BulletList(listOf(
-                "Works fully offline. The app has no internet permission at all.",
-                "No account, no ads, no tracking, no paid AI service.",
-                "Your progress stays on this phone. Back it up yourself from Settings.",
-            ))
+            FeatureRow(Icons.Rounded.Lock, Palette.Green, "Works fully offline. The app has no internet permission at all.")
+            FeatureRow(Icons.Rounded.Person, Palette.Sky, "No account, no ads, no tracking, no paid AI service.")
+            FeatureRow(Icons.Rounded.Favorite, Palette.Rose, "Your progress stays on this phone. Back it up yourself from Settings.")
         }
         Note("CEFR levels in this app are educational estimates from its own assessments, not official certification. Completing the app does not automatically make anyone C2 proficient.")
         PrimaryButton("Take the placement assessment (about 25 minutes)") { nav("placement") }
         SecondaryButton("Start from the beginning (A1)") { onStartBeginner() }
         Muted("You can take or retake the placement assessment at any time from Progress.")
+    }
+}
+
+@Composable
+private fun FeatureRow(icon: ImageVector, tint: Color, text: String) {
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        IconBadge(tint, size = 36.dp) { Icon(icon, contentDescription = null, tint = tint, modifier = Modifier.size(18.dp)) }
+        Spacer(Modifier.width(12.dp))
+        Text(text, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f))
     }
 }
 

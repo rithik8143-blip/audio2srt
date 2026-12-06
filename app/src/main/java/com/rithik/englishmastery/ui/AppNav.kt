@@ -2,9 +2,19 @@ package com.rithik.englishmastery.ui
 
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Home
-import androidx.compose.material.icons.filled.Refresh
-import androidx.compose.material.icons.filled.Warning
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutVertically
+import androidx.compose.foundation.layout.Column
+import androidx.compose.material.icons.outlined.Edit
+import androidx.compose.material.icons.outlined.Home
+import androidx.compose.material.icons.rounded.Edit
+import androidx.compose.material.icons.rounded.Home
+import androidx.compose.material.icons.rounded.Refresh
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.ui.unit.dp
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
@@ -33,13 +43,13 @@ import com.rithik.englishmastery.ui.screens.*
 import com.rithik.englishmastery.ui.theme.Palette
 import kotlinx.coroutines.launch
 
-private data class Tab(val route: String, val label: String, val icon: ImageVector? = null, val drawable: Int? = null)
+private data class Tab(val route: String, val label: String, val icon: ImageVector? = null, val drawable: Int? = null, val selectedIcon: ImageVector? = null)
 
 private val tabs = listOf(
-    Tab("home", "Today", icon = Icons.Filled.Home),
+    Tab("home", "Today", icon = Icons.Outlined.Home, selectedIcon = Icons.Rounded.Home),
     Tab("learn", "Learn", drawable = R.drawable.ic_book),
-    Tab("revision", "Revise", icon = Icons.Filled.Refresh),
-    Tab("mistakes", "Mistakes", icon = Icons.Filled.Warning),
+    Tab("revision", "Revise", icon = Icons.Rounded.Refresh),
+    Tab("mistakes", "Mistakes", icon = Icons.Outlined.Edit, selectedIcon = Icons.Rounded.Edit),
     Tab("progress", "Progress", drawable = R.drawable.ic_chart),
 )
 
@@ -61,24 +71,41 @@ fun AppNav() {
         contentWindowInsets = WindowInsets(0, 0, 0, 0),
         bottomBar = {
             if (route in tabs.map { it.route }) {
-                NavigationBar(containerColor = Palette.Surface) {
-                    tabs.forEach { t ->
-                        NavigationBarItem(
-                            selected = route == t.route,
-                            onClick = { switchTab(nav, t.route) },
-                            icon = {
-                                if (t.icon != null) Icon(t.icon, contentDescription = t.label)
-                                else Icon(painterResource(t.drawable!!), contentDescription = t.label)
-                            },
-                            label = { Text(t.label) },
-                            colors = NavigationBarItemDefaults.colors(indicatorColor = Palette.GreenDeep),
-                        )
+                Column {
+                    HorizontalDivider(thickness = 1.dp, color = Palette.Border)
+                    NavigationBar(containerColor = Palette.Surface, tonalElevation = 0.dp) {
+                        tabs.forEach { t ->
+                            val selected = route == t.route
+                            NavigationBarItem(
+                                selected = selected,
+                                onClick = { switchTab(nav, t.route) },
+                                icon = {
+                                    val v = if (selected) t.selectedIcon ?: t.icon else t.icon
+                                    if (v != null) Icon(v, contentDescription = t.label)
+                                    else Icon(painterResource(t.drawable!!), contentDescription = t.label)
+                                },
+                                label = { Text(t.label, style = MaterialTheme.typography.labelMedium) },
+                                colors = NavigationBarItemDefaults.colors(
+                                    selectedIconColor = Palette.Green,
+                                    selectedTextColor = Palette.Text,
+                                    indicatorColor = Palette.GreenDeep,
+                                    unselectedIconColor = Palette.TextFaint,
+                                    unselectedTextColor = Palette.TextFaint,
+                                ),
+                            )
+                        }
                     }
                 }
             }
         },
     ) { pad ->
-        NavHost(nav, startDestination = start, modifier = Modifier.padding(pad)) {
+        NavHost(
+            nav, startDestination = start, modifier = Modifier.padding(pad),
+            enterTransition = { fadeIn(tween(260)) + slideInVertically(tween(320)) { it / 24 } },
+            exitTransition = { fadeOut(tween(180)) },
+            popEnterTransition = { fadeIn(tween(240)) },
+            popExitTransition = { fadeOut(tween(180)) + slideOutVertically(tween(260)) { it / 24 } },
+        ) {
             composable("onboarding") {
                 OnboardingScreen(go) {
                     scope.launch { c.repository.startAsBeginner(); onMain { nav.navigate("home") { popUpTo("onboarding") { inclusive = true } } } }

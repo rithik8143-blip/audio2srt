@@ -2,8 +2,16 @@ package com.rithik.englishmastery.ui.screens
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.CheckCircle
-import androidx.compose.material.icons.filled.Settings
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.rounded.Check
+import androidx.compose.material.icons.rounded.Settings
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -62,35 +70,60 @@ fun DashboardScreen(nav: (String) -> Unit) {
     val todaySessions = sessions.filter { it.epochDay == today }
     val minutesToday = todaySessions.sumOf { it.minutes }
     val due = revisions.count { RevisionScheduler.isDue(it, now) }
+    val openMistakes = mistakes.count { it.status != "RESOLVED" }
+    val byDay = sessions.groupBy { it.epochDay }.mapValues { e -> e.value.sumOf { it.minutes } }
+    val daysStudied = (today - 6..today).count { (byDay[it] ?: 0.0) >= 5.0 }
 
     Screen("English Mastery", actions = {
-        IconButton(onClick = { nav("settings") }) { Icon(Icons.Filled.Settings, contentDescription = "Settings") }
+        IconButton(onClick = { nav("settings") }) {
+            Box(Modifier.size(40.dp).clip(CircleShape).background(Palette.SurfaceHigh), contentAlignment = Alignment.Center) {
+                Icon(Icons.Rounded.Settings, contentDescription = "Settings", tint = Palette.TextMuted, modifier = Modifier.size(20.dp))
+            }
+        }
     }) {
-        // 1. Today's 60-minute training
-        Panel(highlight = true) {
+        Text(greeting(), style = MaterialTheme.typography.bodyMedium, color = Palette.TextMuted)
+
+        // 1. Today's 60-minute training — the hero card
+        Panel(highlight = true, padding = 20.dp) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Column(Modifier.weight(1f)) {
-                    Text("Today's training", style = MaterialTheme.typography.titleLarge)
+                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Pill("Stage ${overall.code}")
+                    Text("Today's training", style = MaterialTheme.typography.headlineSmall)
                     Muted("${minutesToday.toInt()} of ${settings.dailyGoalMinutes} minutes")
                 }
-                Pill("Stage ${overall.code}")
+                ProgressRing((minutesToday / settings.dailyGoalMinutes).toFloat(), size = 78.dp, stroke = 7.dp) {
+                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                        Text("${((minutesToday / settings.dailyGoalMinutes) * 100).toInt().coerceAtMost(100)}%", style = MaterialTheme.typography.titleMedium)
+                        Text("goal", style = MaterialTheme.typography.bodySmall, color = Palette.TextMuted)
+                    }
+                }
             }
-            Meter((minutesToday / settings.dailyGoalMinutes).toFloat())
             val p = plan
             if (p == null) Muted("Planning today's session…")
-            else p.blocks.forEach { b -> PlanRow(b, done = todaySessions.any { it.completed && it.refId == blockRef(b) }) { nav(blockRoute(b)) } }
+            else Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                p.blocks.forEachIndexed { i, b -> PlanRow(i + 1, b, done = todaySessions.any { it.completed && it.refId == blockRef(b) }) { nav(blockRoute(b)) } }
+            }
             val next = p?.blocks?.firstOrNull { b -> todaySessions.none { it.completed && it.refId == blockRef(b) } }
+            Spacer(Modifier.height(2.dp))
             PrimaryButton(if (next == null) "Today's plan is done — keep exploring" else "Continue learning: ${next.kind.title}") {
                 nav(if (next == null) "learn" else blockRoute(next))
             }
         }
 
+        // At a glance: revision, mistakes, consistency
+        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            StatTile("$due", "Revision due", if (due == 0) "All caught up" else "items ready", Modifier.weight(1f), Palette.Green) { nav("revision") }
+            StatTile("$openMistakes", "Mistakes", "open in library", Modifier.weight(1f), Palette.Rose) { nav("mistakes") }
+            StatTile("$daysStudied/${settings.weeklyTargetDays}", "This week", "days studied", Modifier.weight(1f), Palette.Amber) { nav("progress") }
+        }
+
         // 2-3. Current stage and the four primary skills
         SectionTitle("Primary skills · current CEFR stage ${overall.display}")
         Panel(onClick = { nav("progress") }) {
-            Skill.primarySkills.forEach { s ->
+            Skill.primarySkills.forEachIndexed { i, s ->
                 val lvl = levels[s] ?: CefrLevel.A1
                 val m = MasteryEngine.mastery(evidence, s, lvl, now, settings.policy)
+                if (i > 0) HorizontalDivider(color = Palette.Border, thickness = 1.dp)
                 SkillRow(s.title, lvl, m.mastery.toFloat(), settings.policy.thresholdFor(s).toFloat(), m.confidence.title)
             }
         }
@@ -106,23 +139,17 @@ fun DashboardScreen(nav: (String) -> Unit) {
             KeyValue("Listening", if (audios.isEmpty()) "No audio imported" else "${audios.size} audio file(s)")
         }
 
-        // 5. Outstanding revision & 6. recent mistakes
-        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            Panel(Modifier.weight(1f), onClick = { nav("revision") }) {
-                SectionTitle("Revision due"); Text("$due", style = MaterialTheme.typography.headlineSmall)
-                Muted(if (due == 0) "All caught up" else "items ready")
-            }
-            Panel(Modifier.weight(1f), onClick = { nav("mistakes") }) {
-                SectionTitle("Mistakes"); Text("${mistakes.count { it.status != "RESOLVED" }}", style = MaterialTheme.typography.headlineSmall)
-                Muted("open in library")
-            }
-        }
+        // 6. Recent mistakes
         if (mistakes.isNotEmpty()) {
             SectionTitle("Recent mistakes")
             mistakes.take(3).forEach { m ->
-                Panel(onClick = { nav("mistake/${m.id}") }, padding = 12.dp) {
-                    Text(runCatching { MistakeCategory.valueOf(m.category).title }.getOrDefault(m.category), style = MaterialTheme.typography.labelLarge, color = Palette.Rose)
-                    Row { Text(m.wrongPart, color = Palette.Rose); Text("  →  ", color = Palette.TextMuted); Text(m.rightPart, color = Palette.GreenSoft) }
+                Panel(onClick = { nav("mistake/${m.id}") }, padding = 14.dp) {
+                    Text(runCatching { MistakeCategory.valueOf(m.category).title }.getOrDefault(m.category), style = MaterialTheme.typography.labelMedium, color = Palette.Rose)
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Text(m.wrongPart, color = Palette.Rose, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f, fill = false))
+                        Text("  →  ", color = Palette.TextFaint)
+                        Text(m.rightPart, color = Palette.GreenSoft, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f, fill = false))
+                    }
                 }
             }
         }
@@ -146,6 +173,16 @@ fun DashboardScreen(nav: (String) -> Unit) {
     }
 }
 
+private fun greeting(): String {
+    val h = java.time.LocalTime.now().hour
+    return when {
+        h < 5 -> "Studying late? Every minute counts."
+        h < 12 -> "Good morning — ready for today's session?"
+        h < 17 -> "Good afternoon — let's keep the momentum."
+        else -> "Good evening — a focused session awaits."
+    }
+}
+
 fun dueText(dueAt: Long, now: Long): String {
     val days = ((dueAt - now) / RevisionScheduler.DAY_MS.toDouble())
     return when {
@@ -156,27 +193,34 @@ fun dueText(dueAt: Long, now: Long): String {
 }
 
 @Composable
-private fun PlanRow(b: PlanBlock, done: Boolean, onClick: () -> Unit) {
-    Surface(onClick = onClick, color = Palette.Surface.copy(alpha = 0.6f), shape = MaterialTheme.shapes.medium) {
-        Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
-            if (done) Icon(Icons.Filled.CheckCircle, contentDescription = "Done", tint = Palette.Green, modifier = Modifier.size(20.dp))
-            else Text("${b.minutes}′", style = MaterialTheme.typography.labelLarge, color = Palette.TextMuted, modifier = Modifier.width(28.dp))
+private fun PlanRow(number: Int, b: PlanBlock, done: Boolean, onClick: () -> Unit) {
+    Surface(onClick = onClick, color = Palette.Charcoal.copy(alpha = 0.35f), shape = RoundedCornerShape(16.dp), border = BorderStroke(1.dp, Palette.Border.copy(alpha = 0.7f))) {
+        Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+            Box(
+                Modifier.size(32.dp).clip(CircleShape).background(if (done) Palette.Green else Palette.SurfaceHighest),
+                contentAlignment = Alignment.Center,
+            ) {
+                if (done) Icon(Icons.Rounded.Check, contentDescription = "Done", tint = Palette.Charcoal, modifier = Modifier.size(18.dp))
+                else Text("$number", style = MaterialTheme.typography.labelLarge, color = Palette.Text)
+            }
             Spacer(Modifier.width(12.dp))
             Column(Modifier.weight(1f)) {
-                Text(b.kind.title, style = MaterialTheme.typography.labelLarge, color = Palette.Green)
-                Text(b.title, style = MaterialTheme.typography.bodyMedium)
+                Text(b.kind.title, style = MaterialTheme.typography.labelMedium, color = Palette.Green)
+                Text(b.title, style = MaterialTheme.typography.titleSmall, color = if (done) Palette.TextMuted else Palette.Text)
                 Text(b.detail, style = MaterialTheme.typography.bodySmall, color = Palette.TextMuted, maxLines = 2)
             }
+            Spacer(Modifier.width(8.dp))
+            Text("${b.minutes}′", style = MaterialTheme.typography.labelMedium, color = Palette.TextMuted)
         }
     }
 }
 
 @Composable
 fun SkillRow(title: String, level: CefrLevel, mastery: Float, threshold: Float, confidence: String) {
-    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(title, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f))
-            Text("${(mastery * 100).toInt()}%", style = MaterialTheme.typography.labelLarge, color = Palette.TextMuted)
+            Text(title, style = MaterialTheme.typography.titleSmall, modifier = Modifier.weight(1f))
+            Text("${(mastery * 100).toInt()}%", style = MaterialTheme.typography.labelLarge, color = Palette.Text)
             Spacer(Modifier.width(8.dp))
             LevelPill(level)
         }
@@ -190,15 +234,23 @@ fun WeekStrip(sessions: List<StudySessionEntity>, today: Long, settings: AppSett
     val byDay = sessions.groupBy { it.epochDay }.mapValues { e -> e.value.sumOf { it.minutes } }
     val daysStudied = (today - 6..today).count { (byDay[it] ?: 0.0) >= 5.0 }
     Panel {
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.Bottom) {
             for (d in today - 6..today) {
                 val minutes = byDay[d] ?: 0.0
-                Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                    Box(Modifier.height(48.dp).width(18.dp), contentAlignment = Alignment.BottomCenter) {
-                        Meter(1f, Modifier.width(18.dp).height((48 * (minutes / settings.dailyGoalMinutes).coerceIn(0.06, 1.0)).dp),
-                            color = if (minutes >= 5) Palette.Green else Palette.SurfaceHighest, height = (48 * (minutes / settings.dailyGoalMinutes).coerceIn(0.06, 1.0)).dp)
+                val frac = (minutes / settings.dailyGoalMinutes).coerceIn(0.08, 1.0).toFloat()
+                val h by animateFloatAsState(frac, tween(700), label = "bar")
+                Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Box(Modifier.height(64.dp).width(22.dp).clip(RoundedCornerShape(8.dp)).background(Palette.SurfaceHighest.copy(alpha = 0.5f)), contentAlignment = Alignment.BottomCenter) {
+                        Box(
+                            Modifier.fillMaxWidth().fillMaxHeight(h).clip(RoundedCornerShape(8.dp))
+                                .background(if (minutes >= 5) Brush.verticalGradient(listOf(Palette.GreenBright, Palette.Green)) else Brush.verticalGradient(listOf(Palette.SurfaceHighest, Palette.SurfaceHighest))),
+                        )
                     }
-                    Text(LocalDate.ofEpochDay(d).dayOfWeek.getDisplayName(TextStyle.NARROW, Locale.getDefault()), style = MaterialTheme.typography.labelSmall, color = Palette.TextMuted)
+                    Text(
+                        LocalDate.ofEpochDay(d).dayOfWeek.getDisplayName(TextStyle.NARROW, Locale.getDefault()),
+                        style = MaterialTheme.typography.labelSmall,
+                        color = if (d == today) Palette.Green else Palette.TextMuted,
+                    )
                 }
             }
         }

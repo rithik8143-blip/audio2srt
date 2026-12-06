@@ -1,8 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- A simple "E" with a progress bar beneath it. -->
+<!-- English Mastery mark: a bold "E" inside a jade progress ring (three quarters complete). -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp" android:height="108dp"
     android:viewportWidth="108" android:viewportHeight="108">
-    <path android:fillColor="#FFE9E6E1" android:pathData="M40,34h28v6H47v8h18v6H47v8h21v6H40z" />
-    <path android:fillColor="#FF7FAF92" android:pathData="M40,74h28v4H40z" />
+    <path android:strokeColor="#FF243040" android:strokeWidth="5" android:fillColor="#00000000"
+        android:pathData="M54,27 A27,27 0 1,1 53.99,27 Z" />
+    <path android:strokeColor="#FF4FD6A8" android:strokeWidth="5" android:strokeLineCap="round" android:fillColor="#00000000"
+        android:pathData="M54,27 A27,27 0 1,1 27,54" />
+    <path android:fillColor="#FFEEF2F6"
+        android:pathData="M45,40h19v5.5H51v5.8h11.5v5.4H51v5.8h13v5.5H45z" />
 </vector>

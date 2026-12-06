@@ -1,6 +1,23 @@
 package com.rithik.englishmastery.ui.screens
 
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.MutableTransitionState
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.scaleIn
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.border
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Check
+import androidx.compose.material.icons.rounded.Close
+import androidx.compose.material.icons.rounded.Info
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.sp
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -135,10 +152,10 @@ fun ExerciseRunner(
     val ex = task.exercise
     Screen(title, onBack) {
         Row(verticalAlignment = Alignment.CenterVertically) {
+            Meter((vm.index.toFloat() + if (vm.score != null) 1f else 0f) / vm.items.size.coerceAtLeast(1), Modifier.weight(1f), height = 10.dp)
+            Spacer(Modifier.width(12.dp))
             Text("${vm.index + 1} / ${vm.items.size}", style = MaterialTheme.typography.labelLarge, color = Palette.TextMuted)
-            Spacer(Modifier.width(12.dp))
-            Meter((vm.index.toFloat()) / vm.items.size.coerceAtLeast(1), Modifier.weight(1f))
-            Spacer(Modifier.width(12.dp))
+            Spacer(Modifier.width(10.dp))
             LevelPill(ex.level)
         }
         ExerciseView(ex, vm.index, vm.correction == null) { vm.submit(it) }
@@ -221,7 +238,7 @@ fun ExerciseView(ex: Exercise, index: Int, enabled: Boolean, onSubmit: (String) 
     }
     Text(ex.instruction, style = MaterialTheme.typography.labelLarge, color = Palette.Green)
     ex.audio?.let { AudioPanel(ex.id, it, answered = !enabled) }
-    if (ex.prompt.isNotBlank()) Text(ex.prompt, style = MaterialTheme.typography.titleMedium)
+    if (ex.prompt.isNotBlank()) Text(ex.prompt, style = MaterialTheme.typography.titleLarge.copy(lineHeight = 28.sp))
 
     key(ex.id, index) {
         when (ex.type) {
@@ -265,15 +282,26 @@ fun AudioPanel(id: String, text: String, answered: Boolean) {
 @Composable
 private fun ChoiceInput(ex: Exercise, enabled: Boolean, onSubmit: (String) -> Unit) {
     var selected by remember { mutableStateOf<String?>(null) }
-    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        ex.options.forEach { o ->
+    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        ex.options.forEachIndexed { i, o ->
             val isSel = o == selected
-            Surface(
-                modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).clickable(enabled = enabled) { selected = o },
-                shape = RoundedCornerShape(12.dp),
-                color = if (isSel) Palette.GreenDeep else Palette.Surface,
-                border = BorderStroke(1.dp, if (isSel) Palette.Green else Palette.Border),
-            ) { Text(o, modifier = Modifier.padding(14.dp), style = MaterialTheme.typography.bodyLarge) }
+            val bg by animateColorAsState(if (isSel) Palette.GreenDeep else Palette.Surface, tween(200), label = "opt")
+            val edge by animateColorAsState(if (isSel) Palette.Green else Palette.Border, tween(200), label = "optEdge")
+            val source = remember { MutableInteractionSource() }
+            Row(
+                Modifier.fillMaxWidth().pressScale(source).clip(RoundedCornerShape(16.dp)).background(bg)
+                    .border(if (isSel) 1.5.dp else 1.dp, edge, RoundedCornerShape(16.dp))
+                    .clickable(interactionSource = source, indication = ripple(color = Palette.Green), enabled = enabled) { selected = o }
+                    .heightIn(min = 56.dp).padding(horizontal = 14.dp, vertical = 12.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Box(
+                    Modifier.size(30.dp).clip(RoundedCornerShape(10.dp)).background(if (isSel) Palette.Green else Palette.SurfaceHighest),
+                    contentAlignment = Alignment.Center,
+                ) { Text(('A' + i).toString(), style = MaterialTheme.typography.labelLarge, color = if (isSel) Palette.Charcoal else Palette.TextMuted) }
+                Spacer(Modifier.width(14.dp))
+                Text(o, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
+            }
         }
     }
     if (enabled) PrimaryButton("Check", enabled = selected != null) { selected?.let(onSubmit) }
@@ -370,12 +398,12 @@ private fun OrderInput(ex: Exercise, enabled: Boolean, onSubmit: (String) -> Uni
 @Composable
 fun Chip(text: String, selected: Boolean, enabled: Boolean = true, onClick: () -> Unit) {
     Surface(
-        modifier = Modifier.clip(RoundedCornerShape(10.dp)).clickable(enabled = enabled, onClick = onClick),
-        shape = RoundedCornerShape(10.dp),
-        color = if (selected) Palette.SurfaceHighest else Palette.Surface,
-        border = BorderStroke(1.dp, if (selected) Palette.TextFaint else Palette.Border),
+        modifier = Modifier.clip(RoundedCornerShape(12.dp)).clickable(enabled = enabled, onClick = onClick),
+        shape = RoundedCornerShape(12.dp),
+        color = if (selected) Palette.Charcoal else Palette.SurfaceHigh,
+        border = BorderStroke(1.dp, if (selected) Palette.Border else Palette.BorderStrong),
     ) {
-        Text(text, Modifier.padding(horizontal = 14.dp, vertical = 10.dp), color = if (selected) Palette.TextFaint else Palette.Text)
+        Text(text, Modifier.padding(horizontal = 16.dp, vertical = 11.dp), style = MaterialTheme.typography.bodyLarge, color = if (selected) Palette.TextFaint else Palette.Text)
     }
 }
 
@@ -383,12 +411,12 @@ fun Chip(text: String, selected: Boolean, enabled: Boolean = true, onClick: () -
 @Composable
 fun ToggleChip(text: String, selected: Boolean, enabled: Boolean = true, onClick: () -> Unit) {
     Surface(
-        modifier = Modifier.clip(RoundedCornerShape(10.dp)).clickable(enabled = enabled, onClick = onClick),
-        shape = RoundedCornerShape(10.dp),
-        color = if (selected) Palette.GreenDeep else Palette.Surface,
+        modifier = Modifier.clip(RoundedCornerShape(50)).clickable(enabled = enabled, onClick = onClick),
+        shape = RoundedCornerShape(50),
+        color = if (selected) Palette.GreenDeep else Palette.SurfaceHigh,
         border = BorderStroke(1.dp, if (selected) Palette.Green else Palette.Border),
     ) {
-        Text(text, Modifier.padding(horizontal = 14.dp, vertical = 10.dp), color = if (selected) Palette.GreenSoft else Palette.Text)
+        Text(text, Modifier.padding(horizontal = 16.dp, vertical = 9.dp), style = MaterialTheme.typography.labelLarge, color = if (selected) Palette.GreenSoft else Palette.Text)
     }
 }
 
@@ -404,13 +432,28 @@ fun verdictColor(v: Verdict): Color = when (v) {
 @Composable
 fun CorrectionView(c: Correction, ex: Exercise, showFindings: Boolean = true, onPractice: (String) -> Unit) {
     val data = appContainer().repository.data
-    Panel(highlight = c.verdict.countsAsCorrect && c.verdict != Verdict.NO_ISSUES_FOUND) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Dot(verdictColor(c.verdict))
-            Spacer(Modifier.width(10.dp))
-            Text(c.verdict.title, style = MaterialTheme.typography.titleMedium, color = verdictColor(c.verdict))
+    val appear = remember(c) { MutableTransitionState(false).apply { targetState = true } }
+    AnimatedVisibility(appear, enter = fadeIn(tween(220)) + expandVertically(tween(260)) + scaleIn(tween(260), initialScale = 0.96f)) {
+        val vc = verdictColor(c.verdict)
+        val good = c.verdict.countsAsCorrect
+        Row(
+            Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp))
+                .background(Brush.linearGradient(listOf(vc.copy(alpha = 0.20f), vc.copy(alpha = 0.06f))))
+                .border(1.dp, vc.copy(alpha = 0.35f), RoundedCornerShape(20.dp)).padding(16.dp),
+            verticalAlignment = Alignment.Top,
+        ) {
+            Box(Modifier.size(36.dp).clip(CircleShape).background(vc), contentAlignment = Alignment.Center) {
+                Icon(
+                    if (good) Icons.Rounded.Check else if (c.verdict == Verdict.CANNOT_ASSESS) Icons.Rounded.Info else Icons.Rounded.Close,
+                    contentDescription = null, tint = Palette.Charcoal, modifier = Modifier.size(20.dp),
+                )
+            }
+            Spacer(Modifier.width(14.dp))
+            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Text(c.verdict.title, style = MaterialTheme.typography.titleMedium, color = vc)
+                Text(c.message, style = MaterialTheme.typography.bodyMedium)
+            }
         }
-        Text(c.message, style = MaterialTheme.typography.bodyMedium)
     }
 
     if (c.original.isNotBlank() && ex.type != ExerciseType.MULTIPLE_CHOICE) {
@@ -487,10 +530,28 @@ fun CorrectionView(c: Correction, ex: Exercise, showFindings: Boolean = true, on
 @Composable
 fun RunSummary(vm: RunnerViewModel, onDone: () -> Unit, extra: @Composable ColumnScope.() -> Unit = {}) {
     val correct = vm.results.count { it.correction.verdict.countsAsCorrect }
-    Panel(highlight = true) {
-        Text("Session complete", style = MaterialTheme.typography.titleLarge)
-        Text("${(vm.averageScore * 100).toInt()}% average · $correct of ${vm.results.size} correct or acceptable")
-        extra()
+    val pct = (vm.averageScore * 100).toInt()
+    Column(
+        Modifier.fillMaxWidth().clip(RoundedCornerShape(28.dp))
+            .background(if (pct >= 80) Palette.GoldGradient else Palette.HeroGradient)
+            .border(1.dp, (if (pct >= 80) Palette.Amber else Palette.Green).copy(alpha = 0.3f), RoundedCornerShape(28.dp))
+            .padding(24.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        ProgressRing(vm.averageScore.toFloat(), size = 120.dp, stroke = 10.dp, color = if (pct >= 80) Palette.Amber else Palette.Green) {
+            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                Text("$pct%", style = MaterialTheme.typography.headlineMedium)
+                Text("score", style = MaterialTheme.typography.bodySmall, color = Palette.TextMuted)
+            }
+        }
+        Text("Session complete", style = MaterialTheme.typography.headlineSmall)
+        Text(
+            when { vm.results.isEmpty() -> "Nothing to review this time."; pct >= 90 -> "Outstanding work."; pct >= 70 -> "Strong session — keep going."; else -> "Every mistake is now a revision item." },
+            style = MaterialTheme.typography.bodyMedium, color = Palette.TextMuted,
+        )
+        Text("${(vm.averageScore * 100).toInt()}% average · $correct of ${vm.results.size} correct or acceptable", style = MaterialTheme.typography.bodyMedium, textAlign = TextAlign.Center)
+        Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(10.dp)) { extra() }
     }
     val mistakes = vm.results.flatMap { it.correction.errors }
     if (mistakes.isNotEmpty()) {

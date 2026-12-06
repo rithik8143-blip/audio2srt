@@ -42,7 +42,17 @@ fun ProgressScreen(nav: (String) -> Unit) {
     val policy = settings.policy
 
     Screen("Progress") {
-        Panel(highlight = true) {
+        Panel(highlight = true, padding = 20.dp) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                ProgressRing((overall.ordinal + 1f) / CefrLevel.entries.size, size = 72.dp, stroke = 7.dp) {
+                    Text(overall.code, style = MaterialTheme.typography.titleLarge)
+                }
+                Spacer(Modifier.width(16.dp))
+                Column(Modifier.weight(1f)) {
+                    Text("${totalMinutes.toInt()} minutes studied", style = MaterialTheme.typography.labelMedium, color = Palette.Green)
+                    Text("$attempts answers checked", style = MaterialTheme.typography.bodySmall, color = Palette.TextMuted)
+                }
+            }
             Text("Estimated stage: ${overall.display}", style = MaterialTheme.typography.titleLarge)
             Muted("${overall.learningLevel.title}. Your stage is set by your weakest primary skill, so strong grammar cannot hide weak organizing.")
             Note("CEFR levels here are educational estimates from the app's own assessments, not official CEFR certification.")

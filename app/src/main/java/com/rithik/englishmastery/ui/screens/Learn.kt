@@ -1,6 +1,10 @@
 package com.rithik.englishmastery.ui.screens
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Lock
@@ -57,7 +61,7 @@ private fun ModuleCard(m: Module, level: CefrLevel?, touched: Set<String>, nav: 
     val done = lessons.count { progress[it.id]?.completedAt != null }
     Panel(onClick = { nav(if (m == Module.LISTENING) "listening" else "module/${m.name}") }) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Text("${m.letter}", style = MaterialTheme.typography.titleLarge, color = Palette.Green)
+            IconBadge(moduleColor(m), size = 46.dp) { Text("${m.letter}", style = MaterialTheme.typography.titleLarge, color = moduleColor(m)) }
             Spacer(Modifier.width(14.dp))
             Column(Modifier.weight(1f)) {
                 Text(m.title, style = MaterialTheme.typography.titleMedium)
@@ -66,10 +70,10 @@ private fun ModuleCard(m: Module, level: CefrLevel?, touched: Set<String>, nav: 
             if (level != null && m != Module.LISTENING) LevelPill(level)
         }
         if (m == Module.LISTENING) {
-            Meter(if (lessons.isEmpty()) 0f else done.toFloat() / lessons.size)
+            Meter(if (lessons.isEmpty()) 0f else done.toFloat() / lessons.size, color = moduleColor(m))
             Muted("$done of ${lessons.size} built-in lessons (phone voice, offline) · or import your own audio")
         } else {
-            Meter(if (lessons.isEmpty()) 0f else done.toFloat() / lessons.size)
+            Meter(if (lessons.isEmpty()) 0f else done.toFloat() / lessons.size, color = moduleColor(m))
             Muted("$done of ${lessons.size} lessons completed")
         }
     }
@@ -93,8 +97,16 @@ fun ModuleScreen(moduleName: String, nav: (String) -> Unit, onBack: () -> Unit) 
             SectionTitle("${lvl.display} · ${lvl.learningLevel.title}")
             lessons.forEach { l ->
                 val p = progress[l.id]
-                Panel(onClick = if (unlocked) ({ nav("lesson/${l.id}") }) else null) {
+                Panel(onClick = if (unlocked) ({ nav("lesson/${l.id}") }) else null, padding = 16.dp) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
+                        val doneLesson = unlocked && p?.completedAt != null
+                        Box(
+                            Modifier.size(34.dp).clip(CircleShape).background(
+                                when { doneLesson -> Palette.Green.copy(alpha = 0.16f); unlocked -> Palette.SurfaceHighest; else -> Palette.SurfaceHigh }
+                            ),
+                            contentAlignment = Alignment.Center,
+                        ) { Text("${lessons.indexOf(l) + 1}", style = MaterialTheme.typography.labelLarge, color = if (doneLesson) Palette.Green else if (unlocked) Palette.Text else Palette.TextFaint) }
+                        Spacer(Modifier.width(14.dp))
                         Column(Modifier.weight(1f)) {
                             Text(l.title, style = MaterialTheme.typography.titleSmall, color = if (unlocked) Palette.Text else Palette.TextFaint)
                             Muted(l.summary)
@@ -271,3 +283,15 @@ fun DrillPractice(ruleId: String, nav: (String) -> Unit, onBack: () -> Unit) {
 
 /** Long lessons are practised in sets of about 20 exercises. */
 fun lessonSets(total: Int, size: Int = 20): List<IntRange> = com.rithik.englishmastery.core.engine.LessonSets.ranges(total, size)
+
+
+/** A restrained accent per module: one hue each, used only for its badge and progress bar. */
+fun moduleColor(m: Module): Color = when (m) {
+    Module.SENTENCE_CONSTRUCTION -> Palette.Green
+    Module.ORGANIZING_THOUGHTS -> Palette.Sky
+    Module.GRAMMAR_IN_PRACTICE -> Palette.Violet
+    Module.VOCABULARY -> Palette.Amber
+    Module.READING -> Color(0xFF7FD1E0)
+    Module.LISTENING -> Color(0xFFE7A6C9)
+    Module.REAL_LIFE -> Palette.Green
+}
