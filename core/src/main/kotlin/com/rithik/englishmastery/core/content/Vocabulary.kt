@@ -120,7 +120,7 @@ internal object VocabularyContent {
     }
 
     /** Every word: the original mixed sets plus the A1 topic sets. */
-    val words: List<VocabWord> = baseWords + com.rithik.englishmastery.core.content.a1.A1Vocabulary.words + com.rithik.englishmastery.core.content.a2.A2Vocabulary.words + com.rithik.englishmastery.core.content.b1.B1Vocabulary.words
+    val words: List<VocabWord> = baseWords + com.rithik.englishmastery.core.content.a1.A1Vocabulary.words + com.rithik.englishmastery.core.content.a2.A2Vocabulary.words + com.rithik.englishmastery.core.content.b1.B1Vocabulary.words + com.rithik.englishmastery.core.content.b2.B2Vocabulary.words
 
     /**
      * Lessons with context-based exercises generated from the entries. Mixed sets keep their original
