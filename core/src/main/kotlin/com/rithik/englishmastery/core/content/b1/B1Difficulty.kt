@@ -6,7 +6,7 @@ import com.rithik.englishmastery.core.model.ExerciseType
 import com.rithik.englishmastery.core.model.Lesson
 
 /**
- * Progressive difficulty for B1 (1 = easiest .. 5 = hardest within the level).
+ * Progressive difficulty for B1 and B2 (1 = easiest .. 5 = hardest within the level).
  * Lessons are written from easier to harder inside each module, so a lesson's position sets a base band (1–4);
  * production tasks (correcting, transforming, combining, dictation, writing) are one step harder than recognition tasks.
  * Revision uses the value: harder items come back sooner.
@@ -17,7 +17,7 @@ internal object B1Difficulty {
     private fun step(e: Exercise) = if (e.type.openEnded || e.type in production) 1 else 0
 
     fun apply(lessons: List<Lesson>): List<Lesson> {
-        val ranked = lessons.filter { it.level == CefrLevel.B1 }.groupBy { it.module }.flatMap { (_, ls) ->
+        val ranked = lessons.filter { it.level == CefrLevel.B1 || it.level == CefrLevel.B2 }.groupBy { it.level to it.module }.flatMap { (_, ls) ->
             val sorted = ls.sortedBy { it.order }
             sorted.mapIndexed { i, l -> l.id to 1 + (4 * i) / sorted.size }
         }.toMap()
