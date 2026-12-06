@@ -6,7 +6,11 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
+import androidx.compose.material.icons.automirrored.rounded.List
 import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.rounded.Build
+import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -47,9 +51,9 @@ fun LearnScreen(nav: (String) -> Unit) {
         SectionTitle("Supporting skills")
         Module.entries.filter { !it.skill.primary }.forEach { m -> ModuleCard(m, levels[m.skill], progress.keys, nav) }
         SectionTitle("Practice libraries")
-        Panel(onClick = { nav("vocabulary") }) { Text("Word bank", style = MaterialTheme.typography.titleMedium); Muted("Every word with meaning, usage, collocations and examples.") }
-        Panel(onClick = { nav("drills") }) { Text("Grammar drills", style = MaterialTheme.typography.titleMedium); Muted("Unlimited, always-new A1 grammar practice. Every set is generated fresh.") }
-        Panel(onClick = { nav("topics") }) { Text("Topic library", style = MaterialTheme.typography.titleMedium); Muted("Eight categories, each with beginner, intermediate and advanced questions.") }
+        LibraryCard(Icons.Rounded.Search, Palette.Amber, "Word bank", "Every word with meaning, usage, collocations and examples.") { nav("vocabulary") }
+        LibraryCard(Icons.Rounded.Build, Palette.Violet, "Grammar drills", "Unlimited, always-new A1 grammar practice. Every set is generated fresh.") { nav("drills") }
+        LibraryCard(Icons.AutoMirrored.Rounded.List, Palette.Sky, "Topic library", "Eight categories, each with beginner, intermediate and advanced questions.") { nav("topics") }
     }
 }
 
@@ -294,4 +298,19 @@ fun moduleColor(m: Module): Color = when (m) {
     Module.READING -> Color(0xFF7FD1E0)
     Module.LISTENING -> Color(0xFFE7A6C9)
     Module.REAL_LIFE -> Palette.Green
+}
+
+@Composable
+private fun LibraryCard(icon: androidx.compose.ui.graphics.vector.ImageVector, tint: Color, title: String, body: String, onClick: () -> Unit) {
+    Panel(onClick = onClick, padding = 16.dp) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            IconBadge(tint, size = 42.dp) { Icon(icon, contentDescription = null, tint = tint, modifier = Modifier.size(20.dp)) }
+            Spacer(Modifier.width(14.dp))
+            Column(Modifier.weight(1f)) {
+                Text(title, style = MaterialTheme.typography.titleMedium)
+                Muted(body)
+            }
+            Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, contentDescription = null, tint = Palette.TextFaint)
+        }
+    }
 }
