@@ -8,7 +8,11 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.clickable
 import androidx.compose.material.icons.rounded.Check
+import androidx.compose.material.icons.rounded.CheckCircle
+import androidx.compose.material.icons.rounded.DateRange
+import androidx.compose.material.icons.rounded.Star
 import androidx.compose.material.icons.rounded.Settings
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
@@ -130,25 +134,30 @@ fun DashboardScreen(nav: (String) -> Unit) {
 
         // 4. Supporting modules
         SectionTitle("Supporting skills")
-        Panel(onClick = { nav("progress") }) {
+        Panel(onClick = { nav("progress") }, spacing = 0.dp, padding = 16.dp) {
             val vocabKnown = revisions.count { it.type.name == "VOCAB" }
             val vocabMastered = revisions.count { it.type.name == "VOCAB" && it.mastered }
-            KeyValue("Vocabulary (${(levels[Skill.VOCABULARY] ?: CefrLevel.A1).code})", "$vocabKnown words studied · $vocabMastered long-term")
             val readingDone = progress.values.count { it.completedAt != null && it.lessonId.startsWith("lesson-rd-") }
-            KeyValue("Reading (${(levels[Skill.READING] ?: CefrLevel.A1).code})", "$readingDone of ${repo.data.readings.size} passages")
-            KeyValue("Listening", if (audios.isEmpty()) "No audio imported" else "${audios.size} audio file(s)")
+            ListRow("Vocabulary (${(levels[Skill.VOCABULARY] ?: CefrLevel.A1).code})", "$vocabKnown words studied · $vocabMastered long-term",
+                leading = { IconBadge(moduleColor(com.rithik.englishmastery.core.model.Module.VOCABULARY), size = 36.dp) { Text("D", style = MaterialTheme.typography.labelLarge, color = moduleColor(com.rithik.englishmastery.core.model.Module.VOCABULARY)) } })
+            ListRow("Reading (${(levels[Skill.READING] ?: CefrLevel.A1).code})", "$readingDone of ${repo.data.readings.size} passages", divider = true,
+                leading = { IconBadge(moduleColor(com.rithik.englishmastery.core.model.Module.READING), size = 36.dp) { Text("E", style = MaterialTheme.typography.labelLarge, color = moduleColor(com.rithik.englishmastery.core.model.Module.READING)) } })
+            ListRow("Listening", if (audios.isEmpty()) "No audio imported" else "${audios.size} audio file(s)", divider = true,
+                leading = { IconBadge(moduleColor(com.rithik.englishmastery.core.model.Module.LISTENING), size = 36.dp) { Text("F", style = MaterialTheme.typography.labelLarge, color = moduleColor(com.rithik.englishmastery.core.model.Module.LISTENING)) } })
         }
 
         // 6. Recent mistakes
         if (mistakes.isNotEmpty()) {
             SectionTitle("Recent mistakes")
-            mistakes.take(3).forEach { m ->
-                Panel(onClick = { nav("mistake/${m.id}") }, padding = 14.dp) {
-                    Text(runCatching { MistakeCategory.valueOf(m.category).title }.getOrDefault(m.category), style = MaterialTheme.typography.labelMedium, color = Palette.Rose)
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Text(m.wrongPart, color = Palette.Rose, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f, fill = false))
-                        Text("  →  ", color = Palette.TextFaint)
-                        Text(m.rightPart, color = Palette.GreenSoft, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f, fill = false))
+            Panel(spacing = 0.dp, padding = 16.dp) {
+                mistakes.take(3).forEachIndexed { i, m ->
+                    if (i > 0) HorizontalDivider(color = Palette.Border, modifier = Modifier.padding(vertical = 10.dp))
+                    Column(
+                        Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).clickable { nav("mistake/${m.id}") },
+                        verticalArrangement = Arrangement.spacedBy(6.dp),
+                    ) {
+                        Text(runCatching { MistakeCategory.valueOf(m.category).title }.getOrDefault(m.category), style = MaterialTheme.typography.labelMedium, color = Palette.Rose)
+                        DiffLine(m.wrongPart, m.rightPart)
                     }
                 }
             }
@@ -165,10 +174,13 @@ fun DashboardScreen(nav: (String) -> Unit) {
         val firstDayMs = if (settings.firstUseDay > 0) LocalDate.ofEpochDay(settings.firstUseDay).toEpochDay() * RevisionScheduler.DAY_MS else now
         val weeklyDue = (lastWeekly ?: firstDayMs) + 7 * RevisionScheduler.DAY_MS
         val monthlyDue = (lastMonthly ?: firstDayMs) + 30 * RevisionScheduler.DAY_MS
-        Panel(onClick = { nav("assessments") }) {
-            KeyValue("Weekly skill assessment", dueText(weeklyDue, now))
-            KeyValue("Monthly examination", dueText(monthlyDue, now))
-            KeyValue("Stage ${overall.code} examination", "when ready — see Progress")
+        Panel(onClick = { nav("assessments") }, spacing = 0.dp, padding = 16.dp) {
+            ListRow("Weekly skill assessment", leading = { IconBadge(Palette.Sky, size = 36.dp) { Icon(Icons.Rounded.DateRange, null, tint = Palette.Sky, modifier = Modifier.size(18.dp)) } },
+                trailing = { DuePill(dueText(weeklyDue, now)) })
+            ListRow("Monthly examination", divider = true, leading = { IconBadge(Palette.Violet, size = 36.dp) { Icon(Icons.Rounded.Star, null, tint = Palette.Violet, modifier = Modifier.size(18.dp)) } },
+                trailing = { DuePill(dueText(monthlyDue, now)) })
+            ListRow("Stage ${overall.code} examination", "when ready — see Progress", divider = true,
+                leading = { IconBadge(Palette.Amber, size = 36.dp) { Icon(Icons.Rounded.CheckCircle, null, tint = Palette.Amber, modifier = Modifier.size(18.dp)) } })
         }
     }
 }
@@ -182,6 +194,9 @@ private fun greeting(): String {
         else -> "Good evening — a focused session awaits."
     }
 }
+
+@Composable
+private fun DuePill(text: String) = Pill(text, if (text == "Available now") Palette.Green else Palette.TextMuted)
 
 fun dueText(dueAt: Long, now: Long): String {
     val days = ((dueAt - now) / RevisionScheduler.DAY_MS.toDouble())

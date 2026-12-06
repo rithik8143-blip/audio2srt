@@ -141,7 +141,7 @@ fun ExerciseRunner(
     LaunchedEffect(key) { vm.start(config, loader) }
 
     if (vm.loading) {
-        Screen(title, onBack) { Muted("Preparing exercises…") }
+        Screen(title, onBack) { SkeletonCard("Preparing exercises…") }
         return
     }
     if (vm.finished) {
@@ -213,7 +213,7 @@ fun ReportProblem(ex: Exercise, learnerAnswer: String) {
 
 @Composable
 fun SelfRatingPanel(onRate: (SelfRating) -> Unit) {
-    Panel {
+    Panel(spacing = 10.dp) {
         Text("Compare your answer with the model answer. How close was it?", style = MaterialTheme.typography.titleSmall)
         SelfRating.entries.forEach { r -> SecondaryButton(r.label) { onRate(r) } }
     }
@@ -236,9 +236,11 @@ fun ExerciseView(ex: Exercise, index: Int, enabled: Boolean, onSubmit: (String) 
             if (open) Text(passage.text, style = MaterialTheme.typography.bodyMedium)
         }
     }
-    Text(ex.instruction, style = MaterialTheme.typography.labelLarge, color = Palette.Green)
-    ex.audio?.let { AudioPanel(ex.id, it, answered = !enabled) }
-    if (ex.prompt.isNotBlank()) Text(ex.prompt, style = MaterialTheme.typography.titleLarge.copy(lineHeight = 28.sp))
+    Column(Modifier.fillMaxWidth().padding(top = 4.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        Text(ex.instruction, style = MaterialTheme.typography.labelLarge, color = Palette.Green)
+        ex.audio?.let { AudioPanel(ex.id, it, answered = !enabled) }
+        if (ex.prompt.isNotBlank()) Text(ex.prompt, style = MaterialTheme.typography.titleLarge.copy(lineHeight = 30.sp))
+    }
 
     key(ex.id, index) {
         when (ex.type) {
@@ -323,7 +325,14 @@ private fun TextInput(ex: Exercise, enabled: Boolean, singleLine: Boolean, onSub
         minLines = if (singleLine) 1 else if (ex.type == ExerciseType.PARAGRAPH) 6 else 3,
         singleLine = singleLine,
         placeholder = { Text(if (singleLine) "Type the missing word(s)" else if (ex.type == ExerciseType.DICTATION) "Type what you hear" else "Type your answer") },
-        shape = RoundedCornerShape(12.dp),
+        shape = RoundedCornerShape(16.dp),
+        textStyle = MaterialTheme.typography.bodyLarge,
+        colors = OutlinedTextFieldDefaults.colors(
+            focusedBorderColor = Palette.Green, unfocusedBorderColor = Palette.BorderStrong,
+            focusedContainerColor = Palette.Surface, unfocusedContainerColor = Palette.Surface,
+            disabledContainerColor = Palette.Surface, disabledBorderColor = Palette.Border, disabledTextColor = Palette.TextMuted,
+            cursorColor = Palette.Green, focusedPlaceholderColor = Palette.TextFaint, unfocusedPlaceholderColor = Palette.TextFaint,
+        ),
     )
     if (ex.type.openEnded || ex.type == ExerciseType.PARAGRAPH) {
         Muted("${text.trim().split(Regex("\\s+")).count { it.isNotBlank() }} words")
@@ -341,7 +350,11 @@ private fun TextInput(ex: Exercise, enabled: Boolean, singleLine: Boolean, onSub
 private fun ArrangeInput(ex: Exercise, enabled: Boolean, onSubmit: (String) -> Unit) {
     val chosen = remember { mutableStateListOf<Int>() }
     val ending = ex.answers.firstOrNull()?.trim()?.lastOrNull()?.takeIf { it in ".?!" }?.toString() ?: "."
-    Panel(padding = 12.dp) {
+    Box(
+        Modifier.fillMaxWidth().heightIn(min = 76.dp).clip(RoundedCornerShape(18.dp)).background(Palette.Surface)
+            .border(1.dp, if (chosen.isEmpty()) Palette.Border else Palette.Green.copy(alpha = 0.45f), RoundedCornerShape(18.dp)).padding(16.dp),
+        contentAlignment = Alignment.CenterStart,
+    ) {
         Text(
             if (chosen.isEmpty()) "Tap the words in order" else chosen.joinToString(" ") { ex.pieces[it] } + ending,
             style = MaterialTheme.typography.titleMedium,
@@ -472,13 +485,22 @@ fun CorrectionView(c: Correction, ex: Exercise, showFindings: Boolean = true, on
         c.errors.forEachIndexed { i, f ->
             val rule = data.rule(f.ruleId)
             Panel {
-                Text("${i + 1}. ${f.category.title}", style = MaterialTheme.typography.titleSmall, color = Palette.Rose)
-                Row { Text(f.wrong, color = Palette.Rose); Text("  →  ", color = Palette.TextMuted); Text(f.right, color = Palette.GreenSoft) }
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Box(Modifier.size(24.dp).clip(CircleShape).background(Palette.Rose.copy(alpha = 0.16f)), contentAlignment = Alignment.Center) {
+                        Text("${i + 1}", style = MaterialTheme.typography.labelMedium, color = Palette.Rose)
+                    }
+                    Spacer(Modifier.width(10.dp))
+                    Text(f.category.title, style = MaterialTheme.typography.titleSmall, color = Palette.Rose)
+                }
+                DiffLine(f.wrong, f.right)
                 SectionTitle("Why it is incorrect"); Text(f.why, style = MaterialTheme.typography.bodyMedium)
                 if (rule != null) {
                     SectionTitle("Rule: ${rule.title}"); Text(rule.rule, style = MaterialTheme.typography.bodyMedium)
                     SectionTitle("More correct examples"); BulletList(rule.correct.take(3))
-                    SectionTitle("Learning tip"); Text(rule.tip, style = MaterialTheme.typography.bodyMedium, color = Palette.Amber)
+                    SectionTitle("Learning tip")
+                    Row(
+                        Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(Palette.Amber.copy(alpha = 0.08f)).padding(12.dp),
+                    ) { Text(rule.tip, style = MaterialTheme.typography.bodyMedium, color = Palette.Amber) }
                     if (data.exercisesForRule(rule.id).any { !it.openEnded && it.id != ex.id }) {
                         SmallTextButton("Additional practice: ${rule.title} →") { onPractice(rule.id) }
                     }
@@ -531,6 +553,7 @@ fun CorrectionView(c: Correction, ex: Exercise, showFindings: Boolean = true, on
 fun RunSummary(vm: RunnerViewModel, onDone: () -> Unit, extra: @Composable ColumnScope.() -> Unit = {}) {
     val correct = vm.results.count { it.correction.verdict.countsAsCorrect }
     val pct = (vm.averageScore * 100).toInt()
+    Celebrate(enabled = vm.results.isNotEmpty() && pct >= 70) {
     Column(
         Modifier.fillMaxWidth().clip(RoundedCornerShape(28.dp))
             .background(if (pct >= 80) Palette.GoldGradient else Palette.HeroGradient)
@@ -551,12 +574,16 @@ fun RunSummary(vm: RunnerViewModel, onDone: () -> Unit, extra: @Composable Colum
             style = MaterialTheme.typography.bodyMedium, color = Palette.TextMuted,
         )
         Text("${(vm.averageScore * 100).toInt()}% average · $correct of ${vm.results.size} correct or acceptable", style = MaterialTheme.typography.bodyMedium, textAlign = TextAlign.Center)
+        Box(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(Palette.Charcoal.copy(alpha = 0.35f)).padding(vertical = 12.dp)) {
+            MetricStrip(listOf("$correct" to "correct", "${vm.results.size - correct}" to "to review", "${vm.results.flatMap { it.correction.errors }.size}" to "saved"))
+        }
         Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(10.dp)) { extra() }
+    }
     }
     val mistakes = vm.results.flatMap { it.correction.errors }
     if (mistakes.isNotEmpty()) {
         SectionTitle("Saved to your Mistake Library")
-        mistakes.groupBy { it.category }.forEach { (cat, list) -> KeyValue(cat.title, "${list.size}") }
+        Panel(spacing = 6.dp) { mistakes.groupBy { it.category }.forEach { (cat, list) -> KeyValue(cat.title, "${list.size}") } }
         Note("Each mistake is scheduled for revision. Items you repeat come back sooner.")
     }
     if (vm.results.isEmpty()) Muted("There was nothing to practise here right now.")

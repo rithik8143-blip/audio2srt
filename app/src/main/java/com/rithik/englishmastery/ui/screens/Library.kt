@@ -1,6 +1,13 @@
 package com.rithik.englishmastery.ui.screens
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
+import androidx.compose.material.icons.rounded.CheckCircle
+import androidx.compose.material.icons.rounded.Refresh
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material3.*
@@ -36,7 +43,11 @@ fun VocabularyScreen(nav: (String) -> Unit, onBack: () -> Unit) {
     var level by remember { mutableStateOf(CefrLevel.A1) }
     var topic by remember { mutableStateOf(CORE_WORDS) }
     Screen("Word bank", onBack) {
-        Muted("Words are taught in context with collocations and usage. Studied words return on a spaced repetition schedule.")
+        val studiedCount = studied.size
+        val longTerm = studied.values.count { it.mastered }
+        HeroHeader(eyebrow = "Vocabulary", title = "Word bank", subtitle = "Words are taught in context with collocations and usage. Studied words return on a spaced repetition schedule.", accent = Palette.Amber) {
+            MetricStrip(listOf("${repo.data.vocabulary.size}" to "words", "$studiedCount" to "studied", "$longTerm" to "long-term"))
+        }
         FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             CefrLevel.entries.forEach { l ->
                 val n = repo.data.vocabulary.count { it.level == l }
@@ -58,20 +69,16 @@ fun VocabularyScreen(nav: (String) -> Unit, onBack: () -> Unit) {
         val shownTopic = if (topic in topics) topic else topics.firstOrNull() ?: CORE_WORDS
         val words = levelWords.filter { it.topic.ifBlank { CORE_WORDS } == shownTopic }
         SectionTitle("${level.display} · $shownTopic (${words.size})")
-        words.forEach { w ->
-            val st = studied[w.word]
-            Panel(onClick = { nav("word/${w.word}") }, padding = 12.dp) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Column(Modifier.weight(1f)) {
-                        Text(w.word, style = MaterialTheme.typography.titleSmall)
-                        Muted(w.meaning)
-                    }
+        Panel(spacing = 0.dp, padding = 16.dp) {
+            words.forEachIndexed { i, w ->
+                val st = studied[w.word]
+                ListRow(w.word, w.meaning, divider = i > 0, onClick = { nav("word/${w.word}") }, trailing = {
                     when {
-                        st == null -> {}
+                        st == null -> Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, contentDescription = null, tint = Palette.TextFaint)
                         st.mastered -> Pill("Long-term")
                         else -> Pill("Studying", Palette.Amber)
                     }
-                }
+                })
             }
         }
     }
@@ -85,10 +92,17 @@ fun WordScreen(word: String, onBack: () -> Unit) {
     val w = remember(word) { repo.data.word(word) } ?: return
     val lesson = remember(word) { repo.data.lessons.firstOrNull { it.module.name == "VOCABULARY" && it.sections.any { s -> s.heading.substringBefore(" (") == w.word } } }
     Screen(w.word, onBack) {
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) { LevelPill(w.level); Pill(w.partOfSpeech, Palette.TextMuted); Pill(w.domain.title, Palette.TextMuted) }
-        Panel {
+        HeroHeader(eyebrow = w.partOfSpeech, title = w.word, subtitle = w.meaning, accent = Palette.Amber) {
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) { LevelPill(w.level); Pill(w.partOfSpeech, Palette.TextMuted); Pill(w.domain.title, Palette.TextMuted) }
+        }
+        Panel(spacing = 8.dp) {
             SectionTitle("Meaning"); Text(w.meaning, style = MaterialTheme.typography.bodyLarge)
-            SectionTitle("Example"); Text(w.example, style = MaterialTheme.typography.bodyLarge, color = Palette.GreenSoft)
+            SectionTitle("Example")
+            Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min)) {
+                Box(Modifier.width(3.dp).fillMaxHeight().clip(RoundedCornerShape(2.dp)).background(Palette.Amber))
+                Spacer(Modifier.width(12.dp))
+                Text(w.example, style = MaterialTheme.typography.bodyLarge.copy(fontStyle = FontStyle.Italic), color = Palette.GreenSoft)
+            }
             SectionTitle("Common usage"); Text(w.usage)
         }
         Panel {
@@ -115,15 +129,27 @@ fun MistakesScreen(nav: (String) -> Unit) {
         if (mistakes.isNotEmpty()) SmallTextButton("Clear all") { confirmAll = true }
     }) {
         if (mistakes.isEmpty()) {
-            Empty("No mistakes yet. Every mistake you make in exercises is saved here with its correction, rule and explanation, and scheduled for revision.")
+            EmptyState(Icons.Rounded.CheckCircle, "A clean slate", "No mistakes yet. Every mistake you make in exercises is saved here with its correction, rule and explanation, and scheduled for revision.")
             return@Screen
         }
         val byCat = mistakes.groupBy { it.category }
         val recurring = mistakes.filter { it.count >= 2 && it.status != "RESOLVED" }
+        HeroHeader(eyebrow = "Learn from every error", title = "${mistakes.count { it.status != "RESOLVED" }} open mistakes", accent = Palette.Rose) {
+            MetricStrip(listOf(
+                "${mistakes.size}" to "saved",
+                "${recurring.size}" to "recurring",
+                "${mistakes.count { it.status == "RESOLVED" }}" to "resolved",
+            ))
+        }
         if (recurring.isNotEmpty()) {
-            Panel(highlight = false) {
+            Panel(spacing = 10.dp) {
                 SectionTitle("Recurring mistakes")
-                recurring.take(4).forEach { m -> KeyValue("${m.wrongPart} → ${m.rightPart}", "×${m.count}") }
+                recurring.take(4).forEach { m ->
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Box(Modifier.weight(1f)) { DiffLine(m.wrongPart, m.rightPart) }
+                        Pill("×${m.count}", Palette.Rose)
+                    }
+                }
                 PrimaryButton("Practise recurring mistakes") { nav("practice/mistakes/ALL") }
             }
         }
@@ -136,12 +162,13 @@ fun MistakesScreen(nav: (String) -> Unit) {
         }
         if (filter != null) SecondaryButton("Practise ${categoryTitle(filter!!)}") { nav("practice/mistakes/$filter") }
         mistakes.filter { filter == null || it.category == filter }.forEach { m ->
-            Panel(onClick = { nav("mistake/${m.id}") }, padding = 12.dp) {
+            Panel(onClick = { nav("mistake/${m.id}") }, padding = 14.dp) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Column(Modifier.weight(1f)) {
-                        Text(categoryTitle(m.category), style = MaterialTheme.typography.labelLarge, color = if (m.status == "RESOLVED") Palette.Green else Palette.Rose)
-                        Row { Text(m.wrongPart, color = Palette.Rose); Text("  →  ", color = Palette.TextMuted); Text(m.rightPart, color = Palette.GreenSoft) }
-                        Muted("${m.exerciseCategory} · ×${m.count} · ${DateFormat.getDateInstance().format(Date(m.lastSeen))}" + if (m.status == "RESOLVED") " · resolved" else "")
+                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                        Text(categoryTitle(m.category), style = MaterialTheme.typography.labelMedium, color = if (m.status == "RESOLVED") Palette.Green else Palette.Rose)
+                        DiffLine(m.wrongPart, m.rightPart)
+                        Text("${m.exerciseCategory} · ×${m.count} · ${DateFormat.getDateInstance().format(Date(m.lastSeen))}" + if (m.status == "RESOLVED") " · resolved" else "",
+                            style = MaterialTheme.typography.bodySmall, color = Palette.TextMuted)
                     }
                     IconButton(onClick = { scope.launch { repo.deleteMistake(m.id) } }) { Icon(Icons.Filled.Delete, contentDescription = "Delete", tint = Palette.TextMuted) }
                 }
@@ -168,11 +195,12 @@ fun MistakeDetailScreen(id: Long, nav: (String) -> Unit, onBack: () -> Unit) {
     Screen("Mistake", onBack) {
         if (mm == null) { Muted("This mistake was deleted."); return@Screen }
         val rule = repo.data.rule(mm.ruleId)
-        Pill(categoryTitle(mm.category), Palette.Rose)
-        Panel {
+        HeroHeader(eyebrow = categoryTitle(mm.category), title = "The mistake", accent = Palette.Rose) {
+            DiffLine(mm.wrongPart, mm.rightPart)
+        }
+        Panel(spacing = 8.dp) {
             SectionTitle("Original answer"); Text(mm.original, style = MaterialTheme.typography.bodyLarge)
             SectionTitle("Corrected answer"); Text(mm.corrected, style = MaterialTheme.typography.bodyLarge, color = Palette.GreenSoft)
-            SectionTitle("The mistake"); Row { Text(mm.wrongPart, color = Palette.Rose); Text("  →  ", color = Palette.TextMuted); Text(mm.rightPart, color = Palette.GreenSoft) }
             SectionTitle("Why it is incorrect"); Text(mm.explanation)
         }
         if (rule != null) Panel {
@@ -222,14 +250,34 @@ fun RevisionScreen(nav: (String) -> Unit) {
     val due = states.filter { RevisionScheduler.isDue(it, now) }
     val week = states.count { it.dueAt in (now + 1)..(now + 7 * RevisionScheduler.DAY_MS) }
     Screen("Revision Centre") {
-        Panel(highlight = due.isNotEmpty()) {
-            Text(if (due.isEmpty()) "Nothing due right now" else "${due.size} item(s) due", style = MaterialTheme.typography.titleLarge)
-            Muted("Spaced repetition combined with your mistakes, recurring errors and weak skills. Items you get right come back less often; items you repeat come back sooner.")
+        val mastered = states.count { it.mastered }
+        HeroHeader(
+            eyebrow = "Spaced repetition",
+            title = if (due.isEmpty()) "Nothing due right now" else "${due.size} item(s) due",
+            subtitle = "Spaced repetition combined with your mistakes, recurring errors and weak skills. Items you get right come back less often; items you repeat come back sooner.",
+            trailing = {
+                ProgressRing(if (states.isEmpty()) 0f else mastered.toFloat() / states.size, size = 66.dp, stroke = 6.dp) {
+                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                        Text("$mastered", style = MaterialTheme.typography.titleMedium)
+                        Text("long-term", style = MaterialTheme.typography.bodySmall, color = Palette.TextMuted)
+                    }
+                }
+            },
+        ) {
             if (due.isNotEmpty()) PrimaryButton("Start revision (${minOf(due.size, 12)})") { nav("practice/revision") }
         }
+        if (states.isEmpty()) EmptyState(Icons.Rounded.Refresh, "Your revision queue is empty", "Finish a lesson and the words, rules and mistakes from it will start coming back here on a smart schedule.")
         SectionTitle("Due now by type")
-        Panel {
-            RevisionType.entries.forEach { t -> KeyValue(t.title + "s", "${due.count { it.type == t }}") }
+        Panel(spacing = 6.dp) {
+            RevisionType.entries.forEach { t ->
+                val n = due.count { it.type == t }
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text(t.title + "s", style = MaterialTheme.typography.bodyMedium, color = Palette.TextMuted, modifier = Modifier.width(110.dp))
+                    Meter(if (due.isEmpty()) 0f else n.toFloat() / due.size, Modifier.weight(1f), height = 6.dp)
+                    Spacer(Modifier.width(10.dp))
+                    Text("$n", style = MaterialTheme.typography.labelLarge, modifier = Modifier.width(28.dp), textAlign = androidx.compose.ui.text.style.TextAlign.End)
+                }
+            }
         }
         SectionTitle("Schedule")
         Panel {
@@ -240,10 +288,11 @@ fun RevisionScreen(nav: (String) -> Unit) {
         val weakRules = states.filter { it.type == RevisionType.RULE && it.mistakeCount > 0 }.sortedByDescending { it.mistakeCount }.take(5)
         if (weakRules.isNotEmpty()) {
             SectionTitle("Rules you find difficult")
-            weakRules.forEach { s ->
-                val rule = repo.data.rule(s.refId)
-                Panel(onClick = { nav("practice/rule/${s.refId}") }, padding = 12.dp) {
-                    Row { Text(rule?.title ?: s.refId, Modifier.weight(1f)); Muted("${s.mistakeCount} mistake(s)") }
+            Panel(spacing = 0.dp, padding = 16.dp) {
+                weakRules.forEachIndexed { i, s ->
+                    val rule = repo.data.rule(s.refId)
+                    ListRow(rule?.title ?: s.refId, divider = i > 0, onClick = { nav("practice/rule/${s.refId}") },
+                        trailing = { Pill("${s.mistakeCount} mistake(s)", Palette.Rose) })
                 }
             }
         }

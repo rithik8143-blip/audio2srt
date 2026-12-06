@@ -1,6 +1,12 @@
 package com.rithik.englishmastery.ui.screens
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.DateRange
+import androidx.compose.ui.draw.clip
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -59,6 +65,13 @@ fun ProgressScreen(nav: (String) -> Unit) {
         }
 
         SectionTitle("Skill-by-skill CEFR profile")
+        val radarSkills = Skill.entries
+        val radarValues = radarSkills.map { s ->
+            MasteryEngine.mastery(evidence, s, levels[s] ?: CefrLevel.A1, now, policy).mastery.toFloat()
+        }
+        Panel(padding = 12.dp) {
+            RadarChart(radarSkills.map { it.short }, radarValues, threshold = policy.threshold.toFloat())
+        }
         Panel {
             Skill.entries.forEach { s ->
                 val lvl = levels[s] ?: CefrLevel.A1
@@ -76,11 +89,16 @@ fun ProgressScreen(nav: (String) -> Unit) {
         val readiness = MasteryEngine.stageReadiness(evidence, overall, now, policy, bySkill)
         SectionTitle("Stage ${overall.code} examination")
         Panel {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                val readyCount = readiness.count { it.ready }
+                Text("$readyCount of ${readiness.size} sections ready", style = MaterialTheme.typography.titleSmall, modifier = Modifier.weight(1f))
+                Pill(if (readyCount == readiness.size) "Ready" else "Preparing", if (readyCount == readiness.size) Palette.Green else Palette.Amber)
+            }
             readiness.forEach { r ->
                 Row(verticalAlignment = Alignment.Top) {
-                    Text(if (r.ready) "✓" else "•", color = if (r.ready) Palette.Green else Palette.Amber)
-                    Spacer(Modifier.width(10.dp))
-                    Column { Text(r.skill.title, style = MaterialTheme.typography.bodyMedium); Muted(r.reason) }
+                    StatusCircle(if (r.ready) StepState.DONE else StepState.OPEN, "•", size = 24.dp, accent = if (r.ready) Palette.Green else Palette.Amber)
+                    Spacer(Modifier.width(12.dp))
+                    Column { Text(r.skill.title, style = MaterialTheme.typography.titleSmall); Muted(r.reason) }
                 }
             }
             val ready = readiness.all { it.ready }
@@ -93,34 +111,40 @@ fun ProgressScreen(nav: (String) -> Unit) {
         Panel {
             Module.entries.filter { it != Module.LISTENING }.forEach { m ->
                 val ls = repo.data.lessons(m)
-                KeyValue(m.title, "${ls.count { progress[it.id]?.completedAt != null }} / ${ls.size} lessons")
+                val d = ls.count { progress[it.id]?.completedAt != null }
+                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    KeyValue(m.title, "$d / ${ls.size} lessons")
+                    Meter(if (ls.isEmpty()) 0f else d.toFloat() / ls.size, color = moduleColor(m), height = 5.dp)
+                }
             }
             Note("Completed lessons are counted separately from mastery. Progress bars never represent time spent.")
         }
 
         SectionTitle("Practice and consistency")
         Panel {
-            KeyValue("Exercises answered", "$attempts")
-            KeyValue("Total practice time", "${totalMinutes.toInt()} min")
+            MetricStrip(listOf("$attempts" to "Exercises answered", "${totalMinutes.toInt()} min" to "Total practice time"))
             val byWeek = (0 until 8).map { w ->
                 val from = today - 7 * (w + 1) + 1
                 sessions.filter { it.epochDay in from..(from + 6) }.sumOf { it.minutes }
             }.reversed()
             SectionTitle("Minutes per week (last 8 weeks)")
-            val max = (byWeek.maxOrNull() ?: 0.0).coerceAtLeast(60.0)
-            Row(Modifier.fillMaxWidth().height(70.dp), horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.Bottom) {
-                byWeek.forEach { m -> Meter(1f, Modifier.weight(1f), color = if (m > 0) Palette.Green else Palette.SurfaceHighest, height = (70 * (m / max).coerceIn(0.05, 1.0)).dp) }
-            }
+            BarChart(byWeek, (8 downTo 1).map { if (it == 1) "now" else "-${it - 1}w" })
+            SectionTitle("Daily activity")
+            ActivityHeatmap(sessions.groupBy { it.epochDay }.mapValues { e -> e.value.sumOf { it.minutes } }, today, settings.dailyGoalMinutes)
             val daysThisWeek = sessions.filter { it.epochDay > today - 7 && it.minutes >= 5 }.map { it.epochDay }.toSet().size
             Muted("$daysThisWeek of ${settings.weeklyTargetDays} target days in the last 7 days. Missed days never reset progress.")
         }
 
         SectionTitle("Assessments")
         SecondaryButton("Open assessments") { nav("assessments") }
-        assessments.take(5).forEach { a ->
-            Panel(padding = 12.dp) {
-                Row { Text(runCatching { AssessmentType.valueOf(a.type).title }.getOrDefault(a.type), Modifier.weight(1f), style = MaterialTheme.typography.titleSmall); Text("${(a.overall * 100).toInt()}%") }
-                Muted("${a.level} · ${DateFormat.getDateInstance().format(Date(a.createdAt))}" + (a.passed?.let { if (it) " · passed" else " · not yet passed" } ?: ""))
+        if (assessments.isNotEmpty()) Panel(spacing = 0.dp, padding = 16.dp) {
+            assessments.take(5).forEachIndexed { i, a ->
+                ListRow(
+                    runCatching { AssessmentType.valueOf(a.type).title }.getOrDefault(a.type),
+                    "${a.level} · ${DateFormat.getDateInstance().format(Date(a.createdAt))}" + (a.passed?.let { if (it) " · passed" else " · not yet passed" } ?: ""),
+                    divider = i > 0,
+                    trailing = { ScoreBadge(a.overall) },
+                )
             }
         }
 
@@ -143,19 +167,20 @@ fun AssessmentsScreen(nav: (String) -> Unit, onBack: () -> Unit) {
     val repo = appContainer().repository
     val assessments by repo.assessments.collectAsState(initial = emptyList())
     Screen("Assessments", onBack) {
-        listOf(AssessmentType.WEEKLY, AssessmentType.MONTHLY, AssessmentType.STAGE).forEach { t ->
+        HeroHeader(eyebrow = "Measure what you retain", title = "Assessments", subtitle = "${assessments.size} completed so far", accent = Palette.Sky)
+        listOf(AssessmentType.WEEKLY, AssessmentType.MONTHLY, AssessmentType.STAGE, AssessmentType.VOCAB_TEST, AssessmentType.GRAMMAR_TEST).forEach { t ->
             val last = assessments.firstOrNull { it.type == t.name }
-            Panel(onClick = { nav("assessment/${t.name}") }) {
-                Text(t.title, style = MaterialTheme.typography.titleMedium)
-                Muted(t.description)
-                last?.let { Muted("Last: ${(it.overall * 100).toInt()}% on ${DateFormat.getDateInstance().format(Date(it.createdAt))}") }
-            }
-        }
-        listOf(AssessmentType.VOCAB_TEST, AssessmentType.GRAMMAR_TEST).forEach { t ->
-            val last = assessments.firstOrNull { it.type == t.name }
-            Panel(onClick = { nav("assessment/${t.name}") }) {
-                Text(t.title, style = MaterialTheme.typography.titleMedium)
-                Muted(t.description)
+            val tint = when (t) { AssessmentType.WEEKLY -> Palette.Sky; AssessmentType.MONTHLY -> Palette.Violet; AssessmentType.STAGE -> Palette.Amber; else -> Palette.Green }
+            Panel(onClick = { nav("assessment/${t.name}") }, padding = 16.dp) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    IconBadge(tint, size = 42.dp) { Text(t.title.take(1), style = MaterialTheme.typography.titleMedium, color = tint) }
+                    Spacer(Modifier.width(14.dp))
+                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                        Text(t.title, style = MaterialTheme.typography.titleMedium)
+                        Text(t.description, style = MaterialTheme.typography.bodySmall, color = Palette.TextMuted)
+                    }
+                    if (last != null) { Spacer(Modifier.width(8.dp)); ScoreBadge(last.overall) }
+                }
                 last?.let { Muted("Last: ${(it.overall * 100).toInt()}% on ${DateFormat.getDateInstance().format(Date(it.createdAt))}") }
             }
         }
@@ -163,18 +188,24 @@ fun AssessmentsScreen(nav: (String) -> Unit, onBack: () -> Unit) {
         CefrLevel.entries.filter { AssessmentBuilder.hasMocks(repo.data, it) }.forEach { lvl ->
             SectionTitle("${lvl.code} mock examinations")
             Muted("Ten full practice exams in the stage-exam format: grammar, sentences, organizing, vocabulary, listening and reading. They never change your level.")
-            for (i in 1..AssessmentBuilder.mockCount(lvl)) {
-                Panel(onClick = { nav("assessment/MOCK-${lvl.name}-$i") }, padding = 12.dp) {
-                    Text("Mock examination $i", style = MaterialTheme.typography.titleSmall)
+            (1..AssessmentBuilder.mockCount(lvl)).chunked(2).forEach { pair ->
+                Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    pair.forEach { i ->
+                        Panel(Modifier.weight(1f), onClick = { nav("assessment/MOCK-${lvl.name}-$i") }, padding = 14.dp, spacing = 4.dp) {
+                            Text("${lvl.code} · #$i", style = MaterialTheme.typography.labelMedium, color = Palette.Green)
+                            Text("Mock examination $i", style = MaterialTheme.typography.titleSmall)
+                        }
+                    }
+                    if (pair.size == 1) Spacer(Modifier.weight(1f))
                 }
             }
         }
         SectionTitle("History")
-        if (assessments.isEmpty()) Muted("No assessments yet.")
+        if (assessments.isEmpty()) EmptyState(Icons.Rounded.DateRange, "No assessments yet.", "Your results will appear here, section by section, after your first assessment.", Palette.Sky)
         assessments.forEach { a ->
             val sections = repo.parseSections(a.sections)
-            Panel(padding = 12.dp) {
-                Row { Text(runCatching { AssessmentType.valueOf(a.type).title }.getOrDefault(a.type), Modifier.weight(1f), style = MaterialTheme.typography.titleSmall); Text("${(a.overall * 100).toInt()}%") }
+            Panel(padding = 16.dp) {
+                Row(verticalAlignment = Alignment.CenterVertically) { Text(runCatching { AssessmentType.valueOf(a.type).title }.getOrDefault(a.type), Modifier.weight(1f), style = MaterialTheme.typography.titleSmall); ScoreBadge(a.overall) }
                 Muted(DateFormat.getDateInstance().format(Date(a.createdAt)) + " · ${a.level}")
                 sections.forEach { (s, v) -> KeyValue(s.short, "${(v * 100).toInt()}%") }
             }
@@ -231,6 +262,21 @@ fun AssessmentRun(typeName: String, nav: (String) -> Unit, onBack: () -> Unit) {
 fun AssessmentResult(o: AssessmentOutcome, onDone: () -> Unit, nav: (String) -> Unit, review: List<ItemResult> = emptyList()) {
     val repo = appContainer().repository
     val settings by repo.settings.settings.collectAsState(initial = AppSettings())
+    val accent = when (o.passed) { true -> Palette.Amber; false -> Palette.Rose; null -> Palette.Green }
+    Celebrate(enabled = o.passed == true) {
+        Column(
+            Modifier.fillMaxWidth().clip(RoundedCornerShape(28.dp))
+                .background(if (o.passed == true) Palette.GoldGradient else Palette.HeroGradient)
+                .border(1.dp, accent.copy(alpha = 0.3f), RoundedCornerShape(28.dp)).padding(24.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(10.dp),
+        ) {
+            ProgressRing(o.overall.toFloat(), size = 116.dp, stroke = 10.dp, color = accent) {
+                Text("${(o.overall * 100).toInt()}%", style = MaterialTheme.typography.headlineMedium)
+            }
+            Pill(o.level.code, accent)
+        }
+    }
     Panel(highlight = o.passed != false) {
         Text(o.type.title, style = MaterialTheme.typography.titleLarge)
         Text("Overall ${(o.overall * 100).toInt()}% · ${o.level.code}")
@@ -274,10 +320,10 @@ private fun AnswerReview(review: List<ItemResult>) {
     SmallTextButton(if (showAll) "Show only the ones to look at again" else "Show every question") { showAll = !showAll }
     (if (showAll) review else wrong).forEachIndexed { i, r ->
         val ex = r.exercise
-        Panel(padding = 12.dp) {
-            Row {
-                Text(if (r.score >= 0.8) "✓" else "✗", color = if (r.score >= 0.8) Palette.Green else Palette.Rose)
-                Spacer(Modifier.width(8.dp))
+        Panel(padding = 16.dp) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                StatusCircle(if (r.score >= 0.8) StepState.DONE else StepState.OPEN, "✗", size = 22.dp, accent = if (r.score >= 0.8) Palette.Green else Palette.Rose)
+                Spacer(Modifier.width(10.dp))
                 Text("${ex.skill.title} · ${(r.score * 100).toInt()}%", style = MaterialTheme.typography.labelMedium, color = Palette.TextMuted)
             }
             if (!ex.audio.isNullOrBlank()) Muted("Audio: ${ex.audio}")
@@ -291,4 +337,12 @@ private fun AnswerReview(review: List<ItemResult>) {
             ex.explanation?.takeIf { it.isNotBlank() && !ex.openEnded }?.let { Muted(it) }
         }
     }
+}
+
+
+/** A score shown as a coloured percentage badge. */
+@Composable
+fun ScoreBadge(score: Double) {
+    val c = when { score >= 0.8 -> Palette.Green; score >= 0.6 -> Palette.Amber; else -> Palette.Rose }
+    Pill("${(score * 100).toInt()}%", c)
 }

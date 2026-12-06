@@ -70,8 +70,10 @@ fun ListeningScreen(nav: (String) -> Unit, onBack: () -> Unit) {
     }
     val progress by repo.lessonProgress.collectAsState(initial = emptyMap())
     Screen("Listening Comprehension", onBack) {
+        val tint = moduleColor(com.rithik.englishmastery.core.model.Module.LISTENING)
+        HeroHeader(eyebrow = "Module F", title = "Listening", subtitle = "Your phone's own voice reads each exercise aloud (offline text-to-speech). You type what you hear or answer a question. Nothing is recorded.", accent = tint,
+            trailing = { IconBadge(tint, size = 56.dp) { Icon(painterResource(R.drawable.ic_headphones), contentDescription = null, tint = tint, modifier = Modifier.size(26.dp)) } })
         SectionTitle("Built-in listening practice")
-        Muted("Your phone's own voice reads each exercise aloud (offline text-to-speech). You type what you hear or answer a question. Nothing is recorded.")
         val levels by repo.skillLevels.collectAsState(initial = emptyMap())
         val myLevel = levels[Skill.LISTENING] ?: CefrLevel.A1
         CefrLevel.entries.forEach { lvl ->
@@ -83,19 +85,21 @@ fun ListeningScreen(nav: (String) -> Unit, onBack: () -> Unit) {
                 if (list.isEmpty()) return@forEach
                 val done = list.count { progress[it.id]?.completedAt != null }
                 SectionTitle("$title · $done/${list.size}")
-                list.forEach { l ->
-                    val p = progress[l.id]
-                    Panel(onClick = if (unlocked) ({ nav("lesson/${l.id}") }) else null, padding = 12.dp) {
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            Column(Modifier.weight(1f)) {
-                                Text(l.title, style = MaterialTheme.typography.titleSmall, color = if (unlocked) Palette.Text else Palette.TextFaint)
-                                Muted(l.summary)
-                            }
-                            when {
-                                !unlocked -> Icon(Icons.Filled.Lock, contentDescription = "Locked", tint = Palette.TextFaint)
-                                p?.completedAt != null -> Text("${(p.bestScore * 100).toInt()}%", style = MaterialTheme.typography.labelMedium, color = Palette.Green)
-                            }
-                        }
+                Panel(spacing = 0.dp, padding = 16.dp) {
+                    list.forEachIndexed { i, l ->
+                        val p = progress[l.id]
+                        ListRow(
+                            l.title, l.summary, divider = i > 0,
+                            titleColor = if (unlocked) Palette.Text else Palette.TextFaint,
+                            onClick = if (unlocked) ({ nav("lesson/${l.id}") }) else null,
+                            leading = { StatusCircle(if (!unlocked) StepState.LOCKED else if (p?.completedAt != null) StepState.DONE else StepState.OPEN, "${i + 1}", size = 30.dp, accent = tint) },
+                            trailing = {
+                                when {
+                                    !unlocked -> Icon(Icons.Filled.Lock, contentDescription = "Locked", tint = Palette.TextFaint, modifier = Modifier.size(18.dp))
+                                    p?.completedAt != null -> Text("${(p.bestScore * 100).toInt()}%", style = MaterialTheme.typography.labelMedium, color = Palette.Green)
+                                }
+                            },
+                        )
                     }
                 }
             }
@@ -108,7 +112,7 @@ fun ListeningScreen(nav: (String) -> Unit, onBack: () -> Unit) {
             PrimaryButton("Import an audio file") { picker.launch(arrayOf("audio/*")) }
             error?.let { Text(it, color = Palette.Rose) }
         }
-        if (audios.isEmpty()) Empty("No audio imported yet.")
+        if (audios.isEmpty()) Muted("No audio imported yet.")
         audios.forEach { a ->
             Panel(onClick = { nav("listening/${a.id}") }) {
                 Row(verticalAlignment = Alignment.CenterVertically) {

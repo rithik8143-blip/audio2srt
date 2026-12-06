@@ -1,6 +1,9 @@
 package com.rithik.englishmastery.ui.screens
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.ui.draw.clip
@@ -44,8 +47,20 @@ fun LearnScreen(nav: (String) -> Unit) {
     val repo = appContainer().repository
     val levels by repo.skillLevels.collectAsState(initial = emptyMap())
     val progress by repo.lessonProgress.collectAsState(initial = emptyMap())
+    val allLessons = remember { repo.data.lessons }
+    val doneAll = allLessons.count { progress[it.id]?.completedAt != null }
+    val overall = if (levels.isEmpty()) CefrLevel.A1 else repo.overall(levels)
     Screen("Learn") {
-        Muted("Six connected skills. Lessons unlock as you demonstrate mastery, not by time spent.")
+        HeroHeader(
+            eyebrow = "Your learning path · ${overall.code}",
+            title = "$doneAll of ${allLessons.size} lessons",
+            subtitle = "Six connected skills. Lessons unlock as you demonstrate mastery, not by time spent.",
+            trailing = {
+                ProgressRing(if (allLessons.isEmpty()) 0f else doneAll.toFloat() / allLessons.size, size = 64.dp, stroke = 6.dp) {
+                    Text("${if (allLessons.isEmpty()) 0 else doneAll * 100 / allLessons.size}%", style = MaterialTheme.typography.labelLarge)
+                }
+            },
+        )
         SectionTitle("Primary skills")
         Module.entries.filter { it.skill.primary }.forEach { m -> ModuleCard(m, levels[m.skill], progress.keys, nav) }
         SectionTitle("Supporting skills")
@@ -63,23 +78,24 @@ private fun ModuleCard(m: Module, level: CefrLevel?, touched: Set<String>, nav: 
     val progress by repo.lessonProgress.collectAsState(initial = emptyMap())
     val lessons = remember(m) { repo.data.lessons(m) }
     val done = lessons.count { progress[it.id]?.completedAt != null }
-    Panel(onClick = { nav(if (m == Module.LISTENING) "listening" else "module/${m.name}") }) {
+    val tint = moduleColor(m)
+    Panel(onClick = { nav(if (m == Module.LISTENING) "listening" else "module/${m.name}") }, padding = 16.dp) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            IconBadge(moduleColor(m), size = 46.dp) { Text("${m.letter}", style = MaterialTheme.typography.titleLarge, color = moduleColor(m)) }
+            IconBadge(tint, size = 48.dp) { Text("${m.letter}", style = MaterialTheme.typography.titleLarge, color = tint) }
             Spacer(Modifier.width(14.dp))
-            Column(Modifier.weight(1f)) {
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 Text(m.title, style = MaterialTheme.typography.titleMedium)
-                Muted(m.description)
+                Text(m.description, style = MaterialTheme.typography.bodySmall, color = Palette.TextMuted, maxLines = 2, overflow = TextOverflow.Ellipsis)
             }
-            if (level != null && m != Module.LISTENING) LevelPill(level)
+            if (level != null && m != Module.LISTENING) { Spacer(Modifier.width(8.dp)); LevelPill(level) }
         }
-        if (m == Module.LISTENING) {
-            Meter(if (lessons.isEmpty()) 0f else done.toFloat() / lessons.size, color = moduleColor(m))
-            Muted("$done of ${lessons.size} built-in lessons (phone voice, offline) · or import your own audio")
-        } else {
-            Meter(if (lessons.isEmpty()) 0f else done.toFloat() / lessons.size, color = moduleColor(m))
-            Muted("$done of ${lessons.size} lessons completed")
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Meter(if (lessons.isEmpty()) 0f else done.toFloat() / lessons.size, Modifier.weight(1f), color = tint, height = 6.dp)
+            Spacer(Modifier.width(10.dp))
+            Text("$done/${lessons.size}", style = MaterialTheme.typography.labelMedium, color = Palette.TextMuted)
         }
+        if (m == Module.LISTENING) Muted("$done of ${lessons.size} built-in lessons (phone voice, offline) · or import your own audio")
+        else Muted("$done of ${lessons.size} lessons completed")
     }
 }
 
@@ -90,36 +106,59 @@ fun ModuleScreen(moduleName: String, nav: (String) -> Unit, onBack: () -> Unit) 
     val levels by repo.skillLevels.collectAsState(initial = emptyMap())
     val progress by repo.lessonProgress.collectAsState(initial = emptyMap())
     val myLevel = levels[m.skill] ?: CefrLevel.A1
+    val tint = moduleColor(m)
+    val all = remember(m) { repo.data.lessons(m) }
+    val doneCount = all.count { progress[it.id]?.completedAt != null }
     Screen(m.title, onBack) {
-        Muted(m.description)
+        HeroHeader(
+            eyebrow = "Module ${m.letter} · your level ${myLevel.code}",
+            title = m.title,
+            subtitle = m.description,
+            accent = tint,
+            trailing = { IconBadge(tint, size = 56.dp) { Text("${m.letter}", style = MaterialTheme.typography.headlineSmall, color = tint) } },
+        ) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Meter(if (all.isEmpty()) 0f else doneCount.toFloat() / all.size, Modifier.weight(1f), color = tint)
+                Spacer(Modifier.width(10.dp))
+                Text("$doneCount of ${all.size}", style = MaterialTheme.typography.labelMedium, color = Palette.TextMuted)
+            }
+        }
         if (m == Module.VOCABULARY) SecondaryButton("Open the word bank") { nav("vocabulary") }
         if (m == Module.GRAMMAR_IN_PRACTICE) SecondaryButton("Unlimited grammar drills") { nav("drills") }
         for (lvl in CefrLevel.entries) {
             val lessons = repo.data.lessons(m, lvl)
             if (lessons.isEmpty()) continue
             val unlocked = lvl.ordinal <= myLevel.ordinal
-            SectionTitle("${lvl.display} · ${lvl.learningLevel.title}")
-            lessons.forEach { l ->
-                val p = progress[l.id]
-                Panel(onClick = if (unlocked) ({ nav("lesson/${l.id}") }) else null, padding = 16.dp) {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        val doneLesson = unlocked && p?.completedAt != null
-                        Box(
-                            Modifier.size(34.dp).clip(CircleShape).background(
-                                when { doneLesson -> Palette.Green.copy(alpha = 0.16f); unlocked -> Palette.SurfaceHighest; else -> Palette.SurfaceHigh }
-                            ),
-                            contentAlignment = Alignment.Center,
-                        ) { Text("${lessons.indexOf(l) + 1}", style = MaterialTheme.typography.labelLarge, color = if (doneLesson) Palette.Green else if (unlocked) Palette.Text else Palette.TextFaint) }
-                        Spacer(Modifier.width(14.dp))
-                        Column(Modifier.weight(1f)) {
-                            Text(l.title, style = MaterialTheme.typography.titleSmall, color = if (unlocked) Palette.Text else Palette.TextFaint)
-                            Muted(l.summary)
-                        }
-                        when {
-                            !unlocked -> Icon(Icons.Filled.Lock, contentDescription = "Locked", tint = Palette.TextFaint)
-                            p?.completedAt != null -> Column(horizontalAlignment = Alignment.End) {
-                                Icon(Icons.Filled.Check, contentDescription = "Completed", tint = Palette.Green)
-                                Text("${(p.bestScore * 100).toInt()}%", style = MaterialTheme.typography.labelSmall, color = Palette.TextMuted)
+            val levelDone = lessons.count { progress[it.id]?.completedAt != null }
+            Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = 8.dp)) {
+                SectionTitle("${lvl.display} · ${lvl.learningLevel.title}", Modifier.weight(1f))
+                Text("$levelDone/${lessons.size}", style = MaterialTheme.typography.labelMedium, color = Palette.TextFaint, modifier = Modifier.padding(top = 10.dp))
+            }
+            val current = if (unlocked) lessons.indexOfFirst { progress[it.id]?.completedAt == null } else -1
+            Column {
+                lessons.forEachIndexed { i, l ->
+                    val p = progress[l.id]
+                    val state = when {
+                        !unlocked -> StepState.LOCKED
+                        p?.completedAt != null -> StepState.DONE
+                        i == current -> StepState.CURRENT
+                        else -> StepState.OPEN
+                    }
+                    TimelineStep(state, "${i + 1}", isFirst = i == 0, isLast = i == lessons.lastIndex, accent = tint) {
+                        Panel(onClick = if (unlocked) ({ nav("lesson/${l.id}") }) else null, padding = 14.dp, spacing = 4.dp, highlight = state == StepState.CURRENT) {
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                                    Text(l.title, style = MaterialTheme.typography.titleSmall, color = if (unlocked) Palette.Text else Palette.TextFaint)
+                                    Text(l.summary, style = MaterialTheme.typography.bodySmall, color = Palette.TextMuted, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                                }
+                                when {
+                                    !unlocked -> Icon(Icons.Filled.Lock, contentDescription = "Locked", tint = Palette.TextFaint, modifier = Modifier.size(18.dp))
+                                    p?.completedAt != null -> Column(horizontalAlignment = Alignment.End) {
+                                        Icon(Icons.Filled.Check, contentDescription = "Completed", tint = tint, modifier = Modifier.size(18.dp))
+                                        Text("${(p.bestScore * 100).toInt()}%", style = MaterialTheme.typography.labelSmall, color = Palette.TextMuted)
+                                    }
+                                    state == StepState.CURRENT -> Pill("Next", tint)
+                                }
                             }
                         }
                     }
@@ -137,21 +176,35 @@ fun LessonScreen(lessonId: String, nav: (String) -> Unit, onBack: () -> Unit) {
     LaunchedEffect(lessonId) { repo.startLesson(lessonId) }
     TrackStudyTime(blockFor(lesson.module), lessonId + ":read", completed = false)
     val progress by repo.lessonProgress.collectAsState(initial = emptyMap())
+    val tint = moduleColor(lesson.module)
     Screen(lesson.title, onBack) {
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            LevelPill(lesson.level); Pill(lesson.module.title, Palette.TextMuted); Pill("~${lesson.estimatedMinutes} min", Palette.TextMuted)
+        HeroHeader(eyebrow = lesson.module.title, title = lesson.title, subtitle = lesson.summary, accent = tint) {
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                LevelPill(lesson.level); Pill(lesson.module.title, Palette.TextMuted); Pill("~${lesson.estimatedMinutes} min", Palette.TextMuted)
+            }
         }
-        Muted(lesson.summary)
-        lesson.sections.forEach { s -> LessonSectionView(s.heading, s.body, s.examples.map { Triple(it.text, it.correct, it.note) }) }
+        lesson.sections.forEachIndexed { i, s -> LessonSectionView(s.heading, s.body, s.examples.map { Triple(it.text, it.correct, it.note) }, number = i + 1, accent = tint) }
         progress[lessonId]?.completedAt?.let { Note("Completed before (best ${(progress[lessonId]!!.bestScore * 100).toInt()}%). Practising again adds more evidence of mastery.") }
         val sets = lessonSets(lesson.exercises.size)
+        SectionTitle("Practice")
         if (sets.size <= 1) PrimaryButton("Start exercises (${lesson.exercises.size})") { nav("practice/lesson/${lesson.id}") }
         else {
             val attempts by repo.attemptCount.collectAsState(initial = 0)
             val answered by produceState(emptySet<String>(), lessonId, attempts) { value = repo.answeredInLesson(lessonId) }
             val done = sets.map { r -> lesson.exercises.slice(r).all { it.id in answered } }
             val next = done.indexOfFirst { !it }
-            Muted("This lesson has ${lesson.exercises.size} exercises in ${sets.size} sets. Do one set per sitting. The lesson is completed when every set is done (${done.count { it }} of ${sets.size} done).")
+            Panel(spacing = 12.dp) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text("${done.count { it }} of ${sets.size} sets done", style = MaterialTheme.typography.titleSmall, modifier = Modifier.weight(1f))
+                    Text("${lesson.exercises.size} exercises", style = MaterialTheme.typography.labelMedium, color = Palette.TextMuted)
+                }
+                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    done.forEachIndexed { i, d ->
+                        Box(Modifier.weight(1f).height(6.dp).clip(CircleShape).background(if (d) tint else if (i == next) tint.copy(alpha = 0.35f) else Palette.SurfaceHighest))
+                    }
+                }
+                Muted("This lesson has ${lesson.exercises.size} exercises in ${sets.size} sets. Do one set per sitting. The lesson is completed when every set is done (${done.count { it }} of ${sets.size} done).")
+            }
             sets.forEachIndexed { i, r ->
                 val range = "${r.first + 1}–${r.last + 1} of ${lesson.exercises.size}"
                 if (i == next) PrimaryButton("Start exercises: set ${i + 1} ($range)") { nav("practice/lesson/${lesson.id}/$i") }
@@ -162,17 +215,32 @@ fun LessonScreen(lessonId: String, nav: (String) -> Unit, onBack: () -> Unit) {
 }
 
 @Composable
-fun LessonSectionView(heading: String, body: String, examples: List<Triple<String, Boolean, String?>>) {
-    Panel {
-        Text(heading, style = MaterialTheme.typography.titleMedium)
-        if (body.isNotBlank()) Text(body, style = MaterialTheme.typography.bodyLarge)
-        examples.forEach { (text, correct, note) ->
-            Row(verticalAlignment = Alignment.Top) {
-                Text(if (correct) "✓" else "✗", color = if (correct) Palette.Green else Palette.Rose)
-                Spacer(Modifier.width(10.dp))
-                Column {
-                    Text(text, style = MaterialTheme.typography.bodyLarge, color = if (correct) Palette.Text else Palette.Rose)
-                    note?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = Palette.TextMuted) }
+fun LessonSectionView(heading: String, body: String, examples: List<Triple<String, Boolean, String?>>, number: Int? = null, accent: Color = Palette.Green) {
+    Panel(padding = 20.dp, spacing = 12.dp) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            if (number != null) {
+                Text(String.format("%02d", number), style = MaterialTheme.typography.labelLarge, color = accent)
+                Spacer(Modifier.width(12.dp))
+            }
+            Text(heading, style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
+        }
+        if (body.isNotBlank()) Text(body, style = MaterialTheme.typography.bodyLarge, color = Palette.Text.copy(alpha = 0.92f))
+        if (examples.isNotEmpty()) Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            examples.forEach { (text, correct, note) ->
+                val c = if (correct) Palette.Green else Palette.Rose
+                Row(
+                    Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(c.copy(alpha = 0.07f))
+                        .border(1.dp, c.copy(alpha = 0.16f), RoundedCornerShape(14.dp)).padding(horizontal = 12.dp, vertical = 10.dp),
+                    verticalAlignment = Alignment.Top,
+                ) {
+                    Box(Modifier.padding(top = 2.dp).size(20.dp).clip(CircleShape).background(c.copy(alpha = 0.18f)), contentAlignment = Alignment.Center) {
+                        Text(if (correct) "✓" else "✗", color = c, style = MaterialTheme.typography.labelMedium)
+                    }
+                    Spacer(Modifier.width(10.dp))
+                    Column {
+                        Text(text, style = MaterialTheme.typography.bodyLarge, color = if (correct) Palette.Text else Palette.Rose)
+                        note?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = Palette.TextMuted) }
+                    }
                 }
             }
         }
@@ -232,36 +300,47 @@ fun RulePractice(ruleId: String, nav: (String) -> Unit, onBack: () -> Unit) {
 fun TopicsScreen(onBack: () -> Unit) {
     val repo = appContainer().repository
     Screen("Topic library", onBack) {
-        Muted("Every topic has a beginner, intermediate and advanced version. Use them for writing and organizing practice.")
+        HeroHeader(eyebrow = "Writing prompts", title = "Topic library", subtitle = "Every topic has a beginner, intermediate and advanced version. Use them for writing and organizing practice.", accent = Palette.Sky)
         repo.data.topics.groupBy { it.category }.forEach { (cat, list) ->
             SectionTitle(cat.title)
             list.forEach { t ->
-                Panel {
-                    KeyValue("Beginner", ""); Text(t.beginner, style = MaterialTheme.typography.bodyMedium)
-                    KeyValue("Intermediate", ""); Text(t.intermediate, style = MaterialTheme.typography.bodyMedium)
-                    KeyValue("Advanced", ""); Text(t.advanced, style = MaterialTheme.typography.bodyMedium)
+                Panel(spacing = 8.dp) {
+                    TopicLevel("Beginner", t.beginner, Palette.Green)
+                    HorizontalDivider(color = Palette.Border)
+                    TopicLevel("Intermediate", t.intermediate, Palette.Sky)
+                    HorizontalDivider(color = Palette.Border)
+                    TopicLevel("Advanced", t.advanced, Palette.Violet)
                 }
             }
         }
         SectionTitle("Organization frameworks")
-        repo.data.frameworks.forEach { f ->
-            Panel { Text(f.name, style = MaterialTheme.typography.titleSmall); Muted(f.whenToUse) }
+        Panel(spacing = 0.dp) {
+            repo.data.frameworks.forEachIndexed { i, f -> ListRow(f.name, f.whenToUse, divider = i > 0) }
         }
+    }
+}
+
+@Composable
+private fun TopicLevel(label: String, text: String, tint: Color) {
+    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        Text(label, style = MaterialTheme.typography.labelMedium, color = tint)
+        Text(text, style = MaterialTheme.typography.bodyMedium)
     }
 }
 
 @Composable
 fun DrillsScreen(nav: (String) -> Unit, onBack: () -> Unit) {
     Screen("Grammar drills", onBack) {
-        Muted("Each set has 10 new questions built from patterns and word lists, so you can practise as much as you like. Mistakes go to your Mistake Library and the rule comes back in revision.")
+        HeroHeader(eyebrow = "Unlimited practice", title = "Grammar drills", subtitle = "Each set has 10 new questions built from patterns and word lists, so you can practise as much as you like. Mistakes go to your Mistake Library and the rule comes back in revision.", accent = Palette.Violet)
         listOf(com.rithik.englishmastery.core.model.CefrLevel.A1, com.rithik.englishmastery.core.model.CefrLevel.A2).forEach { lvl ->
             val list = DrillGenerator.topics.filter { it.level == lvl }
             if (list.isNotEmpty()) {
                 SectionTitle("${lvl.code} drills")
                 PrimaryButton("Mixed ${lvl.code} drill: all topics") { nav("practice/drill/ALL-${lvl.name}") }
-                list.forEach { t ->
-                    Panel(onClick = { nav("practice/drill/${t.ruleId}") }, padding = 12.dp) {
-                        Text(t.title, style = MaterialTheme.typography.titleSmall)
+                Panel(spacing = 0.dp, padding = 14.dp) {
+                    list.forEachIndexed { i, t ->
+                        ListRow(t.title, divider = i > 0, onClick = { nav("practice/drill/${t.ruleId}") },
+                            trailing = { Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, contentDescription = null, tint = Palette.TextFaint) })
                     }
                 }
             }

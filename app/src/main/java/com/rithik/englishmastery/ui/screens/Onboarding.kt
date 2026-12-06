@@ -101,7 +101,7 @@ fun PlacementScreen(nav: (String) -> Unit, onBack: () -> Unit, onDone: () -> Uni
 
     when (step) {
         0 -> Screen("Placement assessment", onBack) {
-            Muted("This assessment estimates your level in each skill separately, so you start in the right place. It does not assume you are a beginner.")
+            HeroHeader(eyebrow = "About 25 minutes", title = "Find your level", subtitle = "This assessment estimates your level in each skill separately, so you start in the right place. It does not assume you are a beginner.")
             Panel {
                 SectionTitle("Sections")
                 PlacementSection.entries.forEach { s ->
@@ -147,9 +147,13 @@ fun PlacementResultScreen(nav: (String) -> Unit, onBack: () -> Unit) {
     Screen("Your starting profile", onBack) {
         if (p == null) { Muted("No placement profile yet."); return@Screen }
         val overall = CefrLevel.parse(p.overall) ?: CefrLevel.A1
-        Panel(highlight = true) {
-            Text("Starting stage: ${overall.display}", style = MaterialTheme.typography.titleLarge)
-            Muted("Set by your weakest primary skill. Stronger skills keep their own higher level, so their lessons stay unlocked.")
+        Celebrate(enabled = true) {
+            HeroHeader(
+                eyebrow = "Your starting profile",
+                title = "Starting stage: ${overall.display}",
+                subtitle = "Set by your weakest primary skill. Stronger skills keep their own higher level, so their lessons stay unlocked.",
+                trailing = { ProgressRing((overall.ordinal + 1f) / CefrLevel.entries.size, size = 68.dp, stroke = 6.dp) { Text(overall.code, style = MaterialTheme.typography.titleMedium) } },
+            )
         }
         SectionTitle("Estimated CEFR level by skill")
         Panel {
@@ -174,10 +178,14 @@ fun PlacementResultScreen(nav: (String) -> Unit, onBack: () -> Unit) {
             }
         }
         SectionTitle("Personal roadmap")
-        p.roadmap.forEach { step ->
-            Panel(padding = 12.dp) {
-                Row { Text(CefrLevel.parse(step.level)?.display ?: step.level, Modifier.weight(1f), style = MaterialTheme.typography.titleSmall); Muted("~${step.months} months") }
-                BulletList(step.focus)
+        Column {
+            p.roadmap.forEachIndexed { i, step ->
+                TimelineStep(if (i == 0) StepState.CURRENT else StepState.OPEN, CefrLevel.parse(step.level)?.code ?: "${i + 1}", isFirst = i == 0, isLast = i == p.roadmap.lastIndex) {
+                    Panel(padding = 14.dp, spacing = 8.dp) {
+                        Row { Text(CefrLevel.parse(step.level)?.display ?: step.level, Modifier.weight(1f), style = MaterialTheme.typography.titleSmall); Muted("~${step.months} months") }
+                        BulletList(step.focus)
+                    }
+                }
             }
         }
         Note("Month estimates are planning guides, not promises. You move on when you demonstrate mastery.")

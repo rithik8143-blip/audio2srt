@@ -142,6 +142,7 @@ fun Panel(
     onClick: (() -> Unit)? = null,
     highlight: Boolean = false,
     padding: Dp = 18.dp,
+    spacing: Dp = 10.dp,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val shape = RoundedCornerShape(20.dp)
@@ -152,7 +153,7 @@ fun Panel(
     m = if (highlight) m.background(Palette.HeroGradient).border(1.dp, Palette.Green.copy(alpha = 0.28f), shape)
     else m.background(Palette.Surface).border(BorderStroke(1.dp, CardEdge), shape)
     if (onClick != null) m = m.clickable(interactionSource = source, indication = androidx.compose.material3.ripple(color = Palette.Green), onClick = onClick)
-    Column(m.padding(padding), verticalArrangement = Arrangement.spacedBy(10.dp), content = content)
+    Column(m.padding(padding), verticalArrangement = Arrangement.spacedBy(spacing), content = content)
 }
 
 @Composable
