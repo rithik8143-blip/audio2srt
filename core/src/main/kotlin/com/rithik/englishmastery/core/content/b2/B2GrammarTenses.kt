@@ -244,7 +244,7 @@ internal object B2GrammarTenses {
             O|Put the plan in order.|By March, we'll have hired two new designers.;By June, we'll have launched the new website.;By September, we'll have opened an office in Pune.;By the end of the year, we'll have doubled our sales.|Plan in time order.
             W|Write two sentences about what you will have achieved by a certain age or date.|By the time I'm thirty, I'll have bought my own flat. By next year, I'll have passed my B2 exam.|16
             W|Write one sentence using 'by the time' and the future perfect.|By the time my parents come home, I will have cleaned the whole house.|11
-            W|Write a sentence about something that won't have happened by a certain time, and why.|The new road won't have opened by Diwali because the workers are on strike.|12
+            W|Write a sentence about something that won't have happened by a certain time, and why.|The new road won't have opened by Diwali because the workers are on strike.|11
             """),
         B2Topic("gr-b2-future-perfect-continuous", 3, futurePerfectCont, "In March, I'll have been working here for five years.", """
             F|Next month, I ___ (work) here for exactly ten years.|will have been working;'ll have been working|will have been + -ing for duration.
@@ -288,9 +288,9 @@ internal object B2GrammarTenses {
             C|Your friend is coming at eight. You start cooking at five. Explain why you'll be tired.|I'll have been cooking for three hours by the time you come.;By the time you come, I'll have been cooking for three hours.|Duration + cause.
             C|You began learning the piano at six. You are sixteen next year. Say how long.|Next year, I'll have been learning the piano for ten years.;Next year, I will have been learning the piano for ten years.|Duration by next year.
             O|Put the speech in order.|Next week, our school will celebrate its fiftieth birthday.;By then, Mrs Nair will have been teaching here for thirty years.;She will have taught more than three thousand students.;Please join us to thank her.|Event, duration, result, invitation.
-            W|Write one sentence about how long you will have been doing something by a future date.|By next summer, I'll have been learning English for three years.|10
+            W|Write one sentence about how long you will have been doing something by a future date.|By next summer, I'll have been learning English for three years.|9
             W|Write two sentences: why someone will feel tired at a future time, and what they will have achieved.|Rahul will be exhausted tonight because he'll have been working since six. But he'll have finished the whole project.|16
-            W|Write a sentence about a family or work anniversary using the future perfect continuous or simple.|In May, my parents will have been married for thirty years.|10
+            W|Write a sentence about a family or work anniversary using the future perfect continuous or simple.|In May, my parents will have been married for thirty years.|9
             """),
         B2Topic("gr-b2-future-in-the-past", 4, futureInPast, "I was going to call you. She said she would help.", """
             F|I ___ (go) to call you, but my phone died.|was going|was going to = a plan that didn't happen.
@@ -426,9 +426,9 @@ internal object B2GrammarTenses {
             C|Your friend is worried about her first night shift. Encourage her.|Don't worry, you'll soon get used to it.;You'll get used to it soon.;You'll soon get used to working at night.|get used to.
             C|As a child, you walked to school every day. Say this.|I used to walk to school every day.;When I was a child, I used to walk to school every day.|used to + verb.
             O|Put the paragraph in order.|When I moved to London, everything felt strange.;I wasn't used to the grey weather.;I also had to get used to driving on the left.;After a year, I was completely used to my new life.|Situation, difficulty, process, result.
-            W|Write two sentences about something you are used to and something you are getting used to.|I'm used to getting up early because of my job. I'm still getting used to cooking for myself.|16
+            W|Write two sentences about something you are used to and something you are getting used to.|I'm used to getting up early because of my job. I'm still getting used to cooking for myself.|15
             W|Write one sentence about something you found hard to get used to in a new place.|It took me months to get used to the heavy traffic in Bengaluru.|11
-            W|Write a sentence about a past habit with 'used to' and a present one with 'be used to'.|I used to hate early mornings, but now I'm used to waking up at six.|13
+            W|Write a sentence about a past habit with 'used to' and a present one with 'be used to'.|I used to hate early mornings, but now I'm used to waking up at six.|12
             """),
         B2Topic("gr-b2-always-continuous-will-habits", 7, annoyingHabits, "He's always leaving his socks on the floor! We would swim every summer.", """
             F|My flatmate is always ___ (leave) dirty dishes in the sink.|leaving|always + present continuous (annoying).
@@ -472,9 +472,9 @@ internal object B2GrammarTenses {
             C|Describe a habit of your grandfather in the past: walking to the temple every morning.|My grandfather would walk to the temple every morning.;Every morning, my grandfather would walk to the temple.|would.
             C|Describe your cat's typical behaviour: it sleeps on your keyboard.|My cat will sleep on my keyboard.;My cat will often sleep on my keyboard.|will = typical behaviour.
             O|Put the description in order.|My childhood summers were wonderful.;Every morning, we would run down to the river.;My grandmother would make us mango juice.;In the evenings, she would tell us old stories.|Topic, habit, habit, habit.
-            W|Write two sentences about an annoying habit of someone you know, using 'always' or 'constantly'.|My roommate is always leaving wet towels on the bed. He's constantly playing music at midnight.|14
+            W|Write two sentences about an annoying habit of someone you know, using 'always' or 'constantly'.|My roommate is always leaving wet towels on the bed. He's constantly playing music at midnight.|13
             W|Write two sentences about childhood habits using 'would'.|Every Sunday, my father would take us to the beach. We would buy ice cream on the way home.|16
-            W|Write a sentence about a pet's or person's typical behaviour using 'will'.|My little sister will watch cartoons for hours if nobody stops her.|11
+            W|Write a sentence about a pet's or person's typical behaviour using 'will'.|My little sister will watch cartoons for hours if nobody stops her.|10
             """),
         B2Topic("gr-b2-past-for-politeness", 8, distancingPast, "I was wondering if you could help me.", """
             F|I was ___ if you could give me a lift to the station.|wondering|I was wondering if...
@@ -519,8 +519,8 @@ internal object B2GrammarTenses {
             C|You'd like your manager to give you Friday off. Ask politely.|I was hoping I could take Friday off.;I was wondering if I could take Friday off.|Polite request.
             O|Put the phone call in order.|Hello, I was wondering if you could help me.;I booked a room for Saturday night.;I was hoping to change it to Sunday.;Would that be possible?|Opening, background, request, question.
             W|Write two polite requests to a manager or teacher using 'I was wondering if' and 'I was hoping'.|I was wondering if I could submit the report on Monday. I was hoping you might give me some feedback.|16
-            W|Write a polite opening line for a formal email.|I wanted to ask whether there are any places left on the photography course.|12
-            W|Write a polite offer to a guest using a past form.|Did you want something to drink before dinner?|7
+            W|Write a polite opening line for a formal email.|I wanted to ask whether there are any places left on the photography course.|11
+            W|Write a polite offer to a guest using a past form.|Did you want something to drink before dinner?|6
             """),
         B2Topic("gr-b2-present-for-narrative", 9, presentNarrative, "In the film, a doctor moves to a village. Minister resigns.", """
             F|In the novel, a young girl ___ (find) a secret door in her house.|finds|Summaries use the present simple.
