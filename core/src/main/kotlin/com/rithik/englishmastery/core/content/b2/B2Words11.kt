@@ -23,7 +23,7 @@ internal object B2Words11 {
             chimney|noun|a pipe that takes smoke from a fire out through the roof|Smoke rose from the chimney.|a factory chimney; chimney smoke|flue, smokestack|—|—|—
             blueprint|noun|a technical drawing of a plan; a detailed plan|The architect showed us the blueprint.|a blueprint for success; building blueprints|plan, design|—|—|Also: a detailed plan for achieving something.
             demolition|noun|the act of knocking down a building|The demolition of the old cinema starts next week.|demolition work; demolition site|destruction, knocking down|construction|demolish|—
-            storey|noun|a level of a building|They live in a ten-storey building.|a three-storey house|floor, level|—|—|US: story.
+            storey|noun|a level of a building|Their flat is on the top storey of the building.|a three-storey house|floor, level|—|—|US: story.
             mezzanine|noun|a floor between two main floors|The café is on the mezzanine.|mezzanine floor|—|—|—|—
             atrium|noun|a large open space with a glass roof inside a building|The hotel atrium is full of plants.|a glass atrium|hall, lobby|—|—|—
         """),

@@ -24,7 +24,7 @@ internal object B2Words12 {
             quotient|noun|the result of dividing one number by another|When you divide 10 by 2, the quotient is 5.|intelligence quotient (IQ)|—|—|—|—
             exponent|noun|a small number showing how many times to multiply a number by itself; a supporter of an idea|In 2³, the exponent is 3.|a leading exponent of|power, index|—|exponential|Also: a supporter (a leading exponent of yoga).
             square root|noun|a number that, multiplied by itself, gives a given number|The square root of 81 is 9.|find the square root|root|square|—|—
-            digit|noun|any number from 0 to 9|Enter your four-digit PIN.|a four-digit number; double digits|number, numeral|—|digital|—
+            digit|noun|any number from 0 to 9|Your PIN has four digits, and the first digit is 7.|a four-digit number; double digits|number, numeral|—|digital|—
             sum|noun|an amount of money; the total of numbers added together|He paid a large sum for the land.|a large sum; the sum of|amount, total|—|sum up|Sum up = summarise.
         """),
         A1Topic("Language and grammar terms", """
